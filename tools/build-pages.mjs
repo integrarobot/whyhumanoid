@@ -18,6 +18,8 @@ import { commercialCaseLine, renderCommercialEntry, renderCommercialPage } from 
 import { COMMERCIAL_FILE, COMMERCIAL_PATH } from '../server/src/deployments/commercial.js';
 import { REQUEST_DESCRIPTION as DV_REQUEST_DESCRIPTION, REQUEST_PATH_ES as DV_REQUEST_PATH_ES, REQUEST_TITLE as DV_REQUEST_TITLE, requestPageBody } from './diversification/request-view.mjs';
 import { communityBody } from './community-view.mjs';
+import { NEO, ROBOT as NEO_ROBOT } from './neo/model.mjs';
+import { addNeo, neoTeaser } from './neo/view.mjs';
 import { contactBody } from './contact-view.mjs';
 import { renderAgenteOverview } from './agente-view.mjs';
 import { renderPlannerGuide } from './planner-guide-view.mjs';
@@ -744,8 +746,8 @@ function robotPage(rb, model) {
   const sourceNotes = (chk.notes ?? []).map((note) => `<li>${esc(note)}</li>`).join('');
   const body = `${crumbs([['/', 'whyhumanoid'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
 <article class="entity robot-profile">
-${profileIntro(rb,p,`${listings.length ? `<p class="order"><a class="rt-btn rt-btn-strong purchase-shortcut" href="#where-to-buy">${purchaseShortcutLabel(listings)} <span aria-hidden="true">↓</span></a></p>\n` : ''}`,renderCeEvidenceLine(recordFor(regulationsFor(model), rb.path)))}
-${renderFieldCases(p)}${Number(rb.id) === 58 ? `
+${profileIntro(rb,p,(rb.path === NEO_ROBOT ? '<p class="order"><a class="rt-btn rt-btn-strong" href="/neo/">NEO at home · Track the rollout →</a> <a href="/neo/#buyer">Check price and refund terms</a></p>' : '') + `${listings.length ? `<p class="order"><a class="rt-btn rt-btn-strong purchase-shortcut" href="#where-to-buy">${purchaseShortcutLabel(listings)} <span aria-hidden="true">↓</span></a></p>\n` : ''}`,renderCeEvidenceLine(recordFor(regulationsFor(model), rb.path)))}
+${rb.path === NEO_ROBOT ? neoTeaser() : ''}${renderFieldCases(p)}${Number(rb.id) === 58 ? `
 <section id="stuttgart-demo"><h2>What did 4NE1 demonstrate in Stuttgart?</h2>
 <p>At the Founders Forum in Leinfelden-Echterdingen, NEURA reports that 4NE1 Gen 4 and MAiRA palletised goods together. The company did not break down their individual contributions or report a cycle time. In a separate demonstration, MiPA prepared shopping baskets for click-and-collect orders.</p>
 <p>NEURA plans to open its training centre on the Bosch Power Tools campus in spring 2027. Companies will be able to keep skills for their own use or license them to others. The demonstrations do not establish production use at Bosch or a completed licensing deal.</p>
@@ -1009,7 +1011,7 @@ ${study?`<div class="ir cs-shell">${study.nav}</div>`:''}<div class="co-head${to
 <h1>${esc(c.name)}</h1>
 ${c.categories?.length ? `<p class="meta">In ${c.categories.map((id) => { const k = CATEGORIES_BY_ID.get(id); return `<a href="${k.path}">${esc(k.label)}</a>`; }).join(' · ')}</p>` : ''}
 <p class="lede">${esc(study?.lead||summary)}</p>
-${study?coverageLinks(study,c)+companyRoutes(study):c.path==='/companies/teradyne/'?universalLink('investment','Universal Robots and MiR · Explore Teradyne’s Robotics segment')+'\n':''}${c.components?.length ? `<p class="co-news-jump"><a href="#components">Components: ${c.components.length}</a></p>` : ''}${companyNewsJump(news)}${makerModelsJump(makerModelCount)}${c.robotList.length || c.orMaker || c.manufacturingIdentity ? '<p><a href="#manufacturing">Manufacturing capacity ↓</a></p>' : ''}</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}${study?.cover??''}<div class="co-facts">${fold('Company facts','Identity, records and links','company-facts')}${study?.lead?`<p>${esc(summary)}</p>`:''}
+${c.path === '/companies/1x/' ? neoTeaser() : ''}${study?coverageLinks(study,c)+companyRoutes(study):c.path==='/companies/teradyne/'?universalLink('investment','Universal Robots and MiR · Explore Teradyne’s Robotics segment')+'\n':''}${c.components?.length ? `<p class="co-news-jump"><a href="#components">Components: ${c.components.length}</a></p>` : ''}${companyNewsJump(news)}${makerModelsJump(makerModelCount)}${c.robotList.length || c.orMaker || c.manufacturingIdentity ? '<p><a href="#manufacturing">Manufacturing capacity ↓</a></p>' : ''}</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}${study?.cover??''}<div class="co-facts">${fold('Company facts','Identity, records and links','company-facts')}${study?.lead?`<p>${esc(summary)}</p>`:''}
 ${keyFacts([
     ...(c.robotList.length ? [[humanoidMaker ? 'Robots in the catalogue' : 'Planned robot, not confirmed', c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join('<br>')]] : []),
     ...(used.length ? [['Catalogue robots in its records', used.map((x) => { const rb = model.robotById.get(x.robot); return `<a href="${rb.path}">${esc(rb.name)} by ${esc(rb.lab)}</a> <span class="dim">${esc(statusText(x.status))}${x.level === 'family' ? ' · the records name its model line, not this version' : ''}</span>`; }).join('<br>')]] : []),
@@ -1273,6 +1275,7 @@ function humanoidsCategory(model) {
   const cards = listed.map(humanoidCard);
   const body = `${categoryHead(c, model, renderQuickFind(cards.length))}
 <p>All ${model.robots.length} entries of the catalogue are free, each with its own page: specifications, maker, funding, sources and a summary of its deployment records. ${model.robots.length - software.length - uncertain.length} are humanoid robot models${uncertain.length ? `; ${uncertain.length} ${uncertain.length === 1 ? 'is' : 'are'} listed with an uncertain scope (${uncertain.map((rb) => `${esc(rb.name)} by ${esc(rb.lab)}: ${esc(classificationOf(rb).label.toLowerCase())}`).join('; ')})` : ''}${software.length ? `; ${software.length} are software or AI models recorded in the Humanoids catalogue, listed apart below and not counted as robots` : ''}. ${movedList.length} former entries were reclassified into other categories and keep a page at their address (listed below). The <a href="/#humanoids">interactive catalogue</a> adds search, filters and charts. ${technicalRadar(model).length ? '<a href="#technical-radar">Search technical evidence by part, configuration or task</a>' : ''}</p>
+<p class="note"><a href="/neo/"><strong>NEO at home</strong> · Follow 1X’s first deliveries →</a> &nbsp; <a href="/neo/#gallery">Photos</a> · <a href="/neo/#films">Videos</a> · <a href="/neo/#reports">Report a task</a></p>
 ${renderDirectory(cards, { software: software.length })}
 ${renderTechnicalRadarIndex(technicalRadar(model), esc)}${renderVerificationComparison(sorted.filter((rb) => !classificationOf(rb)), new Map(sorted.map((rb) => [rb.id, verificationView(rb)])), verificationDate())}
 <details class="hx-table" id="catalogue-table" open><summary>Plain table of all ${listed.length} entries <span class="dim">(robot, maker, company country, platform)</span></summary><div class="scroll"><table><thead><tr><th scope="col">Robot</th><th scope="col">Maker</th><th scope="col">Company country</th><th scope="col">Platform</th></tr></thead><tbody>${rows}</tbody></table></div></details>
@@ -2410,7 +2413,7 @@ ${comparatorMethod()}
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), ...decisionPaths.slice(1), ...universalPaths.slice(1), ...teslaPaths.slice(1), ...Object.values(deploymentPaths), ...studyPaths, ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), NEO, ...decisionPaths.slice(1), ...universalPaths.slice(1), ...teslaPaths.slice(1), ...Object.values(deploymentPaths), ...studyPaths, ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), COMMERCIAL_PATH, ...safetyPaths(safetySnapshot()), REG_PATH, ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
@@ -2550,6 +2553,7 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of wikiPages(wiki, { page, crumbs, assetVersion })) files.set(f, html);
   // The ten categories, in the confirmed order (access matrix, 23 Nov 2026).
   files.set('humanoids/index.html', humanoidsCategory(model));
+  addNeo(files, {site:SITE, page, crumbs, version:assetVersion, api:API_ORIGIN, jsonLdScript});
   files.set('deployments/index.html', deploymentsCategory(model));
   files.set(outcomesFile,exportOutcomes(model.cases));
   for (const [f, content] of graphicFiles(humanoidCases(model.cases, robotScopeSnapshot()),model.depSnapshot)) files.set(f,content);

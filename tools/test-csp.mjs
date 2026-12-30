@@ -74,3 +74,16 @@ test('local operation media is allowed only by the app-scoped policy', () => {
   assert.ok(policyProblems({...policy, planner:{...policy.planner,policy:policy.planner.policy.replace("script-src ","script-src blob: ")}}).length);
   assert.ok(policyProblems({...policy, planner:{...policy.planner,policy:policy.planner.policy.replace("media-src 'self' blob:","media-src *")}}).length);
 });
+
+test('NEO may load only privacy-enhanced player frames, on demand and on two paths', () => {
+  const { neo } = policy;
+  assert.deepEqual(policyProblems(policy), []);
+  for (const change of [
+    {paths:['/']}, {paths:[...neo.paths, '/humanoids/']},
+    {policy:neo.policy.replace('www.youtube-nocookie.com/embed/', 'www.youtube.com')},
+    {policy:neo.policy.replace('www.youtube-nocookie.com/embed/', 'www.youtube-nocookie.com')},
+    {policy:neo.policy.replace('script-src ', 'script-src https://www.youtube-nocookie.com ')},
+    {policy:neo.policy + '; frame-src *'},
+  ]) assert.ok(policyProblems({...policy,neo:{...neo,...change}}).length);
+  assert.ok(htmlProblems('<iframe src="https://www.youtube-nocookie.com/embed/test"></iframe>', policy, 'neo/index.html').problems.length);
+});

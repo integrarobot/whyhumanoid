@@ -1,0 +1,2213 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-30",
+  "robot": {
+    "id": "hum_jUNp5jzYUfI8jgCn",
+    "name": "NEO",
+    "company": "1X",
+    "model": "NEO Home Robot",
+    "canonical": "https://whyhumanoid.com/humanoids/1x-neo-home-robot-1/",
+    "manufacturer": "https://whyhumanoid.com/companies/1x/"
+  },
+  "rollout": {
+    "status": "manufacturer_reported",
+    "as_of": "2026-12-29",
+    "first_delivery_month": "2026-12",
+    "units_delivered": null,
+    "households_served": null,
+    "public_delivery_date": null,
+    "region": "San Francisco Bay Area, US",
+    "eligibility": "Pre-order holders among friends and family of 1X staff",
+    "priority": [
+      "Proximity to an active service centre",
+      "Reservation number and Early Access priority",
+      "Eligibility for the phase"
+    ],
+    "phases": [
+      {
+        "title": "Friends & family",
+        "time": "December 2026",
+        "status": "manufacturer_reported",
+        "body": "1X says the first units went to people close to its team who had pre-ordered. They get an early version and the developer kit. The company gives no unit count."
+      },
+      {
+        "title": "Developers",
+        "time": "Planned for 2027",
+        "status": "planned",
+        "body": "First the Bay Area, then Los Angeles. A pre-order and an approved application are both required. Pricing and final specifications for these units are still open."
+      },
+      {
+        "title": "Other households",
+        "time": "No date announced",
+        "status": "undated",
+        "body": "The next service centre is planned for Los Angeles in 2027. The rollout notice gives no general US date or confirmed delivery window for Europe or other markets."
+      }
+    ],
+    "sources": [
+      "update",
+      "delivery"
+    ]
+  },
+  "commercial": {
+    "market": "US",
+    "currency": "USD",
+    "reservation": 200,
+    "ownership": 20000,
+    "subscription_per_month": 499,
+    "advertised_warranty_years_ownership": 3,
+    "subscription_term_months": null,
+    "final_delivered_cost": null,
+    "deposit_refund_days_after_invitation_sent": 14,
+    "terms_updated": "2025-10-28",
+    "sources": [
+      "order",
+      "legal",
+      "update",
+      "delivery"
+    ]
+  },
+  "specifications": {
+    "scope": "1X consumer product sheet. The hardware revision of an individual delivered unit needs confirmation.",
+    "sources": [
+      "product",
+      "hands",
+      "update"
+    ],
+    "height_in": 66,
+    "mass_lb": 66,
+    "lift_lb": 154,
+    "carry_lb": 55,
+    "per_arm_lb": 18,
+    "walking_m_s": 1.4,
+    "max_running_m_s": 6.2,
+    "battery_Wh": 842,
+    "runtime_h": 4,
+    "charge_minutes_per_hour_claimed": 6,
+    "ingress": {
+      "body": "IP44",
+      "hands": "IP68"
+    },
+    "hand_dof": {
+      "product_sheet": 22,
+      "v3_including_wrist": 25,
+      "v3_fingers_palm": 22,
+      "v3_wrist": 3,
+      "v4": null
+    },
+    "sensors": [
+      "Two 8.85 MP stereo fisheye cameras at 90 Hz",
+      "Four microphones"
+    ],
+    "connectivity": [
+      "Wi-Fi",
+      "Bluetooth",
+      "5G"
+    ],
+    "compute": "NVIDIA Thor"
+  },
+  "software": {
+    "date": "2026-12-27",
+    "release": "2026.48.1",
+    "os": "31.17.0",
+    "sdk": "0.0.64",
+    "sdk_platform": "Linux x86_64",
+    "cpp_endpoints": 49,
+    "control": [
+      "onboard autonomous attempts",
+      "owner control",
+      "SDK commands",
+      "pre-recorded gestures"
+    ],
+    "expert_mode_in_core": false,
+    "independently_verified": false,
+    "sources": [
+      "product",
+      "update",
+      "delivery"
+    ]
+  },
+  "lab": {
+    "published": "2026-01-12",
+    "model": "1X World Model",
+    "evidence": "manufacturer_test",
+    "attempts_per_task": 30,
+    "metric": "Success rate (%) read from the 1X physical task chart, rounded to whole percentage points.",
+    "tasks": [
+      {
+        "task": "Steam a shirt",
+        "percent": 93
+      },
+      {
+        "task": "Grab chips",
+        "percent": 80
+      },
+      {
+        "task": "Slide a door",
+        "percent": 77
+      },
+      {
+        "task": "Iron a shirt",
+        "percent": 67
+      },
+      {
+        "task": "Handle a watering can",
+        "percent": 60
+      },
+      {
+        "task": "Scrub a dish",
+        "percent": 20
+      },
+      {
+        "task": "Draw a smiley",
+        "percent": 0
+      },
+      {
+        "task": "Pour cereal",
+        "percent": 0
+      }
+    ],
+    "sources": [
+      "trial"
+    ]
+  },
+  "evidence": {
+    "reviewed_through": "2026-12-30",
+    "rule": "Each entry describes one observation. Count households by distinct case key, never by clips, reposts or reports. An empty set describes our coverage. Delivery volume, reliability and sustained labour savings remain unknown unless explicitly sourced.",
+    "unknown": "null",
+    "owner_reports": [],
+    "reviewed_homes": 0,
+    "report_count": 0,
+    "control_modes": [
+      "autonomous",
+      "user_control",
+      "assisted",
+      "scripted",
+      "mixed",
+      "unknown"
+    ]
+  },
+  "decisions": [
+    {
+      "title": "If you need chores done on a schedule",
+      "text": "Wait for repeated, timed runs of your actual task in homes outside the launch group. Ask how often someone has to step in, how long recovery takes and who services the robot locally.",
+      "sources": [
+        "delivery",
+        "trial"
+      ]
+    },
+    {
+      "title": "If you are building software",
+      "text": "Check developer eligibility, the service area and the exact SDK version first. The consumer price is a poor budget for a developer unit until 1X publishes its terms.",
+      "sources": [
+        "delivery",
+        "product"
+      ]
+    },
+    {
+      "title": "If you have a reservation",
+      "text": "Keep the invitation email and check the deadline from the date it was sent. Confirm the final price, cancellation route, support, warranty exclusions and data settings in writing before accepting.",
+      "sources": [
+        "legal",
+        "order",
+        "support"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "id": "first-review",
+      "title": "The first delivery record",
+      "text": "Our first review separates 1X’s handovers from independent household reports. The media archive opens with the public channel history and three generations of photographs.",
+      "section": "homes",
+      "sources": [
+        "delivery",
+        "update",
+        "press"
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@1X-tech/videos",
+      "index": "https://www.youtube.com/playlist?list=UUoHslVexR2q57wUoCRfdUsg"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/1x.technologies/reels/",
+      "index": "https://www.instagram.com/1x.technologies/"
+    },
+    {
+      "platform": "X",
+      "url": "https://x.com/1x_tech/media?filter=video",
+      "index": "https://x.com/1x_tech"
+    }
+  ],
+  "coverage": "Public uploads, profile videos and visible Instagram carousel video slides reviewed on 30 December 2026. Includes collaborations indexed by 1X. A post may repeat a film. Excludes removed, unlisted, private and expired material. Availability varies by account and region. Descriptive titles are by whyhumanoid.",
+  "sources": {
+    "update": {
+      "publisher": "1X",
+      "title": "Year-end letter and engineering update",
+      "published": "2026-12-29",
+      "url": "https://www.1x.tech/discover/1x-2026-update#read",
+      "checked": "2026-12-30"
+    },
+    "delivery": {
+      "publisher": "1X",
+      "title": "Delivery phases and eligibility",
+      "published": "2026-12-29",
+      "url": "https://www.1x.tech/discover/1x-delivery-update",
+      "checked": "2026-12-30"
+    },
+    "product": {
+      "publisher": "1X",
+      "title": "Product sheet and release notes",
+      "published": null,
+      "url": "https://www.1x.tech/neo",
+      "checked": "2026-12-30"
+    },
+    "order": {
+      "publisher": "1X",
+      "title": "Consumer pricing",
+      "published": null,
+      "url": "https://www.1x.tech/order",
+      "checked": "2026-12-30"
+    },
+    "legal": {
+      "publisher": "1X",
+      "title": "Pre-order terms, sections 1 to 4",
+      "published": "2025-10-28",
+      "url": "https://www.1x.tech/legal",
+      "checked": "2026-12-30"
+    },
+    "privacy": {
+      "publisher": "1X",
+      "title": "Website privacy policy",
+      "published": "2025-10-27",
+      "url": "https://www.1x.tech/privacy-policy",
+      "checked": "2026-12-30"
+    },
+    "press": {
+      "publisher": "1X",
+      "title": "Press photography and terms",
+      "published": null,
+      "url": "https://www.1x.tech/press",
+      "checked": "2026-12-30"
+    },
+    "support": {
+      "publisher": "1X",
+      "title": "Support",
+      "published": null,
+      "url": "https://www.1x.tech/support",
+      "checked": "2026-12-30"
+    },
+    "factory": {
+      "publisher": "1X",
+      "title": "Production capacity",
+      "published": null,
+      "url": "https://www.1x.tech/manufacturing",
+      "checked": "2026-12-30"
+    },
+    "founders": {
+      "publisher": "1X",
+      "title": "Series A2 funding",
+      "published": "2023-05-23",
+      "url": "https://www.1x.tech/discover/1x-rasies-23-5m-in-series-a2-funding-led-by-open-ai",
+      "checked": "2026-12-30"
+    },
+    "name": {
+      "publisher": "1X",
+      "title": "From Halodi Robotics to 1X",
+      "published": "2023-07-03",
+      "url": "https://www.1x.tech/discover/announcing-rebranding-from-halodi-robotics-to-1x",
+      "checked": "2026-12-30"
+    },
+    "funding": {
+      "publisher": "1X",
+      "title": "Series B financing",
+      "published": "2024-01-13",
+      "url": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
+      "checked": "2026-12-30"
+    },
+    "gtc": {
+      "publisher": "1X",
+      "title": "First GTC appearance",
+      "published": "2024-03-18",
+      "url": "https://www.1x.tech/discover/1x-humanoid-robot-neo-featured-in-nvidia-gtc-keynote",
+      "checked": "2026-12-30"
+    },
+    "beta": {
+      "publisher": "1X",
+      "title": "NEO Beta",
+      "published": "2024-08-30",
+      "url": "https://www.1x.tech/discover/announcement-1x-unveils-neo-beta-a-humanoid-robot-for-the-home",
+      "checked": "2026-12-30"
+    },
+    "model": {
+      "publisher": "1X",
+      "title": "The early world model",
+      "published": "2024-09-17",
+      "url": "https://www.1x.tech/discover/1x-world-model",
+      "checked": "2026-12-30"
+    },
+    "cook": {
+      "publisher": "1X",
+      "title": "How 1X filmed the cooking challenge",
+      "published": "2024-11-08",
+      "url": "https://www.1x.tech/discover/cooking-with-neo-beta-and-nick-digiovanni",
+      "checked": "2026-12-30"
+    },
+    "kind": {
+      "publisher": "1X",
+      "title": "Kind Humanoid acquisition",
+      "published": "2025-01-27",
+      "url": "https://www.1x.tech/discover/1x-acquires-kind-humanoid",
+      "checked": "2026-12-30"
+    },
+    "gamma": {
+      "publisher": "1X",
+      "title": "NEO Gamma",
+      "published": "2025-02-21",
+      "url": "https://www.1x.tech/discover/introducing-neo-gamma",
+      "checked": "2026-12-30"
+    },
+    "nvidia": {
+      "publisher": "NVIDIA",
+      "title": "GR00T N1 announcement",
+      "published": "2025-03-18",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks/",
+      "checked": "2026-12-30"
+    },
+    "redwood": {
+      "publisher": "1X",
+      "title": "Redwood manipulation",
+      "published": "2025-06-10",
+      "url": "https://www.1x.tech/discover/redwood-ai",
+      "checked": "2026-12-30"
+    },
+    "mobility": {
+      "publisher": "1X",
+      "title": "Redwood locomotion",
+      "published": "2025-06-11",
+      "url": "https://www.1x.tech/discover/redwood-mobility",
+      "checked": "2026-12-30"
+    },
+    "eval": {
+      "publisher": "1X",
+      "title": "A world model for evaluation",
+      "published": "2025-06-16",
+      "url": "https://www.1x.tech/discover/redwood-ai-world-model",
+      "checked": "2026-12-30"
+    },
+    "launch": {
+      "publisher": "1X",
+      "title": "The consumer launch",
+      "published": "2025-10-28",
+      "url": "https://www.1x.tech/discover/neo-home-robot",
+      "checked": "2026-12-30"
+    },
+    "trial": {
+      "publisher": "1X",
+      "title": "Physical trials of the video policy",
+      "published": "2026-01-12",
+      "url": "https://www.1x.tech/discover/world-model-self-learning",
+      "checked": "2026-12-30"
+    },
+    "compute": {
+      "publisher": "1X",
+      "title": "Training and onboard compute",
+      "published": "2026-03-17",
+      "url": "https://www.1x.tech/discover/nvidia-gtc-2026",
+      "checked": "2026-12-30"
+    },
+    "hayward": {
+      "publisher": "1X",
+      "title": "The Hayward line",
+      "published": "2026-04-30",
+      "url": "https://www.1x.tech/discover/neo-factory",
+      "checked": "2026-12-30"
+    },
+    "lab": {
+      "publisher": "1X",
+      "title": "The World Model Lab",
+      "published": "2026-06-04",
+      "url": "https://www.1x.tech/discover/1x-world-model-lab",
+      "checked": "2026-12-30"
+    },
+    "hands": {
+      "publisher": "1X",
+      "title": "The V3 hand and wrist",
+      "published": "2026-07-09",
+      "url": "https://www.1x.tech/discover/neos-hands",
+      "checked": "2026-12-30"
+    },
+    "wired": {
+      "publisher": "WIRED",
+      "title": "A reporter examines the hands",
+      "published": "2026-07-09",
+      "url": "https://www.wired.com/story/the-1x-neo-robot-has-freaky-fast-fingers/",
+      "checked": "2026-12-30"
+    },
+    "daily": {
+      "publisher": "Humanoids Daily",
+      "title": "Delivery coverage based on the announcement",
+      "published": null,
+      "url": "https://www.humanoidsdaily.com/news/1x-neo-deliveries-start-friends-family-developers-2027",
+      "checked": "2026-12-30"
+    },
+    "wsj": {
+      "publisher": "The Wall Street Journal",
+      "title": "Joanna Stern tries an early NEO",
+      "published": "2025-10-28",
+      "url": "https://www.youtube.com/watch?v=f3c4mQty_so",
+      "checked": "2026-12-30"
+    },
+    "interview": {
+      "publisher": "The Wall Street Journal",
+      "title": "Bernt Børnich on supervision",
+      "published": "2025-10-31",
+      "url": "https://www.youtube.com/watch?v=NIHU7Y8-8k4",
+      "checked": "2026-12-30"
+    },
+    "chef": {
+      "publisher": "Nick DiGiovanni",
+      "title": "Cooking challenge with Beta",
+      "published": "2024-11-09",
+      "url": "https://www.youtube.com/watch?v=5bevi_0v6wU",
+      "checked": "2026-12-30"
+    },
+    "access": {
+      "publisher": "New Frontier",
+      "title": "A filmed day with NEO",
+      "published": "2026-05-12",
+      "url": "https://www.youtube.com/watch?v=XalZK6FNRMg",
+      "checked": "2026-12-30"
+    }
+  },
+  "timeline": [
+    {
+      "date": "2023-03-23",
+      "title": "The bet on a walking robot",
+      "text": "Halodi Robotics, already building the wheeled EVE, raised $23.5 million in a round led by the OpenAI Startup Fund. Its announcement, dated March and posted in May, named a biped called NEO. The company explained its move to the name 1X that July.",
+      "sources": [
+        "founders",
+        "name"
+      ]
+    },
+    {
+      "date": "2024-01-13",
+      "title": "A second round for the home",
+      "text": "A $100 million Series B backed development of the home robot. Two months later, 1X showed NEO in NVIDIA’s GTC keynote.",
+      "sources": [
+        "funding",
+        "gtc"
+      ]
+    },
+    {
+      "date": "2024-08-30",
+      "title": "NEO Beta steps into view",
+      "text": "The first public home prototype wore black and grey. 1X announced a limited research programme in selected homes. Those tests predate the consumer order book.",
+      "sources": [
+        "beta"
+      ]
+    },
+    {
+      "date": "2024-09-17",
+      "title": "A robot that can imagine the next frame",
+      "text": "The research team described predicting the effects of an action in video. The early work used EVE. It would take another generation of models to turn these predictions into instructions for NEO.",
+      "sources": [
+        "model"
+      ]
+    },
+    {
+      "date": "2024-11-09",
+      "title": "The steak that needed a human",
+      "text": "In Nick DiGiovanni’s cook-off, Beta tackled a steak dinner. The production note from 1X says a person remotely controlled the robot throughout the demonstration. The film and that note belong together.",
+      "sources": [
+        "chef",
+        "cook"
+      ]
+    },
+    {
+      "date": "2025-01-27",
+      "title": "The team grows",
+      "text": "1X acquired Kind Humanoid, bringing another team working on robots for the home into the company.",
+      "sources": [
+        "kind"
+      ]
+    },
+    {
+      "date": "2025-02-21",
+      "title": "Gamma changes the silhouette",
+      "text": "A light knit suit, quieter movement and a rounded head made Gamma look more at home in a living room. In March, NVIDIA described 1X testing GR00T N1 on this generation.",
+      "sources": [
+        "gamma",
+        "nvidia"
+      ]
+    },
+    {
+      "date": "2025-06-10",
+      "title": "Redwood learns to move",
+      "text": "1X introduced a system for handling objects, followed the next day by its work on walking. Within a week it was using a world model to judge prospective actions in simulation.",
+      "sources": [
+        "redwood",
+        "mobility",
+        "eval"
+      ]
+    },
+    {
+      "date": "2025-10-28",
+      "title": "The reservation book opens",
+      "text": "NEO became a product people could reserve. The pitch included scheduled help from a remote expert. In a hands-on test, Joanna Stern showed how much a human could contribute to a convincing demonstration.",
+      "sources": [
+        "launch",
+        "wsj",
+        "interview"
+      ]
+    },
+    {
+      "date": "2026-01-12",
+      "title": "Predictions become actions",
+      "text": "The January system generated video of a task and translated motion into commands for NEO. The accompanying physical tests showed just how much the result depended on the job.",
+      "sources": [
+        "trial"
+      ]
+    },
+    {
+      "date": "2026-03-17",
+      "title": "Training and moving the model on board",
+      "text": "1X outlined how it uses NVIDIA hardware for training, simulation and computing on the robot. The December release would put a smaller world model in NEO’s head.",
+      "sources": [
+        "compute",
+        "update"
+      ]
+    },
+    {
+      "date": "2026-04-30",
+      "title": "Inside the Hayward factory",
+      "text": "1X showed its California production line. Its stated capacity of 10,000 robots a year tells us about the factory design. Only shipment records can tell us how many reached customers.",
+      "sources": [
+        "hayward",
+        "factory"
+      ]
+    },
+    {
+      "date": "2026-06-04",
+      "title": "A lab dedicated to world models",
+      "text": "1X set up a research group to scale the video models behind NEO. Its later decision to end work on vision-language-action models made this the centre of its autonomy strategy.",
+      "sources": [
+        "lab",
+        "update"
+      ]
+    },
+    {
+      "date": "2026-07-09",
+      "title": "A new sense of touch",
+      "text": "Tendons run from actuators to the fingers. Version 3 counted 22 degrees of freedom in the fingers and palm, plus three at the wrist. The year-end letter mentions V4 without releasing the same breakdown.",
+      "sources": [
+        "hands",
+        "wired",
+        "update"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "An owner gets the controls",
+      "text": "Release 2026.48.1 describes navigation, voice, manual recovery and a Linux developer kit. It also documents what happens when the person controlling NEO is the user.",
+      "sources": [
+        "product"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "First handovers, new limits",
+      "text": "Founder Bernt Børnich said the first units went to friends and family that month. He also announced a change to the original offer. The remote Expert Mode service had been dropped from the core product.",
+      "sources": [
+        "update",
+        "delivery",
+        "daily"
+      ]
+    }
+  ],
+  "article": "https://whyhumanoid.com/neo/",
+  "feed": "https://whyhumanoid.com/neo/feed.xml",
+  "staff_archive": {
+    "account": "https://x.com/radbackwards",
+    "name": "Dar Sleeper",
+    "role": "Chief Designer at 1X",
+    "scope": "Selected public NEO posts and production context. A team account, separate from official channels and household reports.",
+    "duration_source": "https://x2twitter.com/",
+    "checked": "2026-12-30",
+    "videos": [
+      {
+        "id": "2138077281293861191",
+        "published": "2026-12-30",
+        "topic": "Development",
+        "title": "Who should get the SDK?",
+        "note": "A designer’s view of access. The programme still requires an application.",
+        "seconds": 94,
+        "url": "https://x.com/radbackwards/status/2138077281293861191",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2138068306854809799",
+        "published": "2026-12-30",
+        "topic": "Tasks",
+        "title": "A banana, seen from NEO’s perspective",
+        "note": "Sleeper says this attempt worked without Wi-Fi. Eight seconds cannot establish repeatability or the full network setup.",
+        "seconds": 8,
+        "url": "https://x.com/radbackwards/status/2138068306854809799",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2138000528206598550",
+        "published": "2026-12-29",
+        "topic": "Movement",
+        "title": "Carlton in the hallway",
+        "note": "A short indoor movement clip. No speed or safety test protocol is supplied.",
+        "seconds": 5,
+        "url": "https://x.com/radbackwards/status/2138000528206598550",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2137987779342868571",
+        "published": "2026-12-29",
+        "topic": "Production",
+        "title": "Walking through the year in a studio",
+        "note": "Behind the scenes of the 2026 retrospective.",
+        "seconds": 39,
+        "url": "https://x.com/radbackwards/status/2137987779342868571",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2137978118728241579",
+        "published": "2026-12-29",
+        "topic": "Software",
+        "title": "What runs on board",
+        "note": "The designer discusses mapping, conversation and attempts at new tasks.",
+        "seconds": 36,
+        "url": "https://x.com/radbackwards/status/2137978118728241579",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2137976207341957536",
+        "published": "2026-12-29",
+        "topic": "Deliveries",
+        "title": "The first family handovers",
+        "note": "The announcement seen from inside 1X. The clip gives no shipment total.",
+        "seconds": 14,
+        "url": "https://x.com/radbackwards/status/2137976207341957536",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2134453376155087157",
+        "published": "2026-12-20",
+        "topic": "Culture",
+        "title": "A pop-culture cameo",
+        "note": "A playful post. No celebrity purchase or delivery is inferred.",
+        "seconds": 11,
+        "url": "https://x.com/radbackwards/status/2134453376155087157",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2117124199177486699",
+        "published": "2026-11-02",
+        "topic": "Development",
+        "title": "Testing integrations with spare heads",
+        "note": "Staff experiment with factory rejects while waiting for robots. A head is not a delivered NEO.",
+        "seconds": 40,
+        "url": "https://x.com/radbackwards/status/2117124199177486699",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2091047910406561837",
+        "published": "2026-08-22",
+        "topic": "Culture",
+        "title": "A visitor and NEO",
+        "note": "A brief interaction without a documented task.",
+        "seconds": 4,
+        "url": "https://x.com/radbackwards/status/2091047910406561837",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2075678419082449096",
+        "published": "2026-07-10",
+        "topic": "Hands",
+        "title": "A look back at NEO’s progress",
+        "note": "A comparison shared after the July hand reveal.",
+        "seconds": 30,
+        "url": "https://x.com/radbackwards/status/2075678419082449096",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2075297774460170688",
+        "published": "2026-07-09",
+        "topic": "Hands",
+        "title": "How the hand design was received",
+        "note": "A reaction to the hand presentation.",
+        "seconds": 18,
+        "url": "https://x.com/radbackwards/status/2075297774460170688",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2075285258740936764",
+        "published": "2026-07-09",
+        "topic": "Design",
+        "title": "Telling NEO’s story",
+        "note": "Sleeper reflects on the design and production work.",
+        "seconds": 20,
+        "url": "https://x.com/radbackwards/status/2075285258740936764",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2075254430140907939",
+        "published": "2026-07-09",
+        "topic": "Hands",
+        "title": "The exposed hand",
+        "note": "A look at the mechanism outside the suit.",
+        "seconds": 24,
+        "url": "https://x.com/radbackwards/status/2075254430140907939",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2074986580574638513",
+        "published": "2026-07-08",
+        "topic": "Movement",
+        "title": "From filmed movement to a humanoid",
+        "note": "Motion transfer is distinct from choosing a task autonomously.",
+        "seconds": 2,
+        "url": "https://x.com/radbackwards/status/2074986580574638513",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2074284258672468178",
+        "published": "2026-07-07",
+        "topic": "Movement",
+        "title": "Human motion beside a simulation",
+        "note": "A side-by-side look at transferring a routine.",
+        "seconds": 18,
+        "url": "https://x.com/radbackwards/status/2074284258672468178",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2070299649051951572",
+        "published": "2026-06-26",
+        "topic": "Culture",
+        "title": "NEO fan mail",
+        "note": "An office clip from the design team.",
+        "seconds": 10,
+        "url": "https://x.com/radbackwards/status/2070299649051951572",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2017074996443828721",
+        "published": "2026-01-30",
+        "topic": "Culture",
+        "title": "A Grammys appearance",
+        "note": "An event post from 1X’s designer.",
+        "seconds": 7,
+        "url": "https://x.com/radbackwards/status/2017074996443828721",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2010932042805199164",
+        "published": "2026-01-13",
+        "topic": "Tasks",
+        "title": "Football, baseball and a human operator",
+        "note": "Sleeper says the team tried teleoperation to separate the robot’s physical limits from poor world-model results.",
+        "seconds": 5,
+        "url": "https://x.com/radbackwards/status/2010932042805199164",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2010755588867686899",
+        "published": "2026-01-12",
+        "topic": "Production",
+        "title": "A launch-day edit in progress",
+        "note": "A glimpse of the video production process around the January release.",
+        "seconds": 27,
+        "url": "https://x.com/radbackwards/status/2010755588867686899",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2010747720756252931",
+        "published": "2026-01-12",
+        "topic": "Production",
+        "title": "Inside the January launch",
+        "note": "The engineering and production teams preparing a release.",
+        "seconds": 7,
+        "url": "https://x.com/radbackwards/status/2010747720756252931",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "2003195572518527063",
+        "published": "2025-12-22",
+        "topic": "Design",
+        "title": "NEO and the home collection",
+        "note": "A product styling film for the company’s merchandise.",
+        "seconds": 11,
+        "url": "https://x.com/radbackwards/status/2003195572518527063",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1983921552543334614",
+        "published": "2025-10-30",
+        "topic": "Production",
+        "title": "The people in the launch film",
+        "note": "Sleeper identifies personal connections behind the casting. These scenes were produced for the launch.",
+        "seconds": 13,
+        "url": "https://x.com/radbackwards/status/1983921552543334614",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1983590777600029097",
+        "published": "2025-10-29",
+        "topic": "Production",
+        "title": "NEO meets the designer’s mother",
+        "note": "A studio session in October 2025, over a year before the first reported handovers.",
+        "seconds": 10,
+        "url": "https://x.com/radbackwards/status/1983590777600029097",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1980818741316448349",
+        "published": "2025-10-22",
+        "topic": "Production",
+        "title": "The team behind a commercial",
+        "note": "A member of 1X’s team appearing with NEO in an advertisement.",
+        "seconds": 8,
+        "url": "https://x.com/radbackwards/status/1980818741316448349",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1971734731516792902",
+        "published": "2025-09-27",
+        "topic": "Culture",
+        "title": "A late-night studio visit",
+        "note": "A public appearance at 1X before the consumer launch.",
+        "seconds": 66,
+        "url": "https://x.com/radbackwards/status/1971734731516792902",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1954999324238377389",
+        "published": "2025-08-11",
+        "topic": "Tasks",
+        "title": "Laundry with Redwood",
+        "note": "A short washer clip associated with the earlier AI system.",
+        "seconds": 6,
+        "url": "https://x.com/radbackwards/status/1954999324238377389",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1932903094318477492",
+        "published": "2025-06-11",
+        "topic": "Movement",
+        "title": "The first motion log",
+        "note": "The reinforcement learning team’s work behind the movement series.",
+        "seconds": 104,
+        "url": "https://x.com/radbackwards/status/1932903094318477492",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1932868291930022038",
+        "published": "2025-06-11",
+        "topic": "Movement",
+        "title": "Taking the stairs",
+        "note": "The sequence includes the robot’s view of a staircase.",
+        "seconds": 12,
+        "url": "https://x.com/radbackwards/status/1932868291930022038",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1932487257338097962",
+        "published": "2025-06-10",
+        "topic": "Software",
+        "title": "Giving Redwood its name",
+        "note": "The design team’s perspective on the model launch.",
+        "seconds": 12,
+        "url": "https://x.com/radbackwards/status/1932487257338097962",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1908252805695234361",
+        "published": "2025-04-04",
+        "topic": "Tasks",
+        "title": "Living with an early NEO",
+        "note": "An employee’s April 2025 experience, months before pre-orders opened.",
+        "seconds": 7,
+        "url": "https://x.com/radbackwards/status/1908252805695234361",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1905384219708473532",
+        "published": "2025-03-27",
+        "topic": "Production",
+        "title": "Painting, the film treatment",
+        "note": "Compare this edited version with the source posted three days earlier.",
+        "seconds": 10,
+        "url": "https://x.com/radbackwards/status/1905384219708473532",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1904226390922420639",
+        "published": "2025-03-24",
+        "topic": "Production",
+        "title": "Painting, the source shot",
+        "note": "The starting point for the later film treatment.",
+        "seconds": 10,
+        "url": "https://x.com/radbackwards/status/1904226390922420639",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1893040595628892182",
+        "published": "2025-02-21",
+        "topic": "Design",
+        "title": "Making Gamma in house",
+        "note": "Head, suit, renders and film production from the team’s perspective.",
+        "seconds": 6,
+        "url": "https://x.com/radbackwards/status/1893040595628892182",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1855657100879310857",
+        "published": "2024-11-10",
+        "topic": "Production",
+        "title": "Behind the cook-off camera",
+        "note": "Footage of the set. 1X separately documents teleoperation during the cooking challenge.",
+        "seconds": 6,
+        "url": "https://x.com/radbackwards/status/1855657100879310857",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1855310847515467919",
+        "published": "2024-11-09",
+        "topic": "Tasks",
+        "title": "Beta at the stove",
+        "note": "The staged cook-off with Nick DiGiovanni. A remote operator directed Beta.",
+        "seconds": 25,
+        "url": "https://x.com/radbackwards/status/1855310847515467919",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1793708913772384564",
+        "published": "2024-05-23",
+        "topic": "Design",
+        "title": "Joining 1X to work on NEO",
+        "note": "Sleeper’s announcement as he moved to 1X in 2024.",
+        "seconds": 78,
+        "url": "https://x.com/radbackwards/status/1793708913772384564",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      }
+    ]
+  },
+  "media": {
+    "posts": 78,
+    "placements": 81,
+    "videos": [
+      {
+        "platform": "YouTube",
+        "id": "Y7LqSzkysgQ",
+        "published": "2026-12-29",
+        "title": "The 2026 update",
+        "topic": "Delivery",
+        "author": "1X-tech",
+        "seconds": 82,
+        "url": "https://www.youtube.com/watch?v=Y7LqSzkysgQ",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "8HwGn8u5sww",
+        "published": "2026-12-29",
+        "title": "NEO deliveries to friends and family",
+        "topic": "Delivery",
+        "author": "1X-tech",
+        "seconds": 106,
+        "url": "https://www.youtube.com/watch?v=8HwGn8u5sww",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "2137967623778582989",
+        "published": "2026-12-29",
+        "title": "First deliveries announced",
+        "topic": "Delivery",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/2137967623778582989",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DhipEhQobR6",
+        "published": "2026-12-29",
+        "title": "The first handovers",
+        "topic": "Delivery",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DhipEhQobR6/",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "nDaCgEdCCyw",
+        "published": "2026-12-28",
+        "title": "NEO on the salt flats",
+        "topic": "Design",
+        "author": "1X-tech",
+        "seconds": 76,
+        "url": "https://www.youtube.com/watch?v=nDaCgEdCCyw",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "2137579347502346581",
+        "published": "2026-12-28",
+        "title": "A year-end teaser",
+        "topic": "Design",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/2137579347502346581",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DhgIWXGxzRa",
+        "published": "2026-12-28",
+        "title": "A day with NEO on the salt flats",
+        "topic": "Design",
+        "author": "covacut",
+        "url": "https://www.instagram.com/covacut/reel/DhgIWXGxzRa/",
+        "collaboration": true
+      },
+      {
+        "platform": "Instagram",
+        "id": "Dhf4dmLoEPw",
+        "published": "2026-12-28",
+        "title": "A look back at 2026",
+        "topic": "Design",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/Dhf4dmLoEPw/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DdzqXAETKPL",
+        "published": "2026-09-27",
+        "title": "Zarna Garg previews a new episode",
+        "topic": "Culture",
+        "author": "zarnagarg",
+        "url": "https://www.instagram.com/zarnagarg/reel/DdzqXAETKPL/",
+        "collaboration": true
+      },
+      {
+        "platform": "Instagram",
+        "id": "DavOVkjIRWt",
+        "published": "2026-07-13",
+        "title": "A closer look at the mechanism",
+        "topic": "Hands",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DavOVkjIRWt/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DaoDrzSyg4b",
+        "published": "2026-07-10",
+        "title": "Finger speed on display",
+        "topic": "Hands",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DaoDrzSyg4b/",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "QRyXV3csReA",
+        "published": "2026-07-09",
+        "title": "Inside NEO’s hands",
+        "topic": "Hands",
+        "author": "1X-tech",
+        "seconds": 108,
+        "url": "https://www.youtube.com/watch?v=QRyXV3csReA",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "2075252899442204952",
+        "published": "2026-07-09",
+        "title": "The hand as an interface",
+        "topic": "Hands",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/2075252899442204952",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "Dak_te9Ik1T",
+        "published": "2026-07-09",
+        "title": "A new generation of hands",
+        "topic": "Hands",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/Dak_te9Ik1T/",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "RhRGq1im_bM",
+        "published": "2026-04-30",
+        "title": "The people behind Hayward",
+        "topic": "Factory",
+        "author": "1X-tech",
+        "seconds": 326,
+        "url": "https://www.youtube.com/watch?v=RhRGq1im_bM",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "ag_rFhvSNmE",
+        "published": "2026-04-30",
+        "title": "Inside the Hayward factory",
+        "topic": "Factory",
+        "author": "1X-tech",
+        "seconds": 171,
+        "url": "https://www.youtube.com/watch?v=ag_rFhvSNmE",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "2049855122612924562",
+        "published": "2026-04-30",
+        "title": "Building NEO",
+        "topic": "Factory",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/2049855122612924562",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DXw2-YzIiuf",
+        "published": "2026-04-30",
+        "title": "Computing on the production line",
+        "topic": "Factory",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DXw2-YzIiuf/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DXwt8Nnt7js",
+        "published": "2026-04-30",
+        "title": "Zarna Garg meets NEO",
+        "topic": "Culture",
+        "author": "zarnagarg",
+        "url": "https://www.instagram.com/zarnagarg/reel/DXwt8Nnt7js/",
+        "collaboration": true
+      },
+      {
+        "platform": "Instagram",
+        "id": "DXwhw_1I0W1",
+        "published": "2026-04-30",
+        "title": "The making of NEO",
+        "topic": "Factory",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DXwhw_1I0W1/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DXxEvhXj9Hr",
+        "published": "2026-04-30",
+        "title": "Meet the factory team · 1",
+        "topic": "Factory",
+        "author": "1x.technologies",
+        "slide": 1,
+        "url": "https://www.instagram.com/1x.technologies/p/DXxEvhXj9Hr/?img_index=1",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DXxEvhXj9Hr",
+        "published": "2026-04-30",
+        "title": "Meet the factory team · 2",
+        "topic": "Factory",
+        "author": "1x.technologies",
+        "slide": 2,
+        "url": "https://www.instagram.com/1x.technologies/p/DXxEvhXj9Hr/?img_index=2",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DXxEvhXj9Hr",
+        "published": "2026-04-30",
+        "title": "Meet the factory team · 3",
+        "topic": "Factory",
+        "author": "1x.technologies",
+        "slide": 3,
+        "url": "https://www.instagram.com/1x.technologies/p/DXxEvhXj9Hr/?img_index=3",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DXxEvhXj9Hr",
+        "published": "2026-04-30",
+        "title": "Meet the factory team · 4",
+        "topic": "Factory",
+        "author": "1x.technologies",
+        "slide": 4,
+        "url": "https://www.instagram.com/1x.technologies/p/DXxEvhXj9Hr/?img_index=4",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "lS_z60kjVEk",
+        "published": "2026-01-12",
+        "title": "How NEO learns from video",
+        "topic": "AI",
+        "author": "1X-tech",
+        "seconds": 270,
+        "url": "https://www.youtube.com/watch?v=lS_z60kjVEk",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "2010743979818836269",
+        "published": "2026-01-12",
+        "title": "Learning from video",
+        "topic": "AI",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/2010743979818836269",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DTaqHYACP2e",
+        "published": "2026-01-12",
+        "title": "Learning through video",
+        "topic": "AI",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DTaqHYACP2e/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DSldKRQjC4D",
+        "published": "2025-12-22",
+        "title": "The 1X tote",
+        "topic": "Context",
+        "author": "1x.technologies",
+        "slide": 2,
+        "url": "https://www.instagram.com/1x.technologies/p/DSldKRQjC4D/?img_index=2",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DSlNRJ3Eq4V",
+        "published": "2025-12-22",
+        "title": "The 1X pillow",
+        "topic": "Context",
+        "author": "1x.technologies",
+        "slide": 2,
+        "url": "https://www.instagram.com/1x.technologies/p/DSlNRJ3Eq4V/?img_index=2",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DSk_JqEEjUK",
+        "published": "2025-12-22",
+        "title": "The 1X hoodie",
+        "topic": "Context",
+        "author": "1x.technologies",
+        "slide": 2,
+        "url": "https://www.instagram.com/1x.technologies/p/DSk_JqEEjUK/?img_index=2",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DRP30TWkrSB",
+        "published": "2025-11-19",
+        "title": "Designed for the home",
+        "topic": "Design",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DRP30TWkrSB/",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "mveqrNJj8ME",
+        "published": "2025-10-31",
+        "title": "Designing the home robot",
+        "topic": "Design",
+        "author": "1X-tech",
+        "seconds": 59,
+        "url": "https://www.youtube.com/watch?v=mveqrNJj8ME",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DQccpu9EkpP",
+        "published": "2025-10-30",
+        "title": "Talking to NEO",
+        "topic": "AI",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DQccpu9EkpP/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DQZwcU6jyBt",
+        "published": "2025-10-29",
+        "title": "A pitch for household chores",
+        "topic": "Launch",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DQZwcU6jyBt/",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "LTYMWadOW7c",
+        "published": "2025-10-28",
+        "title": "NEO’s home launch",
+        "topic": "Launch",
+        "author": "1X-tech",
+        "seconds": 594,
+        "url": "https://www.youtube.com/watch?v=LTYMWadOW7c",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1983233494575952138",
+        "published": "2025-10-28",
+        "title": "The home robot goes on sale for pre-order",
+        "topic": "Launch",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1983233494575952138",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DQXLh1oEhV4",
+        "published": "2025-10-28",
+        "title": "Pre-orders open",
+        "topic": "Launch",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DQXLh1oEhV4/",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1980333104586977723",
+        "published": "2025-10-20",
+        "title": "Untitled film ahead of the launch",
+        "topic": "Launch",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1980333104586977723",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DQClFIRkmrU",
+        "published": "2025-10-20",
+        "title": "Ten years in development",
+        "topic": "Launch",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DQClFIRkmrU/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DNZB6QlCyyS",
+        "published": "2025-08-15",
+        "title": "Peter Diamandis visits 1X",
+        "topic": "Culture",
+        "author": "peterdiamandis",
+        "url": "https://www.instagram.com/peterdiamandis/reel/DNZB6QlCyyS/",
+        "collaboration": true
+      },
+      {
+        "platform": "Instagram",
+        "id": "DMf3eklptA-",
+        "published": "2025-07-24",
+        "title": "A Botez collaboration",
+        "topic": "Culture",
+        "author": "missbotez",
+        "url": "https://www.instagram.com/missbotez/reel/DMf3eklptA-/",
+        "collaboration": true
+      },
+      {
+        "platform": "YouTube",
+        "id": "dD3YBkOUKHk",
+        "published": "2025-07-09",
+        "title": "The Palo Alto headquarters",
+        "topic": "Context",
+        "author": "1X-tech",
+        "seconds": 18,
+        "url": "https://www.youtube.com/watch?v=dD3YBkOUKHk",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1942992363594617023",
+        "published": "2025-07-09",
+        "title": "Moving to Palo Alto",
+        "topic": "Context",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1942992363594617023",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "xPX6dDRYbV4",
+        "published": "2025-06-16",
+        "title": "Using a world model for evaluation",
+        "topic": "AI",
+        "author": "1X-tech",
+        "seconds": 191,
+        "url": "https://www.youtube.com/watch?v=xPX6dDRYbV4",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1934634700758520053",
+        "published": "2025-06-16",
+        "title": "Evaluating policies at scale",
+        "topic": "AI",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1934634700758520053",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "JUz-hyP5PMg",
+        "published": "2025-06-11",
+        "title": "Lowrider motion log",
+        "topic": "Mobility",
+        "author": "1X-tech",
+        "seconds": 105,
+        "url": "https://www.youtube.com/watch?v=JUz-hyP5PMg",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "Dp6sqx9BGZs",
+        "published": "2025-06-11",
+        "title": "Redwood and reinforcement learning",
+        "topic": "Mobility",
+        "author": "1X-tech",
+        "seconds": 62,
+        "url": "https://www.youtube.com/watch?v=Dp6sqx9BGZs",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1932855000579125674",
+        "published": "2025-06-11",
+        "title": "Redwood learns to move",
+        "topic": "Mobility",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1932855000579125674",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DKxPmaxyFyt",
+        "published": "2025-06-11",
+        "title": "NEO on the move",
+        "topic": "Mobility",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DKxPmaxyFyt/",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "qnzL5dVTDKk",
+        "published": "2025-06-10",
+        "title": "Redwood for manipulation",
+        "topic": "AI",
+        "author": "1X-tech",
+        "seconds": 86,
+        "url": "https://www.youtube.com/watch?v=qnzL5dVTDKk",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1932474830840082498",
+        "published": "2025-06-10",
+        "title": "The Redwood model",
+        "topic": "AI",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1932474830840082498",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DKuifVQp3NA",
+        "published": "2025-06-10",
+        "title": "Redwood arrives",
+        "topic": "AI",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DKuifVQp3NA/",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1932108243222106520",
+        "published": "2025-06-09",
+        "title": "A preview of Redwood",
+        "topic": "AI",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1932108243222106520",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DKr8QyUJpoH",
+        "published": "2025-06-09",
+        "title": "Redwood teaser",
+        "topic": "AI",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DKr8QyUJpoH/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DIbel44igIH",
+        "published": "2025-04-14",
+        "title": "A vision for autonomous chores",
+        "topic": "Gamma",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DIbel44igIH/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DIUkwEgzIxn",
+        "published": "2025-04-11",
+        "title": "A helping hand on demand",
+        "topic": "Gamma",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DIUkwEgzIxn/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DITxysgJDeW",
+        "published": "2025-04-11",
+        "title": "NEO at TED",
+        "topic": "Gamma",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DITxysgJDeW/",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "i1SvmFWu834",
+        "published": "2025-03-21",
+        "title": "1X and NVIDIA research",
+        "topic": "Research",
+        "author": "1X-tech",
+        "seconds": 90,
+        "url": "https://www.youtube.com/watch?v=i1SvmFWu834",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1903084435664490863",
+        "published": "2025-03-21",
+        "title": "A jacket for Jensen Huang",
+        "topic": "Research",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1903084435664490863",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DHdr5skJlWO",
+        "published": "2025-03-21",
+        "title": "NEO and Jensen Huang’s jacket",
+        "topic": "Research",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DHdr5skJlWO/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DHWSy5YSlm0",
+        "published": "2025-03-18",
+        "title": "A welcome home",
+        "topic": "Gamma",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DHWSy5YSlm0/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DHRw76CymP2",
+        "published": "2025-03-16",
+        "title": "The Catalina clip",
+        "topic": "Gamma",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DHRw76CymP2/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DHJvcuDy65h",
+        "published": "2025-03-13",
+        "title": "Tea time",
+        "topic": "Gamma",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DHJvcuDy65h/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DGyt-7Hykye",
+        "published": "2025-03-04",
+        "title": "Designing for the home",
+        "topic": "Gamma",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DGyt-7Hykye/",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DGlJrtZRmuv",
+        "published": "2025-02-27",
+        "title": "A phone-themed short",
+        "topic": "Gamma",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DGlJrtZRmuv/",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "r2r26ebhtYQ",
+        "published": "2025-02-25",
+        "title": "Designing NEO Gamma",
+        "topic": "Gamma",
+        "author": "1X-tech",
+        "seconds": 48,
+        "url": "https://www.youtube.com/watch?v=r2r26ebhtYQ",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DGdL4jJohzd",
+        "published": "2025-02-24",
+        "title": "NEO and Nothing’s Phone (3a)",
+        "topic": "Gamma",
+        "author": "nothing",
+        "url": "https://www.instagram.com/nothing/reel/DGdL4jJohzd/",
+        "collaboration": true
+      },
+      {
+        "platform": "YouTube",
+        "id": "uVcBa6NXAbk",
+        "published": "2025-02-21",
+        "title": "Introducing Gamma",
+        "topic": "Gamma",
+        "author": "1X-tech",
+        "seconds": 38,
+        "url": "https://www.youtube.com/watch?v=uVcBa6NXAbk",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1893012909082714299",
+        "published": "2025-02-21",
+        "title": "The next iteration arrives",
+        "topic": "Gamma",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1893012909082714299",
+        "collaboration": false
+      },
+      {
+        "platform": "Instagram",
+        "id": "DGWJE7wS3xd",
+        "published": "2025-02-21",
+        "title": "The first Gamma film",
+        "topic": "Gamma",
+        "author": "1x.technologies",
+        "url": "https://www.instagram.com/1x.technologies/reel/DGWJE7wS3xd/",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1892664776813162884",
+        "published": "2025-02-20",
+        "title": "A teaser on the eve of Gamma",
+        "topic": "Gamma",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1892664776813162884",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "bUrLuUxv9gE",
+        "published": "2024-08-30",
+        "title": "Introducing Beta",
+        "topic": "Beta",
+        "author": "1X-tech",
+        "seconds": 31,
+        "url": "https://www.youtube.com/watch?v=bUrLuUxv9gE",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1829567690681307284",
+        "published": "2024-08-30",
+        "title": "The first look at Beta",
+        "topic": "Beta",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1829567690681307284",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "bzn9O37fRMQ",
+        "published": "2024-05-31",
+        "title": "EVE chains spoken commands",
+        "topic": "Context",
+        "author": "1X-tech",
+        "seconds": 115,
+        "url": "https://www.youtube.com/watch?v=bzn9O37fRMQ",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1796589816940986525",
+        "published": "2024-05-31",
+        "title": "EVE strings tasks together",
+        "topic": "Context",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1796589816940986525",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "XpBWxLg-3bI",
+        "published": "2024-03-19",
+        "title": "The early end-to-end autonomy programme",
+        "topic": "Context",
+        "author": "1X-tech",
+        "seconds": 125,
+        "url": "https://www.youtube.com/watch?v=XpBWxLg-3bI",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1770106870105358770",
+        "published": "2024-03-19",
+        "title": "The 1X mission",
+        "topic": "Context",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1770106870105358770",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "iHXuU3nTXfQ",
+        "published": "2024-02-08",
+        "title": "An early neural control demonstration",
+        "topic": "Context",
+        "author": "1X-tech",
+        "seconds": 177,
+        "url": "https://www.youtube.com/watch?v=iHXuU3nTXfQ",
+        "collaboration": false
+      },
+      {
+        "platform": "X",
+        "id": "1755645373475869008",
+        "published": "2024-02-08",
+        "title": "Neural control on early 1X robots",
+        "topic": "Context",
+        "author": "1x_tech",
+        "url": "https://x.com/1x_tech/status/1755645373475869008",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "AvHVemoa5TY",
+        "published": "2023-10-19",
+        "title": "EVE in logistics",
+        "topic": "Context",
+        "author": "1X-tech",
+        "seconds": 54,
+        "url": "https://www.youtube.com/watch?v=AvHVemoa5TY",
+        "collaboration": false
+      },
+      {
+        "platform": "YouTube",
+        "id": "20GHG-R9eFI",
+        "published": "2023-03-06",
+        "title": "EVE handles objects",
+        "topic": "Context",
+        "author": "1X-tech",
+        "seconds": 40,
+        "url": "https://www.youtube.com/watch?v=20GHG-R9eFI",
+        "collaboration": false
+      }
+    ],
+    "images": [
+      {
+        "id": "home-living",
+        "generation": "home",
+        "caption": "NEO holding a garment in a sunlit living room",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-living"
+      },
+      {
+        "id": "home-tan-head",
+        "generation": "home",
+        "caption": "The knit around NEO’s cameras in tan",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-tan-head"
+      },
+      {
+        "id": "home-duster",
+        "generation": "home",
+        "caption": "NEO reaches towards a bookcase with a duster",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-duster"
+      },
+      {
+        "id": "home-b-grandpa",
+        "generation": "home",
+        "caption": "A portrait of NEO with an older man",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-b-grandpa"
+      },
+      {
+        "id": "home-colors",
+        "generation": "home",
+        "caption": "Three finishes in profile",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-colors"
+      },
+      {
+        "id": "home-grandma",
+        "generation": "home",
+        "caption": "NEO beside a seated person at a table",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-grandma"
+      },
+      {
+        "id": "gamma-vacuum",
+        "generation": "gamma",
+        "caption": "A vacuum in Gamma’s grip beside a sofa",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-vacuum"
+      },
+      {
+        "id": "gamma-breakfast",
+        "generation": "gamma",
+        "caption": "Gamma joins two people at a breakfast table",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-breakfast"
+      },
+      {
+        "id": "gamma-hand-top",
+        "generation": "gamma",
+        "caption": "The segmented back of Gamma’s hand",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-hand-top"
+      },
+      {
+        "id": "beta-still-01",
+        "generation": "beta",
+        "caption": "Beta against a wooden wall with its hands together",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-beta-still-01"
+      },
+      {
+        "id": "beta-still-02",
+        "generation": "beta",
+        "caption": "Beta’s fingers near crumbs and a cloth on a table",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-beta-still-02"
+      },
+      {
+        "id": "beta-still-03",
+        "generation": "beta",
+        "caption": "Beta waves beside a person in a sitting room",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-beta-still-03"
+      },
+      {
+        "id": "home-b-back",
+        "generation": "home",
+        "caption": "NEO stands back to back with a person",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-b-back"
+      },
+      {
+        "id": "home-b-profile",
+        "generation": "home",
+        "caption": "A three-quarter view against blue",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-b-profile"
+      },
+      {
+        "id": "home-charger",
+        "generation": "home",
+        "caption": "The wall charger and looped cable",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-charger"
+      },
+      {
+        "id": "home-dark-brown-body",
+        "generation": "home",
+        "caption": "Full-length view in dark brown",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-dark-brown-body"
+      },
+      {
+        "id": "home-dark-brown-head",
+        "generation": "home",
+        "caption": "Twin cameras in the dark brown face",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-dark-brown-head"
+      },
+      {
+        "id": "home-dark-brown-profile",
+        "generation": "home",
+        "caption": "The light ring against the dark brown knit",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-dark-brown-profile"
+      },
+      {
+        "id": "home-gray-body",
+        "generation": "home",
+        "caption": "Full-length view in grey",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-gray-body"
+      },
+      {
+        "id": "home-gray-head",
+        "generation": "home",
+        "caption": "Close-up of the grey face and cameras",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-gray-head"
+      },
+      {
+        "id": "home-gray-profile",
+        "generation": "home",
+        "caption": "Side view of the grey knit and light ring",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-gray-profile"
+      },
+      {
+        "id": "home-lint-roller",
+        "generation": "home",
+        "caption": "The matching lint roller",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-lint-roller"
+      },
+      {
+        "id": "home-tan-body",
+        "generation": "home",
+        "caption": "Full-length view in tan",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-tan-body"
+      },
+      {
+        "id": "home-tan-profile",
+        "generation": "home",
+        "caption": "Profile of the tan head and shoulder",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-home-tan-profile"
+      },
+      {
+        "id": "gamma-dinner",
+        "generation": "gamma",
+        "caption": "A view through the kitchen window at dinner",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-dinner"
+      },
+      {
+        "id": "gamma-head",
+        "generation": "gamma",
+        "caption": "The lower edge of Gamma’s dark face and light ring",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-head"
+      },
+      {
+        "id": "gamma-painting",
+        "generation": "gamma",
+        "caption": "Gamma and a person reaching towards framed art",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-painting"
+      },
+      {
+        "id": "gamma-profile",
+        "generation": "gamma",
+        "caption": "Gamma’s side panel against a green backdrop",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-profile"
+      },
+      {
+        "id": "gamma-shoulder",
+        "generation": "gamma",
+        "caption": "Ribbed knit across Gamma’s shoulder",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-shoulder"
+      },
+      {
+        "id": "gamma-elbow",
+        "generation": "gamma",
+        "caption": "A close look at the articulated elbow covering",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-elbow"
+      },
+      {
+        "id": "gamma-full",
+        "generation": "gamma",
+        "caption": "Front view of the full Gamma prototype",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-full"
+      },
+      {
+        "id": "gamma-portrait",
+        "generation": "gamma",
+        "caption": "Gamma’s two cameras behind a glossy face",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-portrait"
+      },
+      {
+        "id": "gamma-profile1",
+        "generation": "gamma",
+        "caption": "The rounded side panel of the Gamma head",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-profile1"
+      },
+      {
+        "id": "gamma-profile2",
+        "generation": "gamma",
+        "caption": "Gamma’s neck and dark visor in profile",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-profile2"
+      },
+      {
+        "id": "gamma-profile3",
+        "generation": "gamma",
+        "caption": "The line from Gamma’s shoulder to its visor",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-gamma-profile3"
+      },
+      {
+        "id": "beta-full",
+        "generation": "beta",
+        "caption": "A black and grey Beta standing in a white studio",
+        "credit": "Courtesy of 1X",
+        "source": "https://www.1x.tech/press",
+        "page": "https://whyhumanoid.com/neo/#photo-beta-full"
+      }
+    ]
+  }
+}

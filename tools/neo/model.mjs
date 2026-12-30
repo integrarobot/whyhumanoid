@@ -1,0 +1,183 @@
+// Public editorial material only. This module never reads the workbook or a subscriber export.
+import { readFileSync, existsSync } from 'node:fs';
+
+const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
+export const NEO = '/neo/';
+export const ROBOT = '/humanoids/1x-neo-home-robot-1/';
+export const DATA = '/data/robots/1x-neo-home.json';
+export const FEED = '/neo/feed.xml';
+const check = (v, msg) => { if (!v) throw new Error('NEO · ' + msg); };
+const key = /^[a-z][a-z0-9-]*$/;
+const iso = date => /^\d{4}-\d\d-\d\d$/.test(date) && Number.isFinite(Date.parse(date)) &&
+  new Date(date).toISOString().slice(0, 10) === date;
+const unique = (set, id) => {
+  check(!set.has(id), 'duplicate ' + id);
+  set.add(id);
+};
+export const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+function safeLink(url) {
+  const u = new URL(url);
+  check(u.protocol === 'https:' && !u.username && !u.password && !u.port &&
+    !/[\s\\]/.test(url) && !/[?&](?:email|token|key|auth|utm_\w+)=/i.test(url), 'invalid source URL');
+  return url;
+}
+const fields = (row, allow) => {
+  const match = Object.keys(row).filter(k => !allow.split(' ').includes(k));
+  check(!match.length, 'unexpected fields ' + match.join(', '));
+};
+function safeCopy(value, max = 350) {
+  check(typeof value === 'string' && value.trim() && value.length <= max &&
+    !/(?:@|https?:|www\.|[\d (]+[-. ][\d ()-]{7,}|[<>])/i.test(value), 'review the public summary for private data or links');
+}
+export const controlModes = ['autonomous', 'user_control', 'assisted', 'scripted', 'mixed', 'unknown'];
+// Redacted summaries only. No person, household address, files, raw submission or review notes.
+export function checkReports(items, date) {
+  const ids = new Set(), urls = new Set();
+  for (const row of items) {
+    fields(row, 'id case_key observed published reviewed url task control version evidence relationship result attempts completed interventions elapsed_minutes human_minutes');
+    check(/^obs-[a-z0-9-]+$/.test(row.id) && /^home-[a-z0-9]{6,12}$/.test(row.case_key), 'observation or anonymous case key');
+    unique(ids, row.id);
+    const u = new URL(safeLink(row.url));
+    check(!u.hash && (!u.searchParams.size || (u.hostname === 'www.youtube.com' &&
+      /^\?v=[-\w]{11}$/.test(u.search))), 'use a public permalink without tracking');
+    unique(urls, u.href);
+    check([row.observed, row.published, row.reviewed].every(iso) && row.observed <= row.published &&
+      row.published <= row.reviewed && row.reviewed <= date, 'observation dates');
+    check(!/^(?:www\.)?1x\.tech$/i.test(u.hostname) && !/^\/(?:1x_tech|radbackwards|1x\.technologies)\//i.test(u.pathname), 'keep company and staff posts out of the owner count');
+    check(['owner_account','independently_corroborated'].includes(row.evidence), 'moderated observation required');
+    check(['connected','developer','customer','undisclosed'].includes(row.relationship), 'relationship required');
+    check(controlModes.includes(row.control), 'control mode required');
+    safeCopy(row.task, 90);
+    safeCopy(row.result);
+    if (row.version !== null) safeCopy(row.version, 50);
+    for (const k of ['attempts','completed','interventions','elapsed_minutes','human_minutes']) {
+      const n = row[k];
+      check(n === null || (Number.isFinite(n) && n >= 0 && (k.endsWith('_minutes') || Number.isInteger(n))), 'missing or invalid ' + k);
+    }
+    check(row.attempts !== 0 && (row.completed === null || (row.attempts !== null && row.completed <= row.attempts)), 'inconsistent attempts');
+    check(row.control !== 'autonomous' || !row.interventions, 'autonomy conflicts with an intervention');
+  }
+  return new Set(items.map(x => x.case_key)).size;
+}
+
+export function clipURL(clip) {
+  const { platform, id, author, slide } = clip;
+  check(/^[A-Za-z0-9_.-]+$/.test(author), 'author');
+  if (platform === 'X') {
+    check(/^\d{15,22}$/.test(id) && author === '1x_tech' && !slide, 'X post');
+    return `https://x.com/1x_tech/status/${id}`;
+  }
+  check(/^[\w-]{11}$/.test(id), 'short code');
+  if (platform === 'YouTube') {
+    check(author === '1X-tech' && !slide && Number.isInteger(clip.seconds) && clip.seconds > 0, 'YouTube upload');
+    return `https://www.youtube.com/watch?v=${id}`;
+  }
+  check(platform === 'Instagram' && (slide === undefined || (Number.isInteger(slide) && slide >= 1 && slide <= 20)), 'Instagram post');
+  return `https://www.instagram.com/${author}/${slide ? 'p' : 'reel'}/${id}/${slide ? '?img_index=' + slide : ''}`;
+}
+
+export function assemble(site, record = read('record.json'), media = read('media.json'), photos = read('photos.json')) {
+  fields(record, 'schema_version updated robot rollout commercial specifications software lab evidence decisions changes channels coverage sources timeline');
+  const { updated, sources, rollout, commercial, specifications, software, lab, timeline, changes, evidence } = record;
+  fields(record.robot, 'id name company model canonical manufacturer');
+  fields(rollout, 'status as_of first_delivery_month units_delivered households_served public_delivery_date region eligibility priority phases sources');
+  for (const phase of rollout.phases) fields(phase, 'title time status body');
+  fields(commercial, 'market currency reservation ownership subscription_per_month advertised_warranty_years_ownership subscription_term_months final_delivered_cost deposit_refund_days_after_invitation_sent terms_updated sources');
+  fields(specifications, 'scope sources height_in mass_lb lift_lb carry_lb per_arm_lb walking_m_s max_running_m_s battery_Wh runtime_h charge_minutes_per_hour_claimed ingress hand_dof sensors connectivity compute');
+  fields(specifications.ingress, 'body hands');
+  fields(specifications.hand_dof, 'product_sheet v3_including_wrist v3_fingers_palm v3_wrist v4');
+  fields(software, 'date release os sdk sdk_platform cpp_endpoints control expert_mode_in_core independently_verified sources');
+  fields(lab, 'published model evidence attempts_per_task metric tasks sources');
+  for (const item of lab.tasks) {
+    fields(item, 'task percent');
+    check(Number.isFinite(item.percent) && item.percent >= 0 && item.percent <= 100, 'trial percentage');
+  }
+  fields(evidence, 'reviewed_through rule unknown owner_reports');
+  for (const entry of timeline) fields(entry, 'date title text sources');
+  for (const entry of changes) fields(entry, 'date id title text section sources');
+  for (const entry of record.decisions) fields(entry, 'title text sources');
+  for (const channel of record.channels) fields(channel, 'platform url index');
+  for (const k of ['units_delivered','households_served']) {
+    check(rollout[k] === null || (Number.isSafeInteger(rollout[k]) && rollout[k] >= 0), 'unknown rollout numbers must be null');
+  }
+  check(!rollout.public_delivery_date || iso(rollout.public_delivery_date), 'publication date');
+  check(changes.length && changes[0].date === updated && changes.every((v,i)=>!i || v.date <= changes[i-1].date), 'newest change first');
+  check(specifications.hand_dof.v3_including_wrist === specifications.hand_dof.v3_fingers_palm + specifications.hand_dof.v3_wrist, 'V3 wrist scope');
+  check(iso(updated) && record.robot.canonical === site + ROBOT && evidence.reviewed_through <= updated, 'edition');
+  const sourceURLs = new Set();
+  for (const [k, item] of Object.entries(sources)) {
+    fields(item, 'publisher title published url checked');
+    check(key.test(k) && iso(item.checked) && item.checked <= updated && (!item.published ||
+      (iso(item.published) && item.published <= item.checked)), 'source dates ' + k);
+    unique(sourceURLs, safeLink(item.url));
+  }
+  for (const item of [rollout, commercial, specifications, software, lab, ...record.decisions, ...timeline, ...changes]) {
+    check(item.sources.length && item.sources.every(k => Object.hasOwn(sources, k)), 'unknown source');
+    if (item.date) check(iso(item.date) && item.date <= updated, 'entry date');
+  }
+  check(iso(evidence.reviewed_through) && iso(rollout.as_of) && rollout.as_of <= updated, 'cut dates');
+  const changeIds = new Set();
+  for (const entry of changes) {
+    check(key.test(entry.id) && ['homes','buyer','lab','story','gallery','films','software','reports','sources'].includes(entry.section), 'update target');
+    unique(changeIds, entry.id);
+  }
+  const clips = new Set(), posts = new Set(), gallery = new Set();
+  const videos = media.map(item => {
+    fields(item, 'platform id published title topic author seconds slide');
+    const url = clipURL(item);
+    unique(clips, url);
+    posts.add(item.platform + '-' + item.id);
+    check(iso(item.published) && item.published <= updated && item.title && item.topic, 'video metadata');
+    return { ...item, url, collaboration: item.platform === 'Instagram' && item.author !== '1x.technologies' };
+  }).sort((a,b) => b.published.localeCompare(a.published));
+  const team = read('designer.json').map(item => {
+    fields(item, 'id published topic title note seconds');
+    check(/^\d{15,22}$/.test(item.id) && iso(item.published) && item.published <= updated &&
+      Number.isInteger(item.seconds) && item.seconds > 0 && item.title && item.topic && item.note, 'team video');
+    const url = 'https://x.com/radbackwards/status/' + item.id;
+    unique(clips, url);
+    return { ...item, url, platform: 'X', author:'radbackwards', relationship:'1X team' };
+  });
+  const staff_archive = {
+    account:'https://x.com/radbackwards', name:'Dar Sleeper', role:'Chief Designer at 1X',
+    scope:'Selected public NEO posts and production context. A team account, separate from official channels and household reports.',
+    duration_source:'https://x2twitter.com/', checked:'2026-12-30', videos:team
+  };
+  const images = photos.map(({ id, caption, original }) => {
+    const generation = id.split('-')[0];
+    check(key.test(id) && caption && original && ['home','gamma','beta'].includes(generation), 'photograph');
+    unique(gallery, id);
+    for (const size of ['', '-sm']) {
+      check(existsSync(new URL(`../../assets/neo/press/${id}${size}.jpg`, import.meta.url)), 'missing image ' + id);
+    }
+    // Link to the editorial context. The press kit is not a reusable open image dataset.
+    return {id, generation, caption, credit: 'Courtesy of 1X', source: sources.press.url, page: site + NEO + '#photo-' + id};
+  });
+  const reviewed_homes = checkReports(evidence.owner_reports, evidence.reviewed_through);
+  for (const channel of record.channels) {
+    safeLink(channel.url);
+    safeLink(channel.index);
+    check(videos.some(v => v.platform === channel.platform), 'missing channel');
+  }
+  return {
+    ...record, article: site + NEO, feed: site + FEED, staff_archive,
+    evidence: { ...evidence, reviewed_homes, report_count: evidence.owner_reports.length, control_modes: controlModes },
+    media: { posts: posts.size, placements: videos.length, videos, images },
+  };
+}
+
+export function rss(data) {
+  const xml = escape;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>NEO at home | whyhumanoid</title><link>${xml(data.article)}</link>
+<atom:link href="${xml(data.feed)}" rel="self" type="application/rss+xml"/>
+<description>Reviewed changes to 1X NEO deliveries, home reports and evidence.</description><language>en</language>
+${data.changes.map(entry => `<item><title>${xml(entry.title)}</title>
+<link>${xml(data.article + '#' + entry.section)}</link>
+<guid isPermaLink="false">whyhumanoid-neo-${xml(entry.id)}</guid>
+<pubDate>${new Date(entry.date + 'T00:00:00Z').toUTCString()}</pubDate>
+<description>${xml(entry.text + ' ' + entry.sources.map(k => data.sources[k].url).join(' '))}</description></item>`).join('\n')}
+</channel></rss>\n`;
+}
