@@ -986,6 +986,66 @@
       "gap": "Check which options the farm holds. The exclusion relates to that external damage section. Ask separately about installation errors, losses from incorrect feed and business interruption.",
       "source": "https://www.unive.nl/binaries/br/content/assets/regio-stadenland/zzp/voorwaarden-roerende-zakenverzekering.pdf#page=8",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "chubb-delivery",
+      "category": "Agriculture",
+      "market": "France",
+      "robot": "Used milking robot · model unspecified",
+      "company": "Chubb European Group SE · Lely group",
+      "type": "Court decision",
+      "risks": [
+        "Damage",
+        "Transport"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "EUR 1,000 in this case",
+      "scope": "A French court accepted evidence that Chubb had paid for damage to a milking robot after unloading. It held the buyer responsible for the subsequent move with the buyer’s own equipment.",
+      "gap": "This case concerns the seller’s insurance. Ask when cover switches between seller, carrier, buyer and installer. The decision does not establish a current offer for robot owners.",
+      "source": "https://justice.pappers.fr/decision/401deb7acf1efdcb0b94965e47232189ec5413f9",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "sicher",
+      "category": "Humanoid",
+      "market": "Multiple markets",
+      "robot": "Humanoids · service, reception and care",
+      "company": "Sicher Sicher · insurance broker",
+      "type": "Broker offering",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Cyber"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "EUR 3m to EUR 20m liability options",
+      "excess": null,
+      "scope": "The broker lists mapping and sensor errors under liability. It describes equipment options for handling errors and vandalism. Its enquiry form accepts businesses registered in Germany or Austria, with different territorial options.",
+      "gap": "Worldwide activity and the country where the business is registered are separate questions. Ask for the carrier, eligible model and terms for a fall without a collision, including any exclusion for internal faults.",
+      "source": "https://sichersicher.eu/roboter-versicherung-2/",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "whoi-nereus",
+      "category": "Subsea",
+      "market": "United States",
+      "robot": "Nereus · hybrid underwater vehicle",
+      "company": "Woods Hole Oceanographic Institution · Nereus",
+      "type": "Operator filing",
+      "risks": [
+        "Loss"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The US operator identifies insurance proceeds from Nereus in its 2019 and 2020 returns. WHOI confirmed the vehicle was lost in the Kermadec Trench in 2014.",
+      "gap": "Each filing identifies one year’s income. The full claim amount, policy terms and insurer are unverified. Check whether a lost vehicle must be replaced to receive the agreed value.",
+      "source": "https://www.whoi.edu/wp-content/uploads/2021/11/2020-WHOI-Form-990-signed-no-Sch-B.pdf#page=15",
+      "checked": "2026-12-30"
     }
   ],
   "rates": [

@@ -189,6 +189,61 @@
       "name": "Anker Japan · battery check",
       "url": "https://www.ankerjapan.com/pages/robovac-support",
       "checked": "2026-12-30"
+    },
+    "sicher": {
+      "name": "Sicher Sicher · liability and equipment options",
+      "url": "https://sichersicher.eu/roboter-versicherung-2/",
+      "checked": "2026-12-30"
+    },
+    "nantes": {
+      "name": "Nantes Commercial Court · J2024000033",
+      "url": "https://www.courdecassation.fr/decision/69c7211ccdc6046d473c3504",
+      "checked": "2026-12-30"
+    },
+    "nantes-text": {
+      "name": "Full decision · Pappers Justice",
+      "url": "https://justice.pappers.fr/decision/401deb7acf1efdcb0b94965e47232189ec5413f9",
+      "checked": "2026-12-30"
+    },
+    "oet": {
+      "name": "Ocean Exploration Trust · recovery log",
+      "url": "https://nautiluslive.org/blog/2021/08/27/rovs-hercules-argus-recovery-updates",
+      "checked": "2026-12-30"
+    },
+    "jason": {
+      "name": "WHOI · Jason recovery team",
+      "url": "https://www.whoi.edu/press-room/news-release/whois-rov-jason-assists-with-the-successful-recovery-of-two-other-underwater-vehicles/",
+      "checked": "2026-12-30"
+    },
+    "inspection": {
+      "name": "Ocean Exploration Trust · expedition report pp. 32–33",
+      "url": "https://nautiluslive.org/sites/default/files/documents/2022-06/ocean-exploration-2021.pdf#page=36",
+      "checked": "2026-12-30"
+    },
+    "voyager": {
+      "name": "Nautilus · subsequent deployment",
+      "url": "https://nautiluslive.org/album/2021/12/13/abundance-life-slopes-voyager-seamounts",
+      "checked": "2026-12-30"
+    },
+    "nereus-loss": {
+      "name": "WHOI · loss of Nereus",
+      "url": "https://www.whoi.edu/press-room/news-release/Nereus-Lost/",
+      "checked": "2026-12-30"
+    },
+    "nereus-use": {
+      "name": "Nature · allocation of insurance money",
+      "url": "https://www.nature.com/articles/528176a",
+      "checked": "2026-12-30"
+    },
+    "nereus-accounts": {
+      "name": "WHOI · 2020 Form 990, Part VIII, line 11a",
+      "url": "https://www.whoi.edu/wp-content/uploads/2021/11/2020-WHOI-Form-990-signed-no-Sch-B.pdf#page=15",
+      "checked": "2026-12-30"
+    },
+    "nereus-before": {
+      "name": "WHOI · 2019 Form 990, Part VIII, line 11a",
+      "url": "https://www.whoi.edu/wp-content/uploads/2021/04/2019WHOIForm990.pdf#page=15",
+      "checked": "2026-12-30"
     }
   },
   "events": [
@@ -220,6 +275,42 @@
       "risk": "fall",
       "record": "qingtianzu",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "nantes",
+      "kind": "Paid claim",
+      "market": "France",
+      "robot": "Lely Center Armor · milking robot",
+      "title": "Pallet breaks after unloading",
+      "use": "Agriculture · delivery",
+      "occurred": "2023-04-24",
+      "reported": "2026-02-02",
+      "impact": "A used milking robot fell as the buyer moved it on a forklift. The Nantes court found the carrier had already unloaded it and the buyer had taken possession.",
+      "evidence": "A credit note dated 28 August 2023 documented the insurance payment. The court later ordered the buyer to pay the seller and Chubb. The figures below show the revised claim and award in that separate recovery action, excluding interest and expert fees.",
+      "settlement": {
+        "currency": "EUR",
+        "amount": 54320,
+        "scope": "One delivery",
+        "note": "The court accepted evidence of Chubb’s payment to the seller’s group. The seller reported a EUR 1,000 deductible. The subsequent award concerns this same loss. Do not add the two amounts."
+      },
+      "repair": null,
+      "retained": "The policy deductible was EUR 1,000. The final loss after recovery is unknown.",
+      "downtime": null,
+      "question": "Who was responsible after unloading and before installation? Record who moved the robot, what equipment they used and when custody changed.",
+      "refs": [
+        "nantes",
+        "nantes-text"
+      ],
+      "risk": "transit",
+      "record": "chubb-delivery",
+      "checked": "2026-12-30",
+      "ruling": {
+        "date": "2026-02-02",
+        "currency": "EUR",
+        "claimed": 56827.37,
+        "awarded": 55320,
+        "deductible": 1000
+      }
     },
     {
       "id": "erith",
@@ -277,6 +368,58 @@
         "accounts"
       ],
       "risk": "power",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "nereus",
+      "kind": "Insurance proceeds",
+      "market": "Kermadec Trench",
+      "robot": "WHOI · Nereus",
+      "title": "Hybrid robot lost at 9,990 metres",
+      "use": "Deep-sea research",
+      "occurred": "2014-05-10",
+      "reported": "FY 2020",
+      "impact": "WHOI confirmed the loss in the Kermadec Trench on 10 May. Contact failed seven hours into a dive. Debris indicated a likely implosion. The precise failure mechanism remains uncertain.",
+      "evidence": "WHOI identified Nereus insurance proceeds of USD 151,553 in FY 2019 and USD 5,188 in FY 2020. These are annual accounting entries. Neither figure establishes the overall settlement or the date cash was paid.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": "The vehicle was lost. There was no return to service.",
+      "question": "What proof is needed when recovery fails? Can insurance proceeds fund a different vehicle or project?",
+      "refs": [
+        "nereus-loss",
+        "nereus-use",
+        "nereus-before",
+        "nereus-accounts"
+      ],
+      "risk": "recovery",
+      "record": "whoi-nereus",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "hercules",
+      "kind": "Incident",
+      "market": "Canada",
+      "robot": "Hercules and Argus",
+      "title": "Two tethered robots recovered at sea",
+      "use": "Offshore research",
+      "occurred": "2021-08-26",
+      "reported": "2021-09-03",
+      "impact": "The two robots detached from their ship’s cable at 2,220 metres off Vancouver Island. A second expedition used another robot, Jason, to help recover both vehicles.",
+      "evidence": "The team used the last known position and a tracking beacon. Both vehicles were on board by 2 September. The operator described months of follow-up checks. No claim amount or salvage bill is established here.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": "Hercules was back aboard after 167 hours. The first date back in service is unknown.",
+      "question": "Would a policy pay for another vessel, the assisting robot and inspections even if the missing unit is recovered intact?",
+      "refs": [
+        "oet",
+        "jason",
+        "inspection",
+        "voyager"
+      ],
+      "risk": "recovery",
       "record": null,
       "checked": "2026-12-30"
     },
@@ -945,6 +1088,93 @@
       "records": [],
       "risk": "power",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "hercules",
+      "robot": "Hercules and Argus",
+      "scope": "Deployment",
+      "use": "Ocean exploration",
+      "note": "One incident involved two vehicles. Measure retrieval, inspection and the first working dive separately. A documented later dive gives an upper bound on downtime.",
+      "steps": [
+        {
+          "when": "26 Aug 2021",
+          "entry": "The ship lost its connection to both robots while diving off Vancouver Island.",
+          "ref": "oet"
+        },
+        {
+          "when": "1 Sep 2021",
+          "entry": "Jason located them using position data and the Hercules tracking beacon.",
+          "ref": "oet"
+        },
+        {
+          "when": "2 Sep 2021",
+          "entry": "Both vehicles were back aboard. The 167-hour interval applies to Hercules.",
+          "ref": "oet"
+        },
+        {
+          "when": "After recovery",
+          "entry": "The team continued checking the equipment over the following months.",
+          "ref": "inspection"
+        },
+        {
+          "when": "13 Dec 2021",
+          "entry": "Nautilus published a report of both robots diving at the Voyager Seamounts. It does not identify their first working dive after the rescue.",
+          "ref": "voyager"
+        }
+      ],
+      "events": [
+        "hercules"
+      ],
+      "records": [],
+      "risk": "recovery",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "nereus",
+      "robot": "Nereus",
+      "scope": "Single unit",
+      "use": "Deep-sea research",
+      "note": "The operator distinguished remote and autonomous modes. There is no verified basis to infer a difference in insurance terms between the two modes.",
+      "steps": [
+        {
+          "when": "2008",
+          "entry": "WHOI built a hybrid vehicle for tethered and autonomous missions.",
+          "ref": "nereus-loss"
+        },
+        {
+          "when": "Before May 2014",
+          "entry": "Nereus reached Challenger Deep and explored hydrothermal vents in the Caribbean.",
+          "ref": "nereus-loss"
+        },
+        {
+          "when": "10 May 2014",
+          "entry": "WHOI confirmed the loss of the robot in the Kermadec Trench.",
+          "ref": "nereus-loss"
+        },
+        {
+          "when": "9 Dec 2015",
+          "entry": "Nature reported plans to allocate insurance money to other projects.",
+          "ref": "nereus-use"
+        },
+        {
+          "when": "FY 2019",
+          "entry": "WHOI separately reported USD 151,553 of insurance proceeds linked to Nereus.",
+          "ref": "nereus-before"
+        },
+        {
+          "when": "FY 2020",
+          "entry": "The corresponding line for 2020 shows USD 5,188. The total settlement is unverified.",
+          "ref": "nereus-accounts"
+        }
+      ],
+      "events": [
+        "nereus"
+      ],
+      "records": [
+        "whoi-nereus"
+      ],
+      "risk": "recovery",
+      "checked": "2026-12-30"
     }
   ],
   "scenarios": [
@@ -964,10 +1194,12 @@
       "records": [
         "drimbot",
         "lease",
-        "g1edu"
+        "g1edu",
+        "sicher"
       ],
       "refs": [
-        "g1"
+        "g1",
+        "sicher"
       ],
       "checked": "2026-12-30",
       "consequence": "Equipment damage"
@@ -989,12 +1221,14 @@
         "hiyu",
         "toneart",
         "eyegentic",
-        "tempo-g1"
+        "tempo-g1",
+        "sicher"
       ],
       "refs": [
         "g1",
         "osha",
-        "tempo"
+        "tempo",
+        "sicher"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or property damage"
@@ -1006,15 +1240,20 @@
       "example": "The robot is damaged during unloading or stolen from a vehicle overnight, before the next booking.",
       "impact": "Custody may change at packing, loading, an overnight stop, border crossing or delivery.",
       "question": "Who bears the risk at each handover? Confirm packaging, unattended-vehicle restrictions, territory, valuation and carrier recovery.",
-      "control": "Save the dispatch condition check, packing specification, handover times and custody record.",
-      "contrast": "A delivery start date can leave the inbound journey unresolved. A general event package does not prove transit cover.",
-      "events": [],
+      "control": "Keep dispatch photos, packaging instructions and signed handovers. Log each move between unloading and installation, including who supplied the lifting equipment.",
+      "contrast": "In France the court found that custody changed before the robot fell. The seller’s insurer paid first. The buyer then faced a recovery claim.",
+      "events": [
+        "nantes"
+      ],
       "records": [
+        "chubb-delivery",
         "sompo-purchase",
         "beazley-subsea",
         "abra"
       ],
-      "refs": [],
+      "refs": [
+        "nantes-text"
+      ],
       "checked": "2026-12-30",
       "consequence": "Loss of equipment"
     },
@@ -1151,14 +1390,21 @@
       "impact": "Recovery, wreck removal, continuing hire and the value of the lost robot can be separate costs.",
       "question": "Who authorises salvage and sets a spending limit? Ask when the equipment is treated as lost and whether hire charges keep running.",
       "control": "Retain the last position, depth, command and tether logs, weather record, deployment plan and recovery estimates.",
-      "contrast": "This is a hypothetical scenario adapted from a specialist provider. No specific settlement has been documented here.",
-      "events": [],
+      "contrast": "In one rescue Hercules was back aboard after 167 hours. Nereus was lost. Ask how an unsuccessful search changes the settlement and when a repaired unit can resume work.",
+      "events": [
+        "hercules",
+        "nereus"
+      ],
       "records": [
         "beazley-subsea",
         "intact-subsea",
-        "munich-subsea"
+        "munich-subsea",
+        "whoi-nereus"
       ],
-      "refs": [],
+      "refs": [
+        "oet",
+        "nereus-loss"
+      ],
       "checked": "2026-12-30",
       "consequence": "Loss of equipment or salvage expense"
     },

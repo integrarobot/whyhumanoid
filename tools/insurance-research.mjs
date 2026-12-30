@@ -39,14 +39,22 @@ export function validateResearch(data, records, date) {
     fields(e,'id kind market robot title use occurred reported impact evidence settlement repair retained downtime question refs risk record checked'+(e.ruling?' ruling':''));
     reviewed(e);
     requireText(e,'market robot title use impact evidence question');
-    assert(['Incident','Paid claim','Settlement','Recall','Court decision'].includes(e.kind));
+    assert(['Incident','Paid claim','Settlement','Recall','Court decision','Insurance proceeds'].includes(e.kind));
+    if(e.kind==='Insurance proceeds') assert(e.reported && !e.settlement && e.record, 'Proceeds without a total need a dated source and a linked record');
     if(e.ruling){
-      fields(e.ruling,'date currency claimed awarded deductible');
+      fields(e.ruling,'date currency claimed awarded deductible'+(e.ruling.collection?' collection':''));
       const {date:decided,currency,claimed,awarded,deductible}=e.ruling;
       assert(['Court decision','Paid claim','Settlement'].includes(e.kind) && day(decided) && decided<=e.checked);
       assert((!e.occurred || e.occurred<=decided) && (!e.reported || decided<=e.reported));
       assert(/^[A-Z]{3}$/.test(currency));
       for(const value of [claimed,awarded,deductible])assert(value===null || (Number.isFinite(value) && value>=0));
+      // A paid insurance claim by itself never establishes collection from the party held liable.
+      if(e.ruling.collection) {
+        const c=e.ruling.collection;
+        fields(c,'date ref note');
+        assert(e.kind==='Paid claim' && e.settlement && day(c.date) && decided<=c.date && c.date<=e.checked);
+        assert(present(c.note) && e.refs.includes(c.ref) && sourceIds.has(c.ref),'Collection needs a dated source in the case record');
+      }
     }
     if(e.kind==='Court decision') assert(e.ruling && e.reported && !e.settlement && !e.reported.startsWith('FY '), 'A court order needs its own date and cannot be counted as a payment');
     if(e.occurred !== null) assert(day(e.occurred) && e.occurred<=e.checked);
@@ -124,7 +132,10 @@ export function buildResearch({date, records, esc, link, label}) {
     ...scenarios.filter(s=>s.records.includes(id)).map(s=>riskLink(s.id))
   ]);
   const options = (rows,key) => [...new Set(rows.map(r=>r[key]))].sort().map(v=>`<option>${esc(v)}</option>`).join('');
+  const evidenceLabels = new Map([['Court decision','Court order only'],['Insurance proceeds','Proceeds, total unknown']]);
+  const evidenceOptions = [...new Set(events.map(e=>e.kind))].sort().map(v=>`<option value="${esc(v)}">${esc(evidenceLabels.get(v) || v)}</option>`).join('');
   const nClaims=events.filter(e=>e.settlement).length;
+  const nProceeds=events.filter(e=>e.kind==='Insurance proceeds').length;
   const nRecalls=events.filter(e=>e.kind==='Recall').length;
   const nIncidents=events.length-nClaims-nRecalls;
   const nDecisions=events.filter(e=>e.kind==='Court decision').length;
@@ -137,10 +148,10 @@ export function buildResearch({date, records, esc, link, label}) {
     const sum = n=>n===null ? null : money({currency:legal.currency,amount:n});
     const notice=e.kind==='Recall';
     const when=e.occurred ? stamp(e.occurred) : e.reported ? (notice?'Notice · ':e.kind==='Court decision'?'Published · ':'Report · ')+stamp(e.reported) : 'Date not given';
-    return `<details class="case" id="case-${e.id}" data-kind="${esc(e.kind)}" data-market="${esc(e.market)}" data-risk="${e.risk}">
-<summary><span class="badge${amount?' confirmed':''}">${esc(e.kind)}</span><span><b>${esc(e.title)}</b><small>${esc(e.robot)} · ${esc(e.market)}</small></span><span class="when">${esc(when)}<small>${esc(e.use)}</small></span><span class="value">${amount?money(amount):notice?'Safety notice':'Payment unknown'}<small>${amount?esc(amount.scope):esc(risk[e.risk].exposure)}</small></span><span class="mark"></span></summary>
+    return `<details class="case" id="case-${e.id}" data-kind="${esc(e.kind)}" data-ruling="${!!legal}" data-market="${esc(e.market)}" data-risk="${e.risk}">
+<summary><span class="badge${amount?' confirmed':''}">${esc(e.kind)}</span><span><b>${esc(e.title)}</b><small>${esc(e.robot)} · ${esc(e.market)}</small></span><span class="when">${esc(when)}<small>${esc(e.use)}</small></span><span class="value">${amount?money(amount):notice?'Safety notice':e.kind==='Insurance proceeds'?'Total unknown':'Payment unknown'}<small>${amount?esc(amount.scope):esc(risk[e.risk].exposure)}</small></span><span class="mark"></span></summary>
 <div class="case-body"><div class="two"><div><span class="kicker">${notice?'Scope of notice':'Reported impact'}</span><p>${esc(e.impact)}</p></div><div><span class="kicker">${notice?'Published remedy':'What the record shows'}</span><p>${esc(e.evidence)}</p></div></div>
-${legal?`<dl class="facts">${fact('Judgment',stamp(legal.date))}${fact('Amount claimed',sum(legal.claimed))}${fact('Deductible applied',sum(legal.deductible))}${fact('Amount awarded',sum(legal.awarded))}${fact('Payment',amount?'See claim record':'Unverified')}</dl>`:''}
+${legal?`<dl class="facts">${fact('Judgment',stamp(legal.date))}${fact('Amount claimed',sum(legal.claimed))}${fact('Policy deductible',sum(legal.deductible))}${fact('Amount awarded',sum(legal.awarded))}${fact('Award collected?',legal.collection?stamp(legal.collection.date)+' · '+legal.collection.note:'Unverified')}</dl>`:''}
 ${amount?`<div class="highlight"><b>${esc(e.kind)} · ${money(amount)}</b><p>${esc(amount.note)}</p></div>`:''}
 ${notice?'<p>Consult the issuing authority for affected units and current instructions. Report counts describe this notice only. Insurance outcomes are unknown.</p>':
 `<dl class="facts">${legal&&!e.occurred?'':fact('Event date',stamp(e.occurred))}${fact(e.kind==='Court decision'?'Published':'Report or accounts',stamp(e.reported))}${fact('Robot repair bill',e.repair)}${fact('Retained loss',e.retained)}${fact('Time out of service',e.downtime)}</dl>`}
@@ -151,12 +162,12 @@ ${references(e.refs)}
   };
   const cases=`<section id="incidents"><div class="line"><h2>Claims &amp; incidents</h2><button class="js reset" id="case-reset">Reset filters</button></div>
 <p>Find out what was damaged, what was paid and how long recovery took. A site settlement can include buildings, inventory and lost trading income.</p>
-<div class="case-counts"><div><strong>${nClaims}</strong> Payments or settlements</div><div><strong>${nDecisions}</strong> Court ${nDecisions===1?'decision':'decisions'}</div><div><strong>${nIncidents-nDecisions}</strong> Other incidents</div><div><strong>${nRecalls}</strong> Recall notices</div></div>
+<div class="case-counts"><div><strong>${nClaims+nProceeds}</strong> Payments or settlements</div><div><strong>${nDecisions}</strong> Court ${nDecisions===1?'order':'orders'} only</div><div><strong>${nIncidents-nDecisions-nProceeds}</strong> Other incidents</div><div><strong>${nRecalls}</strong> Recall notices</div></div>
 <div class="case-tools js"><label>Search<input type="search" id="case-query" placeholder="Robot or event" autocomplete="off"></label>
-<label>Evidence<select id="case-type"><option value="">All evidence</option><option value="money">Payments &amp; settlements</option>${options(events,'kind')}</select></label>
+<label>Evidence<select id="case-type"><option value="">All evidence</option><option value="all-paid">Payments &amp; settlements</option><option value="money">Payment or settlement total known</option><option value="justice">All court decisions</option>${evidenceOptions}</select></label>
 <label>Location<select id="case-place"><option value="">All locations</option>${options(events,'market')}</select></label>
 <label>Risk<select id="case-risk"><option value="">All risks</option>${scenarios.filter(s=>events.some(e=>e.risk===s.id)).map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></label></div>
-<div class="line"><small>An award does not prove payment. Each recall counts once even if it includes multiple reports. These counts cannot establish a failure rate.</small><span class="kicker js" role="status" id="case-count"></span></div>
+<div class="line"><small>A claim and a later court order for the same loss count once, under payments. An order alone does not establish payment. Each recall counts once. These records cannot establish a failure rate.</small><span class="kicker js" role="status" id="case-count"></span></div>
 <div class="case-rows">${events.map(eventCard).join('\n')}</div><p id="case-empty" hidden>No results. Try a broader search.</p></section>`;
   const history=`<section id="history"><div class="line"><h2>Robot histories</h2><a href="#log">Build a private log ↓</a></div>
 <p>Trace a machine from a trial to an operating site, a repair or retirement. The label tells you whether the evidence follows one unit, a deployment, a fleet or a model family.</p>
