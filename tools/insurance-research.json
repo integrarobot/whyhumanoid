@@ -354,6 +354,51 @@
       "name": "MCM Robotics · event rental",
       "url": "https://mcmrobotics.co.za/robot-hire",
       "checked": "2026-12-30"
+    },
+    "jzb-products": {
+      "name": "具智保 · service robot rate table",
+      "url": "https://www.robot-bao.com/products/",
+      "checked": "2026-12-30"
+    },
+    "jzb-faq": {
+      "name": "具智保 · excess tiers",
+      "url": "https://www.robot-bao.com/faq/",
+      "checked": "2026-12-30"
+    },
+    "jzb-about": {
+      "name": "具智保 · operator and broker",
+      "url": "https://www.robot-bao.com/about/",
+      "checked": "2026-12-30"
+    },
+    "robo-bao-underwriting": {
+      "name": "ROBO保 · incident and loss documentation",
+      "url": "https://www.robo-bao.com/underwriting.html",
+      "checked": "2026-12-30"
+    },
+    "robo-bao-solutions": {
+      "name": "ROBO保 · programme outline and restrictions",
+      "url": "https://www.robo-bao.com/solutions.html",
+      "checked": "2026-12-30"
+    },
+    "china-united-rescue": {
+      "name": "Xinjiang Daily · two industrial rescue robots",
+      "url": "https://nynct.xinjiang.gov.cn/xjnynct/c113572/202607/a63bfcb21c9d414488457c456fb45712.shtml",
+      "checked": "2026-12-30"
+    },
+    "sunshine-fujian": {
+      "name": "Wuhan financial office · Fujian demonstration centre",
+      "url": "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202608/t20260828_2840127.shtml",
+      "checked": "2026-12-30"
+    },
+    "ccic-fujian": {
+      "name": "Sina Finance · China Continent rental programme",
+      "url": "https://finance.sina.com.cn/money/insurance/2026-09-08/doc-inirauhy6007003.shtml",
+      "checked": "2026-12-30"
+    },
+    "chinalife-humanoid": {
+      "name": "Shanghai insurance briefing · China Life P&C",
+      "url": "https://finance.sina.com.cn/roll/2026-06-26/doc-inieuccq1910466.shtml",
+      "checked": "2026-12-30"
     }
   },
   "events": [
@@ -1479,7 +1524,7 @@
       "example": "A robot loses balance during a permitted manoeuvre and breaks its camera. Nobody is hurt.",
       "impact": "The owner may owe the full repair bill even when an event has liability cover.",
       "question": "Is an unassisted fall accidental damage? Ask for the clause, repair valuation, excess and settlement after wear or defect exclusions.",
-      "control": "Record operating mode, floor, load, maintenance and commands. Retain the sequence before impact and an itemised estimate.",
+      "control": "Record operating mode, floor, load, maintenance and commands. Preserve the sequence before impact and a dated estimate. Compare the final invoice and net payment with that estimate.",
       "contrast": "The documented camera payment followed a collision. That precedent leaves this question open.",
       "events": [
         "shanghai",
@@ -1497,7 +1542,8 @@
         "g1",
         "sicher",
         "clearai-bundle",
-        "robo-renta"
+        "robo-renta",
+        "robo-bao-underwriting"
       ],
       "checked": "2026-12-30",
       "consequence": "Equipment damage"
@@ -1525,7 +1571,10 @@
         "tmhcc",
         "intuitive-liability",
         "rocco",
-        "robozin"
+        "robozin",
+        "juzhibao",
+        "sunshine-fujian",
+        "ccic-fujian"
       ],
       "refs": [
         "g1",
@@ -1537,7 +1586,11 @@
         "intuitive-settlement",
         "robotforhire-au",
         "robotforhire-au-home",
-        "robozin"
+        "robozin",
+        "jzb-products",
+        "jzb-faq",
+        "sunshine-fujian",
+        "ccic-fujian"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or property damage"
@@ -1559,12 +1612,14 @@
         "sompo-purchase",
         "beazley-subsea",
         "abra",
-        "mcm-delivery"
+        "mcm-delivery",
+        "ccic-fujian"
       ],
       "refs": [
         "nantes-text",
         "mcm-g1",
-        "mcm-hire"
+        "mcm-hire",
+        "ccic-fujian"
       ],
       "checked": "2026-12-30",
       "consequence": "Loss of equipment"
@@ -1588,7 +1643,9 @@
         "intact-subsea",
         "lease"
       ],
-      "refs": [],
+      "refs": [
+        "robo-bao-solutions"
+      ],
       "checked": "2026-12-30",
       "consequence": "Lost earnings"
     },
@@ -1614,7 +1671,8 @@
       "refs": [
         "spot",
         "g1",
-        "go2-spec"
+        "go2-spec",
+        "robo-bao-solutions"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or uncontrolled movement"
@@ -1635,11 +1693,13 @@
         "sompo",
         "koop",
         "ping-an",
-        "unive-milk"
+        "unive-milk",
+        "chinalife-humanoid"
       ],
       "refs": [
         "g1",
-        "go2-lab"
+        "go2-lab",
+        "chinalife-humanoid"
       ],
       "checked": "2026-12-30",
       "consequence": "Unintended motion or data loss"
@@ -1714,11 +1774,13 @@
         "beazley-subsea",
         "intact-subsea",
         "munich-subsea",
-        "whoi-nereus"
+        "whoi-nereus",
+        "china-united-rescue"
       ],
       "refs": [
         "oet",
-        "nereus-loss"
+        "nereus-loss",
+        "china-united-rescue"
       ],
       "checked": "2026-12-30",
       "consequence": "Loss of equipment or salvage expense"
@@ -1768,7 +1830,8 @@
         "fda-monitor",
         "fda-viewer",
         "husqvarna",
-        "intuitive-retained"
+        "intuitive-retained",
+        "robo-bao-solutions"
       ],
       "checked": "2026-12-30",
       "consequence": "Correction costs and interruption"

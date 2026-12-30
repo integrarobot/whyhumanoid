@@ -35,6 +35,26 @@
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
 
+  const checks=all('#claim-file select');
+  const reviewClaim=()=>{
+    const count=value=>checks.filter(el=>el.value===value).length;
+    const progress=count('held')+' on file · '+count('missing')+' missing · '+count('open')+' to check · '+count('na')+' not applicable';
+    paragraph(get('claim-progress'),progress);
+    return progress;
+  };
+  checks.forEach(el=>{el.value='open';el.addEventListener('change',reviewClaim)});
+  get('claim-reset').onclick=()=>{checks.forEach(el=>el.value='open');reviewClaim()};
+  get('save-claim').onclick=()=>{
+    const lines=['whyhumanoid · Evidence checklist for one incident','https://whyhumanoid.com/insurance/#claim-file',reviewClaim(),''];
+    for(const control of checks){
+      const row=control.closest('li');
+      lines.push(row.querySelector('b').textContent+' · '+control.selectedOptions[0].textContent,row.querySelector('p').textContent,'');
+    }
+    lines.push('No notice has been sent to an insurer. Check the applicable deadlines and policy wording.');
+    saveFile('claim-checklist.txt',lines.join('\n'));
+  };
+  reviewClaim();
+
   function filterCases(){
     const [query,kind,market,topic]=caseFields.map(el=>el.value);
     const words=normal(query).split(/\s+/);
@@ -191,7 +211,7 @@
       currentHistory=target;
       focus=target;
     }
-    if(target===get('log')||target===get('method')||target===get('rental-prices'))focus=target;
+    if(target===get('log')||target===get('method')||target===get('rental-prices')||target===get('service-rates')||target===get('claim-file'))focus=target;
     show(histories,currentHistory);
     for(const a of all('#history .side a'))current(a,a.hash==='#'+currentHistory.id);
     if(scenarios.includes(target)){

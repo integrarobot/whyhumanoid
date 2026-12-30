@@ -105,6 +105,19 @@ test('manufacturer settlements cannot stand in for hospital cover or payments on
   assert.ok(records.filter(r=>timeline.records.includes(r.id)).every(r=>!r.cost));
   rejects(d=>{d.events.find(e=>e.id==='davinci-monitor').record=settled.record});
 });
+test('a platform estimate for slow service robots stays separate from a purchased policy',()=>{
+  const tier=records.find(r=>r.id==='juzhibao');
+  const {units,liabilityLimit,annualTotal,highExcessBps,lowExcessBps}=tier.illustration;
+  assert.equal(annualTotal/units,1600);
+  assert.equal(liabilityLimit*lowExcessBps/10000,2000);
+  assert.equal(liabilityLimit*highExcessBps/10000,1600);
+  assert.notEqual(tier.pricing,'Reported payment');
+  for(const mutate of [r=>r.illustration.annualTotal++,r=>r.pricing='Reported payment',r=>r.robot='Unitree G1',r=>r.illustration.highExcessBps=20]){
+    const copy=structuredClone(records);
+    mutate(copy.find(r=>r.id==='juzhibao'));
+    assert.throws(()=>validateResearch(data,copy,date));
+  }
+});
 test('rejects duplicate IDs, broken references and invalid dates',()=>{
   rejects(d=>d.events.push(d.events[0]));
   rejects(d=>{d.histories[0].steps[0].ref='missing-reference'});

@@ -80,6 +80,17 @@ export function validateResearch(data, records, date) {
       const categories=[row.category,...row.alsoCategories];
       assert(Array.isArray(row.alsoCategories) && categories.every(v=>present(v)&&!v.includes('|')) && new Set(categories).size===categories.length);
     }
+    if(row.illustration){
+      const f=row.illustration;
+      fields(f,'units annualTotal liabilityLimit highExcessBps lowExcessBps');
+      assert(row.id==='juzhibao' && row.market==='China' && row.category==='Mobile robot' && !row.rental);
+      assert(row.pricing==='Illustrative premium' && row.type==='Platform estimate' && !/G1|humanoid/i.test(row.robot));
+      assert(Object.values(f).every(n=>Number.isSafeInteger(n) && n>0));
+      assert(f.highExcessBps<f.lowExcessBps && f.lowExcessBps<=10000);
+      assert.equal(f.units*f.liabilityLimit*f.highExcessBps,10000*f.annualTotal,'Check illustration against its published fleet total');
+      assert.equal(row.cost,'CNY '+(f.annualTotal/f.units).toLocaleString('en-GB')+' / robot / year');
+      assert.equal(row.source,data.sources['jzb-products'].url);
+    }
     const ex=row.rental;
     if(!ex)continue;
     fields(ex,'operator hire delivery attendance fee tax listedTotal withTax');
@@ -144,6 +155,7 @@ export function buildResearch({date, records, esc, link, label}) {
   const group = (title,items) => items.length ? `<div class="related"><span class="kicker">${title}</span>${items.join(' ')}</div>` : '';
   const family=records.filter(r=>/\bG1\b/.test(r.robot));
   const related = id => group('Explore further',[
+    ...(record[id].illustration?['<a href="#service-rates">See the rate calculation →</a>']:[]),
     ...(record[id].rental?['<a href="#rental-prices">G1 charges per booking →</a>']:[]),
     ...events.filter(e=>e.record===id).map(e=>caseLink(e.id)),
     ...histories.filter(h=>h.records.includes(id)||(h.id==='g1' && family.includes(record[id]))).map(historyLink),
@@ -176,17 +188,34 @@ ${notice?'<p>Consult the issuing authority for affected units and current instru
 <p class="ask">${esc(e.question)}</p>
 <div class="refs">${riskLink(e.risk)} ${e.record?recordLink(e.record):''} ${histories.filter(h=>h.events.includes(e.id)).map(historyLink).join(' ')}</div>
 ${references(e.refs)}
-<div class="line"><small>Checked ${label(e.checked)}</small><a class="perma" href="#case-${e.id}">Case link</a></div></div></details>`;
+<div class="line"><small>Checked ${label(e.checked)}</small><a href="#claim-file">Evidence checklist →</a><a class="perma" href="#case-${e.id}">Case link</a></div></div></details>`;
   };
+  const claimStages=[
+    ['Incident and notice','Keep the date, site, task, sequence of events and insurer contact record. Check notice deadlines in the policy.'],
+    ['Machine and operating mode','Match the unit to its schedule. Record the firmware version, operator role, last service, safety checks and recent changes.'],
+    ['Evidence of the event','Identify available photographs, sensor and control logs and independent reports. Record their source and time range. Keep originals in an authorised location.'],
+    ['Custody and third parties','Identify the responsible parties at dispatch, unloading, setup and handover. Keep the hire terms and any third-party claim separate from the repair bill.'],
+    ['Repair and replacement','Separate the initial estimate, inspection findings, warranty decision, parts, recovery costs and final invoice. Check any salvage deduction.'],
+    ['Interruption and return','Record unavailable hours, replacement dates, cancelled work and actual return to service. Separate recovered bookings from lost income.'],
+    ['Decision and deductions','Keep the written decision and check which limit, deductible or depreciation applied. Record unresolved items and review dates.'],
+    ['Payment and recovery','Reconcile dated transfers with the settlement. Separate a court award from money received and identify any later recovery for the same loss.']
+  ];
+  const claimSheet=`<div id="claim-file" class="unit-log"><span class="eyebrow">Private worksheet · one incident</span><h3>What evidence is still missing?</h3>
+<p>Check which records you already hold. Follow your insurer’s notification process and deadlines independently. This checklist stays in this tab until reset or reload. It does not notify an insurer or collect files.</p>
+<div class="line js"><span id="claim-progress" role="status"></span><button class="reset" id="claim-reset">Reset checklist</button></div>
+<ol class="claim-steps">${claimStages.map(([title,desc],i)=>`<li><div><b>${i+1}. ${esc(title)}</b><p>${esc(desc)}</p></div><label class="js"><span class="kicker">Evidence held</span><select autocomplete="off" aria-label="${esc(title)}"><option value="open">To check</option><option value="missing">Missing</option><option value="held">On file</option><option value="na">Not applicable</option></select></label></li>`).join('')}</ol>
+<div class="actions"><button id="save-claim" class="primary js">Download checklist (.txt)</button><a href="#log">Log a milestone →</a><a href="#benchmark">Compare the cost →</a></div>
+<p class="ask">A rental claim in Shanghai included photos and a repair estimate. In Nantes, the point of handover mattered. The ROBO保 platform also lists control logs and service evidence. The list is an editorial guide. Requirements vary by policy.</p>
+<div class="refs">${caseLink('shanghai')} ${caseLink('nantes')} ${src('robo-bao-underwriting')}</div></div>`;
   const cases=`<section id="incidents"><div class="line"><h2>Claims &amp; incidents</h2><button class="js reset" id="case-reset">Reset filters</button></div>
-<p>Find out what was damaged, what was paid and how long recovery took. A site settlement can include buildings, inventory and lost trading income.</p>
+<p>Find out what was damaged, what was paid and how long recovery took. A site settlement can include buildings, inventory and lost trading income. <a href="#claim-file">Check the evidence for one incident ↓</a></p>
 <div class="case-counts"><div><strong>${nClaims+nProceeds}</strong> Payments or settlements</div><div><strong>${nDecisions}</strong> Court ${nDecisions===1?'order':'orders'} only</div><div><strong>${nIncidents-nDecisions-nProceeds}</strong> Other incidents</div><div><strong>${nRecalls}</strong> Recall notices</div></div>
 <div class="case-tools js"><label>Search<input type="search" id="case-query" placeholder="Robot or event" autocomplete="off"></label>
 <label>Evidence<select id="case-type"><option value="">All evidence</option><option value="all-paid">Payments &amp; settlements</option><option value="money">Payment or settlement total known</option><option value="justice">All court decisions</option>${evidenceOptions}</select></label>
 <label>Location<select id="case-place"><option value="">All locations</option>${options(events,'market')}</select></label>
 <label>Risk<select id="case-risk"><option value="">All risks</option>${scenarios.filter(s=>events.some(e=>e.risk===s.id)).map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></label></div>
 <div class="line"><small>A claim and a later court order for the same loss count once, under payments. An order alone does not establish payment. Each recall counts once. These records cannot establish a failure rate.</small><span class="kicker js" role="status" id="case-count"></span></div>
-<div class="case-rows">${events.map(eventCard).join('\n')}</div><p id="case-empty" hidden>No results. Try a broader search.</p></section>`;
+<div class="case-rows">${events.map(eventCard).join('\n')}</div><p id="case-empty" hidden>No results. Try a broader search.</p>${claimSheet}</section>`;
   const history=`<section id="history"><div class="line"><h2>Robot histories</h2><a href="#log">Build a private log ↓</a></div>
 <p>Trace a machine from a trial to an operating site, a repair or retirement. The label tells you whether the evidence follows one unit, a deployment, a fleet or a model family.</p>
 <div class="reader"><nav aria-label="Robot histories" class="side">${histories.map(h=>`<a href="#history-${h.id}">${esc(h.robot)}<small>${esc(h.scope)} · ${esc(h.use)}</small></a>`).join('')}</nav>
@@ -199,7 +228,7 @@ ${references(e.refs)}
 <noscript><p>In your own records, keep the date, event, version, operating hours, downtime, evidence and return-to-service status for each unit.</p></noscript>
 <div class="js"><div class="entries"><label>Robot or model<input id="log-model" type="text" maxlength="70" autocomplete="off" placeholder="e.g. G1 EDU"></label>
 <label>Date<input id="log-date" type="date" min="1900-01-01" autocomplete="off"></label>
-<label>Event<select id="log-event">${['Commissioned','Maintenance','Software update','Safety check','Change of operator','Incident','Claim filed','Settlement','Repair','Return to service','Ownership transfer','Retired'].map(t=>`<option>${t}</option>`).join('')}</select></label>
+<label>Event<select id="log-event">${['Commissioned','Maintenance','Software update','Safety check','Change of operator','Incident','Recall notice','Claim filed','Repair estimate','Claim decision','Settlement','Payment received','Repair','Repair invoice','Return to service','Ownership transfer','Retired'].map(t=>`<option>${t}</option>`).join('')}</select></label>
 <label>Software version<input id="log-version" type="text" maxlength="36" autocomplete="off" placeholder="Optional"></label>
 <label>Meter hours<input id="log-hours" type="number" step="0.1" min="0" max="1000000" placeholder="If known" autocomplete="off"></label>
 <label>Downtime in hours<input id="log-stop" type="number" step="0.1" min="0" max="1000000" placeholder="If known" autocomplete="off"></label>
@@ -209,6 +238,17 @@ ${references(e.refs)}
 <div class="line"><button id="save-log" disabled>Save history (.json)</button><label class="file">Reopen saved history<input id="read-log" type="file" accept=".json,application/json"></label><button class="reset" id="clear-log" disabled>Clear log</button></div>
 <small>Reopen a file exported here to continue the same log. Check your file before sharing it. This page sends no entries to whyhumanoid.</small></div></div></section>`;
   const selector = (id,kind,title,good) => `<label>${title}<select class="assessment" data-scenario="${id}" data-step="${kind}" autocomplete="off"><option value="open">To verify</option><option value="verified">${good}</option><option value="gap">Gap identified</option><option value="skip">Not applicable</option></select></label>`;
+  const priced=records.find(r=>r.id==='juzhibao');
+  const serviceRates=priced?.illustration?(()=>{
+    const {units,liabilityLimit,annualTotal,highExcessBps,lowExcessBps}=priced.illustration;
+    const cny=n=>'CNY '+n.toLocaleString('en-GB');
+    return `<div class="unit-log" id="service-rates"><span class="eyebrow">Mainland China · low-speed service robots</span>
+<h3>What does a percentage rate mean?</h3>
+<p>The 具智保 platform shows an illustrative third-party liability premium of <b>${cny(annualTotal)}</b> a year for ${units} robots. The table below applies its two published rates to the same ${cny(liabilityLimit)} limit. The rates relate to low-speed service robots such as cleaning, inspection and delivery units.</p>
+<div class="two options">${[[highExcessBps,'Higher excess','Published example'],[lowExcessBps,'Lower excess','Calculated illustration']].map(([rate,tier,label])=>`<div><span class="kicker">${label}</span><h4>${tier} · ${(rate/100).toFixed(2)}%</h4><p>${cny(liabilityLimit)} × ${(rate/100).toFixed(2)}%</p><b>${cny(rate*liabilityLimit/10000)} per robot per year</b></div>`).join('')}</div>
+<p>${esc(priced.excess)} Equipment damage is optional. The estimates leave the actual premium and issuing carrier open. Humanoid pricing requires a separate source.</p>
+<div class="refs">${src('jzb-products')} ${src('jzb-faq')} ${src('jzb-about')} ${recordLink(priced.id)}</div></div>`;
+  })():'';
   const hireExamples=records.filter(r=>r.rental);
   const yen=n=>'JPY '+n.toLocaleString('en-GB');
   const bookingCard = r => {
@@ -269,5 +309,5 @@ ${g1View}<div class="reader"><nav aria-label="Loss scenarios" id="risk-menu" cla
 <div class="refs">${recordLink('pepper90')} ${recordLink('pepper100')} ${link(record.pepper90.source,'SoftBank terms')}</div>
 <div class="participate"><span class="eyebrow">Voluntary operator study</span><h3>What happened after a real claim?</h3>
 <p>We are gathering comparable experience by model, use, country and period. The calculator stays in your browser. We have no comparable operator sample to publish yet.</p><p>To ask about participating, send only a short expression of interest. We will explain the research and use of data before requesting details. Do not send policies, claim files, serial numbers or personal information about anyone involved.</p><a href="https://whyhumanoid.com/contact/">Ask about the study →</a></div></section>`;
-  return {cases,history,riskView,benchmark,related,hireCosts,nClaims,nRecalls,nIncidents,nHistories:histories.length,amount:money(incident.shanghai.settlement)};
+  return {cases,history,riskView,benchmark,related,hireCosts,serviceRates,nClaims,nRecalls,nIncidents,nHistories:histories.length,amount:money(incident.shanghai.settlement)};
 }
