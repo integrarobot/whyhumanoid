@@ -548,10 +548,10 @@
         "providers": [
           "int_brubotics"
         ],
-        "row": "corroborated",
-        "label": "Hof ten Doenberghe · trial",
+        "row": "provider",
+        "label": "Hof ten Doenberghe · trial reported by BruBotics",
         "excerpt": "2020-04-15",
-        "evidence_excerpt": "Application described by an operator, project partner or public authority"
+        "evidence_excerpt": "Application"
       },
       {
         "id": "geo-pepper-liege",
@@ -562,7 +562,7 @@
         ],
         "row": "external",
         "label": "CHR Citadelle · trial",
-        "excerpt": "2016-06-13",
+        "excerpt": "Fortune (2016-06-13)",
         "evidence_excerpt": "Named work described by a third party, continuing use unconfirmed"
       },
       {
@@ -599,7 +599,7 @@
         "row": "corroborated",
         "label": "føtex (Salling Group) · pilot",
         "excerpt": "2026-10-14",
-        "evidence_excerpt": "The operator confirms testing. AP documents human guidance at the store. Two industrial partnerships remain announcements."
+        "evidence_excerpt": "The operator confirms testing. AP documents human guidance at the store."
       },
       {
         "id": "geo-hive-danfoss",
@@ -609,9 +609,9 @@
           "int_hive_robots"
         ],
         "row": "announcement",
-        "label": "Danfoss Power Solutions · announced",
+        "label": "Danfoss Power Solutions · announced by HIVE",
         "excerpt": "2026-09-01",
-        "evidence_excerpt": "The operator confirms testing. AP documents human guidance at the store. Two industrial partnerships remain announcements."
+        "evidence_excerpt": "Two industrial partnerships remain announcements."
       },
       {
         "id": "geo-hive-grundfos",
@@ -621,9 +621,9 @@
           "int_hive_robots"
         ],
         "row": "announcement",
-        "label": "Grundfos · announced",
+        "label": "Grundfos · announced by HIVE",
         "excerpt": "2024-12-25",
-        "evidence_excerpt": "The operator confirms testing. AP documents human guidance at the store. Two industrial partnerships remain announcements."
+        "evidence_excerpt": "Two industrial partnerships remain announcements."
       },
       {
         "id": "geo-sir-agibot-italy",

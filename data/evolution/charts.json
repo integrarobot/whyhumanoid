@@ -2038,8 +2038,8 @@
     },
     {
      "id": "geo-pepper-hoeilaart",
-     "label": "Hof ten Doenberghe · trial",
-     "row": "corroborated",
+     "label": "Hof ten Doenberghe · trial reported by BruBotics",
+     "row": "provider",
      "date": "2020-04-15",
      "precision": "day",
      "x": "2020-04-15",
@@ -2155,7 +2155,7 @@
     },
     {
      "id": "geo-hive-grundfos",
-     "label": "Grundfos · announced",
+     "label": "Grundfos · announced by HIVE",
      "row": "announcement",
      "date": "2024-12-25",
      "precision": "day",
@@ -2363,7 +2363,7 @@
     },
     {
      "id": "geo-hive-danfoss",
-     "label": "Danfoss Power Solutions · announced",
+     "label": "Danfoss Power Solutions · announced by HIVE",
      "row": "announcement",
      "date": "2026-09-01",
      "precision": "day",
@@ -2482,14 +2482,14 @@
    "final": {
     "events": 37,
     "by_row": {
-     "corroborated": 13,
+     "corroborated": 12,
      "announcement": 9,
-     "provider": 10,
+     "provider": 11,
      "simulation": 2,
      "external": 3
     }
    },
-   "summary": "37 dated events from 2016 to 2026-11-18: 13 corroborated by a customer, partner or university; 9 partnership or programme announced; 10 reported by the provider only; 2 simulation only; 3 reported by a third party. An announcement is not delivered work.",
+   "summary": "37 dated events from 2016 to 2026-11-18: 12 corroborated by a customer, partner or university; 9 partnership or programme announced; 11 reported by the provider only; 2 simulation only; 3 reported by a third party. An announcement is not delivered work.",
    "coverage": {
     "included": 27,
     "total": 86,
@@ -2762,9 +2762,9 @@
      ],
      [
       "2020-04-15",
-      "Hof ten Doenberghe · trial",
+      "Hof ten Doenberghe · trial reported by BruBotics",
       "BruBotics",
-      "Corroborated by a customer, partner or university"
+      "Reported by the provider only"
      ],
      [
       "2020-05-26",
@@ -2816,7 +2816,7 @@
      ],
      [
       "2024-12-25",
-      "Grundfos · announced",
+      "Grundfos · announced by HIVE",
       "HIVE Robots",
       "Partnership or programme announced"
      ],
@@ -2912,7 +2912,7 @@
      ],
      [
       "2026-09-01",
-      "Danfoss Power Solutions · announced",
+      "Danfoss Power Solutions · announced by HIVE",
       "HIVE Robots",
       "Partnership or programme announced"
      ],
