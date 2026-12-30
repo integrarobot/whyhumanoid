@@ -27,6 +27,7 @@ import { readSoftwareAtlas, softwareAtlasExists } from './software-view.mjs';
 import { CATEGORIES, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
 import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
+import { catalogueSearch, searchScript } from './catalogue-search-view.mjs';
 import { applyBrand } from './brand-view.mjs';
 import { jsonLdScript, websiteNode } from './structured-data.mjs';
 import { applySocialImage } from './social-view.mjs';
@@ -423,6 +424,9 @@ export function removeHomeCategoryMenu(html) {
 
 export function renderIndex(html, data) {
   html = applyWebsiteLd(applySocialImage(applyBrand(html)));
+  const search = /<form class="search" id="home-search"[^>]*>[\s\S]*?<\/form>(?:\s*<script src="\/assets\/catalogue-search\.js[^"]*" defer><\/script>)?/;
+  if (!search.test(html)) throw new Error('index.html has no home search block');
+  html = html.replace(search, () => (catalogueSearch({ home: true }) + '\n' + searchScript).replaceAll('\n', '\n        '));
   data.humanoidSummary = humanoidSummary(data);
   data.homeFeatured = homeFeatured(data);
   for (const [id, key] of Object.entries({ 'r-n': 'records', 'r-c': 'countries', 'r-hw': 'height_mass', 'r-f': 'funding', 'r-s': 'specs' })) {

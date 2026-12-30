@@ -178,11 +178,11 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
     const dv = await page.evaluate(() => ({ cases: document.querySelectorAll('#dcs > li.dc').length, filters: !document.getElementById('dc-filters').hidden, offer: /US\$100/.test(document.getElementById('offer')?.textContent ?? '') && /one-off payment · no subscription required\. After payment, complete a private questionnaire/.test(document.getElementById('offer')?.textContent ?? ''), offerY: Math.round(document.getElementById('offer').getBoundingClientRect().top + scrollY), overflow: document.documentElement.scrollWidth - innerWidth }));
     check(dv.cases === DEP_CASES && dv.filters && dv.offer && dv.overflow <= 1, `${label} deployments: all ${DEP_CASES} cases listed, filters on, two paths shown, no horizontal scroll (${JSON.stringify(dv)})`);
     await page.selectOption('select[name="status"]', 'op');
-    await page.fill('input[name="q"]', 'agility');
+    await page.fill('#dc-filters input[name="q"]', 'agility');
     const f1 = await page.evaluate(() => ({ shown: [...document.querySelectorAll('#dcs > li.dc')].filter((x) => !x.hidden).map((x) => x.dataset.status), url: location.search }));
     check(f1.shown.length >= 1 && f1.shown.every((s) => s === 'op') && /status=op/.test(f1.url) && /q=agility/.test(f1.url), `${label} deployments: filters narrow the cases and stay in the address (${f1.shown.length} cases)`);
     await page.reload({ waitUntil: 'networkidle' });
-    const f2 = await page.evaluate(() => ({ shown: [...document.querySelectorAll('#dcs > li.dc')].filter((x) => !x.hidden).length, q: document.querySelector('input[name="q"]').value }));
+    const f2 = await page.evaluate(() => ({ shown: [...document.querySelectorAll('#dcs > li.dc')].filter((x) => !x.hidden).length, q: document.querySelector('#dc-filters input[name="q"]').value }));
     check(f2.shown === f1.shown.length && f2.q === 'agility', `${label} deployments: a reload keeps the filtered view`);
     const href = await page.evaluate(() => [...document.querySelectorAll('#dcs > li.dc')].find((x) => !x.hidden)?.querySelector('h3 a')?.getAttribute('href'));
     await page.goto(BASE + href, { waitUntil: 'networkidle' });

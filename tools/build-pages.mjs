@@ -25,6 +25,7 @@ import { renderAgenteOverview } from './agente-view.mjs';
 import { renderPlannerGuide } from './planner-guide-view.mjs';
 import { SIMULATOR_BUILDER_PATH, SIMULATOR_BUILDER_STYLE, simulatorBuilderPage } from './simulator-builder-view.mjs';
 import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AGENTS_PATH } from './planner-agents-view.mjs';
+import { catalogueSearch, contentSearchHead } from './catalogue-search-view.mjs';
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
 import { paths as deploymentPaths, copy as deploymentCopy, order as deploymentOrder, campaignLinks } from './deployment-report/offer.mjs';
@@ -525,6 +526,10 @@ const nav = (section) => CATEGORIES.map((c) => `<a href="${c.path}"${c.id === se
 const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap';
 function page({ title, description, path, body, type = 'website', noindex = false, refresh = null, section = null, head = '', wide = false, tail = '', lang = 'en', alternates = null }) {
   const url = SITE + path;
+  // Include research articles even when noindex. Account and confirmation
+  // screens, error notices and automatic redirects are not content pages.
+  const search = !refresh && !['/404.html', '/community/', '/news/check-your-inbox/', '/news/confirm/', DV_REQUEST_PATH_ES].includes(path);
+  if (search) head = contentSearchHead + '\n' + head;
   if (body.includes('class="ev-')) head += `<link rel="stylesheet" href="/assets/deployment-graphics.css?v=${assetVersion('assets/deployment-graphics.css')}">\n`;
   if (body.includes('class="fr-')) head += `<link rel="stylesheet" href="/assets/deployment-studies.css?v=${assetVersion('assets/deployment-studies.css')}">\n`;
   if (body.includes('class="ev-study fr-study pt-study"') || body.includes('id="pilot-reviews"')) head += `<link rel="stylesheet" href="/assets/deployment-pilots.css?v=${assetVersion('assets/deployment-pilots.css')}">\n`;
@@ -555,7 +560,7 @@ ${BRAND_HEAD}
 ${head}</head>
 <body>
 <header class="top"><div class="site-primary"><a class="brand" href="/">${renderBrandMark()}Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a></nav></div>${renderServiceNav(serviceForPath(path))}</header>
-<main${wide ? ' class="wide"' : ''}>
+${search ? catalogueSearch({ lang }) + '\n' : ''}<main${wide ? ' class="wide"' : ''}>
 ${body}
 </main>${tail}
 <script src="/assets/nav.js?v=${assetVersion('assets/nav.js')}" defer></script>
@@ -2815,6 +2820,10 @@ function listGenerated() {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (isFixtureDir()) throw new Error(`ETF_OVERLAP_DIR=${process.env.ETF_OVERLAP_DIR} points at a fixture: the site is never built from one (unset it)`);
   const { files, registry, model } = buildPages();
+  // Status has its own standalone template, outside the catalogue sitemap.
+  files.set('status/index.html', readFileSync(new URL('tools/status/index.html', root), 'utf8')
+    .replace('<!-- search:head -->', contentSearchHead)
+    .replace('<!-- search:form -->', catalogueSearch()));
   const regText = `${JSON.stringify(registry, null, 2)}\n`;
   const downloads = plannerAgentDownloads();
   const stale = listGenerated().filter((f) => !files.has(f) && !downloads.has(f));

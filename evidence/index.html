@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/evidence.css?v=da1357db64"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Evidence checks"}]}</script>
 </head>
 <body>
@@ -37,6 +39,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <span aria-current="page">Evidence checks</span></nav><article class="entity"><p class="kicker">Research with sources</p><h1>What does the evidence establish?</h1><p class="lede">Count distinct deployment cases, inspect the latest published source and test whether a claim has the evidence it needs.</p><p>These checks use the current public catalogue. A source record is a claim as recorded. A plan is not an operating deployment, and missing evidence does not establish incapacity. Group counts can overlap.</p><form id="evidence-form" data-api="https://whyhumanoid-premium.javier-198.workers.dev"><label>Question<select disabled aria-label="Question"><option>Loading available checks…</option></select></label><div id="evidence-fields"></div><button type="submit" disabled>Check evidence</button></form><section id="evidence-answer" aria-live="polite" aria-label="Evidence result"><p>Loading the public evidence…</p></section><noscript><p>Enable JavaScript to run a check. The <a href="https://whyhumanoid-premium.javier-198.workers.dev/v1/evidence/contract">public evidence contract</a> is also available as JSON.</p></noscript><p>All checks include their source references and snapshot fingerprint. The same operations are available through the <a href="/agents/#evidence">HTTP API and MCP</a>. <a href="/method/">Read our verification method</a>.</p></article>
 </main><script src="/assets/evidence.js?v=5a9560a92a" defer></script>
