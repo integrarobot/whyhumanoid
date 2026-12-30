@@ -46,6 +46,33 @@
   }
   const years = [2030,2031,2032,2033,2034,2035];
   const series = groups => years.map(y=>estimate(groups,y));
+  // Each year-end premium is an annual rate. Integrate the net change over the
+  // calendar year at fixed segment prices. Q1 and Q4 each span a quarter-year.
+  function periodRows(groups,y) {
+    if(!years.includes(y))throw RangeError('Select 2030 to 2035');
+    if(y===years[0])return null; // No paid share for the previous year.
+    const start=estimate(groups,y-1),end=estimate(groups,y);
+    const cases=[['close','Year-end pace',1],['early','First quarter',7/8],
+      ['even','Evenly all year',1/2],['late','Last quarter',1/8]];
+    const amounts=cases.map(([id,label,weight])=>{
+      const rows=end.rows.map((v,i)=>({id:v.id,premium:(1-weight)*start.rows[i].premium+weight*v.premium}));
+      const total=sum(rows.map(r=>r.premium));
+      const humanoids=rows.find(r=>r.id==='humanoid')?.premium??0;
+      return {id,label,weight,rows,total,humanoids,share:total?100*humanoids/total:null};
+    });
+    const scale=Math.max(...amounts.map(r=>r.total));
+    return amounts.map(r=>{
+      const first=scale?100*r.humanoids/scale:0;
+      const second=scale?Math.max(0,100*r.total/scale-first):0;
+      return {...r,first,second};
+    });
+  }
+  const periodShare = r=>r.share===null?'No premium':pct(r.share)+' humanoid';
+  function periodChange(rows) {
+    const delta=rows.find(r=>r.id==='even').total-rows.find(r=>r.id==='close').total;
+    if(Math.abs(delta)<.005)return 'The average matches the year-end pace.';
+    return 'Spreading the change evenly gives '+usd(Math.abs(delta))+(delta<0?' less':' more')+' than the year-end pace.';
+  }
   function driver(groups,y) {
     const p = estimate(groups,y);
     const largest = p.rows.reduce((a,b)=>a.premium>=b.premium?a:b);
@@ -195,6 +222,22 @@
     }
     return rows.map(row=>row.map(item=>typeof item==='number'?String(item):'"'+String(item).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
   }
+  const timeData = (d,custom) => ({
+    measure:'USD at 2025 prices. Compare the annual pace at year-end with premiums for the time covered. The first comparable year is 2031.',
+    assumptions:'Constant annual prices within segments. Equal months of risk. Spread the net change evenly within Q1, the whole year or Q4. No inference about cash collected or premiums written.',
+    source:d.motor.timeExample.source,
+    fractionOfChange:{early:7/8,even:1/2,late:1/8},
+    cases:[...d.cases,'Custom'].map((name,i)=>{
+      const groups=i===d.cases.length?custom:inputs(d,i);
+      return {name,periods:years.slice(1).map(year=>({
+        year,startUsd:estimate(groups,year-1).premium,
+        results:periodRows(groups,year).map(({id,weight,total,humanoids,share,rows})=>({
+          id,weight,totalUsd:total,humanoidUsd:humanoids,humanoidSharePct:share,
+          segmentUsd:Object.fromEntries(rows.map(row=>[row.id,row.premium]))
+        }))
+      }))};
+    })
+  });
   const exportsFor = (d,custom,v,c) => ({
     ...d,definitions:{
       year:'Year-end active stock at 2030 to 2035. Annualised premium run rate, not earned revenue.',
@@ -212,6 +255,7 @@
       stress:'Claims per 100 insured robot-years × mean paid / 100, plus expenses. Shock is a single additional payment. Hypothetical.',
       channel:'Accounts × robots per account × conversion / 100 × price × fee / 100, before service and fixed costs. Hypothetical.'
     },
+    ...(d.motor.timeExample?{timeOnCover:timeData(d,custom)}:{}),
     twoFactor2035:{note:'Published working fleet only. Vary the humanoid share with a separate premium and its annual price together. No probability weights. USD at 2025 prices.',rows:twoFactor(d)},
     oneFactor2035:{note:'Only the indicated input changes. Values follow the order of cases. Other inputs stay at Working. Amounts are year-end annualised USD at 2025 prices.',rows:sensitivity(d)},
     presets:d.cases.map((name,i)=>({name,inputs:inputs(d,i),annual:series(inputs(d,i)),growth:growth(inputs(d,i))})),
@@ -262,7 +306,7 @@
     add('abi','UK',2025,'motor',{claims:['million',u.claimsM],payout:['GBP_bn',u.payoutGbpBn],vehicle_damage_approx:['GBP_bn',u.vehicleDamageApproxGbpBn],average_Q4:['GBP',u.q4Average]});
     return rows.map(row=>row.map(item=>typeof item==='number'?String(item):'"'+String(item).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
   }
-  const api={mixCases,mixCsv,sensitivity,growth,motorCsv,number,compact,usd,pct,diff,pure,motor,inputs,volume,line,estimate,years,series,driver,
+  const api={periodRows,periodChange,periodShare,mixCases,mixCsv,sensitivity,growth,motorCsv,number,compact,usd,pct,diff,pure,motor,inputs,volume,line,estimate,years,series,driver,
     example,stress,channel,economics,assumptions,lossFields,salesFields,covers,exportsFor,csv,twoFactor,evidenceCsv};
   if(typeof document==='undefined'){
     globalThis.whyhumanoidMarket=Object.freeze(api);
@@ -315,10 +359,31 @@
     el('unit-note').textContent=g.metric==='stock'?'Growth is net of retirements. Do not remove a second cohort.':
       (g.metric==='sales'?'Growth applies to annual sales. ':'Use annual shipments in units. ')+'Years in use sets the number of surviving cohorts.';
   }
+  function showPeriod(year,label){
+    // A cached page from a previous edition can load the newer script.
+    if(!el('time-results'))return;
+    const rows=periodRows(custom,year);
+    el('time-results').hidden=!rows;
+    el('time-empty').hidden=!!rows;
+    if(!rows)return;
+    put('time-name',label+' · '+year);
+    put('time-change',periodChange(rows));
+    for(const row of rows){
+      const key='time-'+row.id;
+      put(key+'-amount',usd(row.total));
+      put(key+'-share',periodShare(row));
+      const rect=el(key).querySelectorAll('rect');
+      rect[1].setAttribute('width',String(row.first));
+      rect[2].setAttribute('x',String(row.first));
+      rect[2].setAttribute('width',String(row.second));
+    }
+  }
   function update(){
     const y=Number(el('year').value);
     const p=estimate(custom,y),s=driver(custom,y);
-    put('case',changed?'Custom':d.cases[Number(el('preset').value)]);
+    const label=changed?'Custom':d.cases[Number(el('preset').value)];
+    put('case',label);
+    showPeriod(y,label);
     put('year',y);
     put('total',usd(p.premium));put('paying',number(p.paid));
     put('relative',pct(p.premium/motor(d)*100,3));
