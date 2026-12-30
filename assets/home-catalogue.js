@@ -352,16 +352,7 @@
   }
 
   // Eventos
-  // One search (17 Dec 2026): the form sends the words to the global search of the app (/app/?q=), over every category.
-  // It never filters the selected robots below, which keep their own filters.
-  const q = $('#q'), syncClear = () => { $('#q-clear').hidden = !q.value; };
-  q.addEventListener('input', syncClear);
-  q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; syncClear(); } });
-  $('#q-clear').addEventListener('click', () => { q.value = ''; syncClear(); q.focus(); });
-  $('#home-search').addEventListener('submit', e => { q.value = q.value.trim(); syncClear(); if (!q.value) { e.preventDefault(); q.focus(); } });
-  window.addEventListener('pageshow', syncClear); // Back can bring the typed words back
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && !/input|select|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
     if (e.key === 'Escape' && $('#dossier').classList.contains('open')) closeSheet();
   });
   $('#f-mob').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.mob = b.dataset.mob; renderRows(); });

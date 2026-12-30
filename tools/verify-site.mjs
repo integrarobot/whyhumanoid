@@ -29,7 +29,7 @@ virtualConsole.on('error', (e) => errors.push(String(e)));
 
 const localResources = { interceptors: [requestInterceptor((request) => {
   const url = new URL(request.url);
-  if (url.origin === 'https://whyhumanoid.com' && ['/assets/home-catalogue.js', '/assets/database-browser.js'].includes(url.pathname)) {
+  if (url.origin === 'https://whyhumanoid.com' && ['/assets/home-catalogue.js', '/assets/database-browser.js', '/assets/catalogue-search.js'].includes(url.pathname)) {
     try { return new Response(readFileSync(new URL(url.pathname.slice(1), root)), { headers: { 'Content-Type': 'text/javascript' } }); } catch { return new Response('', { status: 404 }); }
   }
   return new Response('', { headers: { 'Content-Type': url.pathname.endsWith('.css') ? 'text/css' : 'text/javascript' } });
