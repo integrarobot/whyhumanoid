@@ -1,0 +1,146 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {checkMarket} from './insurance-market.mjs';
+
+const read = file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const d=JSON.parse(read('tools/insurance-market.json'));
+const asOf=JSON.parse(read('tools/insurance-records.json')).date;
+const {inputs,series,volume,line,estimate,motor,driver,stress,economics,example,channel,
+  pure,sensitivity,csv,motorCsv,exportsFor,growth}=globalThis.whyhumanoidMarket;
+const close=(v,n,eps=1e-6)=>assert(Math.abs(v-n)<eps,`${v} differs from ${n}`);
+const working=inputs(d,1);
+const [industrial,humanoid,logistics,consumer,medical]=working;
+const atEnd=estimate(working,2035);
+
+test('both sides of the comparison have dated, attributable units',()=>{
+  checkMarket(d,asOf);
+  assert.equal(motor(d),995e9);
+  assert.equal(d.motor.world.at(-1).year,2025);
+  assert.equal(d.motor.realGrowth2025,2.4);
+  assert.equal(d.motor.nonLife2025Bn,4772);
+  assert.equal(d.motor.usWritten.at(-1).liability.carYears,238174969);
+  assert.equal(d.motor.usWritten.at(-1).expenditure,1431.63);
+  close(pure(d.motor.usPaid[4].collision),191.4);
+  close(pure(d.motor.usPaid.at(-1).collision),228.3424);
+  for(const x of d.motor.usPaid)for(const k of ['collision','bodily','property','comprehensive'])assert(pure(x[k])<=250);
+  assert.deepEqual(d.motor.spain.map(x=>x.combined),[92.61,97.29,100.61,100.25,97.03]);
+  assert.equal(d.motor.spain.at(-1).earnedEurM,13794);
+  assert.equal(d.motor.esMix2024.find(x=>x.cover==='Third-party injury').payouts,33.45);
+});
+test('rejects duplicate or unsafe evidence, incoherent ratios and impossible assumptions',()=>{
+  for(const change of [
+    x=>x.sources.push(x.sources[0]),
+    x=>x.sources[0].url='http://example.org',
+    x=>x.sources[0].url='https://mail.google.com/unpublished',
+    x=>x.segments[0].kept=101,
+    x=>x.segments[1].life[0]=6.5,
+    x=>x.segments[1].units[0][2]=0,
+    x=>x.segments[3].take[0][1]=150,
+    x=>x.segments[2].usd[0]=-1,
+    x=>x.motor.usWritten[1].expenditure=1,
+    x=>x.motor.spain[0].combined=150
+  ]){
+    const c=structuredClone(d);
+    change(c);assert.throws(()=>checkMarket(c,asOf));
+  }
+});
+test('growth on active stock is net, with separate annual changes after 2030',()=>{
+  close(volume(industrial,2030),5079078*1.07**5);
+  close(volume(industrial,2035),5079078*1.07**5*1.06**5);
+  close(volume(medical,2035),11106*1.10**5*1.07**5);
+  assert.equal(line(industrial,2035).cohorts.length,1);
+  assert.equal(line(industrial,2035).flow,null);
+  assert.throws(()=>line(industrial,2029));
+  assert.throws(()=>volume(industrial,2036));
+});
+test('flows count surviving cohorts and retire old machines without adding rental fleets',()=>{
+  assert.equal(volume(humanoid,2025),15000);
+  assert.equal(volume(humanoid,2026),60000);
+  close(volume(humanoid,2028),Math.sqrt(60000*350000));
+  close(volume(humanoid,2030),350000);
+  close(volume(humanoid,2035),1400000);
+  assert.equal(line(humanoid,2035).cohorts.length,4);
+  assert.equal(line(logistics,2030).cohorts.length,5);
+  close(line({...consumer,life:1},2030).active,34200000*1.05**5);
+  const six=line({...logistics,life:6,early:0},2030);
+  close(six.active,6*117500);close(six.counted,six.active*0.9);
+  close(line(humanoid,2032).take,36);
+  close(line(humanoid,2035).paid,1220459.8893992);
+});
+test('each scenario reconciles across sectors, the growth calculation and sensitivity cases',()=>{
+  const ends=[[49158197,104931372],[436937868,1547216961],[1825910597,7763619424]];
+  for(let i=0;i<3;i++){
+    const g=inputs(d,i),s=series(g),b=growth(g);
+    assert.equal(s.length,6);
+    close(b.start,ends[i][0],0.5);
+    close(b.end,ends[i][1],0.5);
+    close(b.start+b.stock+b.adoption,b.end,1e-5);
+    for(const a of s){
+      close(a.premium,a.rows.reduce((v,r)=>v+r.price*r.paid,0));
+      for(const row of a.rows)assert(row.paid<=row.counted && row.counted<=row.active);
+    }
+    const z=driver(g,2035);
+    close(z.withoutHumanoids+s.at(-1).rows[1].premium,b.end,1e-5);
+    assert(z.noOverlap>=b.end && z.fullTake>=b.end);
+    close(z.priceDrop,b.end*0.93**5);
+  }
+  close(growth(working).afterStock,978822721.84984,1e-4);
+  close(driver(working,2035).plusFive,348672266.63489,1e-4);
+});
+test('single-factor swings vary one assumption and leave the centre fixed',()=>{
+  const changes=sensitivity(d);
+  assert.deepEqual(changes.slice(0,3).map(v=>v.field),['units35','take35','price']);
+  assert.equal(changes[0].id,'humanoid');
+  assert.deepEqual(changes[0].values,[250000,1400000,4000000]);
+  for(const s of changes){
+    close(s.amounts[1],atEnd.premium);
+    assert(s.amounts[0]<=s.amounts[1] && s.amounts[1]<=s.amounts[2]);
+  }
+});
+test('zero uptake, no overlap retained and 100% uptake are safe',()=>{
+  const off=working.map(g=>({...g,take30:0,take35:0}));
+  assert.equal(estimate(off,2035).premium,0);
+  assert.equal(growth(off).cagr,null);
+  assert.equal(estimate(working.map(g=>({...g,kept:0})),2035).paid,0);
+  assert.equal(driver(working.map(g=>({...g,take35:100})),2035).plusFive,0);
+  assert.equal(estimate(off.map(g=>({...g,take35:100})),2035).premium,driver(working,2035).fullTake);
+});
+test('correlated loss hits the portfolio once, with separate distributor economics',()=>{
+  const z=stress(example);assert.equal(z.losses,340);
+  close(z.breakEven,340/.70);close(z.combined,535000/6500);
+  close(z.stressed,735000/6500);
+  assert.equal(z.stressedBalance,-85000);
+  const r=economics(channel);assert.equal(r.fee,78000);
+  assert.equal(r.minBound,1163);assert.equal(r.contribution,-7000);
+  assert.equal(economics({...channel,fee:0}).minBound,null);
+  assert.equal(stress({...example,shock:0}).stressed,z.combined);
+});
+test('downloads preserve scope, inputs, motor years and all 120 segment results',()=>{
+  const custom=structuredClone(working);custom[1].price=0;
+  const out=exportsFor(d,custom,example,channel);
+  close(out.custom.annual.at(-1).premium,driver(working,2035).withoutHumanoids);
+  assert.equal(out.presets[1].annual.at(-1).premium,atEnd.premium);
+  assert.equal(out.custom.inputs[1].price,0);
+  const lines=csv(d,custom).trim().split('\r\n');
+  assert.equal(lines.length,121);
+  for(const row of lines)assert.equal(row.split(',').length,11);
+  const evidence=motorCsv(d);
+  assert(evidence.includes('228.3424'));
+  assert(evidence.includes('1431.63'));
+  assert(!/NaN|undefined|Infinity/.test(evidence+' '+lines.join(' ')));
+});
+test('public section has unique routes, offline evidence, native controls and no remote execution',()=>{
+  const html=read('insurance/index.html');
+  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  for(const id of ['market','market-size','market-evidence','market-model','motor','motor-margin','motor-loss','market-economics','market-data'])assert(ids.includes(id));
+  assert.match(html,/<select id="market">/);
+  assert.match(html,/<section id="market-size" data-inputs=/);
+  assert.match(html,/\$1\.55bn in 2035/);
+  assert.match(html,/\$437m in 2030/);
+  assert.match(html,/\$995bn/);
+  const js=read('insurance/market.js');
+  assert(!/\b(fetch|sendBeacon|XMLHttpRequest|localStorage|sessionStorage|document\.cookie|innerHTML|eval|WebSocket)\b/.test(js));
+  assert(!/<(?:form|iframe)\b|\bon(?:click|input|change|load)=/i.test(html));
+});

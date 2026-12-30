@@ -1,0 +1,360 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import '../insurance/market.js';
+
+const {sensitivity,growth,number:n,compact,usd,pct,diff,pure,motor,inputs,estimate,years,series,driver,
+  example,stress,channel,economics,assumptions,lossFields,salesFields,covers}=globalThis.whyhumanoidMarket;
+const data=JSON.parse(readFileSync(new URL('./insurance-market.json',import.meta.url),'utf8'));
+
+// Each type of evidence keeps its own geography, year and denominator.
+export function checkMarket(d,asOf){
+  assert(d.date<='9999-12-31' && /^\d{4}-\d\d-\d\d$/.test(d.date) && d.date<=asOf);
+  assert.equal(d.baseYear,2025);
+  assert(!/gmail|@|[a-f0-9]{16}\b(?![-/])|private\/|integrarobot|mail\.google|docs\.google|<script|customer.?id/i.test(JSON.stringify(d).replace(/https:\/\/[^"]+/g,'')));
+  assert.equal(d.cases.length,3);
+  assert.deepEqual(d.cases,['Slow','Working','Expansion']);
+  assert.deepEqual(d.segments.map(g=>g.id),['industrial','humanoid','logistics','consumer','surgery']);
+  const refs=new Set(d.sources.map(s=>s.id));
+  assert.equal(refs.size,d.sources.length);
+  d.sources.forEach(s=>{
+    const u=new URL(s.url);
+    assert(u.protocol==='https:' && !u.username && !u.password && !/localhost|127\.0\.|mail\.google|docs\.google/i.test(u.hostname));
+    assert(/^[a-z0-9]+$/.test(s.id) && s.label && s.scope);
+  });
+  for(const g of d.segments){
+    assert(refs.has(g.source) && g.base>0 && Number.isInteger(g.base));
+    assert(['sales','stock','shipments'].includes(g.metric));
+    assert.equal(g.metric==='stock',!g.life);
+    assert.equal(g.metric==='shipments',!!g.units);
+    assert(g.cover && g.reason && g.take.length===3 && g.usd.length===3);
+  }
+  d.cases.forEach((name,i)=>{
+    const groups=inputs(d,i);
+    groups.forEach(g=>{
+      for(const [k,[,min,max]] of Object.entries(assumptions)){
+        if(k==='life' && g.metric==='stock')continue;
+        if((k==='early'||k==='late') && g.metric==='shipments')continue;
+        if(k.startsWith('units') && g.metric!=='shipments')continue;
+        assert(Number.isFinite(g[k]) && g[k]>=min && g[k]<=max,k+' '+name);
+      }
+      if(g.life)assert(Number.isInteger(g.life));
+    });
+    for(const a of series(groups))assert(a.premium>0 && a.paid>0 && Number.isFinite(a.premium));
+  });
+  const {world,spain,usWritten,usPaid,esMix2024}=d.motor;
+  assert.equal(world.at(-1).year,d.baseYear);
+  for(const w of world)assert(refs.has(w.source)&&w.commercial>0&&w.personal>0);
+  for(const x of spain){
+    assert(Math.abs(x.loss+x.acquisition+x.admin-x.combined)<0.021);
+    assert(Math.abs(x.netTechnical+x.netFinancial-x.netAccount)<0.021);
+  }
+  for(const k of ['events','payouts'])assert(Math.abs(esMix2024.reduce((a,v)=>a+v[k],0)-100)<0.03);
+  for(const r of usWritten){
+    const c=[r.liability,r.collision,r.comprehensive];
+    for(const v of c)assert(Math.abs(v.premium/v.carYears-v.average)<0.01);
+    assert(Math.abs(c.reduce((a,v)=>a+v.premium,0)/r.liability.carYears-r.expenditure)<0.01);
+  }
+  for(const r of usPaid)for(const k of Object.keys(covers))assert(pure(r[k])>0);
+}
+
+export function buildMarket({date,esc:E,link,label,records}){
+  const d=data;
+  checkMarket(d,date);
+  const a=d.motor, last=a.world.at(-1), prices=d.prices, obs=d.observations;
+  const {industrial2025:factory,davinci:dv}=obs;
+  const mix=a.esMix2024;
+  const es=a.spain.at(-1);
+  const us=a.usWritten.at(-1);
+  const older=a.usWritten[0];
+  const usStart=a.usPaid.find(x=>x.year===2019), usEnd=a.usPaid.at(-1);
+  const T=motor(d);
+  const scenarios=d.cases.map((_,i)=>series(inputs(d,i)));
+  const work=inputs(d,1), p0=scenarios[1][0], p1=scenarios[1].at(-1);
+  const bridge=growth(work);
+  const impact=driver(work,2035), h=p1.rows[1], ix=p1.rows[0];
+  const crossover=scenarios[1].find(p=>p.rows[1].premium>p.rows[0].premium)?.year;
+  assert(crossover===2033,'Revisit editorial crossover after changing the reference assumptions');
+  const total=n=>n.liability.premium+n.collision.premium+n.comprehensive.premium;
+  const refs=(...ids)=>`<div class="mr-refs">${ids.map(id=>{
+    const s=d.sources.find(x=>x.id===id);
+    assert(s,id);return link(s.url,s.label);
+  }).join('')}</div>`;
+  const record=(id,desc)=>{assert(records.some(r=>r.id===id));return `<a href="#${id}">${E(desc)} →</a>`};
+  const cell=(id,content)=>`<span data-rx="${id}">${content}</span>`;
+  const table=(title,head,rows,cls='')=>`<div class="mr-scroll ${cls}" role="region" aria-label="${E(title)}" tabindex="0"><table role="table"><caption>${E(title)}</caption><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map((x,i)=>`<td data-col="${head[i+1]}"><div>${x}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const details=(title,body,more='')=>`<details class="mr-more" ${more}><summary>${title}<span aria-hidden="true"></span></summary><div>${body}</div></details>`;
+  const kpi=(title,big,note)=>`<div><span class="mr-key">${title}</span><strong>${big}</strong><small>${note}</small></div>`;
+  const chapter=(id,idx,name,sub)=>`<div class="mr-heading" id="${id}"><div class="eyebrow">${idx} &nbsp; / &nbsp; ${name}</div><h3>${sub}</h3></div>`;
+  const more=`<a class="mr-up" href="#market-size">Back to market outlook ↑</a>`;
+  const field=(group,k,def,val)=>`<label>${def[0]}<input id="mk-${group}-${k}" data-${group}="${k}" type="number" step="${def[3]}" min="${def[1]}" max="${def[2]}" value="${val}" autocomplete="off"></label>`;
+  const fields=(group,defs,vals)=>Object.entries(defs).map(([k,def])=>field(group,k,def,vals[k])).join('');
+  const picks=(id,title,items,sel)=>`<label>${title}<select id="mk-${id}" autocomplete="off">${items.map(([v,t])=>`<option value="${v}"${v===sel?' selected':''}>${E(t)}</option>`).join('')}</select></label>`;
+  const lineBar=(x,y=0,id='')=>`<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false" class="mr-bar"><rect width="100" height="8" class="mr-track"/><rect ${id?'data-width="'+id+'"':''} width="${x}" height="8" class="mr-fill"/>${y?`<rect x="${x}" width="${y}" height="8" class="mr-second"/>`:''}</svg>`;
+  const point=(g)=>g.map(v=>v.premium);
+  const trend=()=>{
+    const cap=Math.ceil(scenarios[2].at(-1).premium/2e9)*2e9;
+    const px=i=>44+64*i;
+    const py=v=>199-v*176/cap;
+    const lines=scenarios.map((g,i)=>`<g class="mr-path-${i}"><polyline points="${point(g).map((v,j)=>px(j)+','+py(v)).join(' ')}"/>${g.map((r,j)=>`<circle cx="${px(j)}" cy="${py(r.premium)}" r="3"/>`).join('')}<text x="379" y="${py(g.at(-1).premium)+4}">${usd(g.at(-1).premium)}</text></g>`).join('');
+    return `<figure class="mr-trend"><figcaption>Annualised premiums by scenario <small>USD at 2025 prices · five segments</small></figcaption><div class="mr-legend">${d.cases.map((v,i)=>`<span class="mr-path-${i}">${v}</span>`).join('')}</div>
+    <svg role="img" aria-label="Premium scenarios for 2030 to 2035. The table directly below lists each value." viewBox="0 0 450 230">
+    ${[0,1,2,3,4].map(t=>`<path d="M44 ${py(t*cap/4)}h320"/><text x="35" y="${py(t*cap/4)+4}" text-anchor="end">${t*cap/4e9}b</text>`).join('')}
+    ${years.map((y,i)=>`<text x="${px(i)}" y="222" text-anchor="middle">${y}</text>`).join('')}${lines}</svg></figure>`;
+  };
+  const presets=table('Annualised premium scenarios · constant 2025 USD',['Year',...d.cases],years.map((y,k)=>[y,...scenarios.map(t=>usd(t[k].premium))]),'mr-short');
+  const lead=`<div class="mr-intro">
+    <div><span class="eyebrow">Global market outlook &nbsp; / &nbsp; ${label(d.date)}</span><h2>How big could robot insurance get?</h2>
+    <p class="mr-deck">Our working scenario reaches <b>${usd(p0.premium)} in 2030</b> and <b>${usd(p1.premium)} in 2035</b> in annual premiums across five segments. Industrial machines lead in 2030. Humanoids account for ${pct(100*h.premium/p1.premium,0)} of the 2035 result.</p>
+    <p>These are scenarios for cover with a distinct price. We found no audited worldwide total for this category. The most important unknown is how many owners will pay separately when a broader policy already covers their equipment.</p>
+    <div class="mr-links"><a class="primary" href="#market-model">Change the assumptions →</a><a href="#motor">Study motor insurance ↓</a><a href="#market-data">Data &amp; sources ↓</a></div></div>
+    <div>${trend()}${details('See all six years of estimates',presets)}</div>
+  </div>
+  <div class="mr-kpis">
+    ${kpi('2025 · motor worldwide',usd(T),'Swiss Re estimates, personal and commercial')}
+    ${kpi('2035 · robots vs motor',pct(100*p1.premium/T,3),'Working case compared with the fixed 2025 benchmark')}
+    ${kpi('2035 · without humanoids',usd(impact.withoutHumanoids),'Same assumptions for the other four groups')}
+  </div>
+  <p class="mr-note">The slow and expansion cases reach ${usd(scenarios[0].at(-1).premium)} and ${usd(scenarios[2].at(-1).premium)} in 2035. They combine different adoption, price and equipment lives. They carry no probability weights and set no statistical bounds.</p>
+  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-evidence">02 Evidence</a><a href="#motor">03 Motor</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
+  const sourceTable=table('Year-end stock or annual sales · 2025 inputs',['Segment','Starting point','Measure','Source'],
+    d.segments.map(g=>[E(g.label),n(g.base),g.metric==='stock'?'Active / installed':g.metric==='sales'?'Reported sales ≈':'Estimated shipments ≈',link(d.sources.find(r=>r.id===g.source).url,({industrial:'IFR',humanoid:'Omdia',consumer:'IFR',logistics:'IFR',surgery:'Intuitive'})[g.id])]));
+  const assumptionsTables=d.segments.map((g,i)=>details(E(g.long)+' · assumptions by case',`<p>${E(g.cover)}</p><p>${E(g.reason)}</p>
+    ${table(g.metric==='shipments'?'Annual shipments at three checkpoints':'Annual growth of '+(g.metric==='stock'?'active stock':'sales')+' in two periods',
+    ['Case',...(g.units?['2026','2030','2035']:['2026–30','2031–35']),...(g.life?['Life']:[]),'Paid 2030','Paid 2035','USD / year'],
+    d.cases.map((k,j)=>[k,...(g.units?g.units[j].map(v=>n(v)):g.growth[j].map(v=>v+'%')),...(g.life?[g.life[j]+' yr']:[]),g.take[j][0]+'%',g.take[j][1]+'%','$'+n(g.usd[j])]))}
+    <p>Each case keeps ${g.kept}% of active stock before applying the paid share. The rest is excluded for possible overlap.</p>`)).join('');
+  const ledger=table('How the selected year builds up · figures rounded',
+    ['Segment','Active','Counted','Paying share','Paid units','USD / unit','Annualised'],
+    p1.rows.map((r,i)=>[d.segments[i].label,...[['active',n(r.active)],['counted',n(r.counted)],['take',pct(r.take)],['paid',n(r.paid)],['price','$'+n(r.price)],['premium',usd(r.premium)]].map(([k,x])=>cell(r.id+'-'+k,x))]));
+  const swing=sensitivity(d).slice(0,5);
+  const reach=1.07*Math.max(...swing.flatMap(r=>r.amounts.map(v=>Math.abs(v-p1.premium))));
+  const fieldLabel={units30:'2030 shipments',units35:'2035 shipments',price:'premium',take35:'paid share',early:'early growth',late:'late growth',life:'years in use'};
+  const showValue=(k,v)=>k==='price'?usd(v):k.startsWith('units')?compact(v):k==='life'?v:v+'%';
+  const pivot=100*ix.premium/(h.counted*h.price);
+  const sensitivityView=`<div class="mr-halves mr-notes mr-focus" id="market-sensitivity"><div>
+    <h4>What could overturn the result?</h4>
+    <p>Move just one assumption between its slow and expansion settings. The largest swing comes from 2035 humanoid shipments. With every other input at the working level, this changes total premiums from ${usd(swing[0].amounts[0])} to ${usd(swing[0].amounts[2])}.</p>
+    <p>Humanoids beat industrial robots in 2035 only if their paid share exceeds <b>${pct(pivot)}</b> at the working fleet sizes and prices. The working assumption is ${h.take}%. A renewal survey could change this conclusion even if shipment projections hold.</p>
+    <small>Fixed comparison against the published working case. The five largest changes are ranked by the span between endpoints. The endpoints reflect chosen inputs. The changes have no probability weights and cannot be added together.</small>
+    </div><figure class="mr-panel mr-swing"><figcaption>One assumption at a time <small>2035 annual premiums · centre line at ${usd(p1.premium)}</small></figcaption>
+    ${swing.map(r=>{
+      const g=d.segments.find(v=>v.id===r.id),a=50*(p1.premium-r.amounts[0])/reach,b=50*(r.amounts[2]-p1.premium)/reach;
+      return `<div class="mr-shift"><div class="mr-line"><b>${E(g.label)} · ${fieldLabel[r.field]}</b><span>${showValue(r.field,r.values[0])} to ${showValue(r.field,r.values[2])}</span></div>
+        <div><span>${usd(r.amounts[0])}</span><svg class="mr-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="8" class="mr-track"/><rect x="${50-a}" width="${a}" height="8" class="mr-second"/><rect x="50" width="${b}" height="8" class="mr-fill"/><line x1="50" y1="0" x2="50" y2="8"/></svg><span>${usd(r.amounts[2])}</span></div></div>`;
+    }).join('')}
+    <small>Left and right labels are resulting market sizes. The bars show their distance from the same reference.</small></figure></div>`;
+  const model=`${chapter('market-model','01','Market model','From machines in use to premiums')}
+    <p class="mr-deck">Count active machines once. Estimate the share with a separately priced policy or add-on. Multiply by the annual amount paid per covered unit.</p>
+    <p>For a fleet with one policy, allocate its premium across the covered machines only once. A robot covered under general liability with no identifiable extra premium contributes zero here. A renter’s booking fee, a warranty and the insured limit also contribute zero.</p>
+    <div class="mr-workbench">
+      <div class="mr-panel mr-edit js">
+        <div class="mr-line"><h4>Build your own case</h4><button type="button" class="reset" id="mk-reset">Reset all</button></div>
+        <div class="mr-fields">
+        ${picks('preset','Starting case',d.cases.map((t,i)=>[i,t]),1)}
+        ${picks('year','Year',years.map(y=>[y,y]),2035)}
+        </div>
+        ${picks('segment','Edit one segment',d.segments.map((g,i)=>[i,g.long]),1)}
+        <div class="mr-fast" aria-live="polite"><div>${cell('fast-year','2035')} total <b>${cell('fast-total',usd(p1.premium))}</b></div><div>Selected segment <b>${cell('fast-segment',usd(h.premium))}</b></div></div>
+        <p id="mk-detail">${E(d.segments[1].cover)}</p>
+        <div class="mr-fields">${Object.entries(assumptions).map(([k,def])=>field('param',k,def,work[1][k]??work[0][k])).join('')}</div>
+        <small id="mk-unit-note">Enter shipments in units. Life determines the number of sales years still in use.</small>
+        <p class="mr-status" id="mk-status" role="status"></p><small>Switching segments keeps edits. Changing the starting case replaces edits across all segments. Nothing is stored or sent.</small>
+      </div>
+      <div class="mr-breakdown">
+        <div class="mr-line"><span class="eyebrow">${cell('case','Working')} · ${cell('year','2035')}</span><span class="mr-key">Annualised · 2025 USD</span></div>
+        <div class="mr-grand" aria-live="polite">${cell('total',usd(p1.premium))}</div>
+        <p>${cell('paying',n(p1.paid))} paid machines · ${cell('relative',pct(100*p1.premium/T,3))} of 2025 motor premiums</p>
+        <figure><figcaption class="mr-key">Contribution by segment</figcaption>${p1.rows.map((r,i)=>`<div class="mr-result"><div class="mr-line"><b>${E(d.segments[i].label)}</b><span>${cell(r.id+'-amount',usd(r.premium))} <small>${cell(r.id+'-share',pct(r.premium*100/p1.premium))}</small></span></div>${lineBar(r.premium*100/p1.premium,0,r.id)}</div>`).join('')}</figure>
+        <div class="mr-pair">
+          ${kpi('Without humanoids',cell('without',usd(impact.withoutHumanoids)),'Remove this family entirely.')}
+          ${kpi('Paid share +5 points',cell('lift','+'+usd(impact.plusFive)),'In every segment, capped at 100%.')}
+          ${kpi('No overlap adjustment',cell('raw',usd(impact.noOverlap)),'Count every unit. May double count.')}
+          ${kpi('Price falls 7% a year',cell('erosion',usd(impact.priceDrop)),'From 2030, with paid volumes unchanged.')}
+        </div>
+        <div class="mr-links js"><button id="mk-csv">Download scenarios · CSV</button><button id="mk-json">Inputs &amp; calculations · JSON</button></div>
+        <p id="mk-cross" class="mr-note">Humanoid premiums first exceed industrial premiums in 2033 within this window.</p>
+      </div>
+    </div>
+    <h4 class="mr-sub">How much growth comes from more robots?</h4>
+    <p>Keep the 2030 paid share and price for each segment. Move to the 2035 fleet, then apply the 2035 paid share. This assigns the interaction between volume and take-up to the second step. Change the segment inputs above to update this five-year comparison.</p>
+    <div class="mr-bridge">
+      ${kpi('2030 starting point',cell('bridge-start',usd(bridge.start)),'Annualised premiums')}
+      ${kpi('1 · Fleet and mix',cell('bridge-stock','+'+usd(bridge.stock)),'Only active volumes change')}
+      ${kpi('2 · Paid share',cell('bridge-take','+'+usd(bridge.adoption)),'Apply later uptake to that fleet')}
+      ${kpi('2035 result',cell('bridge-end',usd(bridge.end)),cell('bridge-rate',pct(bridge.cagr))+' · annualised growth')}
+    </div>
+    ${ledger}
+    <small>“Active” estimates the stock in use at year-end. “Counted” removes an assumed overlap. A machine can be insured in other ways and still be outside this measure. Calculations retain fractional weights until display.</small>
+    ${details('Check the formulas, timing and exclusions',`<p><b>Stock.</b> Grow the 2025 installed base at the first annual rate for five years, then at the second rate. These net rates include retirements. The service life control applies only to sales and shipments.</p>
+    <p><b>Flows.</b> Grow annual sales at the two rates. For humanoids, enter 2026, 2030 and 2035 shipments directly. Between checkpoints, interpolate geometrically as start × (end ÷ start) raised to the fraction of time elapsed. The 2025 estimate is a historical reference. Sum the last N yearly cohorts ending in the selected year, keeping each for N full years. No earlier units survive in this simplification. No rental fleet is added on top of sales.</p>
+    <p><b>Premium.</b> For each group, multiply active stock by the retained fraction, the paid fraction and the annual unit price. Interpolate the paid fraction linearly from 2030 to 2035. Hold unit prices constant in real terms unless testing the separate price decline. This is a year-end annualised run rate. Actual written and earned premiums depend on inception dates, renewals, cancellations and policy terms.</p>
+    <p><b>Boundary.</b> One incremental package per machine. We exclude general plant, home, motor, product liability, standalone cyber and malpractice policies, broker revenue and reinsurance. No worldwide figure is assigned to standalone drones, agricultural fleets, hospitality, inspection, many medical systems or other unmodelled groups. The result is neither a lower bound nor a measure of every policy exposed to robots.</p>
+    <p><b>Why the scenarios differ.</b> Slow assumes short lives, self-insurance and broader policies. Working assumes separate cover is more common on commercial fleets than in homes. Expansion combines wider uptake with longer use and more expensive packages. These inputs can move in opposite directions. A cheap, widely distributed product could generate fewer dollars than the expansion case.</p>`)}
+    ${assumptionsTables}
+    ${sensitivityView}
+    <div class="mr-call">
+    <h4>What would it take to reach 1% of motor?</h4>
+    <p>One per cent of the 2025 motor benchmark is ${usd(T/100)} a year. At $650 per machine it takes ${compact(T/100/650)} paying machines. Even at 100% uptake across the working 2035 counted stock, keeping its segment prices, the model yields ${usd(impact.fullTake)}. Reaching the threshold would require more deployments, higher premiums or additional lines of cover.</p>
+    <p>In the working case, humanoid premiums overtake industrial premiums in ${crossover}. That timing depends on the sales path and uptake. It is a useful milestone to test against actual renewals.</p></div>${more}`;
+  const evidence=`${chapter('market-evidence','02','Evidence','Where the estimates come from')}
+    <div class="mr-halves"><div>
+    ${sourceTable}
+    <p>IFR counted ${n(factory.installations)} new industrial installations in 2025. The operational stock was ${n(d.segments[0].base)}. Using just annual installations would miss millions of machines that might renew cover.</p>
+    <p>Service figures draw on ${obs.service2025.suppliers} suppliers from a population of ${n(obs.service2025.universe)} identified by IFR. They are useful starting points, with incomplete coverage. We do not scale sales by the inverse sampling fraction.</p>
+    </div><div>
+    <h4>One mobile robot can appear twice</h4>
+    <p>IFR may count a mobile platform under service robots and its arm under industrial robots. Some other machines enter both series. We keep the industrial category intact and discount possible duplication elsewhere. The sources do not resolve this overlap at the machine level.</p>
+    <h4>What counts as a humanoid?</h4>
+    <p>IFR reports roughly 7,000 full-size machines above 140 cm for professional and commercial use in 2025. Omdia estimates 15,000 shipments under a wider market definition. Adding them would double count. Neither measures paid policies.</p>
+    <p>Omdia projects more than 700,000 shipments in 2030 and over 1.12m in 2031. A separate 2024 Goldman Sachs scenario put 2035 shipments at 1.4m. These forecasts use different dates and assumptions. Our editable paths are our own.</p></div></div>
+    ${refs('ifr','ifrservice','ifr26summary','iftest','omdia','omdiaearly','gs','isrg10')}
+    <h4 class="mr-sub">Five price assumptions and their limits</h4>
+    <p>Public examples constrain the order of magnitude. An international tariff remains unverified. The working values below are hypotheses to replace when comparable paid-policy data become available.</p>
+    ${table('Annual price checks · working assumptions in 2025 USD',['Segment','Assumed','What is public','What stays uncertain'],[
+      ['Industrial','$200',`IFR’s $${factory.hardwareUsdBn}bn of market value divided by new installations implies about $${n(factory.hardwareUsdBn*1e9/factory.installations)} per new unit. The assumption is ${pct(100*ix.price*factory.installations/(factory.hardwareUsdBn*1e9),2)} of this proxy.`,'A sales mix cannot value the installed stock. The separate premium for a robot inside a plant is unknown.'],
+      ['Humanoids','$650',`${record('wuhan','Wuhan purchase')} Two research machines. Nearly CNY 5,000 (about $${n(prices.wuhanCnyApprox/prices.yuanPerUsd)}) each for one year of damage cover up to CNY 500,000.`,'A reported purchase on two machines. It cannot establish the rate for event rental, liability or a different model.'],
+      ['Logistics','$225',`${record('juzhibao','Service robot example')} CNY 1,600 (about $${n(prices.serviceExampleCny/prices.yuanPerUsd)}) per machine for a CNY 1m liability example.`,'Illustration for ten low-speed units. No paid premium established. A warehouse and a public delivery route differ.'],
+      ['Consumer','$15',`${record('automower','German mower cover')} From €19.90 (about $${n(prices.mowerEurFrom*prices.usdPerEuro)}) per year for a specific model.`,'The assumption is below this outdoor example. Indoor device values may be lower. Their paid share is unknown.'],
+      ['Surgery','$4,800',`Intuitive reports an average sales price near $1.60m for qualifying 2025 sales. The assumption is 0.30% of that reference. Annual service contracts of $95k–225k are excluded.`,'Equipment only. The selling price excludes operating leases and other items. Annual servicing is a separate expense.']
+    ],'mr-prose')}
+    <p class="mr-note">Why use fractions of equipment value? Tokio Marine &amp; Nichido illustrates annual machinery cover at about ${pct(100*prices.building.premiumYen/prices.building.sumYen,2)} of insured value for bundled building equipment and ${pct(100*prices.boiler.premiumYen/prices.boiler.sumYen,2)} for a boiler with accessories in Japan. The Wuhan premium is near 1% of its limit. The comparison gives scale only. The assets, cover and deductibles differ, and a liability limit is not a machine value.</p>
+    <small>Indicative translations use the Federal Reserve’s 2025 averages of CNY ${prices.yuanPerUsd} per dollar and $${prices.usdPerEuro} per euro. Local observations retain their original terms. We make no claim that taxes or benefits match.</small>
+    ${refs('wuhan2','juzhibao','automower','fed','tk','isrg10')}
+    <div class="mr-halves mr-notes">
+      <div><h4>Why drones stay separate</h4><p>China recorded ${n(obs.drones.chinaRegistered)} registered drones and about ${compact(obs.drones.chinaFlightHours)} flight hours in 2025. The FAA base tracks ${n(obs.drones.usPart107)} active US nonrecreational small aircraft, reaching ${n(obs.drones.usPart107Base2030)} in its 2030 forecast. They have different definitions.</p>
+      <p>On the US base alone, every 10 percentage points of separately insured units at a hypothetical $250 a year would represent ${usd(obs.drones.usPart107*.1*250)} at 2025 volume. ${record('skywatch','Drone pricing')} A provider’s $750 annual starting example would triple the arithmetic. Neither is an average. These amounts are outside the five-segment result.</p>${refs('faa','caac25','skywatch')}</div>
+      <div><h4>A second estimate with a different scope</h4><p>Meticulous Research estimates $0.3–0.6bn in 2026 gross written premiums and projects $4.14–8.27bn for 2036. Compounding its starting range at 30% for ten years reproduces the endpoints after rounding.</p>
+      <p>That perimeter includes manufacturers’ product liability and robot-specific cyber policies, and focuses on humanoid and industrial machines. Our figures include consumer devices and a surgical proxy. The dates and measures differ. The external estimate is a comparison. It cannot validate the number of paying machines.</p>${refs('other')}</div>
+    </div>
+    <h4 class="mr-sub">What would change the working case?</h4>
+    <p>Track three numbers together for each market and use. How many machines are still operating, how many pay a separate premium and what did comparable customers actually pay after renewal? Then test incurred claims against robot-hours, repair bills and time out of service. A higher shipment total alone cannot establish growth in premiums.</p>${more}`;
+  const worldBars=a.world.map(v=>`<div class="mr-series"><span>${v.year}</span>${lineBar(v.personal/10,v.commercial/10)}<b>$${n(v.personal+v.commercial)}bn</b></div>`).join('');
+  const motorChapter=`${chapter('motor','03','Motor insurance','What a $995bn market can teach us')}
+    <div class="mr-halves"><div><p class="mr-deck">Start with the vehicles on cover, then ask what else each buyer pays for. Liability is widespread. Fewer vehicles carry separate collision cover in the US data below.</p>
+    <p>Swiss Re puts 2025 motor premiums at ${usd(T)}, including $${last.personal}bn of personal lines and $${last.commercial}bn of commercial lines. Motor alone accounts for ${pct(100*T/(a.nonLife2025Bn*1e9))} of its $4.772tn worldwide non-life total, which includes health.</p>
+    <p>The sum of the two motor lines rose ${pct(diff(950,995))} in reported dollars from the previous edition. Swiss Re reports ${pct(a.realGrowth2025)} real growth in 2025 and forecasts ${a.realOutlook[0]}% and ${a.realOutlook[1]}% in 2026 and 2027. Currency, inflation and revisions make the measures different.</p></div>
+    <figure class="mr-panel"><figcaption>Worldwide motor premiums <small>Nominal USD billion · reports published the following year</small></figcaption>
+    <div class="mr-legend"><span>Personal</span><span>Commercial</span></div>${worldBars}
+    <small>Common scale from $0 to $1tn. Values rounded by the source.</small>
+    ${details('Check the split by year',table('Reported by line · USD billion',['Year','Personal','Commercial','Total'],a.world.map(v=>[v.year,v.personal,v.commercial,v.personal+v.commercial]),'mr-short'))}</figure></div>
+    ${refs('sigma26','sigma25','sigma24','sigma23','methodsw')}
+    <div class="mr-call"><h4>What transfers to robots?</h4>
+    <p>Spain generally requires owners of qualifying motor vehicles normally based there to maintain liability insurance, subject to statutory definitions and exceptions. We do not assume that rule applies to a robot. A venue, lessor or factory may instead require proof of cover before access. Check each jurisdiction, intended use and contract.</p>
+    <p>A vehicle identification number links use and claims to a vehicle. For robots, record the serial number alongside the controller, attachments, software release, operator and environment. Count both insured time and actual hours worked. A machine stored for ten months has a different exposure from one moving near visitors every day.</p>
+    ${refs('motores')}<div class="mr-links"><a href="#history-g1">Inspect the G1 history →</a><a href="#risk-fall">Test a rental fall →</a></div></div>
+    <div class="mr-halves"><div>
+    <h4>US premium growth came mostly from spending per car-year</h4>
+    <p>From 2020 to 2024, US private passenger liability car-years grew ${pct(diff(older.liability.carYears,us.liability.carYears))}. Average expenditure rose ${pct(diff(older.expenditure,us.expenditure))}. Multiplying those factors explains the ${pct(diff(total(older),total(us)))} rise in written premium across liability, collision and comprehensive cover.</p>
+    <p>One written car-year means one car insured for a year, or two for six months each. In 2024 the NAIC recorded ${compact(us.liability.carYears)} liability car-years. Collision exposures amounted to ${pct(100*us.collision.carYears/us.liability.carYears)} of that base, comprehensive to ${pct(100*us.comprehensive.carYears/us.liability.carYears)}. These ratios compare exposures across coverages. Individual owners cannot be matched.</p>
+    <p>Dividing the three premiums by liability car-years yields $${n(us.expenditure,2)} spent on average. Adding the three individual average premiums instead gives $${n(us.combined,2)}. The difference matters when only some robots buy damage cover.</p></div>
+    <div>${table('US private passenger · NAIC written basis',['Year','Liability years','Spend / year','All three averages','Premiums'],a.usWritten.map(r=>[r.year,compact(r.liability.carYears),'$'+n(r.expenditure,2),'$'+n(r.combined,2),usd(total(r))]))}
+    ${details('View the individual coverages',table('2024 US written exposures and premiums',['Coverage','Car-years','Written','Average'],['liability','collision','comprehensive'].map((k,i)=>[[ 'Liability','Collision','Comprehensive'][i],n(us[k].carYears),usd(us[k].premium),'$'+n(us[k].average,2)])))}
+    ${refs('naicpdf')}</div></div>
+    ${details('Competition and sales channels · the US filing data',`<p>The top five groups hold ${a.naic2025[0].top5}% of private passenger writings but ${a.naic2025[1].top5}% of commercial auto in the NAIC filing snapshot. Fleet business leaves room for many providers. Market share alone tells us little about service or margin.</p>
+    ${table('2025 NAIC countrywide filings · direct business',['Book','Written','Earned','Loss ratio','With defence','Top five'],a.naic2025.map(v=>[v.line,usd(v.written),usd(v.earned),pct(v.loss,2),pct(v.withDefence,2),pct(v.top5,2)]))}
+    <p>Written premiums reflect policies issued. Earned premiums reflect the risk period that has elapsed. The loss ratio divides incurred losses by earned premiums. Adding defence and cost containment expenses still omits other expenses. The filing perimeter includes US territories, Canada and other foreign business. It differs from the private passenger supplement above.</p>
+    <p>Progressive wrote 42% of personal auto premiums through agencies and 58% directly in 2025. Its broader personal vehicle book, including special lines, reported these ratios against net premiums earned.</p>
+    ${table('Progressive · personal vehicles, 2025',['Channel','Loss &amp; adjustment','Expenses','Combined'],a.progressive2025.map(r=>[r.channel,pct(r.vehicleLoss),pct(r.expenses),pct(r.combined)]))}
+    <p>Both ratios include the Florida policyholder credit. Selection, acquisition costs and mix differ. Direct distribution need not be cheaper. A robot programme should measure acquisition and servicing costs separately for manufacturers, rentals and direct buyers.</p>${refs('naic','prog25')}`)}
+    ${more}`;
+  const claimsTable=table('US paid loss cost per earned car-year · nominal dollars',['Year',...Object.values(covers)],a.usPaid.map(v=>[v.year,...Object.keys(covers).map(k=>'$'+n(pure(v[k]),2))]));
+  const claimChart=`<figure class="mr-panel mr-us"><figcaption>US private passenger claims <small>Paid loss cost per earned car-year · nominal USD</small></figcaption>
+    <div class="js">${picks('cover','Coverage',Object.entries(covers),'collision')}</div>
+    <div class="mr-line"><strong>${cell('cover','Collision')}</strong><span>2019 to 2024 · ${cell('move','+'+pct(diff(pure(usStart.collision),pure(usEnd.collision))))}</span></div>
+    ${a.usPaid.map((v,i)=>`<div class="mr-series"><span>${v.year}</span>${lineBar(pure(v.collision)/2.5,0,'loss-'+i)}<b>${cell('loss-'+i,'$'+n(pure(v.collision),2))}</b></div>`).join('')}
+    <small>Scale from $0 to $250 for all four series. Rounded input values.</small>
+    <p id="mk-claim-details" aria-live="polite">2019 · 5.00 claims × $3,828 ÷ 100 = $191.40. In 2024 · 4.16 × $5,489 ÷ 100 = $228.34.</p>
+    </figure>`;
+  const claims=`${chapter('motor-loss','04','Claims economics','Fewer collisions, higher cost per car')}
+    <div class="mr-halves"><div>
+    <p class="mr-deck">Between 2019 and 2024 US collision frequency fell ${pct(-diff(usStart.collision[0],usEnd.collision[0]))}. The average paid claim rose ${pct(diff(usStart.collision[1],usEnd.collision[1]))}. Together they raised paid loss cost per insured car-year by ${pct(diff(pure(usStart.collision),pure(usEnd.collision)))}.</p>
+    <p>Frequency counts paid claims per 100 earned car-years. Severity is the mean payment per claim. Multiplying the two and dividing by 100 gives an approximate paid cost per insured car-year. Insurers also need reserves for unsettled losses, operating expenses and a margin for capital.</p>
+    <p>Consider a robot whose fall rate halves after a control update. If each repair now costs three times as much, damage cost per hour rises 50%. Separately track sensor prices, labour, transport, downtime and access to a replacement unit. Only include payments allowed under the policy.</p>
+    <p>In the UK, the ABI reports £11.9bn paid on 2.5m motor claims in 2025, including nearly £7.5bn for vehicle damage. It cites sensors and repair complexity as cost pressures. Average cover in Q4 was £559, a different measure and time period.</p>
+    ${refs('iii','abi')}</div>${claimChart}</div>
+    ${details('All four series, definitions and exclusions',`${claimsTable}
+    <p>ISO paid data combine limits. Bodily injury omits Massachusetts and most no-fault states. Third-party property omits Massachusetts, Michigan and New Jersey. Both include loss adjustment expenses. Physical cover uses a $500 deductible and omits Massachusetts, Michigan and Puerto Rico. Comprehensive counts glass but omits wind and water.</p>
+    <p>These are different exposure pools. Do not sum the series or divide this paid-only measure by average written expenditure to infer an industry loss ratio. Download the JSON for frequency and severity by year.</p>`)}
+    <div class="mr-halves mr-notes">
+     <div><h4>The most common claim can be a small part of payments</h4>
+      <p>Spanish motor insurers paid €10.189bn in 2024. Roadside assistance made up ${pct(mix[0].events,2)} of cases and ${pct(mix[0].payouts,2)} of payments. Bodily injury represented only ${pct(mix[4].events,2)} of cases but ${pct(mix[4].payouts,2)} of payouts. Average payments were €149 and €7,218 respectively.</p>
+      <p>For a robot fleet, budget separately for frequent dispatches and infrequent high-cost injuries. A repair agreement can restore uptime. The operator must still establish who handles an injury claim and what limit applies.</p>${refs('unepdf')}</div>
+     <figure><figcaption>Spain · mix of motor claims, 2024</figcaption><div class="mr-legend"><span>Share of cases</span><span>Share of payouts</span></div>
+       ${mix.slice(0,5).map(v=>`<div class="mr-mix"><b>${E(v.cover)}</b><div>${lineBar(v.events*2)}${pct(v.events,2)}</div><div>${lineBar(v.payouts*2)}${pct(v.payouts,2)}</div></div>`).join('')}
+       <small>Five most frequent covers · scale from 0 to 50%.</small></figure>
+    </div>
+    ${details('All eleven Spanish coverages',table('UNESPA 2024 · rounded shares',['Coverage','Cases','Payments','Average cost'],mix.map(r=>[r.cover,pct(r.events,2),pct(r.payouts,2),'€'+n(r.meanEur)])))}
+    ${more}`;
+  const ratioBars=a.spain.map(v=>`<div class="mr-series"><span>${v.year}</span><svg viewBox="0 0 110 9" preserveAspectRatio="none" aria-hidden="true" focusable="false" class="mr-bar"><rect width="110" height="9" class="mr-track"/><rect width="${v.loss}" height="9" class="mr-fill"/><rect x="${v.loss}" width="${v.combined-v.loss}" height="9" class="mr-second"/><line x1="100" y1="0" x2="100" y2="9"/></svg><b>${pct(v.combined,2)}</b></div>`).join('');
+  const margin=`${chapter('motor-margin','05','Underwriting','Who keeps each dollar of premium?')}
+    <div class="mr-halves"><div>
+    <p class="mr-deck">In Spain, every €100 of gross earned motor premium in 2025 carried €${n(es.loss,2)} of claims and €${n(es.acquisition+es.admin,2)} of acquisition and administration. The combined ratio fell below 100% after two years above it.</p>
+    <p>The sector recorded €${n(es.earnedEurM/1000,3)}bn in gross motor premiums. Liability accounted for ${pct(a.esLiabilityPct,2)}. The Q4 average of ${n(a.esInsuredQ42025)} insured vehicles is a snapshot, so we avoid using it as a full year of exposure.</p>
+    <p>The claims ratio includes benefits and claim expenses of ${pct(es.benefitsHandling,2)} plus ${pct(es.reserveChange,2)} in reserve changes. Acquisition used ${pct(es.acquisition,2)} and administration ${pct(es.admin,2)}. The supervisor reports reinsurance cost separately at ${pct(es.reinsurance,2)}.</p></div>
+    <figure class="mr-panel"><figcaption>Spain · gross combined ratio <small>Claims plus operating expenses per €100 earned</small></figcaption>
+    <div class="mr-legend"><span>Claims</span><span>Acquisition + admin</span></div>${ratioBars}
+    <small>Scale from 0 to 110%. The vertical marker is 100%. Above it, claims and these expenses exceed gross earned premiums.</small></figure></div>
+    <p>The ${n(100-es.combined,2)}-point gap below 100% measures only part of the result. On a net basis the technical result was ${pct(es.netTechnical,2)}. A ${pct(es.netFinancial,2)} financial contribution brought the technical account to ${pct(es.netAccount,2)} after rounding. In 2024 investment income helped offset a negative technical result. A new programme should test its underwriting on its own.</p>
+    ${details('Check five years of Spanish underwriting results',`${table('DGSFP · gross ratios on gross earned premiums',['Year','Earned €m','Claims','Acquisition','Admin','Combined','Reinsurance'],a.spain.map(r=>[r.year,n(r.earnedEurM),...[r.loss,r.acquisition,r.admin,r.combined,r.reinsurance].map(v=>pct(v,2))]))}
+      ${table('DGSFP · net basis, separate denominator',['Year','Technical','Financial','Technical account'],a.spain.map(r=>[r.year,...[r.netTechnical,r.netFinancial,r.netAccount].map(v=>pct(v,2))]))}
+      <small>Source components and totals are rounded independently. Gross and net ratios must stay on their respective bases.</small>`)}
+    ${refs('espana','unefiva')}
+    <div class="mr-halves mr-notes">
+     <div><h4>China’s new energy vehicles show the cost of growth</h4>
+      <p>In 2025 insurers covered 43.58m new energy vehicles in China. CNY 190bn of premiums came with a CNY 5.6bn underwriting loss. The reported CNY 159tn was the amount of protection. Treating it as revenue would overstate premiums by more than 800 times.</p>
+      <p>The industry identified 143 model lines with loss ratios above 100% before operating expenses. For robots, separate models and versions as soon as credible exposure allows. The cost of the same impact can differ by sensor layout and repairability.</p>${refs('ia2')}</div>
+     <div><h4>How one motor insurer improved its margin</h4>
+      <p>PICC P&amp;C’s broader motor segment saw its loss ratio rise 1.8 points in 2025. Expenses fell 3.3 points, more than offsetting the increase. The company reported CNY 14.258bn in underwriting profit. This company book and the national new energy vehicle segment differ in scope and accounting.</p>
+      ${table('PICC P&C · motor segment',['Year','Revenue CNY bn','Loss','Expenses','Combined'],a.picc.map(v=>[v.year,n(v.revenueCnyM/1000,3),pct(v.loss),pct(v.expenses),pct(v.combined)]))}
+      ${refs('picc25')}</div></div>${more}`;
+  const z=stress(example),sales=economics(channel);
+  const economicsPanel=`${chapter('market-economics','06','Fleet economics','Would a robot programme make money?')}
+    <p class="mr-deck">Start with a fleet where every machine has an operating log, a named operator and a repair history. Test the carrier’s risk separately from the distributor’s costs.</p>
+    <p>Both examples are hypothetical. They use independent inputs and the same starting premium for illustration. The carrier’s expenses include distribution. Actual underwriting, regulated distribution and remuneration depend on the market and agreements. No product or price is offered here.</p>
+    <div class="mr-halves mr-econ">
+      <div class="mr-panel">
+       <div class="mr-line"><h4>Insurer</h4><button id="mk-loss-reset" class="js reset">Reset losses</button></div>
+       <p>Two types of claims, then a single additional loss across a fleet. Try a batch of failed parts or one severe injury.</p>
+       <div class="mr-fields js">${fields('loss',lossFields,example)}</div>
+       <p role="status" id="mk-loss-status" class="mr-status"></p>
+       <div class="mr-pair" aria-live="polite">
+         ${kpi('Claims per robot-year',cell('loss-cost',usd(z.losses)),'Expected damage plus liability')}
+         ${kpi('Break-even premium',cell('loss-fair',usd(z.breakEven)),'Before the extra loss')}
+         ${kpi('Combined ratio',cell('loss-cr',pct(z.combined)),'At the chosen annual price')}
+         ${kpi('With the extra loss',cell('loss-shock',pct(z.stressed)),'One event in this portfolio')}
+       </div>
+       <p id="mk-stress">${usd(z.balance)} before the extra loss, ${usd(z.stressedBalance)} afterwards.</p>
+       ${details('Check the insurance math',`<p>Damage claims per 100 insured robot-years × mean payment ÷ 100, plus the same calculation for liability. At the defaults, 8 × $3,000 ÷ 100 plus 0.2 × $50,000 ÷ 100 equals $340 per robot-year.</p>
+       <p>Divide $340 by 70% to cover a 30% expense allowance. At $650 across 1,000 robot-years, a single additional $200,000 payment moves the combined ratio from 82.3% to 113.1%. Payments are after the policyholder’s deductible and within limits.</p><p>The stress test excludes taxes, investment income, reinsurance, reserves beyond assumed ultimate claim costs and a return on capital. It assigns no frequency to the extra event.</p>`)}
+      </div>
+      <div class="mr-panel">
+       <div class="mr-line"><h4>Distribution partner</h4><button id="mk-sales-reset" class="js reset">Reset channel</button></div>
+       <p>How many reachable fleets actually buy? Compare fee income with the cost of acquiring and serving each machine.</p>
+       <div class="mr-fields js">${fields('sales',salesFields,channel)}</div>
+       <p role="status" id="mk-sales-status" class="mr-status"></p>
+       <div class="mr-pair" aria-live="polite">
+         ${kpi('Paid units',cell('sales-units',n(sales.bound)),'Across participating accounts')}
+         ${kpi('Premium placed',cell('sales-premium',usd(sales.premium)),'Premium received by the insurer')}
+         ${kpi('Fee revenue',cell('sales-fee',usd(sales.fee)),'Before servicing and fixed costs')}
+         ${kpi('After stated costs',cell('sales-net',usd(sales.contribution)),'Illustrative annual contribution')}
+       </div>
+       <p id="mk-break">At ${usd(sales.unit)} per unit after variable costs, ${n(sales.minBound)} paying units cover the fixed cost.</p>
+       ${details('Check the channel math',`<p>In the example, 200 accounts × 20 robots × 25% conversion gives 1,000 covered units. The insurer receives $650,000 in premium. A hypothetical 12% fee generates $78,000 for the distributor.</p><p>Subtract $35 per covered unit and $50,000 of fixed annual costs. The shortfall is $7,000. The minimum scale depends on the fee and costs per renewal. These are illustrative inputs, independent of any actual agreement.</p>`)}
+      </div>
+    </div>
+    <div class="mr-call">
+    <h4>First test for a new programme</h4>
+    <p>Compare a supervised rental fleet at indoor events with mobile logistics fleets in controlled sites. Rentals expose gaps at transport, handover, public interaction and return. Logistics can offer more repeatable exposure and larger renewal pools. Ask which risk is already paid for and where a second policy would duplicate it.</p>
+    <p>For each deployment, retain machine and software identity, operating hours, mode of control, visitor exposure, repairs, downtime and the split between the owner, customer and insurer. A shared defect can affect an entire fleet. Test a per-event aggregate as well as a per-unit limit. Public incident counts alone cannot determine a claim rate.</p>
+    <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
+    </div>${more}`;
+  const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
+   <p>The motor CSV includes dated observations with geography, units and source IDs from the JSON. The scenario CSV contains all five segments at six year-ends for the three published scenarios and your current case. The JSON adds the input data, definitions, source links, cohort calculations and both local examples. The files are generated on this device. Inputs reset when you reload.</p>
+   <div class="mr-links js"><button id="mk-motor-csv">Motor insurance data · CSV</button><button id="mk-download-csv">Download scenario data · CSV</button><button id="mk-download-json">Download full model · JSON</button></div>
+   <p id="mk-export-note" class="mr-status" role="status"></p>
+   <p>We distinguish reported results, forecasts by other researchers and our own assumptions. Source dates differ by series. Research reviewed ${label(d.date)}. Unverified private terms and individual operator replies are excluded.</p>
+   <div class="mr-sources">${d.sources.map(s=>`<div>${link(s.url,s.label)}<small>${E(s.scope)}</small></div>`).join('')}</div>
+   ${more}`;
+  return {summary:`${usd(p1.premium)} in 2035? Explore the model →`,
+    html:`<section id="market-size" data-inputs="${E(JSON.stringify(d))}">${lead}${model}${evidence}${motorChapter}${claims}${margin}${economicsPanel}${sources}</section>`};
+}
