@@ -1,0 +1,56 @@
+{
+  "id": "WH-20261230-1456-daily-enviada-unitree-neo",
+  "tarea": "Comprobar el envío y publicar la copia exacta de la Daily del 30 de diciembre, conservando el formulario visible y el seguimiento posenvío del catálogo",
+  "origen": "Tarea permanente comprobar-why-humanoid-daily; orden de Javier: newsletter primero y catálogo después",
+  "fecha": "2026-12-30T14:56:31+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Resend acredita sent a las 14:00:52 de Madrid: siete noticias, vídeo de Unitree y cierre de la guía pública de NEO. Sin reenvío.",
+    "Publicación estática exacta arriba de News y en su dirección permanente; las ocho noticias del 29 pasan al archivo. Se conservan 1.039 direcciones anteriores.",
+    "El formulario compartido permanece una sola vez antes de Latest briefing, con su consentimiento y destino originales. No se envían altas de prueba.",
+    "Siete ámbitos posenvío completos de veinte categorías, con 51 entidades: 39 pendientes del cotejo y escritor ordinario, 12 decisiones motivadas sin otro cambio. La evaluación no acredita incorporación.",
+    "La lectura del paper completo de ABot-Sim añade robots, cámaras y manos que el abstract omite. Se recupera además el ámbito histórico de RoboColosseum del 3 de diciembre conservando los recibos reales de sus resultados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Daily del 30 de diciembre",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-30/"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Publicación PR1250",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1250"
+    },
+    {
+      "etiqueta": "CI del head revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52759075699"
+    },
+    {
+      "etiqueta": "Pages de la publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52763764043"
+    }
+  ],
+  "despliegue": [
+    "PR1250, head 3251853127a67257e8f277df012c4a65aeb90e11 revisado, CI52759075699 correcta.",
+    "Fusión cd26ac34ab74c14eec655f3b5400f720605e4c1b y Pages52763764043 correctas. Producción contrastada a las 14:55 de Madrid.",
+    "La CI de main52763766685 sigue en curso al preparar este registro. Se comprobará junto con la CI y Pages del propio cierre antes del cierre final. Sin Worker, D1, importación o cambios de audiencia/emisor."
+  ],
+  "verificaciones": [
+    "Ochenta y dos pruebas editoriales, Daily y empresas, y ocho de CSP correctas; guardas pública/CSP y generadores al día.",
+    "Producción a 390 y 1440 píxeles, con y sin JavaScript: textos íntegros, titulares, fecha, fuentes y orden iguales a la copia enviada. Producto y vídeo exactos.",
+    "Dieciocho URL actuales y anteriores con HTTP200; 1.039 direcciones previas conservadas y anterior edición de ocho noticias archivada sin duplicarse.",
+    "Constatados sent, integridad, digest y audiencia concordantes. Los siete elementos y el producto se marcan mediante el recibo real. No se acredita entrega individual ni lectura humana.",
+    "Siete ámbitos posenvío coherentes con las entidades y categorías de la cola. La incorporación futura necesita su propio recibo web/API/MCP.",
+    "No se cambian sender, guardas, claves, contactos, horarios, automatizaciones, el maestro ni la newsletter española. No se instala un control de catálogo preenvío."
+  ],
+  "pendientes": [
+    "Treinta y nueve entidades de hoy siguen pendientes de conciliación o incorporación por la cola y escritor ordinarios, con fuente, responsable, bloqueo y próximo paso.",
+    "En el corte del seguimiento, 43 de 187 ámbitos históricos y actuales tienen revisión semántica completa; 144 siguen pendientes aunque todas las noticias están trazadas. Conservar los recibos de incorporación ya acreditados y no repetir importaciones."
+  ],
+  "siguiente_accion": "Continuar la conciliación ordinaria y las revisiones posenvío existentes con la misma cola. Verificar los datos efectivamente incorporados en web/API/MCP cuando corresponda, sin reenviar la Daily."
+}
