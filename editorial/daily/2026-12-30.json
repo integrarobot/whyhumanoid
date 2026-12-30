@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "source_digest": "493818402e2fd11a1ca6f17a6f21373f30ccf326de432791a03394288ef47052",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-30",
+    "edition_id": "wh-daily-2026-12-30",
+    "subject": "Unitree opens its hand tools; Xiaomi reports a 20-hour factory run",
+    "preheader": "Seven robotics stories: new models, simulation assets, Youibot’s postponed IPO and Shanghai’s 2028 target. Plus NEO at home.",
+    "review": {
+      "reviewed_at": "2026-12-30T12:12:38.002+00:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Today we look at tools for teaching robot hands, Xiaomi’s latest factory trial and new simulation resources. There is also an update to Youibot’s planned listing, a CES preview and Shanghai’s robot adoption target. We close with our new guide to NEO in the home.",
+    "glance": [
+      "Unitree releases two Dex5-S toolkits, with code and a demonstration video.",
+      "Xiaomi reports 3,294 boxes folded by two robots during a 20-hour run.",
+      "Youibot postpones its listing; Shanghai targets 20,000 embodied-AI robots by 2028."
+    ],
+    "product_update": {
+      "title": "Follow NEO into its first homes",
+      "summary": "A recipient has named their 1X robot Carlton. What has it actually done around the house? Our new NEO guide links the original posts, separates delivery reports from observed chores and lets you browse 36 photographs and 119 video entries. You can compare US prices, check the software version and follow new evidence by RSS.",
+      "url": "https://whyhumanoid.com/neo/",
+      "link_label": "Explore NEO at home"
+    },
+    "lead_media": {
+      "type": "video",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137499640920739840/img/sHjXEZwhmvnFRmZH.jpg",
+      "url": "https://x.com/UnitreeRobotics/status/2137506962111955271",
+      "alt": "Unitree’s Dex5-S hand spinning a pen, shown beside physical and simulated demonstrations.",
+      "credit": "Unitree · December 28 demonstration",
+      "credit_url": "https://x.com/UnitreeRobotics/status/2137506962111955271",
+      "width": 1200,
+      "height": 675
+    },
+    "lead": {
+      "id": "daily-2026-12-30-01",
+      "title": "Unitree releases pen-spinning and camera teleoperation tools",
+      "summary": "Unitree announced two code releases for its 22-joint Dex5-S hand on December 28. One trains pen-spinning policies with the SuperMimic reinforcement-learning pipeline and includes simulation, evaluation and real-robot deployment code, plus a pretrained checkpoint. The other maps a person’s hand movements to the robot using a single ordinary camera. Unitree reports 93.4% nominal success and 86.3% with disturbances for the pen-spinning benchmark in simulation. Its accompanying video also shows the physical hand; those benchmark percentages are not measured hardware success rates. The pen-spinning setup uses a depth camera, while the separate teleoperation tool supports a standard USB camera.",
+      "sources": [
+        "https://github.com/unitreerobotics/unitree_dex5s_pen_spin",
+        "https://github.com/unitreerobotics/unitree_dex5s_vision_teleop",
+        "https://x.com/UnitreeRobotics/status/2137506962111955271"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-30-02",
+        "title": "AlphaBrain 2.0 publishes inference and evaluation code",
+        "summary": "AI² Robotics XLab’s December 28 paper introduces AlphaBrain 2.0, a vision-language-action model with a fixed-size memory of earlier interactions. Its RoboCasa365 repository provides inference and evaluation code for a 50-task test. The team reports a 64.67% mean success rate across five seeds in that simulation benchmark. The repository is an evaluation release; the model’s training pipeline is not included.",
+        "sources": [
+          "https://arxiv.org/abs/2612.45040",
+          "https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-30-03",
+        "title": "ABot-Sim 0 releases objects and scenes for manipulation research",
+        "summary": "AMAP’s ABot-Sim 0 team released 3,520 object models and 34 editable indoor environments alongside a December 28 paper. Researchers can use them to build scenes and generate robot demonstrations in simulation. The authors report real-world success above 90% on shelf stocking and shelf picking after task-specific fine-tuning using simulated demonstrations only. Those results cover the tested tasks and setups. The asset collection uses CC BY-NC-SA 4.0, which restricts commercial reuse; third-party materials retain their own terms.",
+        "sources": [
+          "https://arxiv.org/abs/2612.45318",
+          "https://huggingface.co/datasets/acvlab/ABot-Sim-0-Assets"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-30-04",
+        "title": "Xiaomi reports 3,294 boxes folded by two robots in 20 hours",
+        "summary": "Xiaomi introduced Xiaomi-Robotics-2 on December 30. The company says two robots using the model folded a combined 3,294 boxes during a continuous 20-hour run at its EV factory. It separately reports that one set of model weights handled more than 200 tasks in unfamiliar environments without additional fine-tuning. In a distinct evaluation across 48 tasks, success was 54.2% over 96 trials. The factory total and the broader task evaluation measure different things. Xiaomi says it plans to release the model and offer API services; its announcement does not provide a public model release yet.",
+        "sources": [
+          "https://robotics.xiaomi.com/xiaomi-robotics-2.html"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-30-05",
+        "title": "SiMa.ai and Seeing Machines plan an on-device robotics demo at CES",
+        "summary": "SiMa.ai and Seeing Machines announced on December 29 that they will demonstrate Muon and Muon-Zero at CES in Las Vegas, January 6–9. The planned setup combines Seeing Machines’ human perception and manipulation models with SiMa.ai’s Palette software and Modalix chips. The companies say perception and action inference run on the device, without relying on the cloud. This is an announced demonstration. The release provides no customer deployment results or independent safety certification for the robot system.",
+        "sources": [
+          "https://sima.ai/press-release/sima-ai-seeing-machines-physical-ai-ces-2027/"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-30-06",
+        "title": "Youibot postpones the Hong Kong listing expected today",
+        "summary": "Youibot said in a December 28 HKEX filing that it is postponing its global share offering and Hong Kong listing because of current market conditions. No H-shares were issued or allotted, and application money is being refunded. This updates our December 21 report, when trading was expected to begin on December 30 subject to the offering becoming unconditional. The company says it still intends to complete the offering and listing later; the filing gives no replacement date.",
+        "sources": [
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801171.pdf"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-30-07",
+        "title": "Shanghai targets 20,000 embodied-AI robots in real-world applications by 2028",
+        "summary": "Shanghai’s government published an AI development plan on December 29 that targets 20,000 embodied-AI robots in real-world applications by 2028. It calls for trials and commercial use in manufacturing, healthcare and eldercare, and retail, alongside support for components, data collection and training infrastructure. The target covers embodied-AI robots broadly, rather than humanoids alone. It is a policy goal, not a count of robots already deployed. The document was signed on December 8 and issued on December 14.",
+        "sources": [
+          "https://www.shanghai.gov.cn/nw12344/20261229/05b8f85283d14f2388db7a39b6034ad9.html"
+        ],
+        "topic": "policy"
+      }
+    ]
+  }
+}
