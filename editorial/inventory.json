@@ -2,26 +2,26 @@
   "source": {
     "publication": "Integrarobot",
     "listing_url": "https://www.integrarobot.com/archive",
-    "retrieved_on": "2026-12-23",
+    "retrieved_on": "2026-12-30",
     "files": [
       {
-        "name": "predicciones-robotica-2027-y-un-regalo.body_html",
-        "sha256": "e8add117899296ec2135f510660d0d1afbb4ecb679d94ebe46a27cbce9df3842"
+        "name": "neo-llega-a-casa-por-navidad.body_html",
+        "sha256": "b3804940cc9318470e93ab9a8b373cce936dd22d173ee49b2335073195c6070d"
       }
     ]
   },
   "pagination": {
     "pages": [
       "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA3LTI5VDEwOjAzOjE1LjY1MzU4MVoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA0LTIyVDA5OjU3OjMzLjQzMDAwMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTAyLTEzVDEyOjE3OjE5LjQ1MDAwMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTExLTE5VDExOjAxOjUzLjYyNjU3MVoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTA2LTI1VDEwOjAyOjQzLjE0OTk2MFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTAyLTA1VDExOjAzOjA3LjY3MjAwMFoifQ%3D%3D"
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA5LTAyVDEwOjMwOjU0LjUxMTYwNFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA0LTI0VDEwOjQ5OjQ5LjA3MDI3MloifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTAyLTE2VDExOjAyOjE3LjQ1ODg1NloifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTExLTI2VDA5OjAxOjQwLjI4MzM5OVoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTA3LTAyVDEwOjAzOjAzLjc5MDM4MVoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTAyLTEyVDExOjAyOjExLjY4NjMyNVoifQ%3D%3D"
     ],
     "exhausted": true,
-    "note": "Public archive API paginated to exhaustion by Codex on 2026-12-23 with cursor pagination ({posts, nextCursor}): 7 pages, 125 unique editions, exactly one new beyond the 124 in main 7d35ae2a (Predicciones robótica 2027 y un regalo, 23 December 2026, post_date 2026-12-23T11:02:00.914Z); none of the 124 historical URLs disappeared from the listing. Codex re-fetched the 124 historical URLs at 1.5-second spacing: 124 HTTP 200, 0 HTTP failures, 0 raw body-hash changes and 0 changes of title, subtitle, publication date or canonical URL against the 16 December snapshots; 123 bodies are available and one paid edition (vision-y-lenguaje-curso-robots-humanoides) has body_html null. Paid previews and unavailable bodies (28 overall) remain unrevalidated: no full paid-text revalidation is claimed. Past originals, translations and corrections are kept unchanged. This package changes only the new edition."
+    "note": "Public archive API paginated to exhaustion by Codex on 2026-12-30 with cursor pagination ({posts, nextCursor}): 7 pages, 126 unique canonical editions, exactly one new beyond the 125 in main e182920c (NEO llega a casa por Navidad, 30 December 2026, post_date 2026-12-30T09:34:41.610Z, updated_at 2026-12-30T09:46:56.628Z); none of the 125 historical URLs disappeared from the listing. Codex re-fetched the 125 historical URLs: 125 HTTP 200, 0 raw body-hash changes and 0 changes of title, subtitle, original publication date or canonical URL against the 23 December snapshots; 124 bodies are available and one paid edition (vision-y-lenguaje-curso-robots-humanoides) has body_html null. Paid previews and unavailable bodies (28 overall) remain outside full-content revalidation: no full paid-text revalidation is claimed. Past originals, translations and corrections are kept unchanged. This package changes only the new edition."
   },
   "complete": false,
   "completeness": null,
@@ -898,6 +898,13 @@
       "edition_id": "nl-2026-12-23-predicciones-robotica-2027-y-un-regalo",
       "source_url": "https://www.integrarobot.com/p/predicciones-robotica-2027-y-un-regalo",
       "published_on": "2026-12-23",
+      "status": "ingested",
+      "note": null
+    },
+    {
+      "edition_id": "nl-2026-12-30-neo-llega-a-casa-por-navidad",
+      "source_url": "https://www.integrarobot.com/p/neo-llega-a-casa-por-navidad",
+      "published_on": "2026-12-30",
       "status": "ingested",
       "note": null
     }
