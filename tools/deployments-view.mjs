@@ -339,7 +339,7 @@ const fieldReports = new Map(Object.entries({
     "2026-12-17",
     "Testing or demonstration",
     "Joint palletizing with MAiRA",
-    "NEURA presented this logistics demonstration at the Founders Forum in Leinfelden-Echterdingen. MiPA prepared shopping baskets in a separate cell at the same event. The report gives no evidence of routine production at Bosch."
+    "NEURA presented this logistics demonstration at the Founders Forum in Leinfelden-Echterdingen. MiPA prepared shopping baskets in a separate cell at the same event. The demonstration leaves open how often the robots can repeat the task without help."
   ],
   "neura-founders-forum-baskets-2026": [
     "https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/",
