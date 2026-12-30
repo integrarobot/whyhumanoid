@@ -11171,6 +11171,39 @@
         "masterWritten": false
       },
       "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
+    },
+    {
+      "plan_id": "WP-20261230-nurabot-taipei-review-02",
+      "plan": "ops/weekly-update/plans/WP-20261230-nurabot-taipei-review-02.json",
+      "editions": [
+        "source:2026-11-26:nurabot-taipei-review"
+      ],
+      "status": "awaiting_write",
+      "operations": 3,
+      "cells": 19,
+      "private_cells": 19,
+      "public_plan_sha256": "eb61b8dc565a1fffe4ac2889573232c3b37d7397805e76ba97a0e4289b64efc9",
+      "private_payload": {
+        "sha256": "b3b765882034ff939415dc4e773935d8bf8b196bda16b22bb9fa97bc8a8d31a5",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-30T09:54:28.022Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 17,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 447,
+        "records": 913,
+        "history": 412,
+        "reviewed": 410,
+        "priorRowsPreserved": true,
+        "correctedTaskCategories": 1,
+        "sameCaseSupersessions": 1,
+        "removed": 0
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
     }
   ]
 }
