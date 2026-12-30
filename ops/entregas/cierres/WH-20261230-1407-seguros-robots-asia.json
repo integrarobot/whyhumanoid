@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261230-1407-seguros-robots-asia",
+  "tarea": "Comparar la protección del robot y de la actividad en Japón y Corea del Sur",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-30T14:07:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Tres fichas de Tokio Marine, Hyundai Marine y Lotte. El panel reúne 70 referencias de cobertura, 11 con algún coste publicado.",
+    "La comparación distingue sustitución tras daño físico, incidentes informáticos y responsabilidad de establecimientos. Se conservan las 37 referencias y las cifras del modelo de mercado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Comparación",
+      "url": "https://whyhumanoid.com/insurance/#tests"
+    },
+    {
+      "etiqueta": "Tokio Marine",
+      "url": "https://whyhumanoid.com/insurance/#tokio-ai"
+    },
+    {
+      "etiqueta": "Hyundai Marine",
+      "url": "https://whyhumanoid.com/insurance/#hyundai-deeptech"
+    },
+    {
+      "etiqueta": "Lotte",
+      "url": "https://whyhumanoid.com/insurance/#lotte-marosol"
+    }
+  ],
+  "despliegue": [
+    "PR 1245, versión 0bf4410ede, CI 52751576249 y Pages 52755321168 correctos."
+  ],
+  "verificaciones": [
+    "31 pruebas y comprobación de seguridad. Las tres fichas se abren y comparan a cuatro anchos de pantalla.",
+    "Revisados el acceso público, siete anchos, la lectura sin JavaScript y la coincidencia de las cuatro descargas del estudio."
+  ],
+  "pendientes": [
+    "Falta una prima anual identificable en los tres casos y confirmar el alcance de la protección en alquiler y teleoperación."
+  ],
+  "siguiente_accion": "Buscar condiciones de admisión, franquicias y coste de sustitución en la próxima revisión de seguros."
+}
