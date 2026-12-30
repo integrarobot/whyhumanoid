@@ -11056,7 +11056,7 @@
         "source:2020-05-26:field-0s1",
         "source:2026-03-04:field-1s4"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 22,
       "cells": 704,
       "private_cells": 704,
@@ -11078,7 +11078,62 @@
         "previousPreserved": true,
         "masterWritten": false
       },
-      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261230-field-humanoids-01",
+        "main": "69f4f041519c0b60da8e502db19eb43f8dc16908",
+        "plan_sha256": "8ac8d9115d4e04051b827075548d1357e601d57e3ddf78a9a5ae0e726ddd8497",
+        "payload_sha256": "5f2815e3a7ac81fc48a8814515359dde754f623aba44794443e001f51a2d9a44",
+        "cells_written": 704,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Deployments": 892,
+          "Deployment Updates": 393
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-30T08:21:21.919Z",
+        "formats_verified": 704,
+        "automatic_source_links": 11,
+        "neighbors_unchanged": 64,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261230-field-humanoids-01",
+        "public_plan_sha256": "8ac8d9115d4e04051b827075548d1357e601d57e3ddf78a9a5ae0e726ddd8497",
+        "private_payload_sha256": "5f2815e3a7ac81fc48a8814515359dde754f623aba44794443e001f51a2d9a44",
+        "cells_checked": 704,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1217,
+        "ci": 52707118006,
+        "commit": "69f4f041519c0b60da8e502db19eb43f8dc16908"
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52710948014,
+          "run": 52711098643,
+          "snapshot": "2026-12-30T08:23:30.000Z",
+          "added": 11,
+          "changed": 0,
+          "removed": 0
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52711264307,
+          "run": 52711395298,
+          "snapshot": "2026-12-30T08:25:22.000Z",
+          "added": 11,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }

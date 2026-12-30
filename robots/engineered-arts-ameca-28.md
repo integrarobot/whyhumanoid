@@ -47,6 +47,12 @@ confirm cloud connectivity and privacy. Maker wiki requires a first install by i
 - [LinkedIn](<https://www.linkedin.com/company/engineered-arts-ltd/>)
 - [YouTube](<https://www.youtube.com/watch?v=oN3Y_iKmgZA>)
 
+## Public deployment cases
+
+- [Heinz Nixdorf MuseumsForum](https://whyhumanoid.com/deployments/ameca-hnf-paderborn/)
+- [Deutsches Museum](https://whyhumanoid.com/deployments/ameca-nuremberg/)
+- [Computer History Museum](https://whyhumanoid.com/deployments/ameca-chm-mountain-view/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-10-29

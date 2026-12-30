@@ -867,6 +867,60 @@
    "other_robots_model_id": null,
    "basis": "The municipal notice names the TianGong humanoid family without specifying a variant.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Robic (Inrobics platform)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The Spanish research agency and Madrid regional government describe a humanoid. Inrobics supplies the platform. These reports do not identify the hardware manufacturer or a generation.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Juande (NAO-type robot)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The Córdoba operator identifies Juande as a NAO-type humanoid. The hardware generation is unspecified.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Juande (local name)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The Seville agency uses the local name. The operator’s April 2024 account identifies the same NAO-type programme as in Córdoba. The labels reflect the two source descriptions, without implying different generations or a shared physical unit.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Curro (historical use)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The Andalusian Health Service describes Curro as a humanoid. The parenthesis in the workbook flags past use, outside the robot name. The announced successor is a separate platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "SoftBank Robotics",
+   "model": "Pepper",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "UZ Brussel identifies the social robot as Pepper. SoftBank Robotics identifies Pepper on its own product page (https://us.softbankrobotics.com/pepper). This is an editorial type reading only. No robot profile, version or catalogue link is assigned.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Zhenzhen and Ruru (local names)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The university hospital describes two humanoids by their local names. No manufacturer or catalogue model is assigned.",
+   "review_state": "reviewed"
   }
  ]
 }

@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-483e99d7f006",
+ "snapshot_id": "answers-e230bc9d6ff4",
  "inputs": [
   {
    "id": "humanoids",
@@ -13,7 +13,7 @@
   {
    "id": "deployments",
    "label": "Deployments public records",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "meaning": "public preview export date"
   },
   {
@@ -2103,24 +2103,24 @@
     {
      "id": "deployments",
      "label": "Deployments public records",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "meaning": "public preview export date"
     }
    ],
    "counts": {
-    "cases_total": 433,
-    "records_total": 892,
-    "customer_records_all": 230,
-    "customer_cases_all": 157,
-    "humanoid_cases": 53,
-    "humanoid_cases_exact": 32,
+    "cases_total": 444,
+    "records_total": 903,
+    "customer_records_all": 236,
+    "customer_cases_all": 163,
+    "humanoid_cases": 56,
+    "humanoid_cases_exact": 35,
     "humanoid_cases_family": 21,
-    "humanoid_customer_records": 80,
-    "humanoid_records_publisher_is_org": 49,
-    "unresolved_cases": 104,
-    "unresolved_records": 146,
+    "humanoid_customer_records": 83,
+    "humanoid_records_publisher_is_org": 52,
+    "unresolved_cases": 107,
+    "unresolved_records": 149,
     "humanoid_status": {
-     "op": 5,
+     "op": 8,
      "pilot": 31,
      "ann": 10,
      "unc": 7
@@ -5443,6 +5443,74 @@
      "latest_customer_date": "2025-09-17"
     },
     {
+     "id": "dep_ameca_hnf_paderborn",
+     "path": "/deployments/ameca-hnf-paderborn/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Heinz Nixdorf MuseumsForum",
+       "role": "customer_operator",
+       "path": "/companies/heinz-nixdorf-museumsforum/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2025-07-22",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-07-22",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 28,
+       "name": "Ameca by Engineered Arts",
+       "path": "/humanoids/engineered-arts-ameca-28/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Engineered Arts",
+       "model": "Ameca",
+       "version": "Not disclosed",
+       "text": "Engineered Arts Ameca",
+       "catalogue_reference": {
+        "id": 28,
+        "name": "Ameca by Engineered Arts",
+        "path": "/humanoids/engineered-arts-ameca-28/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ameca_hnf_paderborn_001",
+       "publisher": "Heinz Nixdorf MuseumsForum",
+       "title": "HNF - Neue Attraktion im HNF: Humanoider Roboter Ameca",
+       "url": "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+       "date": "2025-07-22",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Heinz Nixdorf MuseumsForum",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-07-22"
+    },
+    {
      "id": "dep_ubtech_walker_s1_dongfeng_liuzhou",
      "path": "/deployments/ubtech-walker-s1-dongfeng-liuzhou/",
      "records": 2,
@@ -5807,6 +5875,74 @@
      "latest_customer_date": "2024-12-15"
     },
     {
+     "id": "dep_ameca_chm_mountain_view",
+     "path": "/deployments/ameca-chm-mountain-view/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Computer History Museum",
+       "role": "customer_operator",
+       "path": "/companies/computer-history-museum/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2024-11-20",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-11-20",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 28,
+       "name": "Ameca by Engineered Arts",
+       "path": "/humanoids/engineered-arts-ameca-28/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Engineered Arts",
+       "model": "Ameca",
+       "version": "Not disclosed",
+       "text": "Engineered Arts Ameca",
+       "catalogue_reference": {
+        "id": 28,
+        "name": "Ameca by Engineered Arts",
+        "path": "/humanoids/engineered-arts-ameca-28/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ameca_chm_mountain_view_001",
+       "publisher": "Computer History Museum",
+       "title": "Computer History Museum Unveils “Chatbots Decoded: Exploring AI” Exhibit - CHM",
+       "url": "https://computerhistory.org/press-releases/computer-history-museum-unveils-chatbots-decoded-exploring-ai-exhibit/",
+       "date": "2024-11-20",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Computer History Museum",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2024-11-20"
+    },
+    {
      "id": "dep_reflex_gxo_raas_pilot",
      "path": "/deployments/reflex-gxo-raas-pilot/",
      "records": 2,
@@ -5878,6 +6014,74 @@
       ]
      ],
      "latest_customer_date": "2024-09-18"
+    },
+    {
+     "id": "dep_ameca_nuremberg",
+     "path": "/deployments/ameca-nuremberg/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Deutsches Museum",
+       "role": "customer_operator",
+       "path": "/companies/deutsches-museum/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2024-07-09",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-07-09",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 28,
+       "name": "Ameca by Engineered Arts",
+       "path": "/humanoids/engineered-arts-ameca-28/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Engineered Arts",
+       "model": "Ameca",
+       "version": "Not disclosed",
+       "text": "Engineered Arts Ameca",
+       "catalogue_reference": {
+        "id": 28,
+        "name": "Ameca by Engineered Arts",
+        "path": "/humanoids/engineered-arts-ameca-28/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ameca_nuremberg_001",
+       "publisher": "Deutsches Museum",
+       "title": "Roboter AMECA im Zukunftsmuseum - Deutsches Museum",
+       "url": "https://www.deutsches-museum.de/en/nuernberg/news?cHash=f56cce393fe14c0729c4501cb9ea5b46&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=491",
+       "date": "2024-07-09",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Deutsches Museum",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2024-07-09"
     },
     {
      "id": "dep_apptronik_gxo_lab_2024",
@@ -10303,6 +10507,64 @@
      "latest_customer_date": "2026-03-16"
     },
     {
+     "id": "dep_changzhou_first_guidance",
+     "path": "/deployments/changzhou-first-guidance/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Changzhou First People’s Hospital",
+       "role": "customer_operator",
+       "path": "/companies/changzhou-first-peoples-hospital/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-03-04",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-03-04",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Zhenzhen and Ruru (local names)",
+       "version": "Not disclosed",
+       "text": "Zhenzhen and Ruru (local names)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_changzhou_first_guidance_001",
+       "publisher": "Soochow University hospital administration",
+       "title": "附三院人形导诊机器人“上岗”， 门诊服务“智”造新高度",
+       "url": "https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm",
+       "date": "2026-03-04",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Changzhou First People’s Hospital",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-03-04"
+    },
+    {
      "id": "dep_on_lightspray_busan",
      "path": "/deployments/on-lightspray-busan/",
      "records": 1,
@@ -11651,6 +11913,64 @@
      "latest_customer_date": "2024-08-07"
     },
     {
+     "id": "dep_juande_cordoba",
+     "path": "/deployments/juande-cordoba/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Orden Hospitalaria de San Juan de Dios",
+       "role": "customer_operator",
+       "path": "/companies/sjd-spain/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2024-06-27",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-06-27",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Juande (NAO-type robot)",
+       "version": "Not disclosed",
+       "text": "Juande (NAO-type robot)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_juande_cordoba_001",
+       "publisher": "Hospital San Juan de Dios de Córdoba",
+       "title": "El CAIT del Hospital San Juan de Dios de Córdoba incorpora un robot como apoyo a sus terapias para niños con dificultades neuromotoras » Hospital San Juan de Dios",
+       "url": "https://hsjdcordoba.es/el-cait-del-hospital-san-juan-de-dios-de-cordoba-incorpora-un-robot-como-apoyo-a-sus-terapias-para-ninos-con-dificultades-neuromotoras/",
+       "date": "2024-06-27",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Orden Hospitalaria de San Juan de Dios",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2024-06-27"
+    },
+    {
      "id": "dep_stretch_nfi_savannah_001",
      "path": "/deployments/stretch-nfi-savannah-001/",
      "records": 3,
@@ -12861,6 +13181,64 @@
      "latest_customer_date": "2020-06-01"
     },
     {
+     "id": "dep_pepper_uz_brussel",
+     "path": "/deployments/pepper-uz-brussel/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "UZ Brussel",
+       "role": "customer_operator",
+       "path": "/companies/uz-brussel/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2020-05-26",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2020-05-26",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "SoftBank Robotics",
+       "model": "Pepper",
+       "version": "Not disclosed",
+       "text": "SoftBank Robotics Pepper",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_pepper_uz_brussel_001",
+       "publisher": "UZ Brussel",
+       "title": "UZ Brussel test sociale robot uit in de strijd tegen COVID-19",
+       "url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+       "date": "2020-05-26",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "UZ Brussel",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2020-05-26"
+    },
+    {
      "id": "dep_alphabot_walmart_salem",
      "path": "/deployments/alphabot-walmart-salem/",
      "records": 1,
@@ -13326,9 +13704,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 104 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "56 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 35 to an exact model and 21 to a model line only. Their current status as recorded: 8 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 107 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 892 public Deployments records in 433 cases (one case per deployment id). 230 records in 157 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 903 public Deployments records in 444 cases (one case per deployment id). 236 records in 163 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",

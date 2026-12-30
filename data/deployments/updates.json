@@ -2,17 +2,17 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-29T09:10:29.918Z",
+ "exported_at": "2026-12-30T08:21:21.919Z",
  "counts": {
-  "updates": 392,
-  "cases": 261,
+  "updates": 403,
+  "cases": 272,
   "product_updates": 19,
   "published": 19,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_L5WuW8tXVlizHrcc",
-  "at": "2026-12-29T09:25:35.000Z",
+  "import_run": "imp_07lRi-ecX6zAm--j",
+  "at": "2026-12-30T08:25:22.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -979,6 +979,51 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_350fd760c12e",
+   "deployment_id": "dep_ameca_chm_mountain_view",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ameca_chm_mountain_view_001"
+   ],
+   "source_publication_dates": [
+    "2024-11-20"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_a83cb6a578b1",
+   "deployment_id": "dep_ameca_hnf_paderborn",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ameca_hnf_paderborn_001"
+   ],
+   "source_publication_dates": [
+    "2025-07-22"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_aca57d13593f",
+   "deployment_id": "dep_ameca_nuremberg",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ameca_nuremberg_001"
+   ],
+   "source_publication_dates": [
+    "2024-07-09"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_c56675713391",
    "deployment_id": "dep_anymalx_equinor_klab_001",
    "change_types": [
@@ -1702,6 +1747,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_f8ad0bc1477c",
+   "deployment_id": "dep_changzhou_first_guidance",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_changzhou_first_guidance_001"
+   ],
+   "source_publication_dates": [
+    "2026-03-04"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_dd5f6f6b6d8f",
    "deployment_id": "dep_chef_amys_kitchen",
    "change_types": [
@@ -2206,6 +2266,21 @@
    ],
    "source_publication_dates": [
     "2025-04-10"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_6862ef8b55e9",
+   "deployment_id": "dep_curro_virgen_rocio",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_curro_virgen_rocio_001"
+   ],
+   "source_publication_dates": [
+    "2023-11-15"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -3351,6 +3426,36 @@
    ],
    "source_publication_dates": [
     "2026-05-27"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_d65c773e3731",
+   "deployment_id": "dep_juande_cordoba",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_juande_cordoba_001"
+   ],
+   "source_publication_dates": [
+    "2024-06-27"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_3ea7dfa704ec",
+   "deployment_id": "dep_juande_sevilla",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_juande_sevilla_001"
+   ],
+   "source_publication_dates": [
+    "2024-09-23"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -4561,6 +4666,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_8a47d11f13f0",
+   "deployment_id": "dep_pepper_uz_brussel",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_pepper_uz_brussel_001"
+   ],
+   "source_publication_dates": [
+    "2020-05-26"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_9e35d3f7b91c",
    "deployment_id": "dep_petronas_anymal",
    "change_types": [
@@ -4706,6 +4826,51 @@
    ],
    "source_publication_dates": [
     "2025-10-01"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_e625ca3f6e46",
+   "deployment_id": "dep_robic_gaudem",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_robic_gaudem_001"
+   ],
+   "source_publication_dates": [
+    "2026-08-17"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_696bbe6c2cdb",
+   "deployment_id": "dep_robic_hnp_toledo",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_robic_hnp_toledo_001"
+   ],
+   "source_publication_dates": [
+    "2026-05-25"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_2954a5daa7f9",
+   "deployment_id": "dep_robic_nino_jesus",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_robic_nino_jesus_001"
+   ],
+   "source_publication_dates": [
+    "2026-05-25"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
