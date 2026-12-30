@@ -25,7 +25,6 @@ import { pageLinks, publicModel } from './build-pages.mjs';
 import { simulatorsAtlas, remainingSoftware } from './simulators-view.mjs';
 import { readSoftwareAtlas, softwareAtlasExists } from './software-view.mjs';
 import { CATEGORIES, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
-import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { catalogueSearch, searchScript } from './catalogue-search-view.mjs';
 import { applyBrand } from './brand-view.mjs';
@@ -42,7 +41,7 @@ import { homeTasks } from './other-robots-view.mjs';
 import { categoryIcon, taskIcon } from './icons.mjs';
 import { publication, humanoidSummary } from './publication.mjs';
 import { renderDailySignup } from './daily-signup-view.mjs';
-import { subscriptionBenefitsHtml, SUBSCRIPTION_NOTE, reportPriceText, DIVERSIFICATION_NOTE } from './offer-view.mjs';
+import { PUBLIC_REPORT_TERMS, REPORTS_LIVE_OPEN, subscriptionBenefitsHtml, SUBSCRIPTION_NOTE, reportPriceText, DIVERSIFICATION_NOTE } from './offer-view.mjs';
 import { PRICE as DV_PRICE } from './diversification/offer.mjs';
 const DV_PRICE_EN = DV_PRICE.display.en;
 import { applyHomeLayout, homeFeatured } from './home-layout-view.mjs';
@@ -335,7 +334,7 @@ export function renderCategories(data) {
   return `<!-- categories:start -->
     ${PATHS_CSS}
     ${NAV_CSS}
-    <section id="paths"><h2 class="h2">Research for your business</h2>${serviceLinks}<p>${escHtml(BEFORE_PAYMENT)}</p><ul>${reportsList}</ul><p>${DIVERSIFICATION_NOTE}</p></section>
+    <section id="paths"><h2 class="h2">Research for your business</h2>${serviceLinks}<p>${escHtml(PUBLIC_REPORT_TERMS)}</p><ul>${reportsList}</ul><p>${DIVERSIFICATION_NOTE}</p></section>
 ${renderExploreByTask()}
     <section class="cats-sec" id="categories" aria-labelledby="cats-h">
       <div class="cats-head"><h2 class="h2" id="cats-h">Browse <em>the catalogue</em></h2><p class="lbl">All catalogue records are free, including deployment details</p></div>

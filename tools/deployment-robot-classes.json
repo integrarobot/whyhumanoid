@@ -930,6 +930,15 @@
    "other_robots_model_id": null,
    "basis": "Kawasaki describes two grasping arms and autonomous travel on the Nyokkey platform. Foxconn describes a mobile robot with dedicated storage. Hardware revision unspecified.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "NEURA Robotics",
+   "model": "MiPA",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": null,
+   "basis": "NEURA describes MiPA as a mobile manipulation platform with actuated wheels. The basket demonstration involved MiPA. The separate palletizing cell used 4NE1 Gen 4 and MAiRA.",
+   "review_state": "reviewed"
   }
  ]
 }

@@ -1,69 +1,21 @@
 {
   "note": "State of the newsletter updates (skill .claude/skills/whyhumanoid-weekly-update, contract ops/weekly-update/plan-contract.md). An edition moves to last_processed_edition only after its batch is written, read back, published and verified in production; its unresolved items stay in known_pending.",
   "last_processed_edition": {
-    "url": "https://www.integrarobot.com/p/predicciones-robotica-2027-y-un-regalo",
-    "date": "2026-12-23",
-    "edition_id": "integrarobot:2026-12-23:predicciones-robotica-2027-y-un-regalo",
-    "marked_processed": "2026-12-23",
+    "url": "https://www.integrarobot.com/p/neo-llega-a-casa-por-navidad",
+    "date": "2026-12-30",
+    "edition_id": "integrarobot:2026-12-30:neo-llega-a-casa-por-navidad",
+    "marked_processed": "2026-12-30",
     "status": "no news section: nothing to plan, write, publish or import",
     "scope": "0 news items",
     "unresolved": [],
     "previous": {
-      "url": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
-      "date": "2026-12-16",
-      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
-      "marked_processed": "2026-12-16",
-      "status": "published and independently verified; evidence gaps retained in known_pending",
-      "scope": "20 news items: four planned operations published (17 native values), 12 already incorporated, two editorial-only/out of scope and two pending verification. Separate older Flexion follow-up (one native value) also completed.",
-      "unresolved": [
-        "LG: UL 3115 certification of its VLA software: A Safety Evidence certificate row needs the certifier's listing (certificate identifier and validity), which the LG release does not give; a manufacturer release alone is not a listed certificate under the safety atlas contract, and the scope is software, not the CLOiD robot.",
-        "Westmag: USD 80M Series A for actuators and drone motors: Components is one product per row: no actuator model or datasheet is named. Funding of a private company has no catalogue row, and no robot maker is named as a customer. Needs a product page or datasheet before a Components row (by ID).",
-        "Diden rated payload remains unknown; identity publication is complete."
-      ],
-      "publication": {
-        "pr": 922,
-        "reviewed_head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
-        "commit": "c9fed8f4eafe16981fa8e3e35243b53865feaa54",
-        "head_ci_run": 49839898341,
-        "pages_run": 49845958402,
-        "imports": {
-          "software-other-robots": {
-            "run": 49848141835,
-            "import_id": "imp_1J3vCIQ3rmFcleAK",
-            "snapshot": "2026-12-16T16:36:40.000Z"
-          },
-          "humanoids-ids": {
-            "run": 49850350751,
-            "import_id": "imp_sXZDoW9eOT3LrM-6",
-            "snapshot": "2026-12-16T16:46:47.000Z"
-          }
-        },
-        "post_import_zero_differences": {
-          "software_other_robots": 49848498375,
-          "diden_actual_id": 49852244255
-        },
-        "worker": {
-          "head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
-          "test_version": "e9c004a9-9480-4357-b688-f55370a8482a",
-          "production_version": "91e4fe5a-d62c-491f-89db-5a7b9046d9f0",
-          "runtime_assets_and_bindings_preserved": true,
-          "test_checks_passed": 9,
-          "production_checks_passed": 9
-        },
-        "independent_verification": {
-          "public_files_exact": 17,
-          "current_home_exact_with_parallel_updates_preserved": true,
-          "production_rows": 5,
-          "business_fields_exact": 72,
-          "diden_permanent_identity": "diden-robotics-diden-humanoid-266",
-          "diden_company_search": "mfr_diden_robotics",
-          "diden_tier": "Pending_Audit",
-          "payload_runtime_autonomy_not_established": true,
-          "previous_public_humanoids_preserved": 262,
-          "previous_company_documents_preserved": 763,
-          "privacy_access_prices_credentials_unchanged": true
-        }
-      }
+      "url": "https://www.integrarobot.com/p/predicciones-robotica-2027-y-un-regalo",
+      "date": "2026-12-23",
+      "edition_id": "integrarobot:2026-12-23:predicciones-robotica-2027-y-un-regalo",
+      "marked_processed": "2026-12-23",
+      "status": "no news section: nothing to plan, write, publish or import",
+      "scope": "0 news items",
+      "unresolved": []
     }
   },
   "known_pending": [
@@ -875,7 +827,8 @@
     "ops/weekly-update/runs/2026-12-23-dimenso-public-projection.json",
     "ops/weekly-update/runs/2026-12-23-arturito-published.json",
     "ops/weekly-update/runs/2026-12-23-dimenso-published.json",
-    "ops/weekly-update/runs/2026-12-23-integrarobot.json"
+    "ops/weekly-update/runs/2026-12-23-integrarobot.json",
+    "ops/weekly-update/runs/2026-12-30-integrarobot.json"
   ],
   "handoffs": [
     {
@@ -11320,6 +11273,97 @@
         }
       ],
       "readback_notes": "The native comparison includes 207 surrounding cells. The separate workbook-plan neighbour field applies to sectioned lists only. The history change count includes two derived preview ranks. No other history content changed."
+    },
+    {
+      "plan_id": "WP-20261230-reuters-europe-01",
+      "plan": "ops/weekly-update/plans/WP-20261230-reuters-europe-01.json",
+      "editions": [
+        "source:2026-12-23:src-reuters-europe-20261223",
+        "source:2026-12-17:src-neura-gym-stuttgart-20261217"
+      ],
+      "status": "written",
+      "operations": 9,
+      "cells": 273,
+      "private_cells": 273,
+      "public_plan_sha256": "4dd8fdfd0534437f200b8613fed512d29e4a23c00b1bdd7d5f5a8ba45e377c36",
+      "private_payload": {
+        "sha256": "6b39d33055d642f017f6210d21e1d74407d73a4aa76c0594447479c45e398b23",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-30T11:26:12.979Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 273,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 449,
+        "records": 917,
+        "history": 417,
+        "previousPreserved": true,
+        "masterWritten": false,
+        "before": {
+          "records": 913,
+          "cases": 447,
+          "history": 412
+        }
+      },
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261230-reuters-europe-01",
+        "main": "af0dbbea35dad87cc0a150f14ff903b416c9ff41",
+        "plan_sha256": "4dd8fdfd0534437f200b8613fed512d29e4a23c00b1bdd7d5f5a8ba45e377c36",
+        "payload_sha256": "6b39d33055d642f017f6210d21e1d74407d73a4aa76c0594447479c45e398b23",
+        "cells_written": 273,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Deployments": 913,
+          "Deployment Updates": 412
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-30T12:05:18.779Z",
+        "formats_verified": 273,
+        "automatic_source_links": 4,
+        "neighbors_unchanged": 64,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261230-reuters-europe-01",
+        "public_plan_sha256": "4dd8fdfd0534437f200b8613fed512d29e4a23c00b1bdd7d5f5a8ba45e377c36",
+        "private_payload_sha256": "6b39d33055d642f017f6210d21e1d74407d73a4aa76c0594447479c45e398b23",
+        "cells_checked": 273,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1241,
+        "ci": 52740989909,
+        "commit": "af0dbbea35dad87cc0a150f14ff903b416c9ff41"
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52746354456,
+          "run": 52746499520,
+          "snapshot": "2026-12-30T12:07:09.000Z",
+          "added": 4,
+          "changed": 0,
+          "removed": 0
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52746645271,
+          "run": 52746768465,
+          "snapshot": "2026-12-30T12:08:47.000Z",
+          "added": 5,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }

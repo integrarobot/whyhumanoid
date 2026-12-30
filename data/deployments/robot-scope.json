@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-30T10:23:20.822Z",
+   "snapshot": "2026-12-30T12:05:18.779Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 475,
-  "humanoid": 172,
-  "other": 176,
+  "all": 477,
+  "humanoid": 173,
+  "other": 177,
   "both": 3,
   "not_established": 130,
-  "deployment_cases": 447,
+  "deployment_cases": 449,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -776,9 +776,9 @@
    "deployment_case": {
     "deployment_id": "dep_humanoid_schaeffler_global_2026",
     "path": "/deployments/humanoid-schaeffler-global-2026/",
-    "records": 1,
-    "sources": 1,
-    "reported_by": "Reported by the vendor"
+    "records": 3,
+    "sources": 2,
+    "reported_by": "Reported by the media"
    },
    "other_robots_cases": [],
    "organisations": [
@@ -833,11 +833,11 @@
    "status": {
     "key": "ann",
     "label": "Announced",
-    "as_of": "2026-05-13",
+    "as_of": "2026-12-23",
     "as_recorded": "Announced (planned or agreed)"
    },
    "first_date": "2026-05-13",
-   "last_date": "2026-05-13"
+   "last_date": "2026-12-23"
   },
   {
    "entry_id": "dep_schaeffler_multi_oem_factories",
@@ -28925,6 +28925,142 @@
    },
    "first_date": "2026-06-01",
    "last_date": "2026-12-07"
+  },
+  {
+   "entry_id": "dep_neura_founders_forum_palletizing_2026",
+   "kind": "deployment_case",
+   "title": "NEURA Robotics · NEURA Robotics 4NE1",
+   "path": "/deployments/neura-founders-forum-palletizing-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_neura_founders_forum_palletizing_2026",
+    "path": "/deployments/neura-founders-forum-palletizing-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    {
+     "name": "NEURA Robotics 4NE1",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "4NE1 (Gen 4 announced) by Neura",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/neura-4ne1-gen-4-announced-58/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "58",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "robotics_research"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-17",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-12-17",
+   "last_date": "2026-12-17"
+  },
+  {
+   "entry_id": "dep_neura_founders_forum_baskets_2026",
+   "kind": "deployment_case",
+   "title": "NEURA Robotics · NEURA Robotics MiPA",
+   "path": "/deployments/neura-founders-forum-baskets-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_neura_founders_forum_baskets_2026",
+    "path": "/deployments/neura-founders-forum-baskets-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    {
+     "name": "NEURA Robotics MiPA",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "NEURA Robotics|MiPA",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "robotics_research"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-17",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-12-17",
+   "last_date": "2026-12-17"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

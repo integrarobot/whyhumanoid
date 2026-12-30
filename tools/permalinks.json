@@ -1390,7 +1390,9 @@
         58,
         271
       ],
-      "organization_ids": []
+      "organization_ids": [
+        "org_neura_robotics"
+      ]
     },
     "mfr_noetix": {
       "slugs": [
@@ -12578,6 +12580,12 @@
     ],
     "dep_nurabot_tungs_taichung": [
       "nurabot-tungs-taichung"
+    ],
+    "dep_neura_founders_forum_palletizing_2026": [
+      "neura-founders-forum-palletizing-2026"
+    ],
+    "dep_neura_founders_forum_baskets_2026": [
+      "neura-founders-forum-baskets-2026"
     ]
   },
   "software": [

@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 447,
+  "cases": 449,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -4029,7 +4029,7 @@
      "path": "/deployments/humanoid-schaeffler-global-2026/",
      "status": "ann",
      "status_detail": "Announced (planned or agreed)",
-     "status_as_of": "2026-05-13"
+     "status_as_of": "2026-12-23"
     },
     {
      "case_id": "dep_humanoid_schaeffler_erlangen_poc_2025",
@@ -4052,14 +4052,14 @@
    },
    "latest_report": {
     "kind": "catalogue_record",
-    "id": "rec_humanoid_schaeffler_001",
+    "id": "rec_humanoid_schaeffler_002",
     "case_id": "dep_humanoid_schaeffler_global_2026",
     "status": "planned",
     "label": "Announced (planned or agreed)",
-    "speaker": "supplier",
-    "published": "2026-05-13",
-    "publisher": "Humanoid",
-    "url": "https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/"
+    "speaker": "media",
+    "published": "2026-12-23",
+    "publisher": "Reuters",
+    "url": "https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/"
    },
    "events": [
     {
@@ -21439,8 +21439,8 @@
    "countries": [],
    "status": "ann",
    "status_detail": "Announced (planned or agreed)",
-   "status_as_of": "2026-05-13",
-   "reported_by": "vendor_reported",
+   "status_as_of": "2026-12-23",
+   "reported_by": "media_reported",
    "relationship_id": "cr_schaeffler_humanoid",
    "commitment": "signed_agreement",
    "changes": []
@@ -39586,6 +39586,62 @@
    "status_detail": "In operation",
    "status_as_of": "2026-12-07",
    "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_neura_founders_forum_palletizing_2026",
+   "outcome": null,
+   "path": "/deployments/neura-founders-forum-palletizing-2026/",
+   "organisations": [
+    {
+     "id": "org_neura_robotics",
+     "name": "NEURA Robotics",
+     "role": "manufacturer_operator"
+    }
+   ],
+   "suppliers": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    "4NE1"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-12-17",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_neura_founders_forum_baskets_2026",
+   "outcome": null,
+   "path": "/deployments/neura-founders-forum-baskets-2026/",
+   "organisations": [
+    {
+     "id": "org_neura_robotics",
+     "name": "NEURA Robotics",
+     "role": "manufacturer_operator"
+    }
+   ],
+   "suppliers": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    "MiPA"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-12-17",
+   "reported_by": "vendor_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []

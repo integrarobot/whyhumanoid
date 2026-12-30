@@ -1365,6 +1365,74 @@
       "scope": "Posevo describes liability cover for injury and property damage and electronics cover for the robot and event equipment. It offers evidence of insurance with limits on request before contracting in Germany.",
       "gap": "The customer may still be liable for damage attributable to them. Request the actual certificate, fall clause, excess and delivery terms. The operator’s day rate includes more than insurance.",
       "source": "https://posevo.de/roboter/sicherheit"
+    },
+    {
+      "id": "tokio-ai",
+      "category": "Mobile robot",
+      "alsoCategories": [
+        "Humanoid",
+        "Quadruped"
+      ],
+      "market": "Japan",
+      "robot": "Autonomous wheeled robots, quadrupeds and humanoids",
+      "company": "Tokio Marine & Nichido · AI Robot Insurance",
+      "type": "Insurance package",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Continuity costs"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "scope": "The insurer announced a November 2026 start. Its summary covers repair or replacement after a sudden unforeseen accident, third-party bodily injury and property liability, and necessary continuity costs after physical damage. Examples include extra staff or a replacement robot rental.",
+      "gap": "Direct and indirect losses caused by a cyber incident are excluded. Terms and premiums depend on use and operating conditions. Check any waiting period, caps, lost income and eligibility for remote control or hire.",
+      "source": "https://www.tokiomarine-nichido.co.jp/company/release/pdf/261026_01.pdf",
+      "individualQuote": true
+    },
+    {
+      "id": "hyundai-deeptech",
+      "category": "Mobile robot",
+      "market": "South Korea",
+      "robot": "Delivery and electric vehicle charging robots · pilot data",
+      "company": "Hyundai Marine & Fire · Deep Tech Comprehensive Insurance",
+      "type": "Reported programme",
+      "risks": [
+        "Liability",
+        "Product",
+        "Cyber",
+        "Professional"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "scope": "Insurance Journal reported a first contract with the Hyundai Motor and Kia Robotics Lab in November 2025. It describes operational, product and professional liability, cyber liability, and investigation and recovery expenses.",
+      "gap": "Pilot data informed the design. The report does not establish physical damage cover for each machine, availability to other fleets or reimbursement of a missed booking.",
+      "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=29047"
+    },
+    {
+      "id": "lotte-marosol",
+      "category": "Hospitality",
+      "market": "South Korea",
+      "robot": "Serving and barista robots in restaurants and cafés",
+      "company": "Lotte Insurance · Marosol, Bigwave Robotics",
+      "type": "Insurance package",
+      "risks": [
+        "Liability",
+        "Product"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "scope": "Marosol describes a liability package for businesses using service robots. It brings business liability, on-premises medical expenses and food product liability into one policy.",
+      "gap": "The 2022 partnership concerned hospitality. Check current availability, medical sublimits and whether damage to the machine requires separate insurance. Other robots sold on the platform need their own evidence.",
+      "source": "https://www.myrobotsolution.com/contents/success-story/523"
     }
   ],
   "rates": [

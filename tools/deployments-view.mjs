@@ -334,6 +334,20 @@ const fieldReports = new Map(Object.entries({
     "Multilingual visitor interaction",
     "The Computer History Museum introduced Ameca as part of Chatbots Decoded in Mountain View."
   ],
+  "neura-founders-forum-palletizing-2026": [
+    "https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/",
+    "2026-12-17",
+    "Testing or demonstration",
+    "Joint palletizing with MAiRA",
+    "NEURA presented this logistics demonstration at the Founders Forum in Leinfelden-Echterdingen. MiPA prepared shopping baskets in a separate cell at the same event. The demonstration leaves open how often the robots can repeat the task without help."
+  ],
+  "neura-founders-forum-baskets-2026": [
+    "https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/",
+    "2026-12-17",
+    "Testing or demonstration",
+    "Preparing click-and-collect baskets",
+    "NEURA showed MiPA preparing shopping baskets for a simulated click-and-collect order at its Founders Forum in Leinfelden-Echterdingen. The company gave no order accuracy figures or evidence of routine use by a retailer. A separate cell at the same event demonstrated palletizing."
+  ],
   "pepper-uz-brussel": [
     "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
     "2020-05-26",
@@ -438,6 +452,7 @@ const sourceContext = (c) => {
 function displayedTasks(c) {
   const nursing = nursingReport(c);
   if (nursing) return [nursing.task];
+  if (c.slug.startsWith('neura-founders-forum-') && fieldReports.has(c.slug) && sourceContext(c)) return [fieldReports.get(c.slug)[3]];
   if (c.sources?.length === 1 && c.tasks.length === 1 && c.tasks[0] === 'Task not specified in the sources' && sourceContext(c)) {
     if (fieldReports.has(c.slug)) return [fieldReports.get(c.slug)[3]];
     if (c.slug === 'state-grid-beijing-cigezhuang') return ['Validation and training programme'];
