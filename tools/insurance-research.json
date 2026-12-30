@@ -1,0 +1,1087 @@
+{
+  "sources": {
+    "sh": {
+      "name": "Shanghai Financial Commission · 19 May 2026",
+      "url": "https://jrj.sh.gov.cn/BX182/20260519/702838a8864045129d1e1680b3e524d2.html",
+      "checked": "2026-12-30"
+    },
+    "picc": {
+      "name": "Economic Information Daily · 25 Apr 2026",
+      "url": "https://www.jjckb.cn/20260425/329e8e5520314963bda11fc6598dcdec/c.html",
+      "checked": "2026-12-30"
+    },
+    "andover": {
+      "name": "Hampshire Fire and Rescue Authority · para. 15",
+      "url": "https://hampshire.moderngov.co.uk/documents/s36357/Report.pdf#page=2",
+      "checked": "2026-12-30"
+    },
+    "erith": {
+      "name": "Ocado · Erith fire update",
+      "url": "https://www.ocadogroup.com/newsroom/news/statement-regarding-incident-at-erith-customer-fulfilment-centre",
+      "checked": "2026-12-30"
+    },
+    "accounts": {
+      "name": "Ocado Group FY23 · note 2.5 A–B, p. 244",
+      "url": "https://data.fca.org.uk/artefacts/NSM/Portal/NI-000090912/NI-000090912.pdf#page=246",
+      "checked": "2026-12-30"
+    },
+    "face": {
+      "name": "Nebraska FACE · 99NE017",
+      "url": "https://stacks.cdc.gov/view/cdc/166988",
+      "checked": "2026-12-30"
+    },
+    "seagull": {
+      "name": "CPSC · Seagull Pro",
+      "url": "https://www.cpsc.gov/Recalls/2025/Aiper-Seagull-Pro-Cordless-Robotic-Pool-Vacuum-Cleaners-Recalled-Due-to-Burn-and-Fire-Hazards-Distributed-by-Shenzhen-Aiper-Intelligent-Co",
+      "checked": "2026-12-30"
+    },
+    "elite": {
+      "name": "CPSC · Elite Pro",
+      "url": "https://www.cpsc.gov/Recalls/2023/Aiper-Elite-Pro-Cordless-Robotic-Pool-Vacuum-Cleaners-Recalled-Due-to-Burn-and-Fire-Hazards-Distributed-by-Shenzhen-Aiper-Intelligent-Co-Recall-Alert",
+      "checked": "2026-12-30"
+    },
+    "wybot": {
+      "name": "CPSC · WYBOT",
+      "url": "https://www.cpsc.gov/Recalls/2026/Wybotics-Recalls-Robotic-Pool-Vacuums-Due-to-Burn-and-Fire-Hazards",
+      "checked": "2026-12-30"
+    },
+    "stihl": {
+      "name": "CPSC · iMOW dock",
+      "url": "https://www.cpsc.gov/Recalls/2023/STIHL-Incorporated-Recalls-Docking-Stations-Sold-with-STIHL-iMOW-Robotic-Lawn-Mowers-Due-to-Fire-Hazard",
+      "checked": "2026-12-30"
+    },
+    "husqvarna": {
+      "name": "CPSC · AWD batteries",
+      "url": "https://www.cpsc.gov/Recalls/2022/Husqvarna-Recalls-All-Wheel-Drive-Robotic-Lawnmowers-Due-to-Fire-Hazard-Recall-Alert",
+      "checked": "2026-12-30"
+    },
+    "uvify": {
+      "name": "UK AAIB · Durham",
+      "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-uvify-ifo-uas-reg-n-slash-a",
+      "checked": "2026-12-30"
+    },
+    "matrice": {
+      "name": "UK AAIB · Leicester",
+      "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-dji-matrice-210-uas-registration-n-a-3-march-2019",
+      "checked": "2026-12-30"
+    },
+    "flight": {
+      "name": "NASA · flight investigation",
+      "url": "https://www.nasa.gov/missions/mars-2020-perseverance/nasa-performs-first-aircraft-accident-investigation-on-another-world/",
+      "checked": "2026-12-30"
+    },
+    "ingenuity": {
+      "name": "NASA · mission record",
+      "url": "https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/",
+      "checked": "2026-12-30"
+    },
+    "spot": {
+      "name": "Sellafield Ltd · deployment timeline",
+      "url": "https://www.gov.uk/government/case-studies/how-are-robot-dogs-helping-clean-up-sellafield",
+      "checked": "2026-12-30"
+    },
+    "bmwtest": {
+      "name": "BMW Group · US trial",
+      "url": "https://www.press.bmwgroup.com/global/article/detail/T0444265EN/successful-test-of-humanoid-robots-at-bmw-group-plant-spartanburg",
+      "checked": "2026-12-30"
+    },
+    "bmw": {
+      "name": "BMW Group · production results",
+      "url": "https://newsroom.bmwgroup.com/global/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time",
+      "checked": "2026-12-30"
+    },
+    "figure": {
+      "name": "Figure · plant results",
+      "url": "https://www.figure.ai/news/production-at-bmw",
+      "checked": "2026-12-30"
+    },
+    "retirement": {
+      "name": "Figure · decommissioning",
+      "url": "https://www.figure.ai/news/f-02-decommission",
+      "checked": "2026-12-30"
+    },
+    "g1": {
+      "name": "Unitree · G1 specifications",
+      "url": "https://www.unitree.com/g1/",
+      "checked": "2026-12-30"
+    },
+    "wrc": {
+      "name": "Unitree · WRC 2024",
+      "url": "https://www.unitree.com/news1/",
+      "checked": "2026-12-30"
+    },
+    "hubei": {
+      "name": "Hubei Daily · G1 policy",
+      "url": "https://news.hubeidaily.net/mobile/c_5533455.html",
+      "checked": "2026-12-30"
+    },
+    "injection": {
+      "name": "INSST · machine entrapment",
+      "url": "https://www.insst.es/stp/binvac/atrapamiento-por-inyectora",
+      "checked": "2026-12-30"
+    },
+    "trueblue": {
+      "name": "ACCC · recall 2026/20991",
+      "url": "https://www.productsafety.gov.au/recalls/true-blue-robotic-pool-cleaner-sold-at-bunnings-warehouse",
+      "checked": "2026-12-30"
+    },
+    "charger": {
+      "name": "Ocado · investigation and changes, p. 14",
+      "url": "https://data.fca.org.uk/artefacts/NSM/data-migration/219719557.pdf#page=14",
+      "checked": "2026-12-30"
+    },
+    "bunnings": {
+      "name": "Bunnings Australia · True Blue notice",
+      "url": "https://www.bunnings.com.au/help-centre/product-recalls",
+      "checked": "2026-12-30"
+    },
+    "astronaut": {
+      "name": "Lely · generations",
+      "url": "https://www.lely.com/gb/farming-insights/continuous-development/",
+      "checked": "2026-12-30"
+    },
+    "resale": {
+      "name": "Lely · certified pre-owned equipment",
+      "url": "https://www.lely.com/global/news/lely-expands-certified-pre-owned-programme/",
+      "checked": "2026-12-30"
+    },
+    "osha": {
+      "name": "OSHA · industrial robot systems",
+      "url": "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4",
+      "checked": "2026-12-30"
+    }
+  },
+  "events": [
+    {
+      "id": "shanghai",
+      "kind": "Paid claim",
+      "market": "China",
+      "robot": "Qingtianzu rental robot",
+      "title": "Collision damages camera",
+      "use": "Rental · in use",
+      "occurred": null,
+      "reported": "2026-05-19",
+      "impact": "A collision tipped the robot over. PICC described the camera and other parts as damaged. The public accounts do not identify a model.",
+      "evidence": "The platform recorded time, location, serial number and photographs. The manufacturer supplied a repair estimate. PICC assessed it against the policy.",
+      "settlement": {
+        "currency": "CNY",
+        "amount": 5976.87,
+        "scope": "One robot",
+        "note": "Reported payment for camera and components. The estimate, final invoice and owner’s share are undisclosed."
+      },
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Would the same wording respond if the robot fell without hitting anything first?",
+      "refs": [
+        "picc",
+        "sh"
+      ],
+      "risk": "fall",
+      "record": "qingtianzu",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "erith",
+      "kind": "Settlement",
+      "market": "United Kingdom",
+      "robot": "Ocado · Erith",
+      "title": "Three warehouse robots collide",
+      "use": "Warehouse · on the grid",
+      "occurred": "2021-07-16",
+      "reported": "FY 2023",
+      "impact": "Ocado attributed the fire to a collision involving three robots. It reported no injuries. Machinery and stock were damaged.",
+      "evidence": "The operator describes evacuation, sprinklers and a fire contained to less than 1% of the grid. The accounts provide the settlement.",
+      "settlement": {
+        "currency": "GBP",
+        "amount": 8300000,
+        "scope": "Entire site claim",
+        "note": "Final agreement for the fire. The £6.4m final payment received in FY22 forms part of this total."
+      },
+      "repair": null,
+      "retained": null,
+      "downtime": "Site operational from 18 July 2021 according to Ocado. The full recovery date and individual robot downtime are unclear.",
+      "question": "Who covers stock and nearby equipment when a collision triggers a wider fire?",
+      "refs": [
+        "erith",
+        "accounts"
+      ],
+      "risk": "interruption",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "andover",
+      "kind": "Settlement",
+      "market": "United Kingdom",
+      "robot": "Ocado · Andover",
+      "title": "Fire during robot charging",
+      "use": "Warehouse · battery charging",
+      "occurred": "2019-02-05",
+      "reported": "FY 2023",
+      "impact": "The fire authority traced ignition to arcing during charging. The fire destroyed the building, machinery and stock.",
+      "evidence": "The fire authority describes delayed detection. Ocado discloses a final insurance agreement for rebuilding and business interruption.",
+      "settlement": {
+        "currency": "GBP",
+        "amount": 273800000,
+        "scope": "Entire site claim",
+        "note": "Rebuilding and business interruption combined. The £67.4m of additional income recognised in FY22 is included."
+      },
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Check location limits, fire protection conditions and the period for lost trading income.",
+      "refs": [
+        "charger",
+        "andover",
+        "accounts"
+      ],
+      "risk": "power",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "navarra",
+      "kind": "Incident",
+      "market": "Spain",
+      "robot": "Injection moulding cell",
+      "title": "Worker trapped during fault recovery",
+      "use": "Industrial · troubleshooting",
+      "occurred": null,
+      "reported": null,
+      "impact": "An operator entered the robot area while the machine remained in semi-automatic mode. The collection plate advanced and trapped the worker.",
+      "evidence": "The Spanish safety institute summarises a Navarra investigation. This is a machinery cell case. The summary does not establish a robot defect or the eventual medical outcome.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Who verifies safe isolation of the whole installation before anyone intervenes?",
+      "refs": [
+        "injection"
+      ],
+      "risk": "service",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "durham",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "UVify IFO",
+      "title": "Drone leaves a display area",
+      "use": "Aerial · public event",
+      "occurred": "2025-03-29",
+      "reported": "2025-09-11",
+      "impact": "One drone climbed to 196 m and fell into a hedge 50 m beyond the protected area after its motors cut out.",
+      "evidence": "Investigators linked vibration to unreliable navigation estimates. A worn motor was a possible source of vibration.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "How is a loss of positioning handled when an autonomous machine moves outside its boundary?",
+      "refs": [
+        "uvify"
+      ],
+      "risk": "autonomy",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "leicester",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "DJI Matrice 210",
+      "title": "Motor failure during training",
+      "use": "Aerial · police training",
+      "occurred": "2019-03-03",
+      "reported": "2020-01-09",
+      "impact": "The aircraft spun, fell and was destroyed on impact. The AAIB reported no injuries.",
+      "evidence": "The AAIB identifies motor failure. The flight took place in rain. That detail alone does not establish the cause.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "What maintenance, weather and flight records support a total-loss claim during training?",
+      "refs": [
+        "matrice"
+      ],
+      "risk": "fall",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "nebraska",
+      "kind": "Incident",
+      "market": "United States",
+      "robot": "Computer-controlled platform",
+      "title": "Fatal contact during maintenance",
+      "use": "Industrial · conveyor maintenance",
+      "occurred": "1999-06-08",
+      "reported": "1999-10-25",
+      "impact": "A light sensor triggered platform movement while work was under way on a conveyor. A worker was fatally injured.",
+      "evidence": "Nebraska FACE found the conveyor stopped but other parts of the system remained energised, including the sensor and robotic platform.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Does the isolation procedure cover linked equipment as well as the machine being serviced?",
+      "refs": [
+        "face"
+      ],
+      "risk": "service",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "flight72",
+      "kind": "Incident",
+      "market": "Mars",
+      "robot": "NASA Ingenuity",
+      "title": "Hard landing on flight 72",
+      "use": "Exploration · autonomous flight",
+      "occurred": "2024-01-18",
+      "reported": "2024-12-11",
+      "impact": "Rotor blade damage ended the flight mission. NASA engineers considered a lack of trackable terrain features the most likely starting point.",
+      "evidence": "JPL reconstructed the landing from telemetry and images. Multiple explanations were possible. This is an engineering precedent only.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": "Flight mission ended.",
+      "question": "Has autonomous navigation been tested against the actual surface and visibility at the site?",
+      "refs": [
+        "flight",
+        "ingenuity"
+      ],
+      "risk": "autonomy",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "trueblue",
+      "kind": "Recall",
+      "market": "Australia",
+      "robot": "True Blue pool robot",
+      "title": "Fires during charging",
+      "use": "Pool cleaning",
+      "occurred": null,
+      "reported": "2026-08-06",
+      "impact": "The ACCC reports fires during charging and a risk of injury and property damage. Check the affected serial list. The notice gives no incident count.",
+      "evidence": "The notice calls for immediate stop-use and collection for a refund. The refund is a recall remedy.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Could a charging fire affect the premises as well as the cleaner?",
+      "refs": [
+        "trueblue",
+        "bunnings"
+      ],
+      "risk": "power",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "wybot",
+      "kind": "Recall",
+      "market": "United States",
+      "robot": "WYBOT Osprey 700 Max & S1",
+      "title": "Overheating on and off charge",
+      "use": "Pool cleaning",
+      "occurred": null,
+      "reported": "2026-04-09",
+      "impact": "10 reports, including nine incidents of property damage. No injuries reported. Only specified serial ranges of WY3312MAX, WY100MAX and WY200 are affected.",
+      "evidence": "Stop-use and replacement. The 15 days to dispatch a replacement run from receipt of the returned unit. This is not measured downtime.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Who bears the cost of the wait and any damage to nearby property?",
+      "refs": [
+        "wybot"
+      ],
+      "risk": "power",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "seagull",
+      "kind": "Recall",
+      "market": "United States",
+      "robot": "Aiper Seagull Pro ZT6001",
+      "title": "Smoke, melting or fire while charging",
+      "use": "Pool cleaning",
+      "occurred": null,
+      "reported": "2025-03-20",
+      "impact": "19 reports included five instances of property damage. No injuries reported. The notice identifies serial numbers beginning with 61.",
+      "evidence": "Stop-use and replacement with a Scuba S1. Compare the exact product label with the recall.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Is replacement equipment in the service log checked against later safety notices?",
+      "refs": [
+        "seagull"
+      ],
+      "risk": "power",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "elite",
+      "kind": "Recall",
+      "market": "United States",
+      "robot": "Aiper Elite Pro GS100",
+      "title": "Overheating and a minor burn",
+      "use": "Pool cleaning",
+      "occurred": null,
+      "reported": "2023-08-24",
+      "impact": "17 reports of overheating included a minor burn. No property damage was reported.",
+      "evidence": "Stop-use and free replacement. The named substitute was the Seagull Pro. A later notice concerns specific Seagull Pro units.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Can the operator trace what replaced the original machine and when?",
+      "refs": [
+        "elite"
+      ],
+      "risk": "people",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "stihl",
+      "kind": "Recall",
+      "market": "United States",
+      "robot": "STIHL iMOW dock",
+      "title": "Moisture can short a dock circuit",
+      "use": "Grounds maintenance",
+      "occurred": null,
+      "reported": "2023-03-16",
+      "impact": "Eight overheating reports included two fires. No injuries reported. The notice lists affected docks sold with RMI 422, 522 and 632 units.",
+      "evidence": "The corrective action applies to the docking station. Stop using recalled docks and follow the free repair instructions.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Are the charger and dock listed separately in the equipment schedule?",
+      "refs": [
+        "stihl"
+      ],
+      "risk": "power",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "husqvarna",
+      "kind": "Recall",
+      "market": "United States",
+      "robot": "Husqvarna 435X AWD & 535 AWD",
+      "title": "Battery overheating and fires",
+      "use": "Grounds maintenance",
+      "occurred": null,
+      "reported": "2022-02-17",
+      "impact": "Five overheating reports included two fires. No injuries reported. Check affected units against the US notice.",
+      "evidence": "Stop-use and a software update. Units with more than 1,200 charging cycles also qualify for battery replacement under this notice.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Can the operator show the charge count and when the corrective software was installed?",
+      "refs": [
+        "husqvarna"
+      ],
+      "risk": "update",
+      "record": null,
+      "checked": "2026-12-30"
+    }
+  ],
+  "histories": [
+    {
+      "id": "g1",
+      "robot": "Unitree G1 & G1 EDU",
+      "scope": "Model family",
+      "use": "Humanoid",
+      "note": "Do not combine a base G1, an EDU configuration and a demonstration policy into a single machine history.",
+      "steps": [
+        {
+          "when": "Aug 2024",
+          "entry": "Unitree presented the G1 at the World Robot Conference in Beijing.",
+          "ref": "wrc"
+        },
+        {
+          "when": "May 2026",
+          "entry": "Hubei Daily reported insurance for one Wuhan buyer’s G1. The source lists liability and other protections, without an own-damage settlement.",
+          "ref": "hubei"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "Unitree lists over-the-air updates and different warranty periods for the G1 and EDU, subject to the warranty brochure. Record the actual version, modifications and operating mode.",
+          "ref": "g1"
+        }
+      ],
+      "events": [],
+      "records": [
+        "ping-an",
+        "toneart",
+        "hiyu",
+        "g1edu"
+      ],
+      "risk": "fall",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "figure",
+      "robot": "Figure 02 at BMW",
+      "scope": "Deployment",
+      "use": "Humanoid",
+      "note": "The manufacturer describes 11 months and the operator reports results over ten. The periods may differ. Neither supplies a unit-level failure rate.",
+      "steps": [
+        {
+          "when": "Aug 2024",
+          "entry": "BMW described an initial trial at Spartanburg in which the robot inserted sheet metal parts.",
+          "ref": "bmwtest"
+        },
+        {
+          "when": "Nov 2025",
+          "entry": "Figure identified the forearm as its main hardware failure point at BMW. No incident count or repair bill is given.",
+          "ref": "figure"
+        },
+        {
+          "when": "Feb 2026",
+          "entry": "BMW reported over 90,000 components moved in around 1,250 hours during production work in 2025.",
+          "ref": "bmw"
+        },
+        {
+          "when": "Sep 2026",
+          "entry": "Figure reported that most of the fleet had been retired, with a few machines in storage. The fate of a particular BMW unit is unknown.",
+          "ref": "retirement"
+        }
+      ],
+      "events": [],
+      "records": [],
+      "risk": "service",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "ocado",
+      "robot": "Ocado warehouse robots",
+      "scope": "Fleet",
+      "use": "Logistics",
+      "note": "Two different sites and mechanisms. Neither settlement can be divided by the number of robots to infer a repair cost.",
+      "steps": [
+        {
+          "when": "Feb 2019",
+          "entry": "The Andover fire began at a first-generation battery charger. Ocado later reported adding smoke detection and removing plastic covers from its robots.",
+          "ref": "charger"
+        },
+        {
+          "when": "Jul 2021",
+          "entry": "Three robots collided at Erith. Ocado described containment measures introduced after its earlier fire review.",
+          "ref": "erith"
+        },
+        {
+          "when": "FY 2022",
+          "entry": "The FY23 accounts report final settlements for the two separate sites in the prior accounting period.",
+          "ref": "accounts"
+        }
+      ],
+      "events": [
+        "andover",
+        "erith"
+      ],
+      "records": [],
+      "risk": "interruption",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "spot",
+      "robot": "Spot at Sellafield",
+      "scope": "Deployment",
+      "use": "Inspection",
+      "note": "A sequence of site projects. The operator does not trace a single serial number across these stages.",
+      "steps": [
+        {
+          "when": "2021",
+          "entry": "Sellafield began trials of the quadruped.",
+          "ref": "spot"
+        },
+        {
+          "when": "2022–23",
+          "entry": "The operator evaluated use cases and tested feasibility.",
+          "ref": "spot"
+        },
+        {
+          "when": "2023–24",
+          "entry": "The team took a customised inspection system into a C5 area.",
+          "ref": "spot"
+        },
+        {
+          "when": "2025",
+          "entry": "The operator reports a remote operation trial from outside the licensed site. Check changes in control handover and supervision.",
+          "ref": "spot"
+        }
+      ],
+      "events": [],
+      "records": [],
+      "risk": "autonomy",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "lely",
+      "robot": "Lely Astronaut",
+      "scope": "Model family",
+      "use": "Dairy farming",
+      "note": "A second owner needs the actual overhaul, installation and service records. A generic dairy extension does not establish insurance for any of these systems.",
+      "steps": [
+        {
+          "when": "2006–10",
+          "entry": "Lely dates the A3 generation to 2006 and the A4 to 2010.",
+          "ref": "astronaut"
+        },
+        {
+          "when": "2018–25",
+          "entry": "The manufacturer dates A5 to 2018 and A5 Next to 2025. Verify the installed generation and arm.",
+          "ref": "astronaut"
+        },
+        {
+          "when": "Nov 2026",
+          "entry": "Lely added A5 to its certified pre-owned programme. It reported over 900 pre-owned Astronaut installations worldwide in 2025, across generations.",
+          "ref": "resale"
+        }
+      ],
+      "events": [],
+      "records": [
+        "islands-milk",
+        "groupama",
+        "ruv-milk"
+      ],
+      "risk": "service",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "aiper",
+      "robot": "Aiper pool cleaners",
+      "scope": "Model family",
+      "use": "Pool cleaning",
+      "note": "A replacement model can itself be the subject of a notice. Neither notice establishes that a particular replacement unit was affected.",
+      "steps": [
+        {
+          "when": "Aug 2023",
+          "entry": "The US Elite Pro GS100 recall offered a Seagull Pro as the replacement.",
+          "ref": "elite"
+        },
+        {
+          "when": "Mar 2025",
+          "entry": "A separate notice covered specified Seagull Pro ZT6001 units. The new replacement offered was a Scuba S1.",
+          "ref": "seagull"
+        }
+      ],
+      "events": [
+        "elite",
+        "seagull"
+      ],
+      "records": [],
+      "risk": "power",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "ingenuity",
+      "robot": "NASA Ingenuity",
+      "scope": "Single unit",
+      "use": "Aerial",
+      "note": "One documented aircraft. Its mission demonstrates an engineering failure mode. It is not a commercial insurance example.",
+      "steps": [
+        {
+          "when": "18 Feb 2021",
+          "entry": "The helicopter landed on Mars with the Perseverance rover.",
+          "ref": "ingenuity"
+        },
+        {
+          "when": "19 Apr 2021",
+          "entry": "First powered, controlled flight on Mars.",
+          "ref": "ingenuity"
+        },
+        {
+          "when": "18 Jan 2024",
+          "entry": "The final flight ended with rotor damage. NASA announced the end of the mission a week later.",
+          "ref": "ingenuity"
+        },
+        {
+          "when": "11 Dec 2024",
+          "entry": "The investigation described unreliable visual navigation over low-detail terrain as the most likely explanation.",
+          "ref": "flight"
+        }
+      ],
+      "events": [
+        "flight72"
+      ],
+      "records": [],
+      "risk": "autonomy",
+      "checked": "2026-12-30"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fall",
+      "title": "Fall without a collision",
+      "exposure": "Damage to the robot",
+      "example": "A robot loses balance during a permitted manoeuvre and breaks its camera. Nobody is hurt.",
+      "impact": "The owner may owe the full repair bill even when an event has liability cover.",
+      "question": "Is an unassisted fall accidental damage? Ask for the clause, repair valuation, excess and settlement after wear or defect exclusions.",
+      "control": "Record operating mode, floor, load, maintenance and commands. Retain the sequence before impact and an itemised estimate.",
+      "contrast": "The documented camera payment followed a collision. That precedent leaves this question open.",
+      "events": [
+        "shanghai",
+        "leicester"
+      ],
+      "records": [
+        "drimbot",
+        "lease",
+        "g1edu"
+      ],
+      "refs": [
+        "g1"
+      ],
+      "checked": "2026-12-30",
+      "consequence": "Equipment damage"
+    },
+    {
+      "id": "people",
+      "title": "Injury or damage at a venue",
+      "exposure": "Third-party liability",
+      "example": "A robot falls into a visitor and breaks equipment hired from the venue.",
+      "impact": "Injury, equipment in the operator’s care and the robot itself may involve three different limits.",
+      "question": "Who is insured for the demonstration? Confirm guest injury, property in custody, defence costs, separate excesses and the venue certificate.",
+      "control": "Check access boundaries, supervision and stop procedures. Keep the approved floor plan, training record and incident chronology.",
+      "contrast": "A public liability limit does not answer who pays to repair the robot.",
+      "events": [
+        "elite",
+        "nebraska"
+      ],
+      "records": [
+        "hiyu",
+        "toneart",
+        "eyegentic"
+      ],
+      "refs": [
+        "g1",
+        "osha"
+      ],
+      "checked": "2026-12-30",
+      "consequence": "Injury or property damage"
+    },
+    {
+      "id": "transit",
+      "title": "Theft or damage in transit",
+      "exposure": "Transport and custody",
+      "example": "The robot is damaged during unloading or stolen from a vehicle overnight, before the next booking.",
+      "impact": "Custody may change at packing, loading, an overnight stop, border crossing or delivery.",
+      "question": "Who bears the risk at each handover? Confirm packaging, unattended-vehicle restrictions, territory, valuation and carrier recovery.",
+      "control": "Save the dispatch condition check, packing specification, handover times and custody record.",
+      "contrast": "A delivery start date can leave the inbound journey unresolved. A general event package does not prove transit cover.",
+      "events": [],
+      "records": [
+        "sompo-purchase",
+        "beazley-subsea",
+        "abra"
+      ],
+      "refs": [],
+      "checked": "2026-12-30",
+      "consequence": "Loss of equipment"
+    },
+    {
+      "id": "interruption",
+      "title": "Missed work or bookings",
+      "exposure": "Downtime and extra expense",
+      "example": "A repair takes three weeks. The operator rents a substitute for one job and loses the second.",
+      "impact": "Parts, transport, substitute hire and lost margin can exceed the damage to the machine.",
+      "question": "How long is the waiting period? Confirm daily limits, parts delays, substitute costs and lost margin for work that was not recovered.",
+      "control": "Log the stop time, repair estimate, replacement date, cancelled jobs and actual return. Deduct avoided costs and jobs rescued by a substitute.",
+      "contrast": "A paid repair can leave a gap in earnings. Site settlements and daily income limits answer different questions.",
+      "events": [
+        "erith",
+        "andover"
+      ],
+      "records": [
+        "islands-milk",
+        "intact-subsea",
+        "lease"
+      ],
+      "refs": [],
+      "checked": "2026-12-30",
+      "consequence": "Lost earnings"
+    },
+    {
+      "id": "autonomy",
+      "title": "A handover or a switch to autonomy",
+      "exposure": "Authorised operation",
+      "example": "A technician hands the controls to a client. Later the robot runs an autonomous routine near people.",
+      "impact": "Supervision, control authority, training requirements and permitted territory may all change.",
+      "question": "Which modes and operators are authorised? Ask what happens after a signal loss, a client takeover or a move to a new country.",
+      "control": "Record the approved operating conditions, handover, stop test, communication loss procedure and actual mode at the time.",
+      "contrast": "One event operator specifies non-autonomous demonstrations. A separate trial programme describes selectable protection. Neither establishes cover for this change.",
+      "events": [
+        "durham",
+        "flight72"
+      ],
+      "records": [
+        "toneart",
+        "sompo",
+        "ping-an"
+      ],
+      "refs": [
+        "spot",
+        "g1"
+      ],
+      "checked": "2026-12-30",
+      "consequence": "Injury or uncontrolled movement"
+    },
+    {
+      "id": "update",
+      "title": "Software changes or loss of control",
+      "exposure": "Software and cyber risk",
+      "example": "After an update a robot follows the wrong path and hits a rack. The cause is still under investigation.",
+      "impact": "A defect, a misconfiguration and an unauthorised command can trigger different policy conditions.",
+      "question": "Are physical consequences of a software fault covered? Who pays for diagnostics, recovery and third-party damage while cause is unresolved?",
+      "control": "Preserve software and controller versions, change approvals, test results and time-synchronised logs. Protect any personal data in recordings.",
+      "contrast": "The mower recall shows why version records matter. A corrective update is different from proof that software caused a loss.",
+      "events": [
+        "husqvarna"
+      ],
+      "records": [
+        "sompo",
+        "koop",
+        "ping-an"
+      ],
+      "refs": [
+        "g1"
+      ],
+      "checked": "2026-12-30",
+      "consequence": "Unintended motion or data loss"
+    },
+    {
+      "id": "power",
+      "title": "Charging, overheating or fire",
+      "exposure": "Battery and property damage",
+      "example": "A charging fault damages a dock. Smoke spreads to nearby stock while the building is closed.",
+      "impact": "The dock, battery, building, stock and interruption can fall under different policies.",
+      "question": "Are accessories named? Confirm charging requirements, site and storage limits, fire damage and the treatment of a defective component.",
+      "control": "Match the battery, dock and update history against the applicable recall and manufacturer guidance. Record site protections and corrective work.",
+      "contrast": "Several notices describe repairs or replacement. Only a separate claim record can establish an insurance payment.",
+      "events": [
+        "andover",
+        "trueblue",
+        "wybot",
+        "seagull",
+        "stihl"
+      ],
+      "records": [
+        "automower",
+        "allianz-pool",
+        "cpic-hand"
+      ],
+      "refs": [],
+      "checked": "2026-12-30",
+      "consequence": "Fire or injury"
+    },
+    {
+      "id": "service",
+      "title": "Maintenance and unexpected movement",
+      "exposure": "Maintenance and isolation",
+      "example": "Work stops on one part of a robot cell while another part remains capable of movement.",
+      "impact": "A fault recovery task can expose technicians to linked equipment. A lapsed service contract can also affect a breakdown claim.",
+      "question": "Does the policy require documented inspection or a maintenance contract? Confirm who is responsible while a third party services the cell.",
+      "control": "Have qualified personnel verify isolation and safe restart for the complete installation. Retain service orders and return-to-service authorisation.",
+      "contrast": "A stopped conveyor is different from an isolated cell. In agriculture, a service agreement can be a condition of the extension.",
+      "events": [
+        "navarra",
+        "nebraska"
+      ],
+      "records": [
+        "industrial",
+        "islands-milk",
+        "urcare"
+      ],
+      "refs": [
+        "osha",
+        "figure"
+      ],
+      "checked": "2026-12-30",
+      "consequence": "Serious injury"
+    },
+    {
+      "id": "recovery",
+      "title": "A remote unit cannot be retrieved",
+      "exposure": "Recovery and salvage",
+      "example": "A tether separates offshore. An underwater robot stops transmitting and another vessel may be needed.",
+      "impact": "Recovery, wreck removal, continuing hire and the value of the lost robot can be separate costs.",
+      "question": "Who authorises salvage and sets a spending limit? Ask when the equipment is treated as lost and whether hire charges keep running.",
+      "control": "Retain the last position, depth, command and tether logs, weather record, deployment plan and recovery estimates.",
+      "contrast": "This is a hypothetical scenario adapted from a specialist provider. No specific settlement has been documented here.",
+      "events": [],
+      "records": [
+        "beazley-subsea",
+        "intact-subsea",
+        "munich-subsea"
+      ],
+      "refs": [],
+      "checked": "2026-12-30",
+      "consequence": "Loss of equipment or salvage expense"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "hire",
+      "title": "Supervised G1 rental",
+      "focus": "Start with an indoor demonstration in Spain. Check a Portugal extension separately. Keep the G1 and G1 EDU configurations distinct.",
+      "risks": [
+        "fall",
+        "people",
+        "transit",
+        "interruption",
+        "autonomy",
+        "update",
+        "power",
+        "service"
+      ]
+    },
+    {
+      "id": "home",
+      "title": "Private owner",
+      "focus": "Identify exactly which machine, charger and accessories the household policy schedules. Check local recalls before use.",
+      "risks": [
+        "power",
+        "people",
+        "fall",
+        "update",
+        "service"
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Business or farm",
+      "focus": "Link lost output to the actual repair and restart dates. Verify the service contract and replacement arrangements.",
+      "risks": [
+        "service",
+        "interruption",
+        "people",
+        "power",
+        "update",
+        "autonomy",
+        "fall"
+      ]
+    },
+    {
+      "id": "fleet",
+      "title": "Fleet or rental company",
+      "focus": "Check limits per location and in aggregate. A common update or one fire can affect several units at once.",
+      "risks": [
+        "interruption",
+        "transit",
+        "power",
+        "update",
+        "fall",
+        "people",
+        "autonomy",
+        "service"
+      ]
+    },
+    {
+      "id": "event",
+      "title": "Event or venue",
+      "focus": "Establish who operates the machine and who holds the certificate. Keep visitor injury separate from damage to hired property.",
+      "risks": [
+        "people",
+        "autonomy",
+        "fall",
+        "transit",
+        "interruption",
+        "power"
+      ]
+    },
+    {
+      "id": "maker",
+      "title": "Manufacturer or integrator",
+      "focus": "Compare product liability, installation, controls and software responsibility against the customer’s own equipment cover.",
+      "risks": [
+        "update",
+        "service",
+        "people",
+        "autonomy",
+        "power",
+        "transit",
+        "interruption"
+      ]
+    },
+    {
+      "id": "air",
+      "title": "Drone operator",
+      "focus": "Record the pilot, approved area and mode. Verify the specific aviation wording and permissions for the activity.",
+      "risks": [
+        "autonomy",
+        "people",
+        "fall",
+        "update",
+        "service",
+        "power",
+        "transit"
+      ]
+    },
+    {
+      "id": "marine",
+      "title": "Underwater contractor",
+      "focus": "Trace custody from storage to deployment and recovery. Confirm who carries the hire and recovery bills.",
+      "risks": [
+        "recovery",
+        "transit",
+        "autonomy",
+        "interruption",
+        "service",
+        "power"
+      ]
+    }
+  ],
+  "g1Notes": {
+    "fall": {
+      "hiyu": "Operating liability is mentioned. Repair of the G1 itself remains unresolved.",
+      "g1edu": "The EDU bundle advertises all-risk insurance. Ask for the fall clause during use.",
+      "drimbot": "Equipment insurance is stated. The fall clause is missing.",
+      "lease": "The maintenance plan bills accidents separately. Verify your own equipment policy.",
+      "toneart": "The limit shown is for liability. It cannot establish a payment for the G1."
+    },
+    "people": {
+      "hiyu": "Operating liability is included. Check the venue and injury limit.",
+      "g1edu": "The all-risk label alone does not establish third-party liability.",
+      "toneart": "The operator specifies non-autonomous demonstrations, with conditions. Confirm the venue certificate.",
+      "eyegentic": "The customer can be named as an additional insured. Check who is responsible for visitors.",
+      "drimbot": "Professional liability is stated. Ask for the event wording.",
+      "xkom": "The package includes liability. Verify the limit.",
+      "dc": "A venue certificate can be arranged. Its precise scope is unknown.",
+      "ping-an": "Product liability is described. Confirm separate operator liability."
+    },
+    "transit": {
+      "abra": "Transport and insurance appear in the quote. Transit cover is unverified.",
+      "hiyu": "The statement covers the operating period. Verify collection, loading and the inbound journey."
+    },
+    "interruption": {
+      "lease": "Covered repairs are described. The deadline for a replacement is unclear.",
+      "botlease": "Event insurance is mentioned. There is no confirmed missed-booking payment."
+    },
+    "autonomy": {
+      "toneart": "Non-autonomous demonstrations are specified. Require written terms for a change of mode.",
+      "hiyu": "Operating liability is stated without a breakdown by control mode.",
+      "g1edu": "Verify permitted programming, operation by the client and subletting."
+    },
+    "update": {
+      "ping-an": "Reported data leakage protection leaves physical damage from a software update unresolved.",
+      "g1edu": "Confirm which modifications and firmware changes are authorised for the EDU."
+    },
+    "power": {
+      "drimbot": "Equipment insurance is stated. Verify whether charging accessories and damage to the premises are included."
+    },
+    "service": {
+      "lease": "The maintenance plan distinguishes normal wear and covered failures from accidents and misuse."
+    }
+  }
+}

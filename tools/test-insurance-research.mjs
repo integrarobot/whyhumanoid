@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateResearch} from './insurance-research.mjs';
+
+const load = name => JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'));
+const data=load('./insurance-research.json');
+const {records,date}=load('./insurance-records.json');
+function rejects(mutate){
+  const copy=structuredClone(data);
+  mutate(copy);
+  assert.throws(()=>validateResearch(copy,records,date));
+}
+
+test('published evidence is linked and internally consistent',()=>{
+  validateResearch(data,records,date);
+  const known=data.events.find(e=>e.id==='shanghai');
+  assert.equal(known.settlement.scope,'One robot');
+  const sites=['andover','erith'].map(id=>data.events.find(e=>e.id===id));
+  for (const e of sites){
+    assert.equal(e.settlement.scope,'Entire site claim');
+    assert.equal(e.record,null);
+  }
+  assert.equal(new Set(sites.map(e=>e.settlement.amount)).size,2);
+});
+test('a recall or a reported incident cannot inherit another case payout',()=>{
+  for(const kind of ['Recall','Incident'])rejects(d=>{
+    d.events.find(e=>e.kind===kind).settlement=d.events.find(e=>e.kind==='Paid claim').settlement;
+  });
+  rejects(d=>{d.events.find(e=>e.kind==='Settlement').settlement.amount=0});
+  rejects(d=>{d.events.find(e=>e.kind==='Recall').record=records[0].id});
+});
+test('rejects duplicate IDs, broken references and invalid dates',()=>{
+  rejects(d=>d.events.push(d.events[0]));
+  rejects(d=>{d.histories[0].steps[0].ref='missing-reference'});
+  rejects(d=>{d.scenarios[0].records.push('missing-record')});
+  rejects(d=>{d.profiles[0].risks.push('missing-risk')});
+  rejects(d=>{d.events[0].checked='2035-02-31'});
+  rejects(d=>{d.events[0].occurred='2099-12-30'});
+  rejects(d=>{d.events[0].reported='2026-02-30'});
+  rejects(d=>{d.g1Notes.fall.automower='Wrong model'});
+});
+test('private fields, messages and non-public links stay out',()=>{
+  rejects(d=>{d.events[0].internalMemo='Confidential'});
+  rejects(d=>{d.events[0].evidence='test@example.org'});
+  rejects(d=>{d.sources.sh.url='https://mail.google.com/example'});
+  rejects(d=>{d.sources.sh.url='https://example.com/?token=value'});
+  rejects(d=>{d.sources.sh.url='http://example.com/'});
+  rejects(d=>{d.histories[0].steps[0].serial='test-unit'});
+});
+test('no catch-all service, tracking or upload endpoint in the worksheets',()=>{
+  const js=readFileSync(new URL('../insurance/research.js',import.meta.url),'utf8');
+  assert.doesNotMatch(js,/\b(fetch|sendBeacon|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB|innerHTML|eval)\b/);
+});
