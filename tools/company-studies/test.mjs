@@ -48,6 +48,18 @@ test('one company identity across the directory, study navigation, search and si
      assert.ok(html.includes('rel="canonical" href="'+host+path+'"'));
      assert.doesNotMatch(html,/<meta name="robots" content="[^"]*noindex/);
      assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,path);
+     const doc=JSDOM.fragment(html),nav=doc.querySelector('#ir-top');
+     assert.equal(nav.querySelector('summary,details,button'),null,path);
+     assert.equal(nav.querySelector('.cs-skip')?.getAttribute('href'),'#company-content',path);
+     assert.equal(doc.querySelectorAll('#company-content').length,1,path);
+     const target=doc.querySelector('#company-content');
+     assert.equal(target.getAttribute('tabindex'),'-1',path);
+     assert.ok(!nav.contains(target)&&target.querySelector('h1'),path);
+     assert.ok(nav.compareDocumentPosition(target)&nav.DOCUMENT_POSITION_FOLLOWING,path);
+     assert.equal(doc.querySelector('details.cs-fold[open]'),null,path);
+     assert.ok(nav.querySelector('.cs-direct a'),path);
+     const links=nav.querySelectorAll('.cs-directory-pages a,.cs-direct a');
+     for(const link of links)assert.equal(link.closest('[hidden],[inert],[aria-hidden="true"]'),null,path);
      const menu=html.match(/<div class="cs-directory-pages".*?<\/div>/s)[0];
      assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(r=>r[1]),paths);
      assert.equal((menu.match(/aria-current="page"/g)||[]).length,1);
@@ -72,7 +84,7 @@ test('the legacy document is unindexed and its plain link targets its exact chap
    assert.equal(sitemap.includes(host+old),false);
    assert.match(stub,/data-company-target/);
    assert.ok(stub.includes('data-company-target href="'+path+'"'));
-   assert.doesNotMatch(stub,/data-chapter=|location\.replace|<iframe/);
+   assert.doesNotMatch(stub,/data-chapter=|location\.replace|<iframe|cs-skip|company-content/);
    for(const [,id,target] of stub.matchAll(/class="cs-fragment" id="([^"]+)" href="([^"]+)"/g)){
      const u=new URL(target.replaceAll('&amp;','&'),host);
      assert.equal(u.pathname,path);
@@ -149,6 +161,7 @@ test('the workbench still reads the unchanged evidence format from both studies'
 test('Tesla keeps its corporate map, model record and timeline separate',()=>{
  const history=readJSON(optimusPath+'history.json'),map=readJSON('/data/companies/tesla-robotics.json');
  const model=read(optimusPath),company=read(url());
+ assert.doesNotMatch(model,/cs-skip|company-content/);
  assert.ok(model.includes('id="version-guide"')&&model.includes('href="'+url('technology')+'#versions"'));
  assert.ok(company.includes('href="'+optimusPath+'"'));
  assert.ok(anchors.get(url()).has('robotics-research'));

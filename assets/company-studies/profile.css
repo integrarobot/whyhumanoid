@@ -1,7 +1,9 @@
 /* Company editorial navigation. All colour and type variables belong to the catalogue. */
 .cs-profile,.cs-shell,.cs-model{min-width:0}
 .cs-profile [id],.cs-shell [id],.cs-move [id],.cs-model{scroll-margin-block-start:58px}
-.cs-profile :focus-visible,.cs-shell :focus-visible,.cs-model :focus-visible,.cs-move :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.cs-profile :focus-visible,.cs-shell :focus-visible,.cs-model :focus-visible,.cs-move :focus-visible,#company-content:focus-visible h1{outline:2px solid var(--amber);outline-offset:3px}
+/* Mark the start of the content, even when the chapter runs for many screens. */
+#company-content:focus-visible:has(h1){outline:none}
 .cs-profile :is(summary,a,dd,li,th,td),.cs-model,.cs-nav,.cs-move{overflow-wrap:anywhere}
 .cs-profile .co-head,.cs-profile .co-id,.cs-profile .co-facts{min-width:0}
 .cs-profile .co-id h1{margin-bottom:10px}
@@ -24,21 +26,23 @@
 .cs-profile .ir .cs-case-intro>div{max-width:82ch}
 .cs-profile .ir .cs-case-intro .ir-lead{max-width:68ch}
 .cs-profile .co-head:not(.with-chart) .co-id .lede{max-width:66ch}
-.cs-shell .cs-nav{display:block;font:550 15px/1.35 var(--f-sans);border-block:1px solid var(--line-2);margin-bottom:28px;position:relative}
-.cs-shell .cs-short{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin-inline-end:11em}
-.cs-shell .cs-short a,.cs-directory>summary{display:flex;align-items:center;min-height:50px;padding:12px 0;border-bottom:2px solid transparent;text-decoration:none;color:var(--bone-2)}
+.cs-shell .cs-nav{display:grid;grid-template-columns:1fr min(11em,47%);align-items:start;font:550 15px/1.35 var(--f-sans);border-block:1px solid var(--line-2);margin-bottom:28px}
+.cs-shell .cs-short{grid-area:1/1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+.cs-shell .cs-short a,.cs-shell .cs-skip{display:flex;align-items:center;min-height:50px;padding:12px 0;border-bottom:2px solid transparent;text-decoration:none;color:var(--bone-2)}
 .cs-shell .cs-short a:first-child{color:var(--bone);font-weight:680}
 .cs-shell .cs-short a[aria-current],.cs-shell .cs-short a:hover{color:var(--amber-hi);border-color:currentColor;text-decoration:none}
 .cs-shell .cs-search:before{content:"";width:13px;height:13px;display:inline-block;border:1.5px solid currentColor;border-radius:50%;margin-right:10px}
 .cs-shell .cs-short .cs-search{position:relative}
 .cs-shell .cs-short .cs-search:after{content:"";position:absolute;left:11px;top:calc(50% + 6px);width:6px;border-bottom:1.5px solid currentColor;transform:rotate(46deg)}
-.cs-directory>summary,.cs-fold>summary,.cs-model summary{list-style:none;cursor:pointer}
-.cs-directory>summary::-webkit-details-marker,.cs-fold>summary::-webkit-details-marker{display:none}
-.cs-directory>summary{position:absolute;inset:0 0 auto auto;gap:16px;padding-inline:16px;color:var(--amber-hi);background:var(--amber-3)}
-.cs-directory>summary:after,.cs-fold>summary:after{content:"+";font:400 20px/1 var(--f-mono);color:var(--amber-hi)}
-.cs-directory[open]>summary:after,.cs-fold[open]>summary:after{content:"−"}
-.cs-directory>summary:hover,.cs-fold>summary:hover,.cs-model summary:hover{color:var(--amber-hi)}
-.cs-directory[open] .cs-menu{background:var(--ink-1);border:1px solid var(--line-2);box-shadow:0 19px 36px #0006;padding:20px}
+.cs-fold>summary,.cs-model summary{list-style:none;cursor:pointer}
+.cs-fold>summary::-webkit-details-marker{display:none}
+.cs-shell .cs-skip{grid-area:1/2;justify-self:end;max-width:100%;gap:8px;color:var(--amber-hi);font-weight:600}
+.cs-shell .cs-skip span{flex:none}
+.cs-shell .cs-skip:hover,.cs-nav .cs-directory-pages a:hover,.cs-nav .cs-direct a:hover{text-decoration:underline;text-underline-offset:.2em}
+.cs-fold>summary:after{content:"+";font:400 20px/1 var(--f-mono);color:var(--amber-hi)}
+.cs-fold[open]>summary:after{content:"−"}
+.cs-fold>summary:hover,.cs-model summary:hover{color:var(--amber-hi)}
+.cs-nav .cs-menu{grid-column:1/-1;background:var(--ink-1);border:1px solid var(--line-2);padding:20px}
 .cs-directory-pages{display:grid;grid-template-columns:repeat(4,1fr);gap:0 18px}
 .cs-nav .cs-directory-pages a,.cs-direct a{display:flex;min-height:44px;align-items:center;gap:10px;text-decoration:none;color:var(--bone);border-bottom:1px solid var(--line)}
 .cs-directory-pages a span{font:400 11px var(--f-mono);color:var(--bone-2)}
@@ -140,10 +144,10 @@
 }
 @media(max-width:920px){
  .cs-shell .cs-short>a:not(:first-child):not(.cs-search){display:none}
- .cs-shell .cs-short{gap:14px;justify-content:start;margin-inline-end:10em}
+ .cs-shell .cs-nav{grid-template-columns:1fr min(10em,47%)}
+ .cs-shell .cs-short{gap:14px;justify-content:start}
  .cs-directory-pages{grid-template-columns:repeat(2,1fr)}
- .cs-directory[open] .cs-menu{padding:12px 16px;max-height:65vh;overflow-y:auto;overscroll-behavior:contain}
- .cs-directory>summary{gap:10px;padding-inline:12px}
+ .cs-nav .cs-menu{padding:12px 16px}
  .cs-profile .co-chart{max-width:100%}
  .ot .ot-trial .ir-fields{grid-template-columns:repeat(2,1fr)}
  .ot .ot-photo-grid{gap:14px}
@@ -154,7 +158,9 @@
  .cs-profile .co-id .lede{font-size:17px}
  .cs-profile .co-id .meta{margin-bottom:8px}
  .cs-directory-pages{gap:0 14px}
- .cs-direct{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+ .cs-direct{display:grid;gap:2px 12px}
+ /* Allow one column when the reader enlarges the text. */
+ .cs-directory-pages,.cs-direct{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(40%,8.5em)),1fr))}
  .cs-nav .cs-directory-pages a,.cs-nav .cs-direct a{padding-block:7px;gap:6px}
  .cs-directory-pages a span{display:none}
  .cs-routes{margin:13px 0 9px;gap:4px 14px}
@@ -179,11 +185,10 @@
  .ot .ot-timeline .ot-cites{display:inline}
 }
 @media(max-width:472px){
- .cs-shell .cs-short{margin-inline-end:9em}
+ .cs-shell .cs-nav{grid-template-columns:1fr min(9em,50%)}
+ .cs-shell .cs-skip{gap:4px}
  .cs-shell .cs-short .cs-search{display:none}
- .cs-shell .cs-nav{font-size:14px}
- .cs-directory>summary{padding-inline:10px;gap:7px}
- .cs-directory[open] .cs-menu{padding:6px 11px 10px}
+ .cs-nav .cs-menu{padding:6px 11px 10px}
  .cs-routes a:first-child{flex-basis:100%;justify-content:center}
  .cs-profile .cs-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  .cs-counts a{align-items:flex-start;flex-direction:column;gap:4px}
