@@ -62,6 +62,15 @@
 .swb-legacy { display:none!important; }
 [data-sim-workbench]:fullscreen,.swb-expanded { height:100dvh!important; width:100%!important; min-height:0!important; background:#111316; }
 .swb-expanded { position:fixed!important; inset:0; z-index:2000; }
+/* Keep the G1 controls in view on short laptops. The hero grid wraps beside
+   the search, then the navigation and workbench take the full width. */
+@media (min-width:1100px) {
+  #wh-catalogue-search:has(+ main .simulator-hero) { padding-top:0; }
+  #wh-catalogue-search:has(+ main .simulator-hero) .search-row { float:right; width:44%; margin:38px 0 8px 32px; }
+  #wh-catalogue-search + main:has(.simulator-hero) { padding-top:12px; }
+  .simulators-lab .hero.simulator-hero { grid-template-columns:minmax(0,1fr); }
+  .simulators-lab .simulator-jumps { clear:both; }
+}
 .simulators-lab .simulator-hero { padding:8px 0 10px!important; }
 .simulators-lab .simulator-hero h1 { font-size:clamp(23px,2.4vw,32px)!important; margin:0 0 5px!important; }
 .simulators-lab .simulator-hero p:not(.eyebrow) { font-size:13px!important; max-width:none; }
