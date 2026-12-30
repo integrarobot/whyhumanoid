@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {operatingFile} from './insurance-delivery.mjs';
 
 // Only fields displayed in the public directory and published research are eligible.
 // Each table keeps its own unit of observation. No worksheet state enters the build.
@@ -44,5 +45,5 @@ export function evidenceFiles({records,models},{sources,events,histories,scenari
   const scale=make('adoption.csv','Sales and deployment examples',
     ['robot_or_family','reported_scale','basis','protection_context','related_record_id','scale_source_url','comparison_url'],
     models.map(([name,metric,basis,description,id,source])=>[name,metric,basis,description,id,source,url(id)]));
-  return [evidence,claims,history,risks,scale];
+  return [evidence,claims,history,risks,scale,operatingFile(sources,make)];
 }

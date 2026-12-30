@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import '../insurance/market.js';
+import {deliveryExample} from './insurance-delivery.mjs';
 
 const {mixCases,sensitivity,twoFactor,growth,number:n,compact,usd,pct,diff,pure,motor,inputs,estimate,years,series,driver,
   example,stress,channel,economics,assumptions,lossFields,salesFields,covers}=globalThis.whyhumanoidMarket;
@@ -112,7 +113,7 @@ export function explainMix(d,year) {
   return {year,grid,delta,amounts,shares:amounts.map(v=>v*100/delta)};
 }
 
-export function buildMarket({date,esc:E,link,label,records,exportsData}){
+export function buildMarket({date,esc:E,link,label,records,exportsData,sources:publicSources}){
   const d=data;
   checkMarket(d,date);
   const a=d.motor, last=a.world.at(-1), prices=d.prices, obs=d.observations;
@@ -170,7 +171,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData}){
     ${kpi('2035 · without humanoids',usd(impact.withoutHumanoids),'Same assumptions for the other four groups')}
   </div>
   <p class="mr-note">The slow and expansion cases reach ${usd(scenarios[0].at(-1).premium)} and ${usd(scenarios[2].at(-1).premium)} in 2035. They combine different adoption, price and equipment lives. They carry no probability weights and set no statistical bounds.</p>
-  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-mix">Fleet &amp; take-up</a><a href="#market-evidence">02 Evidence</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
+  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-mix">Fleet &amp; take-up</a><a href="#market-evidence">02 Evidence</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-robots">Delivery fleets</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
   const sourceTable=table('Year-end stock or annual sales · 2025 inputs',['Segment','Starting point','Measure','Source'],
     d.segments.map(g=>[E(g.label),n(g.base),g.metric==='stock'?'Active / installed':g.metric==='sales'?'Reported sales ≈':'Estimated shipments ≈',link(d.sources.find(r=>r.id===g.source).url,({industrial:'IFR',humanoid:'Omdia',consumer:'IFR',logistics:'IFR',surgery:'Intuitive'})[g.id])]));
   const assumptionsTables=d.segments.map((g,i)=>details(E(g.long)+' · assumptions by case',`<p>${E(g.cover)}</p><p>${E(g.reason)}</p>
@@ -366,6 +367,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData}){
     <p>Spain generally requires owners of qualifying motor vehicles normally based there to maintain liability insurance, subject to statutory definitions and exceptions. We do not assume that rule applies to a robot. A venue, lessor or factory may instead require proof of cover before access. Check each jurisdiction, intended use and contract.</p>
     <p>A vehicle identification number links use and claims to a vehicle. For robots, record the serial number alongside the controller, attachments, software release, operator and environment. Count both insured time and actual hours worked. A machine stored for ten months has a different exposure from one moving near visitors every day.</p>
     ${refs('motores')}<div class="mr-links"><a href="#history-g1">Inspect the G1 history →</a><a href="#risk-fall">Test a rental fall →</a></div></div>
+    ${deliveryExample({sources:publicSources,records,table,details,lineBar,link,n,pct})}
     <div class="mr-halves"><div>
     <h4>US premium growth came mostly from spending per car-year</h4>
     <p>From 2020 to 2024, US private passenger liability car-years grew ${pct(diff(older.liability.carYears,us.liability.carYears))}. Average expenditure rose ${pct(diff(older.expenditure,us.expenditure))}. Multiplying those factors explains the ${pct(diff(total(older),total(us)))} rise in written premium across liability, collision and comprehensive cover.</p>

@@ -459,6 +459,31 @@
       "name": "Folksam · July 2022",
       "url": "https://nyhetsrum.folksam.se/pressmeddelanden/blixtar-och-dunder---det-har-behover-du-tanka-pa?d=2022-07-21&id=25F92C4CF6745F63",
       "checked": "2026-12-30"
+    },
+    "uber-serve-framework": {
+      "name": "Uber and Serve · Exhibit D, §3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1832483/000121390023090587/ea188580ex10-9_serverobo.htm",
+      "checked": "2026-12-30"
+    },
+    "uber-serve-plan-2": {
+      "name": "Project Plan 2 · §XX",
+      "url": "https://www.sec.gov/Archives/edgar/data/1832483/000121390023090587/ea188580ex10-14_serverobo.htm",
+      "checked": "2026-12-30"
+    },
+    "serve-2024-k": {
+      "name": "Serve · FY 2024 agreement summary",
+      "url": "https://www.sec.gov/Archives/edgar/data/1832483/000183248325000010/patr-20241231.htm",
+      "checked": "2026-12-30"
+    },
+    "serve-2026-q2-release": {
+      "name": "Serve · Q2 2026 results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000034/serv-20260630_ex991earning.htm",
+      "checked": "2026-12-30"
+    },
+    "serve-2026-q3-release": {
+      "name": "Serve · Q3 2026 results",
+      "url": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000048/serv-20260930_ex991earning.htm",
+      "checked": "2026-12-30"
     }
   },
   "events": [
