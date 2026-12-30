@@ -61,9 +61,9 @@
       "note": "NORA is a concept robot; no existing model or delivered fleet is inferred."
     },
     "roundup-2026-12-29-why-humanoid-daily/05": {
-      "content_sha256": "5b74cb62e916bd087f8bd84e1f760bd86a4ddc7076b87d80caaf91d7b38d44a6",
+      "content_sha256": "b855f0af6bfcc341b959bf55d9ad1dfab50744cf1211ce64369a8bd344c0c708",
       "reviewer": "Codex",
-      "reviewed_on": "2026-12-29",
+      "reviewed_on": "2026-12-30",
       "disposition": "matched",
       "relations": [
         {
@@ -76,7 +76,7 @@
       "unmatched_names": [
         "RobbyAnt"
       ],
-      "note": "Series A is the round type, not the unrelated company Series; that candidate is rejected."
+      "note": "The ECB conversion changes no company relations. Series A is the round type, not the unrelated company Series; that candidate is rejected."
     },
     "roundup-2026-12-29-why-humanoid-daily/06": {
       "content_sha256": "d3defc85a55098f81f72300da1877e94fc02f8d9359b7a802afc1ee496a8751f",
