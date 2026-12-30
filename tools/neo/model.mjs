@@ -69,7 +69,7 @@ function checkReceipts(items, date, sources, clips, team) {
   const urls = new Set([...clips,...otherSources].map(url=>sourceKey(new URL(url))));
   const ids = new Set();
   for (const r of items) {
-    fields(r, 'id title published reviewed observed evidence relationship programme acquisition home_use control summary limits sources related_staff_post_id');
+    fields(r, 'id title published reviewed observed evidence relationship programme acquisition home_use control summary limits sources related_staff_post_id control_claim');
     check(/^receipt-[a-z0-9-]+$/.test(r.id), 'receipt id');
     unique(ids,r.id);
     check(r.evidence === 'recipient_account' && relationships.includes(r.relationship), 'first-hand disclosure');
@@ -86,6 +86,13 @@ function checkReceipts(items, date, sources, clips, team) {
       const s = sources[k];
       check(s?.publisher === 'NEO recipient' && iso(s.published) && s.checked <= r.reviewed, 'recipient source');
       recipientURL(s.url,urls);
+    }
+    if (r.control_claim !== undefined) {
+      const c = r.control_claim;
+      fields(c, 'mode source scope independently_verified');
+      check(controlModes.includes(c.mode) && c.mode !== 'unknown' && c.independently_verified === false &&
+        c.scope === 'original_post' && r.sources.slice(1).includes(c.source) &&
+        sources[c.source].published >= r.published, 'attribute control to a dated recipient reply');
     }
     check(r.related_staff_post_id === null || team.some(t=>t.id===r.related_staff_post_id), 'unknown team reference');
   }
@@ -134,14 +141,32 @@ export function clipURL(clip) {
 }
 
 export function assemble(site, record = read('record.json'), media = read('media.json'), photos = read('photos.json')) {
-  fields(record, 'schema_version updated robot rollout commercial specifications software lab evidence decisions changes channels coverage sources timeline');
+  fields(record, 'schema_version updated robot rollout commercial specifications software lab evidence decisions changes channels coverage sources timeline product_faq');
   const { updated, sources, rollout, commercial, specifications, software, lab, timeline, changes, evidence } = record;
   fields(record.robot, 'id name company model canonical manufacturer');
   fields(rollout, 'status as_of first_delivery_month units_delivered households_served public_delivery_date region eligibility priority phases sources');
   for (const phase of rollout.phases) fields(phase, 'title time status body');
   fields(commercial, 'market currency reservation ownership subscription_per_month advertised_warranty_years_ownership subscription_term_months final_delivered_cost deposit_refund_days_after_invitation_sent terms_updated sources');
-  fields(specifications, 'scope sources height_in mass_lb lift_lb carry_lb per_arm_lb walking_m_s max_running_m_s battery_Wh runtime_h charge_minutes_per_hour_claimed ingress hand_dof sensors connectivity compute');
+  fields(specifications, 'scope sources height_in mass_lb lift_lb carry_lb per_arm_lb walking_m_s max_running_m_s battery_Wh battery_comparison runtime_h charge_minutes_per_hour_claimed ingress hand_dof sensors connectivity compute');
   fields(specifications.ingress, 'body hands');
+  const battery = specifications.battery_comparison;
+  fields(battery, 'status faq_kWh faq_Wh difference_Wh delivered_unit_Wh');
+  check(battery.status === 'conflicting_manufacturer_figures' && battery.delivered_unit_Wh === null &&
+    [specifications.battery_Wh,battery.faq_Wh,battery.difference_Wh].every(n=>Number.isSafeInteger(n) && n>0) &&
+    Number.isFinite(battery.faq_kWh) && battery.faq_kWh*1000 === battery.faq_Wh &&
+    Math.abs(specifications.battery_Wh-battery.faq_Wh) === battery.difference_Wh, 'check battery units, sources and difference');
+  const faq = record.product_faq;
+  fields(faq, 'evidence checked sources additional_subscription_required_after_purchase subscription_end_options cooking_initially_restricted whole_robot_waterproof use autonomy_default_claimed data_for_requests improvement_sharing_opt_out_claimed opt_out_covers_live_corrections independently_verified');
+  check(faq.evidence === 'manufacturer_reported' && faq.independently_verified === false &&
+    iso(faq.checked) && faq.checked <= updated && ['product','order'].every(k=>faq.sources.includes(k) &&
+      sources[k]?.publisher==='1X' && sources[k].checked===faq.checked), 'dated manufacturer FAQ');
+  check(faq.additional_subscription_required_after_purchase === false &&
+    Array.isArray(faq.subscription_end_options) && faq.subscription_end_options.join(',') === 'extend,return' &&
+    faq.cooking_initially_restricted === true && faq.whole_robot_waterproof === false &&
+    faq.autonomy_default_claimed === true && faq.improvement_sharing_opt_out_claimed === true &&
+    faq.opt_out_covers_live_corrections === null, 'review buyer copy against the FAQ');
+  safeCopy(faq.use);
+  safeCopy(faq.data_for_requests);
   fields(specifications.hand_dof, 'product_sheet v3_including_wrist v3_fingers_palm v3_wrist v4');
   fields(software, 'date release os sdk sdk_platform cpp_endpoints control expert_mode_in_core independently_verified sources companion');
   const companion = software.companion;
@@ -184,7 +209,7 @@ export function assemble(site, record = read('record.json'), media = read('media
       (iso(item.published) && item.published <= item.checked)), 'source dates ' + k);
     unique(sourceURLs, safeLink(item.url));
   }
-  for (const item of [rollout, commercial, specifications, software, lab, film, ...record.decisions, ...timeline, ...changes]) {
+  for (const item of [rollout, commercial, specifications, software, lab, faq, film, ...record.decisions, ...timeline, ...changes]) {
     check(item.sources.length && item.sources.every(k => Object.hasOwn(sources, k)), 'unknown source');
     if (item.date) check(iso(item.date) && item.date <= updated, 'entry date');
   }
