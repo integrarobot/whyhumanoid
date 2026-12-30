@@ -1966,13 +1966,13 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "27 dated projects, partnerships and test results from 20 of 76 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "37 dated projects, partnerships and test results from 27 of 86 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Dates refer to published sources. Each selected site appears once. One report can cover several sites. A demonstration or trial does not establish routine use.",
    "unit": "events",
    "precision": "day",
    "domain": {
-    "start": "2022-01-01",
-    "end": "2026-12-29"
+    "start": "2016-01-01",
+    "end": "2026-12-30"
    },
    "rows": [
     {
@@ -1998,6 +1998,71 @@
    ],
    "points": [
     {
+     "id": "geo-pepper-liege",
+     "label": "CHR Citadelle · trial",
+     "row": "external",
+     "date": "2016-06-13",
+     "precision": "day",
+     "x": "2016-06-13",
+     "reveal": "2016-06-13",
+     "note": "Zora Bots",
+     "href": "/integrators/#project-proj_pepper_liege",
+     "hollow": false,
+     "t": "2016-06-13"
+    },
+    {
+     "id": "geo-pepper-az-damiaan",
+     "label": "AZ Damiaan · trial",
+     "row": "external",
+     "date": "2016-06-19",
+     "precision": "day",
+     "x": "2016-06-19",
+     "reveal": "2016-06-19",
+     "note": "Zora Bots",
+     "href": "/integrators/#project-proj_pepper_az_damiaan",
+     "hollow": false,
+     "t": "2016-06-19"
+    },
+    {
+     "id": "geo-furhat-db-frankfurt",
+     "label": "Fraport AG (airport operator) · pilot",
+     "row": "corroborated",
+     "date": "2019-04-08",
+     "precision": "day",
+     "x": "2019-04-08",
+     "reveal": "2019-04-08",
+     "note": "Furhat Robotics",
+     "href": "/integrators/#project-proj_furhat_db_frankfurt",
+     "hollow": false,
+     "t": "2019-04-08"
+    },
+    {
+     "id": "geo-pepper-hoeilaart",
+     "label": "Hof ten Doenberghe · trial reported by BruBotics",
+     "row": "provider",
+     "date": "2020-04-15",
+     "precision": "day",
+     "x": "2020-04-15",
+     "reveal": "2020-04-15",
+     "note": "BruBotics",
+     "href": "/integrators/#project-proj_pepper_hoeilaart",
+     "hollow": false,
+     "t": "2020-04-15"
+    },
+    {
+     "id": "geo-pepper-uz-brussel",
+     "label": "UZ Brussel · pilot",
+     "row": "corroborated",
+     "date": "2020-05-26",
+     "precision": "day",
+     "x": "2020-05-26",
+     "reveal": "2020-05-26",
+     "note": "BruBotics",
+     "href": "/integrators/#project-proj_pepper_uz_brussel",
+     "hollow": false,
+     "t": "2020-05-26"
+    },
+    {
      "id": "geo-qt-bridge",
      "label": "Bridge College · deployment",
      "row": "provider",
@@ -2009,6 +2074,19 @@
      "href": "/integrators/#project-proj_qt_bridge",
      "hollow": false,
      "t": "2022-01-26"
+    },
+    {
+     "id": "geo-digit-manhattan",
+     "label": "Manhattan Associates and Agility Robotics · announced",
+     "row": "announcement",
+     "date": "2024-04-04",
+     "precision": "day",
+     "x": "2024-04-04",
+     "reveal": "2024-04-04",
+     "note": "Manhattan Associates",
+     "href": "/integrators/#project-proj_digit_manhattan",
+     "hollow": false,
+     "t": "2024-04-04"
     },
     {
      "id": "geo-qt-maple-grove",
@@ -2076,6 +2154,19 @@
      "t": "2024-10-16"
     },
     {
+     "id": "geo-hive-grundfos",
+     "label": "Grundfos · announced by HIVE",
+     "row": "announcement",
+     "date": "2024-12-25",
+     "precision": "day",
+     "x": "2024-12-25",
+     "reveal": "2024-12-25",
+     "note": "HIVE Robots",
+     "href": "/integrators/#project-proj_hive_grundfos",
+     "hollow": false,
+     "t": "2024-12-25"
+    },
+    {
      "id": "upv-demonstration",
      "label": "UPV HumanTech humanoid demonstration",
      "row": "corroborated",
@@ -2139,6 +2230,19 @@
      "href": "/integrators/#project-orano-hoxo",
      "hollow": false,
      "t": "2025-11-04"
+    },
+    {
+     "id": "geo-sir-agibot-italy",
+     "label": "No named end customer · announced",
+     "row": "announcement",
+     "date": "2026-01-30",
+     "precision": "day",
+     "x": "2026-01-30",
+     "reveal": "2026-01-30",
+     "note": "SIR S.p.A. and AGIBOT",
+     "href": "/integrators/#project-proj_sir_agibot_italy",
+     "hollow": false,
+     "t": "2026-01-30"
     },
     {
      "id": "vodafone-duisburg",
@@ -2258,6 +2362,19 @@
      "t": "2026-08-17"
     },
     {
+     "id": "geo-hive-danfoss",
+     "label": "Danfoss Power Solutions · announced by HIVE",
+     "row": "announcement",
+     "date": "2026-09-01",
+     "precision": "day",
+     "x": "2026-09-01",
+     "reveal": "2026-09-01",
+     "note": "HIVE Robots",
+     "href": "/integrators/#project-proj_hive_danfoss",
+     "hollow": false,
+     "t": "2026-09-01"
+    },
+    {
      "id": "gmo-techshare",
      "label": "GMO AI & Robotics and TechShare cooperation (one event, two providers)",
      "row": "announcement",
@@ -2269,6 +2386,19 @@
      "href": "/integrators/#project-gmo-techshare",
      "hollow": false,
      "t": "2026-09-14"
+    },
+    {
+     "id": "geo-fotex-lyngby",
+     "label": "føtex (Salling Group) · pilot",
+     "row": "corroborated",
+     "date": "2026-10-14",
+     "precision": "day",
+     "x": "2026-10-14",
+     "reveal": "2026-10-14",
+     "note": "HIVE Robots",
+     "href": "/integrators/#project-proj_fotex_lyngby",
+     "hollow": false,
+     "t": "2026-10-14"
     },
     {
      "id": "geo-indpuls-g1",
@@ -2350,24 +2480,24 @@
     }
    ],
    "final": {
-    "events": 27,
+    "events": 37,
     "by_row": {
-     "corroborated": 9,
-     "announcement": 5,
-     "provider": 10,
+     "corroborated": 12,
+     "announcement": 9,
+     "provider": 11,
      "simulation": 2,
-     "external": 1
+     "external": 3
     }
    },
-   "summary": "27 dated events from 2022 to 2026-11-18: 9 corroborated by a customer, partner or university; 5 partnership or programme announced; 10 reported by the provider only; 2 simulation only; 1 reported by a third party. An announcement is not delivered work.",
+   "summary": "37 dated events from 2016 to 2026-11-18: 12 corroborated by a customer, partner or university; 9 partnership or programme announced; 11 reported by the provider only; 2 simulation only; 3 reported by a third party. An announcement is not delivered work.",
    "coverage": {
-    "included": 20,
-    "total": 76,
+    "included": 27,
+    "total": 86,
     "unit": "providers",
     "excluded": [
      {
       "reason": "Providers whose reviewed pages state no dates",
-      "count": 56
+      "count": 59
      },
      {
       "reason": "Named project without a dated source: TXISTU visitor-guidance humanoid (NASERTIC, Polo IRIS Navarra)",
@@ -2597,10 +2727,10 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "20 of 76 providers have dated evidence; 56 have none on their reviewed pages.",
+   "status_note": "27 of 86 providers have dated evidence; 59 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-29",
+     "label": "Integrators atlas, snapshot 2026-12-30",
      "url": "/data/integrators/atlas.json"
     }
    ],
@@ -2613,10 +2743,46 @@
     ],
     "rows": [
      [
+      "2016-06-13",
+      "CHR Citadelle · trial",
+      "Zora Bots",
+      "Reported by a third party"
+     ],
+     [
+      "2016-06-19",
+      "AZ Damiaan · trial",
+      "Zora Bots",
+      "Reported by a third party"
+     ],
+     [
+      "2019-04-08",
+      "Fraport AG (airport operator) · pilot",
+      "Furhat Robotics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2020-04-15",
+      "Hof ten Doenberghe · trial reported by BruBotics",
+      "BruBotics",
+      "Reported by the provider only"
+     ],
+     [
+      "2020-05-26",
+      "UZ Brussel · pilot",
+      "BruBotics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
       "2022-01-26",
       "Bridge College · deployment",
       "LuxAI",
       "Reported by the provider only"
+     ],
+     [
+      "2024-04-04",
+      "Manhattan Associates and Agility Robotics · announced",
+      "Manhattan Associates",
+      "Partnership or programme announced"
      ],
      [
       "2024-04-09",
@@ -2649,6 +2815,12 @@
       "Partnership or programme announced"
      ],
      [
+      "2024-12-25",
+      "Grundfos · announced by HIVE",
+      "HIVE Robots",
+      "Partnership or programme announced"
+     ],
+     [
       "2025-04-03",
       "UPV HumanTech humanoid demonstration",
       "Synergy Tech",
@@ -2677,6 +2849,12 @@
       "Capgemini and Orano: Hoxo proof of concept",
       "Capgemini",
       "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2026-01-30",
+      "No named end customer · announced",
+      "SIR S.p.A. and AGIBOT",
+      "Partnership or programme announced"
      ],
      [
       "2026-04-22",
@@ -2733,10 +2911,22 @@
       "Corroborated by a customer, partner or university"
      ],
      [
+      "2026-09-01",
+      "Danfoss Power Solutions · announced by HIVE",
+      "HIVE Robots",
+      "Partnership or programme announced"
+     ],
+     [
       "2026-09-14",
       "GMO AI & Robotics and TechShare cooperation (one event, two providers)",
       "GMO AI & Robotics Corporation and TechShare",
       "Partnership or programme announced"
+     ],
+     [
+      "2026-10-14",
+      "føtex (Salling Group) · pilot",
+      "HIVE Robots",
+      "Corroborated by a customer, partner or university"
      ],
      [
       "2026-10-19",

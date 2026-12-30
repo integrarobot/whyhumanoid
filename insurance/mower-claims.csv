@@ -1,0 +1,6 @@
+insurer,market,year,peril,item,share_pct,qualifier,denominator,source_url
+Folksam,Sweden,2015,lightning,robotic lawn mower,14,about,lightning damage cases in the insurer review,https://nyhetsrum.folksam.se/pressmeddelanden/blixtar-och-dunder---det-har-behover-du-tanka-pa?d=2022-07-21&id=25F92C4CF6745F63
+Folksam,Sweden,2017,lightning,robotic lawn mower,25,one quarter,reported lightning damage in houses,https://nyhetsrum.folksam.se/pressmeddelanden/askan-klipper-till-allt-fler-robotgrasklippare?d=2018-07-13&id=71A8178083ECE158
+Folksam,Sweden,2019,lightning,robotic lawn mower,38,reported,lightning damage cases in the insurer review,https://nyhetsrum.folksam.se/pressmeddelanden/blixtar-och-dunder---det-har-behover-du-tanka-pa?d=2022-07-21&id=25F92C4CF6745F63
+Folksam,Sweden,2020,lightning,robotic lawn mower,39.3,reported,lightning cases among homeowners,https://nyhetsrum.folksam.se/pressmeddelanden/varning-for-ask--och-blixtovader-over-hela-sverige?d=2021-07-06&id=1FB7D86CC31A25D3
+Folksam,Sweden,2021,lightning,robotic lawn mower,44,over,lightning damage cases in the insurer review,https://nyhetsrum.folksam.se/pressmeddelanden/blixtar-och-dunder---det-har-behover-du-tanka-pa?d=2022-07-21&id=25F92C4CF6745F63

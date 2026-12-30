@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261230-1449-demanda-seguros-robots",
+  "tarea": "Separar el efecto del crecimiento del parque de robots, la contratación de seguros y el precio",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-30T14:49:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Gráfico de las cuatro causas de la diferencia entre escenarios, tablas de 2030 y 2035 y un CSV con 81 combinaciones por año.",
+    "Dos fuentes de Corea del Sur explican por qué los incidentes acumulados y el censo asegurado de un mes no bastan para estimar la frecuencia anual. El estudio reúne 39 referencias."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Parque y demanda",
+      "url": "https://whyhumanoid.com/insurance/#market-mix"
+    },
+    {
+      "etiqueta": "Evidencia",
+      "url": "https://whyhumanoid.com/insurance/#market-field"
+    },
+    {
+      "etiqueta": "Canal de distribución",
+      "url": "https://whyhumanoid.com/insurance/#market-economics"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/insurance/#market-data"
+    }
+  ],
+  "despliegue": [
+    "PR 1249, versión 45d40a917c, CI 52757252030 y Pages 52762773257 correctos."
+  ],
+  "verificaciones": [
+    "36 pruebas y revisión de seguridad. Nueve anchos en navegador, incluida la lectura sin JavaScript.",
+    "Verificadas las cinco descargas y 2.916 importes de las 486 filas de la tabla de combinaciones. Mismos precios y escenarios de partida."
+  ],
+  "pendientes": [
+    "La demanda y los precios de cada segmento siguen pendientes de contrastar con observaciones representativas."
+  ],
+  "siguiente_accion": "Buscar flotas con prima separada, exposición, pagos y renovaciones medidos en los mismos periodos."
+}

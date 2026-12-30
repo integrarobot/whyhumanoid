@@ -6,6 +6,86 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-30-why-humanoid-daily/01": {
+      "content_sha256": "c1d66ac4e0e54a23b12afb368ab8c3085e6fc21f750b19a64f214f9c7c6c24cc",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "subject",
+          "note": "Official Unitree repositories and announcement identify the hand toolkits. No humanoid model is named."
+        }
+      ]
+    },
+    "roundup-2026-12-30-why-humanoid-daily/02": {
+      "content_sha256": "6af3d63a66451c11c4df0d972913791220cf10de05b6f3e9030e88d207a63ac7",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ai2_robotics",
+          "company_path": "/companies/ai2-robotics/",
+          "relation": "subject",
+          "note": "AI² Robotics XLab is the AI2 Robotics research team named by the paper and official AlphaBrain repository; superscript ² is the same brand identity."
+        }
+      ]
+    },
+    "roundup-2026-12-30-why-humanoid-daily/03": {
+      "content_sha256": "262eb220a54e092ce65d76bd571dc198265dd904655e02e2aecea60873e4a1f5",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "AMAP"
+      ],
+      "note": "Reviewed current public company identities. No canonical AMAP company profile is available; no inferred relation to a parent company."
+    },
+    "roundup-2026-12-30-why-humanoid-daily/04": {
+      "content_sha256": "c85fce86700ea1abf1afb56bbe6761d6950951b5ce0398d12fe46f6b76e7c4b0",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_xiaomi",
+          "company_path": "/companies/xiaomi/",
+          "relation": "subject",
+          "note": "Official Xiaomi Robotics model announcement. Unnamed factory robots are not identified as Cyber One."
+        }
+      ]
+    },
+    "roundup-2026-12-30-why-humanoid-daily/05": {
+      "content_sha256": "929cde9eb5a2e17a3d9e3adca087068b7f6f284377a8634402409e59966b5e15",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "SiMa.ai",
+        "Seeing Machines"
+      ],
+      "note": "Named companies are the subjects of the planned CES demonstration; neither has a canonical company profile in the current public model."
+    },
+    "roundup-2026-12-30-why-humanoid-daily/06": {
+      "content_sha256": "f1498ecf1ae3c8535cff5b372739bfa9cce04df400fe4d6f2a3226189abec69d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Youibot"
+      ],
+      "note": "Exact issuer Hefei Youibot Robotics is named in the HKEX filing; no canonical company profile is available in this static model."
+    },
+    "roundup-2026-12-30-why-humanoid-daily/07": {
+      "content_sha256": "0165ad53e949956141c240de0c8c0dc52b794f04f57b4f0d92a9ab21c53cbfb3",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "not_company_specific",
+      "note": "Shanghai government policy. The word target is not a reference to Target Corporation."
+    },
     "roundup-2026-12-29-why-humanoid-daily/01": {
       "content_sha256": "256c10f04369da91780ebf3ae2b45805b8bc9fcdef3d4a7129dc1abb741c81da",
       "reviewer": "Codex",

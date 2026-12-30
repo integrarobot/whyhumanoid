@@ -31,6 +31,23 @@ section .kicker,.badge,#risk-status,.timeline b{
 .claim-steps label{width:100%;margin:0}
 .claim-steps select{width:100%;margin-top:5px}
 #claim-progress{font-size:15px;color:var(--amber)}
+#mk-evidence-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+#mk-evidence-files a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid var(--edge);font-size:15px}
+#mk-evidence-files a span:last-child{white-space:nowrap;font:500 14px/1.5 var(--mono)}
+@media(max-width:1040px){#mk-evidence-files{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#mk-evidence-files{grid-template-columns:minmax(0,1fr)}}
+#mower-cover .two{margin:24px 0;gap:clamp(20px,4vw,60px)}
+#mower-cover h4{font-size:21px;margin:0}
+#mower-cover .refs{margin-top:14px}
+#mower-cover summary{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--amber);padding-block:10px;border-block:1px solid var(--edge)}
+.mower-bars,.mower-split{margin:18px 0;min-width:0;font:500 15px/1.5 var(--mono);list-style:none;padding:0}
+.mower-bars li{display:grid;grid-template-columns:4ch 1fr 5ch;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--edge)}
+.mower-bars svg{display:block;width:100%;height:12px}
+.mower-bars strong{font:inherit}
+.mower-bars strong,.mower-split td:last-of-type{color:var(--amber);text-align:right}
+.mower-split th,.mower-split td{padding:8px 0}
+.mower-split th[scope="row"]{font:500 15px/1.5 'Instrument Sans',Arial,sans-serif;letter-spacing:normal;color:var(--ink);text-transform:none}
+.mower-split :is(td,th):not(:first-child){text-align:right}
 #service-rates .options{margin-block:18px}
 #service-rates .options>div{border:1px solid var(--edge);padding:20px}
 #service-rates h4{font-size:21px;margin:12px 0 6px}

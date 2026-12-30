@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {catalogueSearch, contentSearchHead} from './catalogue-search-view.mjs';
 import {buildResearch} from './insurance-research.mjs';
 import {buildMarket} from './insurance-market.mjs';
+import {evidenceFiles} from './insurance-evidence.mjs';
 const root=new URL('../',import.meta.url);
 const {date,records,rates,models}=JSON.parse(readFileSync(new URL('tools/insurance-records.json',root),'utf8'));
 const out=new URL('insurance/index.html',root);
@@ -29,7 +30,9 @@ const cost=r=>r.cost|| (r.pricing==='Bundled'?'Included in bundle':'Not disclose
 const options=(k,title)=>`<label>${title}<select id="${k}"><option value="">All ${title.toLowerCase()}</option>${[...new Set(records.flatMap(r=>values(r,k)))].sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`;
 const logo='<a class="brand" href="https://whyhumanoid.com/"><img width="35" height="35" alt="" src="../assets/whyhumanoid-logo.svg">Why Humanoid?</a>';
 const research=buildResearch({date,records,esc,link,label});
-const market=buildMarket({date,esc,link,label,records});
+const study=JSON.parse(readFileSync(new URL('tools/insurance-research.json',root),'utf8'));
+const exportsData=evidenceFiles({records,models},study);
+const market=buildMarket({date,esc,link,label,records,exportsData,sources:study.sources});
 const tabs=[['directory','Coverage'],['market-size','Market size'],['incidents','Claims &amp; incidents'],['history','Robot histories'],['risk','Risk review'],['benchmark','Cost comparison'],['prices','Prices'],['adoption','Popular robots'],['tests','Coverage gaps']];
 const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -52,7 +55,7 @@ ${catalogueSearch()}
 <nav class="tabs" aria-label="Research sections">${tabs.map(([id,text])=>`<a href="#${id}">${text}</a>`).join("")}</nav>
 <div class="jump js"><label>Explore<select id="quick-section" autocomplete="off">${tabs.map(([id,text])=>`<option value="${id}">${text}</option>`).join("")}</select></label><button id="jump-top">↑ Top</button></div>
 <section id="directory"><div class="line"><h2>Coverage explorer</h2><button id="clear" class="js">Reset filters</button></div>
-<p>Explore ${count("category")} categories across ${new Set(records.map(r=>r.market).filter(m=>!["Multiple markets","Project specific"].includes(m))).size} named markets. ${priceCount} records disclose a cost. <span class="js">Choose up to three to compare.</span> Markets describe the evidence, not the territorial reach of a policy.</p>
+<p>Explore ${count("category")} categories across ${new Set(records.map(r=>r.market).filter(m=>!["Multiple markets","Project specific"].includes(m))).size} named markets. ${priceCount} records disclose a cost. <span class="js">Choose up to three to compare.</span> A market identifies where the evidence comes from. Check the territory in the policy. <a href="./coverage.csv" download>All ${records.length} records · CSV ↓</a></p>
 <div class="filters js"><label>Search<input type="search" placeholder="G1, insurer, claim…" id="search"></label>${options('category','Categories')}${options('market','Markets')}${options('risks','Risks')}${options('type','Evidence types')}</div>
 <div class="line mini js"><span id="result" aria-live="polite"></span><label><input id="priced" type="checkbox"> Only with cost data</label><label><input id="plans" type="checkbox" checked> Include service plans</label><button id="resetpicks" hidden>Clear selection</button><button id="compare" disabled>Compare (0)</button></div>
 <div id="empty" hidden>No matches. Try another market or reset the filters.</div>
@@ -69,13 +72,14 @@ ${research.history}
 ${research.riskView}
 ${research.benchmark}
 <section id="prices"><span class="eyebrow">Price evidence</span><h2>What does cover cost?</h2>
-<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters.${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}${research.serviceRates?' <a href="#service-rates">Check a service robot rate ↓</a>':''}</p>
+<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters. <a href="#mower-cover">Compare home cover for a mower ↓</a>${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}${research.serviceRates?' <a href="#service-rates">Check a service robot rate ↓</a>':''}</p>
 <div class="scroll"><table><thead><tr><th>Market &amp; robot</th><th>Cost</th><th>Basis</th><th>Limit or share</th></tr></thead><tbody>${records.filter(r=>r.cost).map(r=>`<tr><td><a data-open="${r.id}" href="#${r.id}">${esc(r.company)}</a><small>${esc(r.market+' · '+r.robot)}</small></td><td>${esc(r.cost)}</td><td>${esc(r.pricing)}</td><td>${esc(r.limit||'Not disclosed')}</td></tr>`).join('')}</tbody></table></div>
 ${research.hireCosts}
 ${research.serviceRates}
 <h3>One machine, two different premiums</h3><p>Selected HanseMerkur annual rates in Germany, including insurance tax. The last column refers to theft or total loss for private use. The commercial deductible for those losses is 10%.</p>
 <div class="scroll"><table><thead><tr><th>Husqvarna model</th><th>Private</th><th>Commercial</th><th>Private deductible</th></tr></thead><tbody>${rates.map(([model,a,b,d])=>`<tr><td>${esc(model)}</td><td>€${a.toFixed(2)}</td><td>€${b.toFixed(2)}</td><td>${d}%</td></tr>`).join('')}</tbody></table></div>
-${link(records.find(r=>r.id==='automower').source,'HanseMerkur tariff and conditions')}</section>
+${link(records.find(r=>r.id==='automower').source,'HanseMerkur tariff and conditions')}
+${research.household.html}</section>
 <section id="adoption"><span class="eyebrow">Sales and deployment evidence</span><h2>Popular robots and their protection</h2><p>Manufacturers publish different measures of scale. These examples do not form a worldwide sales ranking. A related policy for the same category does not demonstrate that a particular unit is insured.</p>
 <div class="adopt">${models.map(([name,metric,basis,desc,id,url])=>`<div><h3>${esc(name)}</h3><div><b>${esc(metric)}</b><small>${esc(basis)}</small>${link(url,'Scale source')}</div><div>${esc(desc)} <a href="#${id}" data-open="${id}">Related record →</a> ${name.startsWith("Unitree")?'<a href="#history-g1">G1 history →</a>':name.startsWith("Lely")?'<a href="#history-lely">Astronaut history →</a>':name.startsWith("Intuitive")?'<a href="#history-davinci">da Vinci history →</a>':name.startsWith("Husqvarna")?'<a href="#case-husqvarna">US recall →</a>':''}</div></div>`).join('')}</div></section>
 <section id="tests"><span class="eyebrow">Three tests for a policy</span><h2>What would the owner still pay?</h2>
@@ -101,6 +105,8 @@ ${link(records.find(r=>r.id==='automower').source,'HanseMerkur tariff and condit
 <a href="https://whyhumanoid.com/method/">Research methodology ↗</a></section>
 </main><footer>${logo}<a href="#directory">Back to explorer ↑</a></footer>
 <dialog id="comparison" aria-labelledby="compareTitle"><div class="line"><h2 id="compareTitle">Compare evidence</h2><button id="close">Close ×</button></div><p>Compare the same risks and time periods. Read limits separately from the price paid.</p><div class="scroll" id="matrix"></div><button id="unpick">Clear selection</button></dialog></body></html>\n`;
-if(process.argv.includes('--check'))assert.equal(readFileSync(out,'utf8'),html);
-else writeFileSync(out,html);
+for(const [target,body] of [[out,html],[new URL('insurance/mower-claims.csv',root),research.household.csv],...exportsData.map(x=>[new URL('insurance/'+x.file,root),x.csv])]){
+  if(process.argv.includes('--check'))assert.equal(readFileSync(target,'utf8'),body);
+  else writeFileSync(target,body);
+}
 console.log(records.length,'records,',priceCount,'with costs');

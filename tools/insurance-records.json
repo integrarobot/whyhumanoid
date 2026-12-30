@@ -1433,6 +1433,67 @@
       "scope": "Marosol describes a liability package for businesses using service robots. It brings business liability, on-premises medical expenses and food product liability into one policy.",
       "gap": "The 2022 partnership concerned hospitality. Check current availability, medical sublimits and whether damage to the machine requires separate insurance. Other robots sold on the platform need their own evidence.",
       "source": "https://www.myrobotsolution.com/contents/success-story/523"
+    },
+    {
+      "id": "if-sweden-mower",
+      "category": "Lawn care",
+      "market": "Sweden",
+      "robot": "Robotic lawn mowers",
+      "company": "If · Villaförsäkring",
+      "type": "Insurance",
+      "risks": [
+        "Equipment",
+        "Damage",
+        "Theft"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "If treats the mower as movable property. Basic house cover includes lightning damage. If says theft of an unlocked mower and accidents such as dropping it require Villa Extra or Stor.",
+      "gap": "Check the home, cover level and policy schedule. Different conditions apply at a holiday home. The guide gives no separate price for the mower.",
+      "source": "https://www.if.se/privat/forsakringar/hemforsakring/villaforsakring/robotgrasklippare",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "folksam-mower",
+      "category": "Lawn care",
+      "market": "Sweden",
+      "robot": "Robotic lawn mowers",
+      "company": "Folksam · Hemförsäkring",
+      "type": "Insurance",
+      "risks": [
+        "Equipment",
+        "Damage"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "Mellan SEK 40,000 · Stor SEK 80,000 for the general accidental damage cover",
+      "excess": "Mellan SEK 1,800 · Stor SEK 900 in the personal property claims guide",
+      "scope": "Folksam names robotic mowers in its household belongings guide. Mellan and Stor include sudden, unforeseen damage. Bas omits this extra protection.",
+      "gap": "These figures describe the home policy. The repair bill, valuation, age and deductible affect the actual payment. Check the schedule and private use before applying them to a mower.",
+      "source": "https://www.folksam.se/forsakringar/hemforsakring/dina-saker",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "serve-product",
+      "category": "Mobile robot",
+      "market": "United States",
+      "robot": "Sidewalk delivery robots and Moxi",
+      "company": "Serve Robotics · FY 2025",
+      "type": "Company filing",
+      "risks": [
+        "Product",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In its 2025 annual report, Serve says it carries product liability insurance. The discussion covers potential injury and property damage involving sidewalk delivery robots and Moxi. The company warns of deductibles and limits.",
+      "gap": "The disclosure does not identify a premium, name an insurer or list the robots covered. Check operational liability, physical damage to the robot and any contractual requirements separately.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000010/patr-20251231.htm",
+      "checked": "2026-12-30"
     }
   ],
   "rates": [
@@ -1537,6 +1598,14 @@
       "Intuitive reports its installed base across the da Vinci family. Its product liability disclosure concerns the manufacturer. No hospital policy can be inferred from this figure.",
       "intuitive-retained",
       "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm"
+    ],
+    [
+      "Serve Robotics",
+      "Over 2,000 robots",
+      "Sidewalk delivery fleet · 31 Dec 2025",
+      "Serve reports product liability insurance. The fleet count does not tell us how many robots carried separate cover, worked each day or were available to a particular platform.",
+      "serve-product",
+      "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000010/patr-20251231.htm"
     ]
   ]
 }

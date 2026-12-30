@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-b6e5fc89c999",
+ "snapshot_id": "answers-0842489a5aad",
  "inputs": [
   {
    "id": "humanoids",
@@ -32,7 +32,7 @@
   {
    "id": "integrators",
    "label": "Integrators",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "meaning": "snapshot date"
   },
   {
@@ -550,7 +550,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "meaning": "snapshot date"
     }
    ],
@@ -13867,7 +13867,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "meaning": "snapshot date"
     },
     {
@@ -15496,6 +15496,16 @@
      "path": "/companies/invelon/",
      "roles": [],
      "platforms_text": "Unitree G1 for teleoperation. Separate wheeled UBTECH Cruzr S2 for navigation"
+    },
+    {
+     "id": "int_umotion",
+     "name": "Umotion",
+     "status": "humanoid",
+     "path": "/companies/umotion/",
+     "roles": [
+      "support"
+     ],
+     "platforms_text": "Unitree G1 EDU and G1"
     }
    ],
    "counts": {
@@ -15511,7 +15521,7 @@
     "quote_routes": 1,
     "software_relations": 4,
     "software_profiles": 3,
-    "integrators_humanoid": 24,
+    "integrators_humanoid": 25,
     "verification_current": 2,
     "verification_history": 0,
     "hardware_facts": 4,

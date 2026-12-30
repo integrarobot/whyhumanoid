@@ -366,6 +366,46 @@
     "int_smart_robot_solutions": {
       "group": "corroborated_project",
       "basis": "Operator confirms participation in a field test"
+    },
+    "int_furhat": {
+      "group": "corroborated_project",
+      "basis": "Fraport documents a four-week passenger pilot in spring 2018. It identifies Furhat Robotics and DB Systel as collaborators."
+    },
+    "int_brubotics": {
+      "group": "corroborated_project",
+      "basis": "Application described by an operator, project partner or public authority"
+    },
+    "int_zora_bots": {
+      "group": "external_project",
+      "basis": "Named work described by a third party, continuing use unconfirmed"
+    },
+    "int_umotion": {
+      "group": "offering",
+      "basis": "Provider reports delivery of a Unitree G1 EDU to VipaHelda BV. No operational task confirmed."
+    },
+    "int_hive_robots": {
+      "group": "corroborated_project",
+      "basis": "The operator confirms testing. AP documents human guidance at the store. Two industrial partnerships remain announcements."
+    },
+    "int_sir_robotics": {
+      "group": "partnership",
+      "basis": "Integration agreement announced, delivery unconfirmed"
+    },
+    "int_formic": {
+      "group": "technical",
+      "basis": "Technical work or research, customer delivery unconfirmed"
+    },
+    "int_manhattan_associates": {
+      "group": "partnership",
+      "basis": "Integration agreement announced, delivery unconfirmed"
+    },
+    "int_robotics_center_us": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_verve_automation_usa": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
     }
   },
   "project_types": {

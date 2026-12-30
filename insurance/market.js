@@ -124,6 +124,30 @@
       return {paidPct,usdPerUnit,humanoidUsd:row.premium,allSegmentsUsd:result.premium};
     }));
   }
+  // Keep the five segments and overlap shares fixed. Choose a published case
+  // independently for volume, service life, paid share and annual price.
+  function mixCases(plans,year,volume,life,uptake,price) {
+    const groups=plans[volume].map((r,i)=>({
+      ...r,...(r.life===undefined?{}:{life:plans[life][i].life}),
+      take30:plans[uptake][i].take30,take35:plans[uptake][i].take35,
+      price:plans[price][i].price
+    }));
+    return estimate(groups,year);
+  }
+  function mixCsv(d) {
+    const plans=d.cases.map((_,i)=>inputs(d,i));
+    const header=['year','volume_case','life_case','paid_share_case','price_case',
+      ...d.segments.map(g=>g.id+'_annualised_usd_2025'),'total_annualised_usd_2025'];
+    const rows=[header.join(',')];
+    const indexes=plans.map((_,i)=>i);
+    for(const y of years)for(const a of indexes)for(const b of indexes)
+      for(const c of indexes)for(const e of indexes){
+        const p=mixCases(plans,y,a,b,c,e);
+        const amounts=[...p.rows.map(r=>r.premium),p.premium].map(n=>Number(n.toFixed(6)));
+        rows.push([y,...[a,b,c,e].map(i=>d.cases[i]),...amounts].join(','));
+      }
+    return rows.join('\r\n')+'\r\n';
+  }
   function evidenceCsv(d){
     const {usProgramme:u,korea:k,ningbo:n}=d.observations;
     const idx=['source','market','period','measure','unit','value','definition'];
@@ -144,6 +168,20 @@
     add(yr,'injury to the public','percent of loss dollars',u.publicInjuryLossDollarsPct,'Share of loss amounts in programme');
     add(yr,'ever reported an incident','percent of companies',u.companiesEverReportingPct,'Across reporting period, not annual frequency');
     rows.push([k.source,'South Korea',k.effectiveText,'effective text','legal provision','Article 24-3',k.scope]);
+    const {reported:p,route:t}=k;
+    rows.push([p.source,'South Korea',p.insuredMonth,'insured outdoor mobile robots','units',p.insuredUnits,
+      'Point-in-time count in an industry association programme. No premiums, policy count or robot-years supplied.']);
+    const period='Since '+p.fromYear+' as reported on '+p.published;
+    for(const [measure,value] of [
+      ['reported incidents or malfunctions',p.reports],
+      ['location: crosswalk',p.locations.crosswalk],['location: sidewalk',p.locations.sidewalk],
+      ['location: side street or parking area',p.locations.sideStreetOrParking],
+      ['outcome: property',p.outcomes.property],['outcome: injury',p.outcomes.injury]
+    ]){
+      rows.push([p.source,'South Korea',period,measure,'reports',value,
+        'One reported series. Locations and outcomes each classify the same total. No matched exposure or payments.']);
+    }
+    rows.push([t.source,'South Korea',t.issued,t.product+' '+t.model,'operating condition',t.condition,t.certificate+'. '+t.scope]);
     for(const [measure,unit,value] of [['rate ceiling','percent',n.maxRatePct],['support ceiling','percent of premium',n.subsidyCeilingPct],['absolute cap','CNY',n.subsidyCapCny]]){
       rows.push([n.source,'Ningbo, China',n.start+' to '+n.end,measure,unit,value,n.scope]);
     }
@@ -209,7 +247,7 @@
     add('abi','UK',2025,'motor',{claims:['million',u.claimsM],payout:['GBP_bn',u.payoutGbpBn],vehicle_damage_approx:['GBP_bn',u.vehicleDamageApproxGbpBn],average_Q4:['GBP',u.q4Average]});
     return rows.map(row=>row.map(item=>typeof item==='number'?String(item):'"'+String(item).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
   }
-  const api={sensitivity,growth,motorCsv,number,compact,usd,pct,diff,pure,motor,inputs,volume,line,estimate,years,series,driver,
+  const api={mixCases,mixCsv,sensitivity,growth,motorCsv,number,compact,usd,pct,diff,pure,motor,inputs,volume,line,estimate,years,series,driver,
     example,stress,channel,economics,assumptions,lossFields,salesFields,covers,exportsFor,csv,twoFactor,evidenceCsv};
   if(typeof document==='undefined'){
     globalThis.whyhumanoidMarket=Object.freeze(api);
@@ -338,16 +376,19 @@
     reset();
   }
   function save(kind){
-    if(bad.size&&kind!=='motor'&&kind!=='evidence')return;
+    if(bad.size&&(kind==='csv'||kind==='json'))return;
     const rows=kind!=='json';
-    const contents=kind==='motor'?motorCsv(d):kind==='evidence'?evidenceCsv(d):rows?csv(d,custom):JSON.stringify(exportsFor(d,custom,readFields('loss'),readFields('sales')),null,2)+'\n';
+    const contents=kind==='motor'?motorCsv(d):kind==='evidence'?evidenceCsv(d):kind==='mix'?mixCsv(d):
+      rows?csv(d,custom):JSON.stringify(exportsFor(d,custom,readFields('loss'),readFields('sales')),null,2)+'\n';
     const url=URL.createObjectURL(new Blob([contents],{type:(rows?'text/csv':'application/json')+';charset=utf-8'}));
     const a=document.createElement('a');
     a.href=url;
-    a.download=kind==='motor'?'whyhumanoid-motor-evidence-'+d.date+'.csv':kind==='evidence'?'whyhumanoid-robot-evidence-'+d.date+'.csv':'whyhumanoid-robot-insurance-market-'+d.date+'.'+kind;
+    const name=({motor:'motor-evidence',evidence:'robot-evidence',mix:'insurance-combinations'})[kind]||'robot-insurance-market';
+    a.download='whyhumanoid-'+name+'-'+d.date+(rows?'.csv':'.json');
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
+  el('mix-csv').addEventListener('click',()=>save('mix'));
   el('motor-csv').addEventListener('click',()=>save('motor'));
   el('evidence-csv').addEventListener('click',()=>save('evidence'));
   for(const id of controls)el(id).addEventListener('click',()=>save(id.endsWith('csv')?'csv':'json'));
