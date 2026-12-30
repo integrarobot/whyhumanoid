@@ -7,8 +7,8 @@
     "workbook_modified_time": "2026-12-30T11:26:12.979Z",
     "preconditions": [
       "Preserve 913 records across 447 cases and 412 history rows. Expect 917 records, 449 cases and 417 history rows. Stop on any drift.",
-      "op-005 backfills the May agreement as additional evidence for the timeline using rec_humanoid_schaeffler_001. The December timing update belongs to that programme. Keep the May source and the later reported target separate.",
-      "Treat the January start and the 16-hour schedule as planned vendor targets reported by Reuters. The Reuters range refines the earlier global 2032 goal. Never sum targets or count them as delivered units.",
+      "op-005 backfills the May agreement as additional evidence for the timeline using only the existing evidence at Deployments row 31. The December timing update belongs to that programme. Keep the May source and the later reported target separate.",
+      "Treat the January start and the 16-hour schedule as planned vendor targets reported by Reuters. The Reuters range and the four-digit global 2032 target in the May release describe the same programme. Never sum targets or count them as delivered units.",
       "The batch also includes two separately sourced NEURA items. Both are manufacturer-reported tests at one Founders Forum in Leinfelden-Echterdingen. Keep the two tasks distinct and exclude any inference of routine production or a Bosch customer deployment."
     ]
   },
@@ -41,7 +41,7 @@
       "outcome": "planned",
       "entity": {
         "exists": true,
-        "where": "Deployments row 31, dep_humanoid_schaeffler_global_2026. One May record and zero earlier milestones for this case in the workbook, API and MCP."
+        "where": "Deployments row 31, the existing global Humanoid and Schaeffler programme. One May record and zero earlier milestones for this case in the workbook, API and MCP."
       },
       "ops": [
         "op-001",
@@ -59,7 +59,7 @@
       "outcome": "planned",
       "entity": {
         "exists": true,
-        "where": "Deployments row 31, dep_humanoid_schaeffler_global_2026. One May record and zero earlier milestones for this case in the workbook, API and MCP."
+        "where": "Deployments row 31, the existing global Humanoid and Schaeffler programme. One May record and zero earlier milestones for this case in the workbook, API and MCP."
       },
       "ops": [
         "op-002",
