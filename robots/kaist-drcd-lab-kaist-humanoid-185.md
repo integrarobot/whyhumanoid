@@ -47,7 +47,8 @@ Research robot with several versions: v0.7 was shown in October 2026 at about 18
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: KAIST Humanoid, "full-size humanoid robot for dynamic locomotion, fully custom actuator system", KAIST Dynamic Robot Control &amp; Design Lab robots page accessed 2026-11-19
 - 2026-12-03 | Introduction-date review | 2026 | KAIST DRCD Lab | KAIST Humanoid v0.9 public research demonstration | https://www.youtube.com/watch?v=HBFZ2a0Dj9s | Scope: Lab's named full-body prototype, public video 18 October 2026; does not refer to HUBO or Unitree-based KAIST projects.

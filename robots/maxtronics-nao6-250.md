@@ -35,7 +35,8 @@ The maker lists a NAO7 project: ask for its date and NAO6 support period. Runtim
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: NAO6; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2018-06 | JTP, NAO distributor | NAO sixth-generation product announcement | https://www.jtp.co.jp/news/2018-06-27-001-2/ | Scope: Contemporaneous distributor announces new NAO6 model, distinct from original NAO 2006. Later Maxtronics distribution does not reset model year.

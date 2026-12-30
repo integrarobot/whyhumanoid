@@ -55,7 +55,8 @@ confirm cloud connectivity and privacy. Maker wiki requires a first install by i
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Full-body Ameca; not Desktop
 - 2026-12-03 | Introduction-date review | 2021-12-01 | Engineered Arts | Ameca public unveiling | https://www.youtube.com/watch?v=IPukuYb9xWw | Scope: Official first public video; CES 2022 attendance came later.

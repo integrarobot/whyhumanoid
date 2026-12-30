@@ -49,7 +49,8 @@ Name the generation in the contract: original Futurist, All-New Standard or All-
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: FF Futurist | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: X, LinkedIn, YouTube | https://robotics.ff.com/

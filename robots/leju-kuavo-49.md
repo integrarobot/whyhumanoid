@@ -58,7 +58,8 @@ Kuavo is a family: height, weight, speed and battery here match the KUAVO 4 Pro 
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-18
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Kuavo | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.yicai.com/news/102873861.html ; https://www.cs.com.cn/ssgs/01/2026/05/20/detail\_2026052010013120.html

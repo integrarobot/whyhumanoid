@@ -36,7 +36,8 @@ Runtime decides the version: 30 minutes on Mini against 80 on Pro and Ultra, bot
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Master Mini; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026 | Faraday Future / SEC exhibit | FF Master Mini first public preview | https://www.sec.gov/Archives/edgar/data/1805521/000121390026069623/ea029514301ex99-1.htm | Scope: Issuer June 16, 2026 release records veiled first look; not represented as a demonstrated full commercial launch.

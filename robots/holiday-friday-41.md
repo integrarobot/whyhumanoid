@@ -46,7 +46,8 @@ First delivery is dated 2026-11, so there is little field history. Ask for refer
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Friday | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.mk.co.kr/news/it/12097011 ; https://en.sedaily.com/business/2026/07/13/humanoid-developer-holiday-robotics-raises-155-billion-won

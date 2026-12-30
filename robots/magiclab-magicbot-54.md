@@ -49,7 +49,8 @@ Maker pages disagree: magiclab.top gives speed ≥4 km/h, the global page ≥2 m
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: MagicBot Gen1 (full-size), magiclab.top/en/human and magiclabglobal.com checked 2026-12-15; not MagicBot Z1
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)

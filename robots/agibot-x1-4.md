@@ -43,7 +43,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: AGIBOT X1; not X2 / A2 / G2
 - 2026-11-19 | Added: Sensors / compute | https://github.com/AGIBOTTech/AGIBOT\_x1\_hardware

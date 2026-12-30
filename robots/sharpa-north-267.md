@@ -32,6 +32,8 @@ Check food contact controls, cleaning, replenishment and recovery time.
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-23
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Model identity**: North | 2026-12-23
 - <https://www.sharpa.com/pages/north>
 - <https://www.sharpa.com/pages/sharpa-dq>

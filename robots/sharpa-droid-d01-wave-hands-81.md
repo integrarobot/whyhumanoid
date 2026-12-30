@@ -48,7 +48,8 @@ The figure above 10.5 m/s is end-effector speed, not running speed. The 40 kg we
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Wave is a hand; D01 is a humanoid: distinguish products
 - 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.sharpa.com/

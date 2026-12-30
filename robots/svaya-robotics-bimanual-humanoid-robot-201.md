@@ -48,7 +48,8 @@ Specifications from official product page; not independently tested
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Svaya Bimanual Humanoid Robot, svayarobotics.com/product accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://svayarobotics.com/

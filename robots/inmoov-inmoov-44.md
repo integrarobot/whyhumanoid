@@ -39,7 +39,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: InMoov; printable humanoid, builder-specific configuration
 - 2026-11-19 | Corrected: N Not disclosed → 2012-01 (project initiated as open-source 3D-printed prosthetic hand; inmoov.fr) | https://inmoov.fr/

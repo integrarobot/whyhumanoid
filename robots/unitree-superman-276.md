@@ -27,6 +27,8 @@ Unitree reports a peak of 12.66 m/s in its preview. Request test protocol, timin
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-23
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Model identity**: Superman | 2026-12-23
 - <https://www.youtube.com/watch?v=O7OkiZfIlS4>
 - <https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review>

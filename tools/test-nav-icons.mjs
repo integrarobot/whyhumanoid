@@ -119,7 +119,7 @@ test('home: Browse the catalogue is an icon-led directory keeping label, summary
     if (want !== null) assert.equal(count, want, `${c.id}: live count`);
     else assert.ok(count > 0, `${c.id}: a count`);
     assert.ok(c.access === 'subscription' && !c.open ? li.includes('All listed free · <span class="sub">detail with the subscription</span>') : / · Free<\/span>/.test(li), `${c.id}: access wording`);
-    if (c.id !== 'simulators') assert.match(li, /<span class="meta fresh">(records checked up to|data snapshot of|originals checked) [^<]+<\/span>/, `${c.id}: freshness`);
+    if (c.id !== 'simulators') assert.match(li, /<span class="meta fresh">(latest source note|data snapshot of|originals checked) [^<]+<\/span>/, `${c.id}: freshness`);
   });
   // The two offers stay above, untouched in kind.
   assert.ok(home.indexOf('id="paths"') < home.indexOf('id="explore-by-task"') && home.indexOf('id="explore-by-task"') < home.indexOf('id="categories"'));

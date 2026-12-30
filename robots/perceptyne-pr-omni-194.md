@@ -49,7 +49,8 @@ Electronic braking only, no mechanical brake (maker): ask how arms behave on pow
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: PR-OMNI semi-humanoid, perceptyne.com/product/omni accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.perceptyne.com/

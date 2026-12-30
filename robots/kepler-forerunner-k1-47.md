@@ -47,7 +47,8 @@ K1 is superseded: the maker markets K2 (fifth iteration, 175 cm, 75 kg, 52 DoF, 
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Forerunner | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Investors, Rounds | https://autonews.gasgoo.com/articles/news/seeds-kepler-secures-100-million-yuan-funding-round-and-announces-major-strategic-upgrade-2042245003034669056 ; https://www.prnasia.com/story/490894-1.shtml

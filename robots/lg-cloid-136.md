@@ -52,7 +52,8 @@ LG's CES releases call it a home robot; LG lists it among its humanoid robots in
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-18
+- **Initial review**: 2026-11-18
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: LG CLOiD home robot (CES 2026)
 - 2026-12-03 | Introduction-date review | 2026-01 | LG Electronics | Original wheeled CLOiD public unveiling | https://www.lg.com/us/newsroom/corporate/lg-electronics-unveils-its-approach-to-ai-in-action | Scope: CES 2026 introduction, not bipedal CLOiD planned for CES 2027 or market availability.

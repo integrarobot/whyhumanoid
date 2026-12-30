@@ -58,7 +58,8 @@ Website states 15 kg / 4 h for both versions, but Alpha Wheeled weighs 300 kg an
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: HMND 01: separate Alpha Wheeled from Alpha Bipedal
 - 2026-11-19 | https://thehumanoid.ai/

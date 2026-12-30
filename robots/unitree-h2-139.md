@@ -50,7 +50,8 @@ Rated 7 kg vs peak 15 kg arm payload: use rated value for tasks. Base H2 does no
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree H2 and H2 EDU, unitree.com/H2 accessed 2026-11-19
 - 2026-11-19 | Added: YouTube | https://www.unitree.com/

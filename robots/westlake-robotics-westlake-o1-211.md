@@ -46,7 +46,8 @@ Atlas lists it as "Totan O1"; specs not verified
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 西湖o1 humanoid with GAE system, wlrobo.com accessed 2026-11-19 (Westlake Robotics / WL Robotics, Westlake University spin-off)
 - 2026-11-19 | Added: Stock, Investors, Rounds | https://news.qq.com/rain/a/20260214A038QF00 ; https://finance.jrj.com.cn/2026/02/13182055855107.shtml

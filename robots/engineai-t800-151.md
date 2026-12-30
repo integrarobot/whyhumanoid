@@ -50,7 +50,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: EngineAI T800 Basic / Open Source / Pro / Max editions, en.engineai.com.cn/product-t800 accessed 2026-11-19
 - 2026-11-19 | Added: Careers, LinkedIn | https://en.engineai.com.cn/; LinkedIn company page found via web search (slug and company description match official site)

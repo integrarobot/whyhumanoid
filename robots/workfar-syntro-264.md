@@ -23,6 +23,8 @@ Obtain a package-specific quotation, scope, integration requirements and deliver
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-14
+- **Latest dated source note (may cover one field)**: 2026-12-14
 - **Model identity**: Syntro; package-specific offering, checked 2026-12-14.
 - <https://www.workfar.com/product/syntro/>
 - <https://www.workfar.com/manufacturing>

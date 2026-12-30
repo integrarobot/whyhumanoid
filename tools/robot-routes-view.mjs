@@ -67,10 +67,10 @@ export function renderRobotRoutes(m, { integratorsPath = '/integrators/' } = {})
   const makerName = mk.path ? `<a href="${esc(mk.path)}">${esc(mk.name)}</a>` : esc(mk.name);
   const site = mk.website
     ? `<p>${ext(mk.website.url, `${mk.uncertain ? 'Company website' : 'Maker’s website'} <span class="rt-host">${esc(mk.website.host)}</span>`, 'rt-btn')}</p>
-<p class="rt-note">${mk.uncertain ? `The model is not identified in our sources, so this is the company’s general site, not a route to this robot.` : `The general website recorded in the catalogue${mk.checked ? `, last checked ${fmt(mk.checked)}` : ''}. It is not an order or contact page: ${mk.actions.length ? 'see the reviewed routes above, and ' : ''}check current availability there.`}</p>`
+<p class="rt-note">${mk.uncertain ? `The model is not identified in our sources, so this is the company’s general site, not a route to this robot.` : `The general website recorded in the catalogue${mk.checked ? `, initial record review ${fmt(mk.checked)}` : ''}. It is not an order or contact page: ${mk.actions.length ? 'see the reviewed routes above, and ' : ''}check current availability there.`}</p>`
     : `<p class="rt-note">${mk.websiteState === 'insecure' ? 'The website recorded in the catalogue is not a secure (https) address, so it is not linked.' : 'No website for this maker is recorded in the catalogue.'}${mk.path ? ` See the <a href="${esc(mk.path)}">${esc(mk.name)} page</a>.` : ''}</p>`;
   const avail = mk.availability
-    ? `<p class="rt-avail"><b>Price and availability as recorded:</b> ${esc(mk.availability)}${mk.checked ? ` <span class="rt-dim">(record last checked ${fmt(mk.checked)})</span>` : ''}</p>`
+    ? `<p class="rt-avail"><b>Price and availability as recorded:</b> ${esc(mk.availability)}${mk.checked ? ` <span class="rt-dim">(initial record review ${fmt(mk.checked)})</span>` : ''}</p>`
     : `<p class="rt-avail"><b>Price and availability:</b> <span class="rt-dim">not recorded. Unknown until the maker states it.</span></p>`;
   const own = mk.own.length ? `<p class="rt-note">${mk.own.map((p) => (p.path ? `<a href="${esc(p.path)}">${esc(p.name)}</a>` : esc(p.name))).join(', ')} also ${mk.own.length === 1 ? 'appears' : 'appear'} in the Integrators directory as the maker’s own delivery offering.</p>` : '';
   const list = (items) => `<ul class="rt-providers">${items.map((p) => providerHtml(p, m.name)).join('')}</ul>`;

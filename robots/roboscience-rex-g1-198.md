@@ -49,7 +49,8 @@ Specifications from official product page; not independently tested
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: REX G1 wheeled humanoid general manipulation robot, robosci.com/rex-g1 accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.robosci.com/

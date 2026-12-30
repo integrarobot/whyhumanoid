@@ -43,7 +43,8 @@ Only the October 2024 launch release was found; ask for proof of a working unit,
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: One | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn | https://www.argonmech.com/

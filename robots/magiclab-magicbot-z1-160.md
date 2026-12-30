@@ -45,7 +45,8 @@ Torque, payload and battery figures measured in laboratory conditions (company).
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: MagicBot Z1 and Z1 Development Version, magiclab.top/en/z1 accessed 2026-11-19
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)

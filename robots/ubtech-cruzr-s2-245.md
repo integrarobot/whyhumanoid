@@ -37,7 +37,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Cruzr S2; confirmed on the UBTECH product page, checked 2026-12-15; distinct from Cruzr 1S and Y1. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | UBTECH Robotics / HKEX | Cruzr S2 unveiling at WRC 2025 | https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0912/2025091200470.pdf | Scope: Interim report 2025, printed page 15, explicitly names new Cruzr S2 and event.

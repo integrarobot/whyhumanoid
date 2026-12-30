@@ -27,6 +27,8 @@ Check site acceptance and variant. The assembly demonstration identifies the Tia
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-23
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Model identity**: Tian Yi 3.0 | 2026-12-23
 - <https://finance.sina.com.cn/tech/shenji/2026-12-19/doc-inkerrvq5561515.shtml>
 

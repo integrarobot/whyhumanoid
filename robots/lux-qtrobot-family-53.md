@@ -45,7 +45,8 @@ Choose the line first: research, school and home versions are separate, and V2 a
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: LuxAI S.A. QTrobot product family; legacy maker label Lux, same luxai.com identity and existing maker-sourced QTrobot image; hardware revision unspecified, checked 2026-12-03
 - 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://luxai.com/

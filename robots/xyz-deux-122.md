@@ -39,7 +39,8 @@ Specify the system included in each price; 11 kg combined does not mean 11 per a
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: DEUX; 35 kg base + 25 kg robot
 - 2026-11-19 | https://xyzcorp.imweb.me/DEUX

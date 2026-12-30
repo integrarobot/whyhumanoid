@@ -45,7 +45,8 @@ The system includes a second robot, the tool cart: ask for price, space and char
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Khameleon multifunctional mobile dual-arm robot; named in original maker introduction and khameleonrobotics.com, checked 2026-12-03
 - 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.khameleonrobotics.com/

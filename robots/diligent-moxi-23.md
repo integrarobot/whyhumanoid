@@ -60,7 +60,8 @@ Ask which generation is supplied: Moxi 2.0, unveiled in October 2025, uses NVIDI
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Moxi | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Price / availability, Autonomy / supervision | https://www.diligentrobots.com/moxi

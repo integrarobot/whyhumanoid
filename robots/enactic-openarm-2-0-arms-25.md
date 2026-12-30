@@ -47,7 +47,8 @@ Payload includes the end effector: a 1.5 kg tool leaves 2.6 kg nominal. Check th
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: OpenArm: component / bimanual platform; not a complete humanoid
 - 2026-11-19 | Added: YouTube | https://openarm.dev/

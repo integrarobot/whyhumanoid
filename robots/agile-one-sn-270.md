@@ -25,6 +25,8 @@ Confirm supplied software versions, licences, integration support and hand confi
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-23
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Model identity**: ONE SN | 2026-12-23
 - <https://www.agile-robots.com/en/products/humanoid-robots/agile-one-sn/>
 

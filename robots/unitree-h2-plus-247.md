@@ -36,7 +36,8 @@ Dexterous hands and wrist cameras are optional: list them in the quote. Warranty
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: H2 Plus; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-06-01 | Unitree Robotics | H2 Plus public announcement | https://www.prnewswire.com/news-releases/unitree-announces-h2-plus-an-nvidia-isaac-gr00t-reference-humanoid-robot-for-academic-research-302786748.html | Scope: Issuer introduction release 1 June 2026; commercial availability planned later, distinct from H2 base model.
