@@ -1321,6 +1321,50 @@
       "gap": "A programme description does not confirm a policy for a particular model or operator. Verify the effect of a software update, exclusions for testing and whether modules can be bought separately.",
       "source": "https://finance.sina.com.cn/roll/2026-06-26/doc-inieuccq1910466.shtml",
       "checked": "2026-12-30"
+    },
+    {
+      "type": "Operator statement",
+      "category": "Humanoid",
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "emplifai",
+      "market": "Japan",
+      "robot": "Unitree G1 · unpowered display",
+      "company": "EmplifAI",
+      "risks": [
+        "Rental",
+        "Unspecified"
+      ],
+      "scope": "The provider says it pays for insurance on its display plan. The G1 stays switched off and transport is billed separately. The live demonstration plan includes a staff operator.",
+      "gap": "The display statement leaves the risks insured and premium amount open. Ask whether the terms change when staff switch the robot on, when a visitor is nearby or during delivery.",
+      "source": "https://emplif.ai/service/rent-unitree-g1"
+    },
+    {
+      "type": "Operator statement",
+      "category": "Humanoid",
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "posevo",
+      "market": "Germany",
+      "robot": "Unitree G1, R1 and Go2 Pro · events",
+      "alsoCategories": [
+        "Quadruped"
+      ],
+      "company": "Posevo",
+      "risks": [
+        "Rental",
+        "Liability",
+        "Damage"
+      ],
+      "scope": "Posevo describes liability cover for injury and property damage and electronics cover for the robot and event equipment. It offers evidence of insurance with limits on request before contracting in Germany.",
+      "gap": "The customer may still be liable for damage attributable to them. Request the actual certificate, fall clause, excess and delivery terms. The operator’s day rate includes more than insurance.",
+      "source": "https://posevo.de/roboter/sicherheit"
     }
   ],
   "rates": [
