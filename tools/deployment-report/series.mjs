@@ -11,7 +11,14 @@ import * as audi from './audi.mjs';
 
 import * as digit from './digit.mjs';
 
+import * as helix from './helix.mjs';
+
 const entries = [
+  {
+    key:'helix', date:'2026-12-30', paths:helix.casePaths, title:helix.studyTitle, crumb:{es:'Figure · Helix 2.5',en:'Figure · Helix 2.5'},
+    jump:{es:'Caso Figure',en:'Figure case'}, teaser:helix.caseTeaser, article:helix.helixArticle,
+    pdf:helix.pdfPath, file:helix.csvFile, csv:helix.trialCsv
+  },
   {
     key:'digit', date:'2026-12-29', paths:digit.casePaths, title:digit.studyTitle, crumb:{es:'GXO · Flowery Branch',en:'GXO · Flowery Branch'},
     jump:{es:'Caso GXO',en:'GXO case'}, teaser:digit.caseTeaser, article:digit.digitArticle,

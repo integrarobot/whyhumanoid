@@ -257,3 +257,31 @@ test('GXO keeps site volume separate from group hours and active-task accuracy',
     for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
   }
 });
+
+test('Helix home evaluation preserves both sets of counts and the baseline discrepancy',()=>{
+  const entry=series.find(s=>s.key==='helix');
+  const csv=read(entry.file);
+  assert.equal(csv,entry.csv());
+  for(const [arm,passes] of [['Index',94+87+56],['control',16+12+7]]){
+    assert.ok(csv.includes('"pooled","'+arm+'","complete","'+passes+'","trials","420"'));
+    assert.ok(csv.includes('"pooled","'+arm+'","not_passed","'+(420-passes)+'","trials","420"'));
+  }
+  assert.ok(csv.includes('"control","reported_prose","9"'));
+  assert.ok(csv.includes('"control","reported_chart","8"'));
+  assert.ok(csv.includes('"difference","48.0952"'));
+  for(const key of ['human_assistance','net_time_saved','safety_stops','cost'])
+    assert.ok(csv.includes('"'+key+'",""'));
+  for(const lang of ['en','es']){
+    const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
+    assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
+    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(page.includes('href="/'+entry.file+'"'));
+    assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    const dated=series.filter(s=>s.date<=entry.date);
+    const featured=seriesBlock(lang,()=>1,dated);
+    assert.equal(featured.jump[0],'#helix');
+    for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
+  }
+});
