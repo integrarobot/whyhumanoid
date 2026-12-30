@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "version": 3,
+  "version": 4,
   "baseYear": 2025,
   "units": "Annualised USD at 2025 prices per year-end machine with identifiable paid coverage. Scenario estimate. Written premium totals remain unobserved.",
   "cases": [
@@ -277,7 +277,16 @@
       "usPart107": 424516,
       "usPart107Base2030": 540845,
       "chinaRegistered": 3287000,
-      "chinaFlightHours": 45302900
+      "chinaFlightHours": 45302900,
+      "china2024": {
+        "premiumCnyM": 700,
+        "registered": 2177000,
+        "flightHours": 26667000,
+        "sources": [
+          "pingair",
+          "caac24"
+        ]
+      }
     },
     "outside": {
       "premium2026Bn": [
@@ -941,6 +950,35 @@
         "expenses": 20.9,
         "combined": 95.3
       }
+    ],
+    "uk2026": [
+      {
+        "source": "abi261",
+        "quarter": "Q1",
+        "payoutGbpBn": 2.9,
+        "averagePriceGbp": 560,
+        "averageClaimGbp": null,
+        "windscreenGbp": null,
+        "accidentalDamageGbp": 3699
+      },
+      {
+        "source": "abi262",
+        "quarter": "Q2",
+        "payoutGbpBn": 3.2,
+        "averagePriceGbp": 566,
+        "averageClaimGbp": 4900,
+        "windscreenGbp": 283,
+        "accidentalDamageGbp": null
+      },
+      {
+        "source": "abi263",
+        "quarter": "Q3",
+        "payoutGbpBn": 3.2,
+        "averagePriceGbp": 562,
+        "averageClaimGbp": 4900,
+        "windscreenGbp": 298,
+        "accidentalDamageGbp": null
+      }
     ]
   },
   "sources": [
@@ -1096,7 +1134,7 @@
     },
     {
       "id": "caac25",
-      "label": "Civil Aviation Administration of China",
+      "label": "Civil Aviation Administration of China · 2025",
       "scope": "2025 registered drones and operating hours.",
       "url": "https://www.caac.gov.cn/xwzx/mhyw/art/2026/art_912810323.html"
     },
@@ -1177,6 +1215,36 @@
       "label": "KIRIA · NEUBI FLOW certificate",
       "scope": "Korea Institute for Robot Industry Advancement. Published 8 October 2026. Operating condition 11 applies to model NB015R3-F at crossings without traffic lights.",
       "url": "https://www.kiria.org/portal/info/portalInfoNotiDetail.do?notiCode=NOTI_000000000001111"
+    },
+    {
+      "id": "abi261",
+      "label": "ABI · UK motor, Q1 2026",
+      "scope": "Price paid for cover, aggregate quarterly payments and accidental damage claims. Released 30 April.",
+      "url": "https://www.abi.org.uk/media-hub/news-post/motor-premiums-remain-stable-but-cost-of-repairs-still-high"
+    },
+    {
+      "id": "abi262",
+      "label": "ABI · UK motor, Q2 2026",
+      "scope": "Published quarterly totals, average claim and windscreen cost. Released 29 July.",
+      "url": "https://www.abi.org.uk/media-hub/news-post/record-32-billion-paid-out-to-support-motor-insurance-customers-in-q2-2026"
+    },
+    {
+      "id": "abi263",
+      "label": "ABI · UK motor, Q3 2026",
+      "scope": "Published quarterly totals, average claim and windscreen cost. Released 9 November.",
+      "url": "https://www.abi.org.uk/media-hub/news-post/motor-insurance-payouts-remain-at-32-billion-for-second-consecutive-quarter"
+    },
+    {
+      "id": "caac24",
+      "label": "Civil Aviation Administration of China · 2024",
+      "scope": "End-year registrations and annual flight hours in the 2024 statistical bulletin, PDF p. 14.",
+      "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TJSJ/202505/P020250515367555717699.pdf#page=14"
+    },
+    {
+      "id": "pingair",
+      "label": "Green Transport Insurance Blue Book · China",
+      "scope": "Chapter 2, PDF p. 32. Estimate of Chinese drone premiums attributed to Ping An P&C. The broader low-altitude aviation forecast includes other aircraft.",
+      "url": "https://www.pingan.com/app_upload/images/info/upload/e826bf4b-c686-45e9-bd0f-d6c325138bac.pdf#page=32"
     }
   ]
 }

@@ -484,6 +484,146 @@
       "name": "Serve · Q3 2026 results",
       "url": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000048/serv-20260930_ex991earning.htm",
       "checked": "2026-12-30"
+    },
+    "aero-liability": {
+      "name": "Aeroentry · DJI liability tariff",
+      "url": "https://drone.aeroentry.jp/insurance/liability",
+      "checked": "2026-12-30"
+    },
+    "aero-borrower": {
+      "name": "Aeroentry · additional insured endorsement",
+      "url": "https://drone.aeroentry.jp/insurance/liability_detail",
+      "checked": "2026-12-30"
+    },
+    "aero-hull": {
+      "name": "Aeroentry · DJI equipment cover",
+      "url": "https://drone.aeroentry.jp/insurance/aircraft",
+      "checked": "2026-12-30"
+    },
+    "aero-t25": {
+      "name": "Aeroentry · Agras T25 example, July 2026",
+      "url": "https://pages.aeroentry.jp/agri/",
+      "checked": "2026-12-30"
+    },
+    "dji-launch": {
+      "name": "DJI · international launch, April 2024",
+      "url": "https://ag.dji.com/newsroom/agras-t50-and-t25-global-launch",
+      "checked": "2026-12-30"
+    },
+    "dji-use": {
+      "name": "DJI · agricultural fleet, July 2026",
+      "url": "https://www.dji.com/media-center/announcements/dji-release-agri-drone-t100st70t55",
+      "checked": "2026-12-30"
+    },
+    "shimo-hire": {
+      "name": "Drone School Shimonoseki · T25 rental sheet",
+      "url": "https://drone-shimonoseki.jp/wp-content/uploads/2024/03/%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%91%E3%83%B3%E3%83%95%E3%83%AC%E3%83%83%E3%83%88T25.pdf",
+      "checked": "2026-12-30"
+    },
+    "japan-farm": {
+      "name": "Kyoei Fire · agricultural drone guide, pp. 3–7",
+      "url": "https://www.kyoeikasai.co.jp/pdf/ag/agriculture/drone.pdf#page=5",
+      "checked": "2026-12-30"
+    },
+    "japan-farm-liability": {
+      "name": "Kyoei Fire · liability options, pp. 6–7",
+      "url": "https://www.kyoeikasai.co.jp/pdf/ag/agriculture/drone.pdf#page=7",
+      "checked": "2026-12-30"
+    },
+    "haiyan-schedule": {
+      "name": "Haiyan County · final schedule, July 2024",
+      "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3018/site/attach/0/46cf12a2284e48d6be6797cdb3f6b7fb.pdf#page=5",
+      "checked": "2026-12-30"
+    },
+    "pingan-flight": {
+      "name": "Green Transport Insurance Blue Book · PDF p. 39",
+      "url": "https://www.pingan.com/app_upload/images/info/upload/e826bf4b-c686-45e9-bd0f-d6c325138bac.pdf#page=39",
+      "checked": "2026-12-30"
+    },
+    "tongling-operator": {
+      "name": "People’s Daily · operator account, 12 May 2025",
+      "url": "https://www.szzg.gov.cn/2025/xwzx/qwfb/202505/t20250512_5016814.htm",
+      "checked": "2026-12-30"
+    },
+    "tongling-later": {
+      "name": "Wuhan financial office · 10 July 2025",
+      "url": "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202507/t20250710_2618030.shtml",
+      "checked": "2026-12-30"
+    },
+    "jtsb-sami": {
+      "name": "Japan Transport Safety Board · report, pp. 1, 6–7",
+      "url": "https://jtsb.mlit.go.jp/aircraft/rep-acci/AA2024-6-2-JU32367E6C22.pdf",
+      "checked": "2026-12-30"
+    },
+    "jtsb-sami-date": {
+      "name": "JTSB annual report · printed p. 45",
+      "url": "https://jtsb.mlit.go.jp/bunseki-kankoubutu/jtsbannualreport/annualreport_2025/annualreport2025_pdf/07_annual2025-3rd.pdf#page=18",
+      "checked": "2026-12-30"
+    },
+    "jtsb-sami-update": {
+      "name": "JTSB interim report · 27 June 2024",
+      "url": "https://jtsb.mlit.go.jp/aircraft/rep-acci/keika20240627-JU32367E6C22.pdf",
+      "checked": "2026-12-30"
+    },
+    "aaib-morlais": {
+      "name": "UK AAIB · 9 March 2023",
+      "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-dji-inspire-2-uas-registration-n-slash-a-190722",
+      "checked": "2026-12-30"
+    },
+    "aaib-morlais-bulletin": {
+      "name": "UK AAIB · film set investigation",
+      "url": "https://assets.publishing.service.gov.uk/media/63eb665cd3bf7f62e8c3495c/DJI_Inspire_2_UAS_registration_n-a_03-23.pdf",
+      "checked": "2026-12-30"
+    },
+    "aaib-survey": {
+      "name": "UK AAIB · record-only entry, 8 May 2025",
+      "url": "https://www.gov.uk/government/publications/aaib-record-only-investigations-reviewed-february-march-2025/aaib-record-only-investigations-reviewed-february-march-2025",
+      "checked": "2026-12-30"
+    },
+    "xishan-crops": {
+      "name": "Xishan district · case account, 19 April 2024",
+      "url": "https://www.jsxishan.gov.cn/doc/2024/04/19/4293731.shtml",
+      "checked": "2026-12-30"
+    },
+    "one-uas": {
+      "name": "One Underwriting · commercial drones",
+      "url": "https://www.oneunderwriting.com.au/Products/Drone.html",
+      "checked": "2026-12-30"
+    },
+    "one-forms": {
+      "name": "One Underwriting · proposal form, pp. 1, 3–5",
+      "url": "https://www.oneunderwriting.com.au/Au-OneUnderwriting/media/oneunderwriting/Products/Attachments/Drones-Proposal-Form-Updateb93c.pdf?ext=.pdf#page=4",
+      "checked": "2026-12-30"
+    },
+    "mapfre-rpa": {
+      "name": "MAPFRE Brazil · aviation terms v1.2, pp. 30–31",
+      "url": "https://www.mapfre.com.br/media/CG_AERONAUTICO_V1-2_COML.pdf#page=31",
+      "checked": "2026-12-30"
+    },
+    "mapfre-line": {
+      "name": "MAPFRE Brazil · professional drones",
+      "url": "https://www.mapfre.com.br/para-seus-negocios/transportes/drones/",
+      "checked": "2026-12-30"
+    },
+    "icici-rpa": {
+      "name": "ICICI Lombard · drone insurance FAQ",
+      "url": "https://www.icicilombard.com/business-insurance/drone-insurance",
+      "checked": "2026-12-30"
+    },
+    "itoo-overview": {
+      "name": "iTOO · commercial drone overview",
+      "url": "https://itoo.co.za/product/drones/",
+      "checked": "2026-12-30"
+    },
+    "itoo-card": {
+      "name": "iTOO · product card",
+      "url": "https://itoo.co.za/file/5912",
+      "checked": "2026-12-30"
+    },
+    "agx-referral": {
+      "name": "AGX Drone Distributors · insurance referrals",
+      "url": "https://www.agxdrone.com.au/pages/drone-insurance",
+      "checked": "2026-12-30"
     }
   },
   "events": [
@@ -1094,6 +1234,107 @@
         "fda-viewer"
       ],
       "risk": "correction"
+    },
+    {
+      "occurred": null,
+      "settlement": {
+        "currency": "CNY",
+        "amount": 8351.5,
+        "scope": "One repair",
+        "note": "Direct payment to the repair shop. The repair amount below is the same cost and must not be added again."
+      },
+      "repair": "CNY 8,351.50, also reported as the insurance payment.",
+      "retained": "The operator reported no advance payment. Any final expense outside the repair is unknown.",
+      "downtime": "The operator reports same-day repair and resumption of work. Exact hours are unknown.",
+      "record": "xag-pingan",
+      "checked": "2026-12-30",
+      "id": "tongling",
+      "kind": "Paid claim",
+      "market": "China",
+      "robot": "XAG agricultural drone",
+      "title": "Insurer pays the repair shop directly",
+      "use": "Agriculture · fertilising wheat",
+      "reported": "2025-05-12",
+      "impact": "A collision with a tree damaged the obstacle radar, camera and other parts. The operator photographed the damage and took the drone to an authorised service centre.",
+      "evidence": "The Ping An case study says the insurer paid the repairer directly. It dates the accident to March 2024. The operator account published in May 2025 places it in March 2025. Location, equipment and cost match. We count one case and leave the date open.",
+      "question": "Can an authorised repairer obtain approval and payment directly, and what happens if a required sensor is out of stock?",
+      "refs": [
+        "pingan-flight",
+        "tongling-operator",
+        "tongling-later"
+      ],
+      "risk": "interruption"
+    },
+    {
+      "occurred": "2023-07-14",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-30",
+      "id": "kokonoe",
+      "kind": "Incident",
+      "market": "Japan",
+      "robot": "SamiSami AG V2",
+      "title": "Pilot injured while practising spraying",
+      "use": "Agriculture · training",
+      "reported": "2024-08-29",
+      "impact": "The aircraft struck a signpost and crashed. The pilot suffered a serious injury from a rotating propeller.",
+      "evidence": "The Japan Transport Safety Board identified inadequate separation and an error while interrupting automatic flight as probable factors. The operator, a bystander and the aircraft present different insurance questions.",
+      "question": "Is the pilot covered during practice, and can the operator document training, flight mode and the planned separation from obstacles?",
+      "refs": [
+        "jtsb-sami",
+        "jtsb-sami-date"
+      ],
+      "risk": "autonomy"
+    },
+    {
+      "occurred": "2022-07-19",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-30",
+      "id": "morlais",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "DJI Inspire 2",
+      "title": "An actor crossed a drone’s path",
+      "use": "Film production · people nearby",
+      "reported": "2023-03-09",
+      "impact": "An actor moved away from the briefed route during filming at a quarry and sustained superficial injuries from a propeller.",
+      "evidence": "The UK Air Accidents Investigation Branch examined the briefing and how participants gave consent to operate close to the aircraft. Its account does not identify a liability policy or an insurance outcome.",
+      "question": "Would a member of the production team count as a third party under the policy? Who kept the briefing and evidence of consent?",
+      "refs": [
+        "aaib-morlais",
+        "aaib-morlais-bulletin"
+      ],
+      "risk": "people"
+    },
+    {
+      "occurred": "2025-03-18",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-30",
+      "id": "bournemouth",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "Chubory X10 Pro",
+      "title": "Survey aircraft lost during flight",
+      "use": "Urban survey · aircraft under 250 g",
+      "reported": "2025-05-08",
+      "impact": "A survey drone flew away over a built-up area. It was still missing at the time of the report.",
+      "evidence": "This is a record-only entry. The UK Air Accidents Investigation Branch explains that these reports rely largely on information supplied by aircraft commanders. No cause, permanent loss or insurance payment has been established.",
+      "question": "Which flight records can establish a loss if the operator cannot present the machine for inspection?",
+      "refs": [
+        "aaib-survey"
+      ],
+      "risk": "flyaway"
     }
   ],
   "histories": [
@@ -1622,6 +1863,115 @@
       ],
       "risk": "correction",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "xag",
+      "robot": "XAG · Tongling repair",
+      "scope": "Single unit",
+      "use": "Agricultural drone · one operator",
+      "note": "Two publications give different years for the same apparent event. The purchase price, repair cost and insurer payment describe different measures. Only the purchase and repair are separate costs.",
+      "steps": [
+        {
+          "when": "Before the accident",
+          "entry": "The operator reported buying the drone for CNY 63,000. The model and policy schedule were not published.",
+          "ref": "tongling-operator"
+        },
+        {
+          "when": "March · year disputed",
+          "entry": "A collision damaged several parts. The operator reported the damage with photographs and returned the aircraft to an authorised repair shop.",
+          "ref": "tongling-later"
+        },
+        {
+          "when": "12 May 2025",
+          "entry": "The published account places the collision in March of that year and describes a return to work on the day of repair.",
+          "ref": "tongling-operator"
+        },
+        {
+          "when": "2025 study",
+          "entry": "The Blue Book dates the collision to March 2024 and confirms direct payment of CNY 8,351.50. A dated invoice or claim record would resolve the year.",
+          "ref": "pingan-flight"
+        }
+      ],
+      "events": [
+        "tongling"
+      ],
+      "records": [
+        "xag-pingan"
+      ],
+      "risk": "interruption",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "agras",
+      "robot": "DJI Agras T25",
+      "scope": "Model family",
+      "use": "Equipment, insurance and hire · Japan",
+      "note": "The annual example and the hire leaflet come from different sources. The rental sheet gives no policy number or carrier. Do not infer the school’s insurance cost from the DJI programme.",
+      "steps": [
+        {
+          "when": "April 2024",
+          "entry": "DJI announced the international launch of the T25 and T50. This establishes the product release, without a count of insured machines.",
+          "ref": "dji-launch"
+        },
+        {
+          "when": "Rental sheet · undated",
+          "entry": "A school in Shimonoseki advertised a T25 hire with an optional JPY 11,000 aircraft insurance charge. The carrier and deductible were not shown.",
+          "ref": "shimo-hire"
+        },
+        {
+          "when": "July 2026",
+          "entry": "DJI reported over 600,000 agricultural drones in use worldwide across its agricultural range. It did not break out insured T25 units.",
+          "ref": "dji-use"
+        },
+        {
+          "when": "July 2026 material",
+          "entry": "An Aeroentry Plan A example includes a T25, controller, granule spreader and nozzle set for JPY 140,760 a year. Paid hire requires a different plan.",
+          "ref": "aero-t25"
+        },
+        {
+          "when": "Terms reviewed 30 Dec 2026",
+          "entry": "The liability endorsement can add qualifying business borrowers in Japan. The schedule distinguishes lending from paid hire and separates aircraft damage from liability.",
+          "ref": "aero-borrower"
+        }
+      ],
+      "events": [],
+      "records": [
+        "dji-liability",
+        "dji-hull",
+        "shimonoseki"
+      ],
+      "risk": "autonomy",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "sami",
+      "robot": "SamiSami AG V2 · Kokonoe",
+      "scope": "Single unit",
+      "use": "Practice flight · Japan",
+      "note": "The investigation explains one injury during training. It gives no insurance terms, compensation, fleet exposure or failure rate for the model.",
+      "steps": [
+        {
+          "when": "14 Jul 2023",
+          "entry": "An agricultural drone hit a signpost during practice. A rotating propeller seriously injured the pilot.",
+          "ref": "jtsb-sami"
+        },
+        {
+          "when": "27 Jun 2024",
+          "entry": "The investigation board issued an interim report while it continued to examine the accident.",
+          "ref": "jtsb-sami-update"
+        },
+        {
+          "when": "29 Aug 2024",
+          "entry": "The board published its findings. It linked the collision to separation from obstacles and a control error during the interruption of automatic flight.",
+          "ref": "jtsb-sami-date"
+        }
+      ],
+      "events": [
+        "kokonoe"
+      ],
+      "records": [],
+      "risk": "autonomy",
+      "checked": "2026-12-30"
     }
   ],
   "scenarios": [
@@ -1670,7 +2020,8 @@
       "events": [
         "elite",
         "nebraska",
-        "intuitive"
+        "intuitive",
+        "morlais"
       ],
       "records": [
         "hiyu",
@@ -1685,7 +2036,8 @@
         "juzhibao",
         "sunshine-fujian",
         "ccic-fujian",
-        "posevo"
+        "posevo",
+        "one-drone"
       ],
       "refs": [
         "g1",
@@ -1703,7 +2055,9 @@
         "sunshine-fujian",
         "ccic-fujian",
         "posevo",
-        "posevo-price"
+        "posevo-price",
+        "aaib-morlais",
+        "one-forms"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or property damage"
@@ -1749,15 +2103,20 @@
       "events": [
         "erith",
         "andover",
-        "drenthe"
+        "drenthe",
+        "tongling"
       ],
       "records": [
         "islands-milk",
         "intact-subsea",
-        "lease"
+        "lease",
+        "xag-pingan",
+        "one-drone"
       ],
       "refs": [
-        "robo-bao-solutions"
+        "robo-bao-solutions",
+        "pingan-flight",
+        "one-forms"
       ],
       "checked": "2026-12-30",
       "consequence": "Lost earnings"
@@ -1773,7 +2132,8 @@
       "contrast": "An unpowered display, a staffed demonstration and autonomous use can involve different terms. EmplifAI distinguishes the first two. Posevo describes operator control throughout a public event.",
       "events": [
         "durham",
-        "flight72"
+        "flight72",
+        "kokonoe"
       ],
       "records": [
         "toneart",
@@ -1781,7 +2141,9 @@
         "ping-an",
         "clearai",
         "emplifai",
-        "posevo"
+        "posevo",
+        "mapfre-drone",
+        "dji-liability"
       ],
       "refs": [
         "spot",
@@ -1790,7 +2152,10 @@
         "robo-bao-solutions",
         "posevo",
         "emplifai",
-        "emplifai-2025"
+        "emplifai-2025",
+        "jtsb-sami",
+        "aero-borrower",
+        "mapfre-rpa"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or uncontrolled movement"
@@ -1953,6 +2318,60 @@
       ],
       "checked": "2026-12-30",
       "consequence": "Correction costs and interruption"
+    },
+    {
+      "id": "flyaway",
+      "title": "A drone disappears after loss of control",
+      "exposure": "Unrecovered equipment",
+      "example": "A commercial aircraft stops responding during a survey. The team has a partial flight log and cannot find the aircraft.",
+      "impact": "Search costs, the loss of the machine and damage to other people’s property may fall under three different clauses.",
+      "question": "Does the wording require the physical aircraft, proof of a named peril or a search before the owner can claim? Which payloads and search expenses are included?",
+      "control": "Preserve the aircraft and payload IDs, last verified position, control link status, relevant logs, recovery attempts and notification times. Avoid collecting unrelated personal data.",
+      "contrast": "MAPFRE Brazil’s version 1.2 excludes flyaways. ICICI Lombard describes disappearance subject to the policy in India. Kyoei’s Japanese conditions exclude an unrecoverable aircraft. None establishes coverage for the UK incident.",
+      "events": [
+        "bournemouth"
+      ],
+      "records": [
+        "mapfre-drone",
+        "icici-drone",
+        "kyoei-hull",
+        "itoo-drone",
+        "dji-hull"
+      ],
+      "refs": [
+        "aaib-survey",
+        "mapfre-rpa",
+        "icici-rpa",
+        "japan-farm",
+        "itoo-card",
+        "aero-hull"
+      ],
+      "consequence": "Equipment loss and search costs",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "drift",
+      "title": "Spray reaches a neighbouring crop",
+      "exposure": "Damage caused by the task",
+      "example": "A drone completes the planned route without damage to the aircraft. The neighbouring grower then reports damage to crops.",
+      "impact": "The loss can arise from drift, choosing the wrong plot or the treatment itself. The owner needs to distinguish liability for damage from a guarantee of results.",
+      "question": "Is chemical application listed? Would the wording respond differently to drift, an incorrect field boundary or an ineffective treatment?",
+      "control": "Retain the work order, authorised plot, route, application record, local conditions and inspection of affected property. Identify who selected the plot and what changed.",
+      "contrast": "A Chinese case summary reports CNY 21,600 in damages ordered after spray drift. Payment and insurance are unknown. Kyoei’s Japanese terms distinguish specified drift damage from treating the wrong plot. One Underwriting lists chemical liability as an option in Australia.",
+      "events": [],
+      "records": [
+        "kyoei-liability",
+        "one-drone",
+        "haiyan"
+      ],
+      "refs": [
+        "xishan-crops",
+        "japan-farm-liability",
+        "one-uas",
+        "haiyan-schedule"
+      ],
+      "consequence": "Third-party crop and income loss",
+      "checked": "2026-12-30"
     }
   ],
   "profiles": [
@@ -1996,7 +2415,8 @@
         "update",
         "autonomy",
         "fall",
-        "correction"
+        "correction",
+        "drift"
       ]
     },
     {
@@ -2013,7 +2433,8 @@
         "people",
         "autonomy",
         "service",
-        "correction"
+        "correction",
+        "flyaway"
       ]
     },
     {
@@ -2048,7 +2469,7 @@
     {
       "id": "air",
       "title": "Drone operator",
-      "focus": "Record the pilot, approved area and mode. Verify the specific aviation wording and permissions for the activity.",
+      "focus": "Match the pilot, borrower, task and flight mode to the actual schedule. Check for uninsured flyaways, damage caused by the task and restrictions during transport.",
       "risks": [
         "autonomy",
         "people",
@@ -2056,7 +2477,10 @@
         "update",
         "service",
         "power",
-        "transit"
+        "transit",
+        "flyaway",
+        "drift",
+        "interruption"
       ]
     },
     {
