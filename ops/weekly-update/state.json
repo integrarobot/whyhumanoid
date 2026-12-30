@@ -11328,7 +11328,7 @@
         "source:2026-12-23:src-reuters-europe-20261223",
         "source:2026-12-17:src-neura-gym-stuttgart-20261217"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 9,
       "cells": 273,
       "private_cells": 273,
@@ -11355,7 +11355,62 @@
           "history": 412
         }
       },
-      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261230-reuters-europe-01",
+        "main": "af0dbbea35dad87cc0a150f14ff903b416c9ff41",
+        "plan_sha256": "4dd8fdfd0534437f200b8613fed512d29e4a23c00b1bdd7d5f5a8ba45e377c36",
+        "payload_sha256": "6b39d33055d642f017f6210d21e1d74407d73a4aa76c0594447479c45e398b23",
+        "cells_written": 273,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Deployments": 913,
+          "Deployment Updates": 412
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-30T12:05:18.779Z",
+        "formats_verified": 273,
+        "automatic_source_links": 4,
+        "neighbors_unchanged": 64,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261230-reuters-europe-01",
+        "public_plan_sha256": "4dd8fdfd0534437f200b8613fed512d29e4a23c00b1bdd7d5f5a8ba45e377c36",
+        "private_payload_sha256": "6b39d33055d642f017f6210d21e1d74407d73a4aa76c0594447479c45e398b23",
+        "cells_checked": 273,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1241,
+        "ci": 52740989909,
+        "commit": "af0dbbea35dad87cc0a150f14ff903b416c9ff41"
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52746354456,
+          "run": 52746499520,
+          "snapshot": "2026-12-30T12:07:09.000Z",
+          "added": 4,
+          "changed": 0,
+          "removed": 0
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52746645271,
+          "run": 52746768465,
+          "snapshot": "2026-12-30T12:08:47.000Z",
+          "added": 5,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }

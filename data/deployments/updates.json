@@ -2,17 +2,17 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-30T10:23:20.822Z",
+ "exported_at": "2026-12-30T12:05:18.779Z",
  "counts": {
-  "updates": 410,
-  "cases": 275,
+  "updates": 415,
+  "cases": 278,
   "product_updates": 19,
   "published": 19,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_3P34E0Dg3sQ4uYaG",
-  "at": "2026-12-30T10:30:11.000Z",
+  "import_run": "imp_KSwyuP4KmD_OA2Py",
+  "at": "2026-12-30T12:08:47.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -3318,6 +3318,51 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_ef6eaf55dc7f",
+   "deployment_id": "dep_humanoid_schaeffler_global_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_humanoid_schaeffler_001"
+   ],
+   "source_publication_dates": [
+    "2026-05-13"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_09df8e7014a0",
+   "deployment_id": "dep_humanoid_schaeffler_global_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_humanoid_schaeffler_002"
+   ],
+   "source_publication_dates": [
+    "2026-12-23"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_75dd0d67fd73",
+   "deployment_id": "dep_humanoid_schaeffler_global_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_humanoid_schaeffler_003"
+   ],
+   "source_publication_dates": [
+    "2026-12-23"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_a4bbb6fa23ef",
    "deployment_id": "dep_humanoid_siemens_erlangen_2026",
    "change_types": [
@@ -4136,6 +4181,36 @@
    ],
    "source_publication_dates": [
     "2025-11-05"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_f233d32b9a88",
+   "deployment_id": "dep_neura_founders_forum_baskets_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_neura_founders_forum_baskets_2026_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-17"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_ab0623b40c98",
+   "deployment_id": "dep_neura_founders_forum_palletizing_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_neura_founders_forum_palletizing_2026_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-17"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
