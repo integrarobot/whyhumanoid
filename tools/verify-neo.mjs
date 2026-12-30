@@ -63,20 +63,26 @@ try {
   await count('a[href="'+DATA+'"]',1);await count('a[href="'+FEED+'"]',1);
   await count('a[href="'+ROBOT+'"]',2);
   assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('.neo a[href^="#"]')].map(a=>a.hash).filter(h=>!document.getElementById(h.slice(1)))),[]);
-  for (const width of [1440,1024,820,768,740,520,430,390,360,320]) {
+  for (const width of [1440,1280,1024,980,820,768,741,740,660,520,431,430,412,390,375,360,320]) {
     const height=width>=740?940:850;
     await page.setViewportSize({width,height});
     await page.evaluate(()=>window.scrollTo(0,0));
     const metrics=await page.evaluate(()=>{
       const pos=sel=>document.querySelector(sel).getBoundingClientRect();
+      const collision=(a,b)=>a.left<b.right && a.right>b.left && a.top<b.bottom && a.bottom>b.top;
+      const image=pos('.neo-portrait img'),credit=pos('.neo-portrait .neo-credit');
       const clipped=[...document.querySelectorAll('.neo article, .neo button, .neo select, .neo h1, .neo h2, .neo summary, .neo-chapters a')].filter(el=>el.clientWidth && el.scrollWidth>el.clientWidth+3).map(el=>el.outerHTML.slice(0,80));
       return {overflow:document.documentElement.scrollWidth-innerWidth,clipped,
-        overlap:pos('.neo-lead').right>pos('.neo-portrait img').left && pos('.neo-lead').top<pos('.neo-portrait img').bottom,
+        overlap:[...document.querySelectorAll('.neo-intro > *')].some(el=>{
+          const rect=el.getBoundingClientRect();
+          return collision(rect,credit)||collision(rect,image);
+        }),
         top:pos('.neo-chapters').top};
     });
     summary.push([width,metrics]);
-    if ([1440,740,390,320].includes(width)) await save(page,'top-'+width);
+    if ([1440,741,740,520,430,390,320].includes(width)) await save(page,'top-'+width);
     assert.ok(metrics.overflow<2,JSON.stringify(summary.at(-1)));
+    assert.ok(!metrics.overlap,JSON.stringify(summary.at(-1)));
     assert.ok(!metrics.clipped.length,JSON.stringify(summary.at(-1)));
   }
   for(const width of [1440,390]) {
