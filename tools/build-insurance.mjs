@@ -72,7 +72,7 @@ ${research.history}
 ${research.riskView}
 ${research.benchmark}
 <section id="prices"><span class="eyebrow">Price evidence</span><h2>What does cover cost?</h2>
-<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters. <a href="#mower-cover">Compare home cover for a mower ↓</a>${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}${research.serviceRates?' <a href="#service-rates">Check a service robot rate ↓</a>':''}</p>
+<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters. <a href="#drone-pricing">Compare drone rates and rental costs ↑</a> <a href="#mower-cover">Compare home cover for a mower ↓</a>${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}${research.serviceRates?' <a href="#service-rates">Check a service robot rate ↓</a>':''}</p>
 <div class="scroll"><table><thead><tr><th>Market &amp; robot</th><th>Cost</th><th>Basis</th><th>Limit or share</th></tr></thead><tbody>${records.filter(r=>r.cost).map(r=>`<tr><td><a data-open="${r.id}" href="#${r.id}">${esc(r.company)}</a><small>${esc(r.market+' · '+r.robot)}</small></td><td>${esc(r.cost)}</td><td>${esc(r.pricing)}</td><td>${esc(r.limit||'Not disclosed')}</td></tr>`).join('')}</tbody></table></div>
 ${research.hireCosts}
 ${research.serviceRates}

@@ -182,6 +182,14 @@
         'One reported series. Locations and outcomes each classify the same total. No matched exposure or payments.']);
     }
     rows.push([t.source,'South Korea',t.issued,t.product+' '+t.model,'operating condition',t.condition,t.certificate+'. '+t.scope]);
+    if(d.version>=4){
+      const a=d.observations.drones,c=a.china2024;
+      rows.push(['pingair','China',2024,'estimated drone premium','CNY million',c.premiumCnyM,'Industry estimate. Outside the five segments.']);
+      for(const [id,y,stock,hours] of [['caac24',2024,c.registered,c.flightHours],['caac25',2025,a.chinaRegistered,a.chinaFlightHours]]){
+        rows.push([id,'China',y,'drone registrations','units',stock,'Year-end registration count. Insurance status unknown.']);
+        rows.push([id,'China',y,'drone activity','hours',hours,'Flight hours during the year. Insured hours unknown.']);
+      }
+    }
     for(const [measure,unit,value] of [['rate ceiling','percent',n.maxRatePct],['support ceiling','percent of premium',n.subsidyCeilingPct],['absolute cap','CNY',n.subsidyCapCny]]){
       rows.push([n.source,'Ningbo, China',n.start+' to '+n.end,measure,unit,value,n.scope]);
     }
@@ -242,6 +250,13 @@
     for(const r of a.naic2025)add('naic','NAIC_countrywide',2025,r.line,{written:['USD',r.written],earned:['USD',r.earned],loss:['pct',r.loss],with_defence:['pct',r.withDefence],top5:['pct',r.top5]});
     for(const r of a.progressive2025)add('prog25','US',2025,r.channel,{personal_auto_share:['pct',r.autoShare],vehicles_loss:['pct',r.vehicleLoss],vehicles_expenses:['pct',r.expenses],vehicles_combined:['pct',r.combined]});
     for(const r of a.picc)add('picc25','China',r.year,'PICC_motor',{revenue:['CNY_m',r.revenueCnyM],underwriting:['CNY_m',r.underwritingCnyM],loss:['pct',r.loss],expenses:['pct',r.expenses],combined:['pct',r.combined]});
+    if(d.version>=4)for(const r of a.uk2026){
+      const fields={payout:['GBP_bn',r.payoutGbpBn],average_price:['GBP',r.averagePriceGbp]};
+      for(const [k,val] of [['average_claim',r.averageClaimGbp],['windscreen',r.windscreenGbp],['accidental_damage',r.accidentalDamageGbp]]){
+        if(val!==null)fields[k]=['GBP',val];
+      }
+      add(r.source,'UK',2026,'motor_'+r.quarter,fields);
+    }
     const v=a.cnNev2025,u=a.uk2025;
     add('ia2','China',2025,'new_energy_vehicles',{exposure:['vehicles_m',v.unitsM],premiums:['CNY_bn',v.premiumsCnyBn],protection:['CNY_tn',v.limitsCnyTn],underwriting:['CNY_bn',v.underwritingCnyBn]});
     add('abi','UK',2025,'motor',{claims:['million',u.claimsM],payout:['GBP_bn',u.payoutGbpBn],vehicle_damage_approx:['GBP_bn',u.vehicleDamageApproxGbpBn],average_Q4:['GBP',u.q4Average]});

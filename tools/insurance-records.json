@@ -38,7 +38,7 @@
       "scope": "Theft, vandalism, storm, hail, fire and lightning including power surges. The starting price is for a privately used Aspire R4. See selected models under Prices.",
       "gap": "Registered machines in Germany, normally purchased within two years. No general breakdown promise. Smaller losses generally have no deductible.",
       "source": "https://www.hansemerkur.de/angebot/husqvarna/",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "ping-an",
@@ -138,7 +138,7 @@
       "scope": "The provider also illustrates £1.62 a month. Its calculation is dated 4 February 2025 for recreational use with no claims history.",
       "gap": "Liability only at this example price. Drone damage, theft and loss require separate equipment cover. Recheck pricing before use.",
       "source": "https://www.coverdrone.com/coverdrone-policies/recreational/",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "skywatch",
@@ -157,7 +157,7 @@
       "scope": "The provider also illustrates a separate annual policy starting at $750. The insured limit, pilot profile and activities influence the actual price.",
       "gap": "The provider’s guide is an illustration, not a live quote. Optional hull cover can add physical loss, damage and theft.",
       "source": "https://www.skywatch.ai/blog/how-to-lower-your-drone-insurance-cost",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "allianz-pool",
@@ -177,7 +177,7 @@
       "scope": "Home insurance pool extension lists damage to maintenance robots and theft of outdoor maintenance accessories. Breakage examples include robots in the equipment room.",
       "gap": "Check storage and location conditions. The robot’s presence near a pool does not establish automatic household coverage.",
       "source": "https://www.allianz.fr/assurance-particulier/habitation-biens/assurance-equipements/piscine.html",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "tmhcc",
@@ -218,7 +218,7 @@
       "scope": "The Spanish offer identifies FIATC as the group damage insurer. Rent and Tech handles claims as part of the arrangement.",
       "gap": "The offer for eligible BBVA customers runs to 31 December 2026 in mainland Spain and the Balearics. The monthly rental is not a premium. Collision with a diner is unverified.",
       "source": "https://rentandtech.com/producto/hiobot-robot-asistente/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "validUntil": "2026-12-31"
     },
     {
@@ -239,7 +239,7 @@
       "scope": "The partners announced embedded insurance in June 2026 for repair costs after insured incidents and reimbursement of deductibles on related policies.",
       "gap": "Coverage depends on the application. Do not infer standalone third-party cover or automatic eligibility outside Hong Kong.",
       "source": "https://yas.io/en/company/press/yas-zurich-axonex-robot-embedded-insurance",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "koop",
@@ -1494,6 +1494,254 @@
       "gap": "The disclosure does not identify a premium, name an insurer or list the robots covered. Check operational liability, physical damage to the robot and any contractual requirements separately.",
       "source": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000010/patr-20251231.htm",
       "checked": "2026-12-30"
+    },
+    {
+      "category": "Drone",
+      "type": "Insurance",
+      "pricing": "Published rate",
+      "cost": "JPY 7,500 or 11,250 / year",
+      "limit": "JPY 100m for injury and property damage combined per accident in these examples",
+      "excess": "JPY 0",
+      "checked": "2026-12-30",
+      "id": "dji-liability",
+      "market": "Japan",
+      "robot": "DJI drones · loan or paid rental",
+      "company": "Mitsui Sumitomo Insurance · Tokio Marine & Nichido · Aeroentry",
+      "risks": [
+        "Liability",
+        "Rental"
+      ],
+      "scope": "For a qualifying drone, Plan B lists JPY 7,500 a year. Rental B lists JPY 11,250 for paid hire at the same limit. Both extend cover to eligible business borrowers in Japan. The schedule also offers JPY 500m and 1bn limits.",
+      "gap": "Check the exact model and borrower. Paid hire requires the rental plan. Aircraft repairs need separate hull cover. The prices shown exclude optional extensions and discounts.",
+      "source": "https://drone.aeroentry.jp/insurance/liability"
+    },
+    {
+      "category": "Drone",
+      "type": "Insurance",
+      "pricing": "Published rate",
+      "cost": "JPY 16,000 / year · Plan A example",
+      "limit": "JPY 200,000 for the aircraft and controller in the non-agricultural example",
+      "excess": "JPY 0",
+      "checked": "2026-12-30",
+      "id": "dji-hull",
+      "market": "Japan",
+      "robot": "DJI aircraft · including Agras",
+      "company": "Mitsui Sumitomo Insurance · Aeroentry",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Rental",
+        "Recovery"
+      ],
+      "scope": "Plan A charges 8% of replacement value in the example. For a non-agricultural drone, B is 11% and Rental B is 17%. B adds replacement hire and a limited waiver of claims against the borrower. Paid rentals require a rental plan.",
+      "gap": "Agricultural units have their own rates. The Agras T25 illustration with controller and two attachments costs JPY 140,760 a year on Plan A. The terms distinguish recovery expenses from the loss of an aircraft that cannot be recovered.",
+      "alsoCategories": [
+        "Agriculture"
+      ],
+      "source": "https://drone.aeroentry.jp/insurance/aircraft"
+    },
+    {
+      "category": "Drone",
+      "type": "Rental tariff",
+      "pricing": "Renter fee · tax unspecified",
+      "cost": "JPY 11,000 / hire option",
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "shimonoseki",
+      "market": "Japan",
+      "robot": "DJI Agras T25 · two-day hire",
+      "company": "Drone School Shimonoseki · A-commerce",
+      "risks": [
+        "Equipment",
+        "Rental"
+      ],
+      "scope": "A rental leaflet lists an optional aircraft insurance charge to the renter alongside a JPY 50,000 hire for two days and one night. The set includes the aircraft, controller, charger and one battery.",
+      "gap": "The leaflet does not identify the carrier or the operator’s underlying premium. Confirm availability, taxes, duration of cover, extension charges, liability and the renter’s share of a loss. No link to a specific DJI policy is established.",
+      "alsoCategories": [
+        "Agriculture"
+      ],
+      "source": "https://drone-shimonoseki.jp/wp-content/uploads/2024/03/%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%91%E3%83%B3%E3%83%95%E3%83%AC%E3%83%83%E3%83%88T25.pdf"
+    },
+    {
+      "category": "Drone",
+      "type": "Insurance",
+      "pricing": "Illustrative premium",
+      "cost": "JPY 88,500 / year · starting grade",
+      "limit": "JPY 1.5m insured value in this example",
+      "excess": "First accident JPY 0, second JPY 100,000, third and later JPY 150,000",
+      "checked": "2026-12-30",
+      "id": "kyoei-hull",
+      "market": "Japan",
+      "robot": "Agricultural, forestry and fisheries drones",
+      "company": "Kyoei Fire · physical damage",
+      "risks": [
+        "Damage",
+        "Equipment"
+      ],
+      "scope": "The insurer illustrates JPY 82,500 at the fifth annual term after four accident-free years, with the same insured value and no options or fleet discount. A 5% discount is available for three or more drones on one qualifying policy.",
+      "gap": "The renewal grade can also reduce the percentage paid after the deductible. The guide excludes unrecovered aircraft. Liability is priced separately. Check the edition and the applicable grade before relying on these amounts.",
+      "alsoCategories": [
+        "Agriculture"
+      ],
+      "source": "https://www.kyoeikasai.co.jp/pdf/ag/agriculture/drone.pdf#page=5"
+    },
+    {
+      "category": "Drone",
+      "type": "Insurance",
+      "pricing": "Published rate",
+      "cost": "JPY 9,010–15,950 / drone / year",
+      "limit": "JPY 100m, 300m or 500m combined for injury and property damage per person, accident and policy period",
+      "excess": "JPY 0",
+      "checked": "2026-12-30",
+      "id": "kyoei-liability",
+      "market": "Japan",
+      "robot": "Agricultural multirotors · spray drift",
+      "company": "Kyoei Fire · third-party liability",
+      "risks": [
+        "Liability",
+        "Rental"
+      ],
+      "scope": "All six plans address specified damage from spray drift in Japan. Plans A, C and E add qualifying co-owners or business borrowers and cross-liability. A written record of the loan matters.",
+      "gap": "The guide excludes treating the wrong plot, even though it can cover accidental drift. Check the precise task and named parties. The aircraft itself needs separate cover.",
+      "alsoCategories": [
+        "Agriculture"
+      ],
+      "source": "https://www.kyoeikasai.co.jp/pdf/ag/agriculture/drone.pdf#page=7"
+    },
+    {
+      "category": "Drone",
+      "type": "Reported programme",
+      "pricing": "Published rate",
+      "cost": "CNY 1,600 / year · equipment example",
+      "limit": "CNY 20,000 maximum hull basis. Liability options of CNY 100,000, 200,000 or 300,000",
+      "excess": "Higher of CNY 1,000 or 10% of loss per accident in the schedule",
+      "checked": "2026-12-30",
+      "id": "haiyan",
+      "market": "China",
+      "robot": "Agricultural drones and attachments",
+      "company": "Haiyan County · agricultural insurance scheme",
+      "risks": [
+        "Damage",
+        "Liability"
+      ],
+      "scope": "The county’s July 2024 notice lists 8% for equipment and 0.3% for third-party liability. The county subsidy is 50% of premium. The policy period is one year. The full equipment price is shown before support.",
+      "gap": "This is a local schedule. A drone worth less than CNY 20,000 uses its actual value. Check proportional settlement, eligibility, the selected insurer and current funding. The notice does not document an individual payment.",
+      "alsoCategories": [
+        "Agriculture"
+      ],
+      "source": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3018/site/attach/0/46cf12a2284e48d6be6797cdb3f6b7fb.pdf#page=5"
+    },
+    {
+      "category": "Drone",
+      "type": "Reported programme",
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "xag-pingan",
+      "market": "China",
+      "robot": "XAG agricultural drone · model undisclosed",
+      "company": "Ping An P&C · XAG",
+      "risks": [
+        "Damage",
+        "Repairs"
+      ],
+      "scope": "A programme linked to the manufacturer’s service network allowed a farmer in Tongling to report damage and have the insurer pay the authorised repairer directly. The case concerns the radar, camera and other parts.",
+      "gap": "The reported CNY 8,351.50 repair payment is a claim. The premium, annual limits, owner’s final share and eligibility of other XAG models are unknown. The sources disagree on the year of the accident.",
+      "alsoCategories": [
+        "Agriculture"
+      ],
+      "source": "https://www.pingan.com/app_upload/images/info/upload/e826bf4b-c686-45e9-bd0f-d6c325138bac.pdf#page=39"
+    },
+    {
+      "category": "Drone",
+      "type": "Insurance",
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "icici-drone",
+      "market": "India",
+      "robot": "Remotely piloted aircraft",
+      "company": "ICICI Lombard",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Liability",
+        "Transit",
+        "Loss"
+      ],
+      "scope": "The insurer distinguishes liability-only cover from a combined option for the aircraft, payload, equipment and liability. Its FAQ mentions disappearance subject to policy terms. It lists transit and injury to operators among the potential protections.",
+      "gap": "Verify the authorised pilots, territorial limits, endorsements and evidence required after a flyaway. Training requires underwriting approval. The page excludes gradual deterioration and losses arising from failure to follow authority guidelines.",
+      "source": "https://www.icicilombard.com/business-insurance/drone-insurance"
+    },
+    {
+      "category": "Drone",
+      "type": "Policy wording",
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "mapfre-drone",
+      "market": "Brazil",
+      "robot": "Commercial drones · aviation terms",
+      "company": "MAPFRE Seguros Gerais",
+      "risks": [
+        "Damage",
+        "Equipment"
+      ],
+      "scope": "The aircraft damage section of version 1.2 excludes drone theft and flyaways. It restricts autonomous operation outside the operator’s visual line of sight and external cargo unless the policy expressly provides otherwise.",
+      "gap": "Match the wording to the actual schedule. Separate liability and equipment options are advertised. Check the terms for spraying and night work. Older launch limits do not establish current protection.",
+      "source": "https://www.mapfre.com.br/media/CG_AERONAUTICO_V1-2_COML.pdf#page=31"
+    },
+    {
+      "category": "Drone",
+      "type": "Quote terms",
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "AUD 10m or 20m third-party liability options",
+      "excess": "Aircraft deductible options from 10% to 50%",
+      "checked": "2026-12-30",
+      "id": "one-drone",
+      "market": "Australia",
+      "robot": "Commercial drones and payloads",
+      "company": "One Underwriting · underwriting agency",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Transit",
+        "Continuity costs"
+      ],
+      "scope": "One lists aircraft damage, spares and liability per drone. Road transit is limited to specified events while in the insured’s care. Optional extensions include substitute hire, pilot liability, chemical liability and loss of digital assets.",
+      "gap": "The proposal asks for the maximum number airborne together. It links substitute hire to existing contracts. Verify the actual underwriters and selected endorsements. A proposal form alone cannot demonstrate cover.",
+      "source": "https://www.oneunderwriting.com.au/Products/Drone.html"
+    },
+    {
+      "category": "Drone",
+      "type": "Insurance",
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "itoo-drone",
+      "market": "South Africa",
+      "robot": "Commercial drones · payloads and spares",
+      "company": "iTOO Special Risks · Hollard Insurance",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Liability",
+        "Transit",
+        "Loss"
+      ],
+      "scope": "iTOO describes damage, disappearance, liability and personal accident for commercial operators. Its product card also refers to another person’s aircraft in the operator’s care. Hollard is the underwriting insurer.",
+      "gap": "The overview gives ZAR 2m and 30 kg. The equipment section and product card give ZAR 4m and 86 kg. Confirm the applicable weight, equipment limit and travel conditions in writing. We leave the limit unresolved.",
+      "source": "https://itoo.co.za/product/drones/"
     }
   ],
   "rates": [
@@ -1606,6 +1854,14 @@
       "Serve reports product liability insurance. The fleet count does not tell us how many robots carried separate cover, worked each day or were available to a particular platform.",
       "serve-product",
       "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000010/patr-20251231.htm"
+    ],
+    [
+      "DJI Agriculture",
+      "Over 600,000 drones in use",
+      "Worldwide · company statement, July 2026",
+      "DJI counts multiple agricultural models. The number of insured drones is unknown. A Japanese tariff for the Agras T25 cannot price the global fleet.",
+      "dji-hull",
+      "https://www.dji.com/media-center/announcements/dji-release-agri-drone-t100st70t55"
     ]
   ]
 }

@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import '../insurance/market.js';
+import {airExample,ukPrices,validateComparisons} from './insurance-air.mjs';
 import {deliveryExample} from './insurance-delivery.mjs';
 
 const {mixCases,sensitivity,twoFactor,growth,number:n,compact,usd,pct,diff,pure,motor,inputs,estimate,years,series,driver,
@@ -43,7 +44,8 @@ export function checkMarket(d,asOf){
     for(const a of series(groups))assert(a.premium>0 && a.paid>0 && Number.isFinite(a.premium));
   });
   const {usProgramme:u,korea:k,ningbo:n}=d.observations;
-  assert.equal(d.version,3);
+  assert.equal(d.version,4);
+  validateComparisons(d,refs);
   const {reported:p,route:t}=k;
   assert([p.source,t.source].every(id=>refs.has(id))&&p.source!==t.source);
   assert(/^\d{4}-\d{2}$/.test(p.insuredMonth)&&p.insuredMonth<p.published&&p.published<=asOf);
@@ -317,6 +319,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
       <div><h4>A second estimate with a different scope</h4><p>Meticulous Research estimates $0.3–0.6bn in 2026 gross written premiums and projects $4.14–8.27bn for 2036. Compounding its starting range at 30% for ten years reproduces the endpoints after rounding.</p>
       <p>That perimeter includes manufacturers’ product liability and robot-specific cyber policies, and focuses on humanoid and industrial machines. Our figures include consumer devices and a surgical proxy. The dates and measures differ. The external estimate is a comparison. It cannot validate the number of paying machines.</p>${refs('other')}</div>
     </div>
+    ${airExample({sources:publicSources,drones:obs.drones,records,table,details,lineBar,link,n,pct,refs})}
     <h4 class="mr-sub">What would change the working case?</h4>
     <p>Track three numbers together for each market and use. How many machines are still operating, how many pay a separate premium and what did comparable customers actually pay after renewal? Then test incurred claims against robot-hours, repair bills and time out of service. A higher shipment total alone cannot establish growth in premiums.</p>${more}`;
   const u=obs.usProgramme, nb=obs.ningbo;
@@ -398,6 +401,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <p>Consider a robot whose fall rate halves after a control update. If each repair now costs three times as much, damage cost per hour rises 50%. Separately track sensor prices, labour, transport, downtime and access to a replacement unit. Only include payments allowed under the policy.</p>
     <p>In the UK, the ABI reports £11.9bn paid on 2.5m motor claims in 2025, including nearly £7.5bn for vehicle damage. It cites sensors and repair complexity as cost pressures. Average cover in Q4 was £559, a different measure and time period.</p>
     ${refs('iii','abi')}</div>${claimChart}</div>
+    ${ukPrices(a.uk2026,{table,refs,n,pct})}
     ${details('All four series, definitions and exclusions',`${claimsTable}
     <p>ISO paid data combine limits. Bodily injury omits Massachusetts and most no-fault states. Third-party property omits Massachusetts, Michigan and New Jersey. Both include loss adjustment expenses. Physical cover uses a $500 deductible and omits Massachusetts, Michigan and Puerto Rico. Comprehensive counts glass but omits wind and water.</p>
     <p>These are different exposure pools. Do not sum the series or divide this paid-only measure by average written expenditure to infer an industry loss ratio. Download the JSON for frequency and severity by year.</p>`)}
@@ -476,7 +480,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <p>The motor CSV includes dated observations with geography, units and source IDs from the JSON. The robot evidence CSV separates programme data, incident counts, operating conditions and local rules on liability and subsidies. The scenario CSV contains all five segments at six year-ends for the three published scenarios and your current case. The combinations CSV crosses three settings for each of four assumptions. It gives 81 combinations per year from 2030 to 2035, with a total and five segment amounts for each. The JSON adds the input data, definitions, source links, cohort calculations, the humanoid price table and both local examples. The files are generated on this device. Inputs reset when you reload.</p>
+   <p>The motor CSV includes dated observations with geography, units and source IDs from the JSON. The robot evidence CSV separates programme data, incident counts, operating conditions, rules on liability and subsidies, and Chinese drone statistics. The drone price file below separates annual premiums, public support and the charge per hire. The scenario CSV contains all five segments at six year-ends for the three published scenarios and your current case. The combinations CSV crosses three settings for each of four assumptions. It gives 81 combinations per year from 2030 to 2035, with a total and five segment amounts for each. The JSON adds the input data, definitions, source links, cohort calculations, the humanoid price table and both local examples. The files are generated on this device. Inputs reset when you reload.</p>
    <div class="mr-links js"><button id="mk-motor-csv">Motor insurance data · CSV</button><button id="mk-evidence-csv">Robot evidence · CSV</button><button id="mk-download-csv">Scenario data · CSV</button><button id="mk-mix-csv">All combinations · CSV</button><button id="mk-download-json">Download full model · JSON</button></div>
    <p id="mk-export-note" class="mr-status" role="status"></p>
    <h4 class="mr-sub">Public evidence files</h4>
