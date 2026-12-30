@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261230-1003-seguros-siniestros-historiales-riesgo",
+  "tarea": "Ampliar el panel internacional de seguros de robots y la investigación diaria de siniestros, historiales y riesgos",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-30T10:03:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "25 fichas de cobertura nuevas. Hay 65 en total y 11 con datos de coste de distinta naturaleza.",
+    "16 expedientes de incidentes y reclamaciones, 8 avisos colectivos, 13 historiales y 11 escenarios para 9 perfiles de uso.",
+    "Comparación de costes y herramientas de uso local para revisar riesgos, conservar el historial y preparar documentación de un incidente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Panel público",
+      "url": "https://whyhumanoid.com/insurance/"
+    },
+    {
+      "etiqueta": "Revisión para alquiler supervisado",
+      "url": "https://whyhumanoid.com/insurance/#risk-fall"
+    },
+    {
+      "etiqueta": "Documentación del incidente",
+      "url": "https://whyhumanoid.com/insurance/#claim-file"
+    },
+    {
+      "etiqueta": "Última ampliación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1221"
+    }
+  ],
+  "despliegue": [
+    "PR 1211, commit f0327695dc, CI 52695369849 y Pages 52698440558 correctos.",
+    "PR 1212, commit 27b313ba23, CI 52699473609 y Pages 52703646296 correctos.",
+    "PR 1215, commit 833f392aad, CI 52704320804 y Pages 52707265544 correctos.",
+    "PR 1218, commit 4699d11239, CI 52708087228 y Pages 52711683285 correctos.",
+    "PR 1221, commit d45872e113, CI 52712377623 y Pages 52716367436 correctos."
+  ],
+  "verificaciones": [
+    "Generación reproducible, 18 pruebas de datos y seguridad y control de CSP en 5.100 ficheros HTML.",
+    "Producción cotejada con los archivos revisados. Controles de 320 a 1.440 píxeles, lectura sin JavaScript y cuatro descargas locales.",
+    "Primer pase ampliado verificado con fuentes, fechas y trazabilidad. Sin datos privados ni contratación en la web."
+  ],
+  "pendientes": [
+    "Las dos tarifas japonesas del G1 corresponden a cargos al arrendatario. La prima del operador sigue sin determinarse."
+  ],
+  "siguiente_accion": "El equipo de investigación continúa las cuatro líneas en la revisión diaria y comprobará la vigencia de HIOBOT el 1 de enero."
+}
