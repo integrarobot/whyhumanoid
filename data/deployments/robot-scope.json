@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-30T09:44:04.379Z",
+   "snapshot": "2026-12-30T10:23:20.822Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -28841,14 +28841,9 @@
    ],
    "tasks": [
     {
-     "key": "internal_transport",
-     "label": "Internal transport",
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
      "match": "recorded"
-    },
-    {
-     "key": "transport",
-     "label": "Transport",
-     "match": "crosswalk"
     }
    ],
    "sectors": [

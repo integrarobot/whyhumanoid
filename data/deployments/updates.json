@@ -2,7 +2,7 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-30T09:44:04.379Z",
+ "exported_at": "2026-12-30T10:23:20.822Z",
  "counts": {
   "updates": 410,
   "cases": 275,
@@ -11,8 +11,8 @@
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_yVZZA7lOH2wYVKkh",
-  "at": "2026-12-30T09:48:45.000Z",
+  "import_run": "imp_3P34E0Dg3sQ4uYaG",
+  "at": "2026-12-30T10:30:11.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -4330,10 +4330,10 @@
    "first_published_at": null
   },
   {
-   "update_id": "du_a8a1125c61b6",
+   "update_id": "du_4d981f09e33d",
    "deployment_id": "dep_nurabot_tpe_vgh_chemotherapy",
    "change_types": [
-    "additional_evidence"
+    "catalogue_correction"
    ],
    "record_ids": [
     "rec_nurabot_tpe_handoff_001"

@@ -11168,9 +11168,9 @@
         "records": 913,
         "history": 411,
         "previousPreserved": true,
-        "masterWritten": false
+        "masterWritten": true
       },
-      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "next": "Do not reapply. Taipei classification and history reviewed under WP-20261230-nurabot-taipei-review-02. Verify the three permanent case pages after Pages.",
       "write_receipt": {
         "plan_id": "WP-20261230-nurabot-three-sites-01",
         "main": "15d35d4cd11d8603eb62c2578a76827af6e5e6ce",
@@ -11214,7 +11214,8 @@
           "snapshot": "2026-12-30T09:46:20.000Z",
           "added": 10,
           "changed": 0,
-          "removed": 0
+          "removed": 0,
+          "post_check": 52724622716
         },
         {
           "scope": "deployment-updates",
@@ -11223,9 +11224,102 @@
           "snapshot": "2026-12-30T09:48:45.000Z",
           "added": 7,
           "changed": 0,
-          "removed": 0
+          "removed": 0,
+          "post_check": 52724793097
         }
-      ]
+      ],
+      "superseding_task_review": "WP-20261230-nurabot-taipei-review-02"
+    },
+    {
+      "plan_id": "WP-20261230-nurabot-taipei-review-02",
+      "plan": "ops/weekly-update/plans/WP-20261230-nurabot-taipei-review-02.json",
+      "editions": [
+        "source:2026-11-26:nurabot-taipei-review"
+      ],
+      "status": "written",
+      "operations": 3,
+      "cells": 19,
+      "private_cells": 19,
+      "public_plan_sha256": "eb61b8dc565a1fffe4ac2889573232c3b37d7397805e76ba97a0e4289b64efc9",
+      "private_payload": {
+        "sha256": "b3b765882034ff939415dc4e773935d8bf8b196bda16b22bb9fa97bc8a8d31a5",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-30T09:54:28.022Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 17,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 447,
+        "records": 913,
+        "history": 412,
+        "reviewed": 410,
+        "priorRowsPreserved": true,
+        "correctedTaskCategories": 1,
+        "sameCaseSupersessions": 1,
+        "removed": 0,
+        "postImportDeltasZero": true
+      },
+      "next": "Verify web, API and MCP against the corrected classification and reviewed case histories after Pages. Do not write or import again.",
+      "prior_plan": "WP-20261230-nurabot-three-sites-01",
+      "review_of_pr": 1233,
+      "write_receipt": {
+        "plan_id": "WP-20261230-nurabot-taipei-review-02",
+        "main": "5f03c8a8e1a8aed76241dcfe889c445a3ae45271",
+        "plan_sha256": "eb61b8dc565a1fffe4ac2889573232c3b37d7397805e76ba97a0e4289b64efc9",
+        "payload_sha256": "b3b765882034ff939415dc4e773935d8bf8b196bda16b22bb9fa97bc8a8d31a5",
+        "cells_written": 19,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_ids_preserved": true,
+        "same_case_supersession": true,
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-30T10:23:20.822Z",
+        "formats_verified": 19,
+        "neighbors_unchanged": 207,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261230-nurabot-taipei-review-02",
+        "public_plan_sha256": "eb61b8dc565a1fffe4ac2889573232c3b37d7397805e76ba97a0e4289b64efc9",
+        "private_payload_sha256": "b3b765882034ff939415dc4e773935d8bf8b196bda16b22bb9fa97bc8a8d31a5",
+        "cells_checked": 19,
+        "differences": 0,
+        "neighbour_cells_checked": 62,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1234,
+        "ci": 52725898126,
+        "commit": "5f03c8a8e1a8aed76241dcfe889c445a3ae45271"
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52730183379,
+          "run": 52730369205,
+          "snapshot": "2026-12-30T10:25:33.000Z",
+          "added": 0,
+          "changed": 1,
+          "removed": 0,
+          "post_check": 52731291419
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52730991920,
+          "run": 52731125542,
+          "snapshot": "2026-12-30T10:30:11.000Z",
+          "added": 1,
+          "changed": 3,
+          "removed": 0,
+          "post_check": 52731440427
+        }
+      ],
+      "readback_notes": "The native comparison includes 207 surrounding cells. The separate workbook-plan neighbour field applies to sectioned lists only. The history change count includes two derived preview ranks. No other history content changed."
     }
   ]
 }

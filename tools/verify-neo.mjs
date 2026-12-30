@@ -95,6 +95,17 @@ try {
       await page.locator('#'+id).evaluate(el=>el.scrollIntoView());
       await save(page,id+'-'+width);
     }
+    for (const [id,phrase] of [['neo-cooking','restricts cooking'],['neo-data-sharing','opt-out'],['neo-safe-use','moisture']]) {
+      const part=page.locator('#'+id);
+      await part.locator('summary').click();
+      assert.ok(await part.locator('p:visible').filter({hasText:phrase}).count(),id);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<2));
+      await part.evaluate(el=>el.scrollIntoView());
+      await save(page,id+'-'+width);
+      await part.locator('summary').click();
+    }
+    await page.locator('#neo-battery').evaluate(el=>el.scrollIntoView());
+    await save(page,'battery-'+width);
     await click('[data-generation="beta"]');await count('[data-photo]:visible',4);
     await click('[data-photo]:visible a');await count('#neo-lightbox[open]',1);
     const before=await page.locator('#neo-big').getAttribute('src');
