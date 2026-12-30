@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-30T08:21:21.919Z",
+   "snapshot": "2026-12-30T09:44:04.379Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 472,
+  "all": 475,
   "humanoid": 172,
-  "other": 173,
+  "other": 176,
   "both": 3,
   "not_established": 130,
-  "deployment_cases": 444,
+  "deployment_cases": 447,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -28720,6 +28720,216 @@
    },
    "first_date": "2026-03-04",
    "last_date": "2026-03-04"
+  },
+  {
+   "entry_id": "dep_nurabot_tc_vgh_taichung",
+   "kind": "deployment_case",
+   "title": "Taichung Veterans General Hospital · Kawasaki Heavy Industries / Foxconn Nurabot",
+   "path": "/deployments/nurabot-tc-vgh-taichung/",
+   "deployment_case": {
+    "deployment_id": "dep_nurabot_tc_vgh_taichung",
+    "path": "/deployments/nurabot-tc-vgh-taichung/",
+    "records": 7,
+    "sources": 5,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Taichung Veterans General Hospital"
+   ],
+   "robots": [
+    {
+     "name": "Kawasaki Heavy Industries / Foxconn Nurabot",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Kawasaki Heavy Industries / Foxconn|Nurabot",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    },
+    {
+     "key": "interact",
+     "label": "Guide and interact",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-12-04",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-05-18",
+   "last_date": "2025-12-04"
+  },
+  {
+   "entry_id": "dep_nurabot_tpe_vgh_chemotherapy",
+   "kind": "deployment_case",
+   "title": "Taipei Veterans General Hospital · Kawasaki Heavy Industries / Foxconn Nurabot",
+   "path": "/deployments/nurabot-tpe-vgh-chemotherapy/",
+   "deployment_case": {
+    "deployment_id": "dep_nurabot_tpe_vgh_chemotherapy",
+    "path": "/deployments/nurabot-tpe-vgh-chemotherapy/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Taipei Veterans General Hospital"
+   ],
+   "robots": [
+    {
+     "name": "Kawasaki Heavy Industries / Foxconn Nurabot",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Kawasaki Heavy Industries / Foxconn|Nurabot",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-11-26",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-11-26",
+   "last_date": "2026-11-26"
+  },
+  {
+   "entry_id": "dep_nurabot_tungs_taichung",
+   "kind": "deployment_case",
+   "title": "Tungs' Taichung MetroHarbor Hospital · Kawasaki Heavy Industries / Foxconn Nurabot",
+   "path": "/deployments/nurabot-tungs-taichung/",
+   "deployment_case": {
+    "deployment_id": "dep_nurabot_tungs_taichung",
+    "path": "/deployments/nurabot-tungs-taichung/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Tungs' Taichung MetroHarbor Hospital"
+   ],
+   "robots": [
+    {
+     "name": "Kawasaki Heavy Industries / Foxconn Nurabot",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Kawasaki Heavy Industries / Foxconn|Nurabot",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-07",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-06-01",
+   "last_date": "2026-12-07"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

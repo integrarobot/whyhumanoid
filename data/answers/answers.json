@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-e230bc9d6ff4",
+ "snapshot_id": "answers-dc3110bae563",
  "inputs": [
   {
    "id": "humanoids",
@@ -2108,17 +2108,17 @@
     }
    ],
    "counts": {
-    "cases_total": 444,
-    "records_total": 903,
-    "customer_records_all": 236,
-    "customer_cases_all": 163,
+    "cases_total": 447,
+    "records_total": 913,
+    "customer_records_all": 238,
+    "customer_cases_all": 165,
     "humanoid_cases": 56,
     "humanoid_cases_exact": 35,
     "humanoid_cases_family": 21,
     "humanoid_customer_records": 83,
     "humanoid_records_publisher_is_org": 52,
-    "unresolved_cases": 107,
-    "unresolved_records": 149,
+    "unresolved_cases": 109,
+    "unresolved_records": 151,
     "humanoid_status": {
      "op": 8,
      "pilot": 31,
@@ -7157,6 +7157,69 @@
      "latest_customer_date": "2026-12-07"
     },
     {
+     "id": "dep_nurabot_tungs_taichung",
+     "path": "/deployments/nurabot-tungs-taichung/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Tungs' Taichung MetroHarbor Hospital",
+       "role": "customer_operator",
+       "path": "/companies/tungs-taichung-metroharbor-hospital/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-07",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-07",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Kawasaki Heavy Industries / Foxconn",
+       "model": "Nurabot",
+       "version": "Not disclosed",
+       "text": "Kawasaki Heavy Industries / Foxconn Nurabot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_nurabot_tungs_ward_001",
+       "publisher": "Tungs' Taichung MetroHarbor Hospital",
+       "title": "AI賦能醫療、智慧創新接軌國際 童綜合醫院入選2027全球最佳智慧醫院",
+       "url": "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+       "date": "2026-12-07",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Tungs' Taichung MetroHarbor Hospital",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-12-07"
+    },
+    {
      "id": "dep_doordash_dot_chandler",
      "path": "/deployments/doordash-dot-chandler/",
      "records": 1,
@@ -7561,6 +7624,64 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2026-12-03"
+    },
+    {
+     "id": "dep_nurabot_tpe_vgh_chemotherapy",
+     "path": "/deployments/nurabot-tpe-vgh-chemotherapy/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Taipei Veterans General Hospital",
+       "role": "customer_operator",
+       "path": "/companies/taipei-veterans-general-hospital/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-11-26",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-26",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Kawasaki Heavy Industries / Foxconn",
+       "model": "Nurabot",
+       "version": "Not disclosed",
+       "text": "Kawasaki Heavy Industries / Foxconn Nurabot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_nurabot_tpe_handoff_001",
+       "publisher": "Taipei Veterans General Hospital",
+       "title": "臺北榮總攜手鴻海打造智慧醫療新場域 AI 化療自動化系統正式亮相",
+       "url": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+       "date": "2026-11-26",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Taipei Veterans General Hospital",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-11-26"
     },
     {
      "id": "dep_bleckmann_europe_humanoid_training_plan",
@@ -13704,9 +13825,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "56 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 35 to an exact model and 21 to a model line only. Their current status as recorded: 8 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 107 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "56 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 35 to an exact model and 21 to a model line only. Their current status as recorded: 8 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 109 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 903 public Deployments records in 444 cases (one case per deployment id). 236 records in 163 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 913 public Deployments records in 447 cases (one case per deployment id). 238 records in 165 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
