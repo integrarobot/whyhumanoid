@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-30",
+ "kind": "scheduled (phase 1: research and plan)",
+ "requested_by": "weekly scheduled task, Wednesday 14:00 Europe/Madrid",
+ "result": "no_changes",
+ "scope": "news section only of each edition after last_processed_edition (2026-12-23), plus known_pending",
+ "editions": [
+  {
+   "url": "https://www.integrarobot.com/p/neo-llega-a-casa-por-navidad",
+   "edition_id": "integrarobot:2026-12-30:neo-llega-a-casa-por-navidad",
+   "title": "NEO llega a casa por Navidad",
+   "published": "2026-12-30 (feed pubDate Wed, 30 Dec 2026 09:34:41 GMT)",
+   "section_processed": "none: the edition has no news section. The author says the weekly roundup is skipped and points readers to the Why Humanoid? daily news page instead. The body is an article on 1X NEO in five sections, complete and not cut by a paywall",
+   "found_via": "https://www.integrarobot.com/feed (newest item), read through the web fetcher"
+  }
+ ],
+ "items": [],
+ "plans": [],
+ "known_pending_rechecked": "not rechecked in this run; entries unchanged",
+ "next": "none for this edition. The next weekly run (Wednesday 2027-01-06, 14:00 Europe/Madrid) reads editions after this one."
+}
