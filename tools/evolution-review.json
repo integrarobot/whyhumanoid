@@ -528,6 +528,127 @@
         "label": "PostNL · trial",
         "excerpt": "PostNL, 21 October 2025",
         "evidence_excerpt": "Operator confirms participation in a field test"
+      },
+      {
+        "id": "geo-furhat-db-frankfurt",
+        "project": "proj_furhat_db_frankfurt",
+        "date": "2019-04-08",
+        "providers": [
+          "int_furhat"
+        ],
+        "row": "corroborated",
+        "label": "Fraport AG (airport operator) · pilot",
+        "excerpt": "8 April 2019",
+        "evidence_excerpt": "Fraport documents a four-week passenger pilot in spring 2018. It identifies Furhat Robotics and DB Systel as collaborators."
+      },
+      {
+        "id": "geo-pepper-hoeilaart",
+        "project": "proj_pepper_hoeilaart",
+        "date": "2020-04-15",
+        "providers": [
+          "int_brubotics"
+        ],
+        "row": "provider",
+        "label": "Hof ten Doenberghe · trial reported by BruBotics",
+        "excerpt": "2020-04-15",
+        "evidence_excerpt": "Application"
+      },
+      {
+        "id": "geo-pepper-liege",
+        "project": "proj_pepper_liege",
+        "date": "2016-06-13",
+        "providers": [
+          "int_zora_bots"
+        ],
+        "row": "external",
+        "label": "CHR Citadelle · trial",
+        "excerpt": "Fortune (2016-06-13)",
+        "evidence_excerpt": "Named work described by a third party, continuing use unconfirmed"
+      },
+      {
+        "id": "geo-pepper-uz-brussel",
+        "project": "proj_pepper_uz_brussel",
+        "date": "2020-05-26",
+        "providers": [
+          "int_brubotics"
+        ],
+        "row": "corroborated",
+        "label": "UZ Brussel · pilot",
+        "excerpt": "2020-05-26",
+        "evidence_excerpt": "Application described by an operator, project partner or public authority"
+      },
+      {
+        "id": "geo-pepper-az-damiaan",
+        "project": "proj_pepper_az_damiaan",
+        "date": "2016-06-19",
+        "providers": [
+          "int_zora_bots"
+        ],
+        "row": "external",
+        "label": "AZ Damiaan · trial",
+        "excerpt": "2016-06-19",
+        "evidence_excerpt": "Named work described by a third party, continuing use unconfirmed"
+      },
+      {
+        "id": "geo-fotex-lyngby",
+        "project": "proj_fotex_lyngby",
+        "date": "2026-10-14",
+        "providers": [
+          "int_hive_robots"
+        ],
+        "row": "corroborated",
+        "label": "føtex (Salling Group) · pilot",
+        "excerpt": "2026-10-14",
+        "evidence_excerpt": "The operator confirms testing. AP documents human guidance at the store."
+      },
+      {
+        "id": "geo-hive-danfoss",
+        "project": "proj_hive_danfoss",
+        "date": "2026-09-01",
+        "providers": [
+          "int_hive_robots"
+        ],
+        "row": "announcement",
+        "label": "Danfoss Power Solutions · announced by HIVE",
+        "excerpt": "2026-09-01",
+        "evidence_excerpt": "Two industrial partnerships remain announcements."
+      },
+      {
+        "id": "geo-hive-grundfos",
+        "project": "proj_hive_grundfos",
+        "date": "2024-12-25",
+        "providers": [
+          "int_hive_robots"
+        ],
+        "row": "announcement",
+        "label": "Grundfos · announced by HIVE",
+        "excerpt": "2024-12-25",
+        "evidence_excerpt": "Two industrial partnerships remain announcements."
+      },
+      {
+        "id": "geo-sir-agibot-italy",
+        "project": "proj_sir_agibot_italy",
+        "date": "2026-01-30",
+        "providers": [
+          "int_sir_robotics",
+          "int_agibot"
+        ],
+        "row": "announcement",
+        "label": "No named end customer · announced",
+        "excerpt": "30 January 2026",
+        "evidence_excerpt": "Integration agreement announced, delivery unconfirmed"
+      },
+      {
+        "id": "geo-digit-manhattan",
+        "project": "proj_digit_manhattan",
+        "date": "2024-04-04",
+        "providers": [
+          "int_manhattan_associates"
+        ],
+        "row": "announcement",
+        "label": "Manhattan Associates and Agility Robotics · announced",
+        "excerpt": "2024-04-04",
+        "evidence_excerpt": "Integration agreement announced, delivery unconfirmed"
       }
     ],
     "not_counted": [
