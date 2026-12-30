@@ -30,8 +30,9 @@ const cost=r=>r.cost|| (r.pricing==='Bundled'?'Included in bundle':'Not disclose
 const options=(k,title)=>`<label>${title}<select id="${k}"><option value="">All ${title.toLowerCase()}</option>${[...new Set(records.flatMap(r=>values(r,k)))].sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`;
 const logo='<a class="brand" href="https://whyhumanoid.com/"><img width="35" height="35" alt="" src="../assets/whyhumanoid-logo.svg">Why Humanoid?</a>';
 const research=buildResearch({date,records,esc,link,label});
-const exportsData=evidenceFiles({records,models},JSON.parse(readFileSync(new URL('tools/insurance-research.json',root),'utf8')));
-const market=buildMarket({date,esc,link,label,records,exportsData});
+const study=JSON.parse(readFileSync(new URL('tools/insurance-research.json',root),'utf8'));
+const exportsData=evidenceFiles({records,models},study);
+const market=buildMarket({date,esc,link,label,records,exportsData,sources:study.sources});
 const tabs=[['directory','Coverage'],['market-size','Market size'],['incidents','Claims &amp; incidents'],['history','Robot histories'],['risk','Risk review'],['benchmark','Cost comparison'],['prices','Prices'],['adoption','Popular robots'],['tests','Coverage gaps']];
 const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
