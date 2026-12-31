@@ -1,0 +1,73 @@
+{
+  "id": "WH-20261231-2258-integradores-it31",
+  "tarea": "Incorporar cinco proveedores italianos, siete proyectos y una entrega de equipo por separado.",
+  "origen": "Javier Martín, ampliación de integradores por lotes revisados.",
+  "fecha": "2026-12-31T22:58:17+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El directorio suma cinco proveedores y seis capacidades. Alcanza 103 proveedores, 132 capacidades y 98 expedientes de proyecto. Umotion conserva sus 26 campos.",
+    "Tres pruebas, un piloto, dos demostraciones y una instalación en recepción declarada por MadLab. La entrega de un G1 EDU queda como suministro de equipo.",
+    "Sin cambios en los 449 casos y las 917 evidencias de despliegue. Sin puntuaciones ni reseñas nuevas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integradores",
+      "url": "https://whyhumanoid.com/integrators/"
+    },
+    {
+      "etiqueta": "Plan",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1286"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1287"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53044408844"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/integrators?limit=100"
+    },
+    {
+      "etiqueta": "API desde el registro 101",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/integrators?limit=100&offset=100"
+    },
+    {
+      "etiqueta": "aispiria-casa-degli-umanoidi",
+      "url": "https://whyhumanoid.com/companies/aispiria-casa-degli-umanoidi/"
+    },
+    {
+      "etiqueta": "infinite-machines-infinite-five",
+      "url": "https://whyhumanoid.com/companies/infinite-machines-infinite-five/"
+    },
+    {
+      "etiqueta": "omitech-robot",
+      "url": "https://whyhumanoid.com/companies/omitech-robot/"
+    },
+    {
+      "etiqueta": "madlab-2-0",
+      "url": "https://whyhumanoid.com/companies/madlab-2-0/"
+    },
+    {
+      "etiqueta": "scuola-di-robotica",
+      "url": "https://whyhumanoid.com/companies/scuola-di-robotica/"
+    }
+  ],
+  "despliegue": [
+    "Plan cf9a616c8e639714ddc13fb45af78c941e7fb9ee, CI 53036030143. Publicación fa36f4574d69210fd1121d188e47a8e6f755b2c0, CI 53041140429. Pages 53044408844.",
+    "Simulación 53040479370, importación de integradores 53040602770 y comprobación posterior 53040720008 sin diferencias."
+  ],
+  "verificaciones": [
+    "El maestro coincide en las 332 celdas escritas. Se verificaron aparte los formatos y 114 celdas vecinas.",
+    "Web, API y MCP coinciden en los 103 registros. Se conservan las 98 fichas previas y los expedientes anteriores.",
+    "Pasaron 201 pruebas locales y 351 comprobaciones de navegador en producción."
+  ],
+  "pendientes": [
+    "Comprobar el alcance del servicio local y la continuidad en cada centro antes de recomendar un proveedor."
+  ],
+  "siguiente_accion": "Revalidar el siguiente lote con fuentes de operador y límites de capacidad."
+}
