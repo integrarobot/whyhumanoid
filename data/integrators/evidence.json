@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-30T15:40:19.000Z",
+ "exported_at": "2026-12-31T16:40:59.000Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -14,9 +14,9 @@
   }
  },
  "counts": {
-  "capabilities": 115,
+  "capabilities": 119,
   "projects": 79,
-  "providers_with_capabilities": 84,
+  "providers_with_capabilities": 88,
   "providers_in_projects": 48
  },
  "vocab": {
@@ -358,6 +358,27 @@
    },
    "checked_at": "2026-12-15",
    "limitations": "OEM-led delivery on Digit, not platform-independent integration. 2027 expansion and capacity targets are not current deployed fleet."
+  },
+  {
+   "id": "cap_alisys_robotics_scope",
+   "provider_id": "int_alisys_robotics",
+   "service": "Teleoperation software integrator",
+   "task": "Map an operator's movement to a humanoid",
+   "tasks": [],
+   "platform": "Unitree G1",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Teleoperation software integrator",
+   "delivery_kind": "specialist",
+   "interfaces": "Xsens suit and MANUS gloves",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Alisys reports demonstrating motion mirroring on a Unitree G1 using a suit and gloves. Assembly is a proposed test.",
+   "source": {
+    "url": "https://alisysrobotics.com/en-robots/",
+    "locator": "Alisys Robotics · Map an operator's movement to a humanoid"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Alisys reports that an operator wearing an Xsens suit and MANUS gloves controlled the G1. The demonstration does not establish autonomous assembly."
   },
   {
    "id": "cap_amerevo_services",
@@ -719,6 +740,29 @@
    "limitations": "Official integrator status is company-declared in reviewed sources. B2/A2 rescue and inspection examples are quadruped examples, not evidence of G1/H2 task deployments. Insurance and availability require contract confirmation."
   },
   {
+   "id": "cap_deusens_scope",
+   "provider_id": "int_deusens",
+   "service": "Interaction software integration and event operation",
+   "task": "Connect dialogue, content and sensors to visitor interactions",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "platform": "Model-specific delivery not established",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Interaction software integration and event operation",
+   "delivery_kind": "specialist",
+   "interfaces": "Conversational AI, XR and sensor integration",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "DeuSens offers humanoid experience design, conversational AI and operation for events and installations. Illustrative models are not client references.",
+   "source": {
+    "url": "https://deusens.com/en/technologies/humanoid-robotics",
+    "locator": "DeuSens · Connect dialogue, content and sensors to visitor interactions"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Check the scope of event operation and support for interruptions before booking."
+  },
+  {
    "id": "cap_dobot_dobot_rtj",
    "provider_id": "int_dobot",
    "service": "OEM-led application demonstration",
@@ -1044,6 +1088,27 @@
    "limitations": "How many items per shift were accepted without help, and which local team handled exceptions?"
   },
   {
+   "id": "cap_homo_robotis_scope",
+   "provider_id": "int_homo_robotis",
+   "service": "Integration adviser and training provider",
+   "task": "Assess a process and select a platform before a pilot",
+   "tasks": [],
+   "platform": "Model not disclosed",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Integration adviser and training provider",
+   "delivery_kind": "lead",
+   "interfaces": "Process assessment and training",
+   "support": "Process assessment and training",
+   "evidence_stage": "offered",
+   "statement": "Homo Robotis Labs offers process analysis, selection, integration planning and training. The reviewed material leaves site commissioning unverified.",
+   "source": {
+    "url": "https://homorobotis.com/",
+    "locator": "Homo Robotis Labs · Assess a process and select a platform before a pilot"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Confirm responsibility for commissioning and maintenance after handover."
+  },
+  {
    "id": "cap_hrs_services",
    "provider_id": "int_hrs",
    "service": "Service scope",
@@ -1302,6 +1367,29 @@
    },
    "checked_at": "2026-11-24",
    "limitations": "General installed-base and Intecbot clinic references are not humanoid deployment counts. Availability, autonomy, project price and humanoid-specific SLAs require confirmation."
+  },
+  {
+   "id": "cap_integra_tecnologia_scope",
+   "provider_id": "int_integra_tecnologia",
+   "service": "Physical AI software development",
+   "task": "Train AI for interaction with a humanoid at outreach events",
+   "tasks": [
+    "events"
+   ],
+   "platform": "Unitree G1",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Physical AI software development",
+   "delivery_kind": "specialist",
+   "interfaces": "AI training for human interaction",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "partner_documented",
+   "statement": "COGITIAR assigns Integra responsibility for training the AI of its Unitree G1, Pepe, to improve interaction for education and outreach.",
+   "source": {
+    "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+    "locator": "COGITIAR and Integra agreement, paragraph on training responsibility"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "The agreement assigns responsibility. It does not report performance, independent operation or industrial acceptance."
   },
   {
    "id": "cap_invelon_scope",

@@ -406,6 +406,26 @@
     "int_verve_automation_usa": {
       "group": "offering",
       "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_alisys_robotics": {
+      "group": "technical",
+      "basis": "Technical work or research, customer delivery unconfirmed"
+    },
+    "int_deusens": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_homo_robotis": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_integra_tecnologia": {
+      "group": "partnership",
+      "basis": "Partner confirms the AI training role. Industrial operation and repeat delivery remain unverified."
+    },
+    "int_tecnalia": {
+      "group": "technical",
+      "basis": "Technical work or research, customer delivery unconfirmed"
     }
   },
   "project_types": {
