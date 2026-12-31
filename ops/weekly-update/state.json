@@ -11827,6 +11827,76 @@
           "removed": 0
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261231-integrators-it31",
+      "plan": "ops/weekly-update/plans/WP-20261231-integrators-it31.json",
+      "editions": [
+        "source:undated:integrators-it31-row-1",
+        "source:undated:integrators-it31-row-2",
+        "source:undated:integrators-it31-row-3",
+        "source:2019-12-10:integrators-it31-row-4",
+        "source:2019-12-10:integrators-it31-row-5",
+        "source:undated:integrators-it31-row-6",
+        "source:undated:integrators-it31-row-7",
+        "source:undated:integrators-it31-row-8",
+        "source:2019-12-10:integrators-it31-row-9",
+        "source:2021-03-30:integrators-it31-row-10",
+        "source:2026-10-08:integrators-it31-row-11",
+        "source:2019-12-10:integrators-it31-row-12",
+        "source:2021-03-30:integrators-it31-row-13",
+        "source:2019-08-28:integrators-it31-row-14",
+        "source:2019-08-28:integrators-it31-row-15",
+        "source:undated:integrators-it31-row-16",
+        "source:undated:integrators-it31-row-17",
+        "source:undated:integrators-it31-row-18"
+      ],
+      "status": "awaiting_write",
+      "operations": 18,
+      "cells": 332,
+      "private_cells": 202,
+      "public_plan_sha256": "92688361c81850e00ede030c6163ff437a7e40442317bbe9115cfdc6cb5e2e02",
+      "private_payload": {
+        "sha256": "b239e80e8b0e9fb1436787b753385e8c8168501deba6dc870ab2b55c36e82286",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-31T18:18:53.692Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 332,
+        "native_grid_bounds_verified": true
+      },
+      "local_simulation": {
+        "providers": 103,
+        "capabilities": 132,
+        "projects": 98,
+        "pending": [
+          63,
+          83
+        ],
+        "changes": {
+          "integrators": {
+            "added": 5,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 98
+          }
+        },
+        "previousPreserved": true,
+        "deploymentsUnchanged": 917,
+        "uniqueDeploymentCases": 449,
+        "hypotheticalCells": 332,
+        "remainingOriginal": {
+          "providers": 47,
+          "capabilities": 49,
+          "projects": 66,
+          "heldWithinProjects": 2
+        },
+        "pendingMeaning": "Public research adds 16 providers and 17 projects outside the approved scope to the 47 and 66 remaining in scope",
+        "relativeTo": "IND31 verified readback and native bounds, 31 December.",
+        "production": false
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal integrators import and publication."
     }
   ]
 }
