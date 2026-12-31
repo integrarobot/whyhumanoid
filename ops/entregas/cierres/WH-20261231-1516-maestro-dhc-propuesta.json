@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261231-1516-maestro-dhc-propuesta",
+  "tarea": "Conciliación diaria y propuesta acotada DHC Kawasaki",
+  "origen": "Tarea programada actualizar-novedades-de-why-humanoid",
+  "fecha": "2026-12-31T15:16:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Maestro completo de75pestañas leído;570campos nuevos deIntegrators concuerdan con la publicación de su propietario.",
+    "Siete campos deNEO coinciden en la fuente actual,REST yMCP. La publicación estática sigue con el propietario dePR1277. No se repite su escritura oimportación.",
+    "Preparado un planHMACde64celdas: una evidencia deOmniSorter enDHC Kawasaki yunhito histórico, con fuenteGaussy22dic yproductividad atribuida.",
+    "Revisadas las20categorías dela historia más antigua,CoPAEI,conservando2IDs yrecibos publicados; software/datos siguen pendientes. Cinco evaluaciones originales deGrok actualizadas yDaily5/5con seguimiento."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Fuente DHC",
+      "url": "https://prtimes.jp/main/html/rd/p/000000045.000103326.html"
+    },
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    }
+  ],
+  "despliegue": [
+    "Ninguna escritura nativa,importación remota,Worker,fusión oproducción por esta rutina. DHCes propuesta sin autorización ni publicación."
+  ],
+  "verificaciones": [
+    "Doce proyecciones y14assets públicos exactos.677celdas financieras excluidas;lasdiferencias deserialización no se tratan como novedades.",
+    "PlanDHC:contrato,payload,preflight sin conflictos,simulación yvalidación conimportador real enSQLite privado correctos.",
+    "CuentaD1comprobada bajo4millones de lecturas/90mil escrituras; cuota vigente en recibo.",
+    "AIM395identidades exactas y17fuentes revisadas; cuatro diferencias históricas técnicas ycontraste mensualTRRsiguen pendientes."
+  ],
+  "pendientes": [
+    "AGENTS.md23dic exige autorización concreta antes deañadir ypublicar este casoDHC.",
+    "Conservar el turno actual deNEO; no ejecutar planes deotros propietarios.",
+    "DM1/Kepler mantienen sus candidatos yautorización pendiente; no se dan por publicados.",
+    "Creación anterior dePRdocumental rechazada con422mustbeacollaborator; la rama preparada no acreditaCI,fusión oPages."
+  ],
+  "siguiente_accion": "Javier revisa yautoriza,si procede,la propuestaDHCdeunregistroyunhito. Después,escritor exclusivo refresca plan/fuente/cuota/mainycompleta escritura,relectura,publicación eimportaciones acotadas conweb/API/MCP. El pase diario continúa enel horario existente."
+}

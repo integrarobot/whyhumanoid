@@ -1,0 +1,103 @@
+{
+  "checked_at": "2026-12-31T14:16:44.088371+00:00",
+  "status": "read_only_reconciliation_complete_new_DHC_candidate_requires_approval",
+  "source_modified": "2026-12-31T13:39:46.635Z",
+  "source_tabs": 75,
+  "active_tabs": 71,
+  "full_export_headers_compared": 71,
+  "fresh_native_ranges": 7,
+  "native_semantic_changes": {
+    "NEO_existing_fields": 7,
+    "new_integrators": 10,
+    "new_capabilities": 10,
+    "new_projects": 10
+  },
+  "new_integrator_fields_exact_to_owner_receipt": 570,
+  "prior_rows_preserved": true,
+  "financial_cells_excluded": 677,
+  "static_projection_tables_exact": 12,
+  "static_live_assets_exact": 14,
+  "integrator_backend_basis": "Reuse dated30December field proofs,PR1259andimport52782965341; no redundant import.",
+  "NEO": {
+    "native_write": "Owned/verified by the existing NEO writer",
+    "backend": "One currentRESTandoneMCP query agree and match seven changed native fields",
+    "snapshot": "2026-12-31T13:44:03.000Z",
+    "static_release": "PR1277remains with its owner; no Pages or full publication claim by this review"
+  },
+  "own_native_writes": 0,
+  "own_remote_D1_DRY_TEST_APPLY": 0,
+  "own_worker_deployments": 0,
+  "own_production_merges": 0,
+  "quota": {
+    "checked_at": "2026-12-31T14:15:24.823Z",
+    "rows_read": 1109141,
+    "rows_written": 365,
+    "read_stop": 4000000,
+    "write_stop": 90000
+  },
+  "DHC": {
+    "plan_id": "WP-20261231-dhc-kawasaki-omnisorter-01",
+    "status": "prepared_not_written_not_published",
+    "evidence_records": 1,
+    "history_rows": 1,
+    "planned_cells": 64,
+    "HMAC_private_payload": true,
+    "contract_preflight_simulation": "passed",
+    "real_importer_private_in_memory_SQLite": "passed",
+    "remote_D1_import": false,
+    "source_published": "2026-12-22",
+    "approval_required": "Specific approval by Javier underAGENTS.md23December; ordinary catalogue routine is not production authorization",
+    "excluded": "T-Carry270robots,warehouse-wide staffing,16,000dailyorders,unverified installed revision andindependent customer acceptance"
+  },
+  "postsend": {
+    "date": "2026-12-31",
+    "sent_stories": 5,
+    "followup_stories": 5,
+    "coverage_percent": 100,
+    "pending_stories": 5,
+    "pre_send_gate_installed": false
+  },
+  "oldest_story": {
+    "news_id": "news_1253760350d6724312e2",
+    "scope": "20categories reviewed,bound to authenticated frozen3Decemberstory",
+    "original_entity_ids_preserved": 2,
+    "remaining_pending_entities": 1,
+    "publication_receipts": "Retained dated proof; no repeat publication or upgraded verification",
+    "specific_gap": "Software/simulator release anddataset provenance/access"
+  },
+  "Grok": {
+    "last_seq": 345,
+    "new_proposals": 6,
+    "existing_assessments_updated": 5,
+    "xiaomi_existing_3_candidates_reused": true,
+    "editorial_state_changed": false,
+    "unread_attachment_bytes_not_invented": true
+  },
+  "AIM": {
+    "portals": 6,
+    "pages": 20,
+    "records": 395,
+    "cached_reader": 394,
+    "new_discovery_records": 3,
+    "removed": 0,
+    "excluded": 1,
+    "pending_configuration_or_approval": 2
+  },
+  "radar": {
+    "sources": 17,
+    "technical_semantic_differences_pending": 4,
+    "monthly_external_failed": true,
+    "models": 485,
+    "components": 444,
+    "identity_reviews": 271,
+    "next_model_reviewed": "HelloRobotStretch3,current stock/support andhistorical firmware; notStretch4orBostonDynamicsStretch"
+  },
+  "pending": {
+    "queue_owner": "neo-home-20261230",
+    "queue_edited": false,
+    "DM1_Kepler": "Existing28Decemberapproval candidates retained. Last bounded state check30December, no new current claim from presence/count alone.",
+    "catalogue_pending": 325,
+    "needs_decision": 21,
+    "next_check": "2027-01-01T15:00:00+01:00"
+  }
+}
