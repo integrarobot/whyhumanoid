@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261231-1452-daily-enviada-wuji-seguros",
+  "tarea": "Publicar y comprobar la Daily inglesa del 31 de diciembre tras su envío real; completar su revisión posenvío de catálogo.",
+  "origen": "Tarea programada comprobar-why-humanoid-daily; autorización permanente de Javier.",
+  "fecha": "2026-12-31T14:52:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Copia exacta de cinco noticias enviada por el proveedor, con vídeo oficial de WUJI y cierre de descarga de evidencia de seguros.",
+    "Publicación actual arriba de News, edición anterior archivada y direcciones anteriores conservadas.",
+    "Revisión semántica de las cinco noticias:55 entidades;45 pendientes con responsable, bloqueo y próximo paso, diez sin cambio justificado. No son55 altas publicadas.",
+    "Recuperación histórica de Changhong del 3 de diciembre mediante fuente original, recibos nativos previos y lectura actual web/MCP, sin repetir escrituras o importaciones.",
+    "Corrección del año de archivo en la configuración de una fixture sintética de pruebas; sin cambio del calendario o código de producción."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Daily31dic",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-31/"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1276"
+    }
+  ],
+  "despliegue": [
+    "PR 1276 fusionado en b6a74d617c48cca33c8c84eb0301c2216c2cd602; CI 52972150403 completo correcto; Pages 52975811810 completo correcto del mismo commit. Producción comprobada a 390 y 1440 píxeles con/sin JavaScript: cinco noticias y sus textos, orden, fuentes, vídeo y cierre exactos; 1.046 direcciones anteriores conservadas y 15 enlaces permanentes responden 200. No se reenvió correo."
+  ],
+  "verificaciones": [
+    "Recibo sent del proveedor a las 14:01:19 de Madrid; no se acredita recepción individual.",
+    "HTML, texto, fechas, fuentes, vídeo y cierre de producto iguales al congelado.",
+    "Cuatro modos de navegador:390/1440 píxeles, JavaScript activado/desactivado.",
+    "Pruebas editoriales, Daily y relaciones: 61 correctas; controles de datos públicos, CSP y regeneración correctos.",
+    "5/5 ámbitos reales revisados;52/192 en el histórico, 140 por revisar. No se confunde trazabilidad con publicación."
+  ],
+  "pendientes": [
+    "45 entidades de hoy por conciliar mediante el escritor ordinario; 140 ámbitos históricos por revisar. Sin reservar turno o escribir maestro/D1 desde este control."
+  ],
+  "siguiente_accion": "Las revisiones existentes y el escritor ordinario continúan la conciliación; no reenviar el correo."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261231-0839-pepper-brussels",
+  "tarea": "Cómo saber si hace falta un robot en recepción",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-31T08:39:37+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Estudio del piloto de Pepper en el UZ Brussel destacado en las dos portadas. Distingue la prueba hospitalaria, un estudio de recepción en una empresa y la propuesta de evaluación. Incluye dos PDF, dos infografías y una tabla descargable. Se conservan los seis informes anteriores.",
+    "Artículo para @liderarmente e hilo de cinco mensajes para @whyhumanoid preparados en privado con sus respectivas infografías."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/pepper-brussels/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/pepper-brussels/"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/assets/pepper-brussels/pepper.csv"
+    }
+  ],
+  "despliegue": [
+    "Revisión 1267 con pruebas y auditoría superadas en 464461f9. Integración 8b162722. Publicación comprobada en Pages 52924605614."
+  ],
+  "verificaciones": [
+    "93 pruebas locales, 14 páginas PDF, 82 direcciones públicas y 16 descargas en navegador. Las dos infografías se descargan desde cada idioma, también sin JavaScript. Los archivos coinciden con los originales."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier decide si publica los borradores en X."
+}

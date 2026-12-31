@@ -11490,6 +11490,82 @@
           "removed": 0
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261230-neo-home-03",
+      "plan": "ops/weekly-update/plans/WP-20261230-neo-home-03.json",
+      "editions": [
+        "source:2026-12-29:1x-neo-2026-update"
+      ],
+      "status": "written",
+      "operations": 1,
+      "cells": 7,
+      "private_cells": 0,
+      "public_plan_sha256": "11ad3369c226ae403c8dbcf30da9758be70cbf69bd77f52c1a868072a4df460d",
+      "source_basis": "2026-12-30T15:38:10.749Z",
+      "preparation_required": false,
+      "scope": "Humanoids only. Existing 1X NEO Home Robot at U2, X2, Z2, AC2, AD2, AE2 and AF2. Keep the seven notes, source history, row identity, evidence grades, all other records and access rules unchanged.",
+      "local_simulation": {
+        "production": false,
+        "cells_changed": 7,
+        "other_cells_in_row_preserved": 25,
+        "public_records": 273,
+        "public_records_changed": 1,
+        "other_public_records_preserved": 272,
+        "added": 0,
+        "removed": 0
+      },
+      "next": "Verify the public catalogue, profile, source history, API and MCP after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261230-neo-home-03",
+        "main": "4a12e5ba1082886b49df98c5fb75510dbba7d986",
+        "plan_sha256": "11ad3369c226ae403c8dbcf30da9758be70cbf69bd77f52c1a868072a4df460d",
+        "payload_sha256": null,
+        "cells_written": 7,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "source_modified": "2026-12-31T13:39:46.635Z",
+        "formats_verified": 7,
+        "notes_preserved": 7,
+        "neighbors_unchanged": 25,
+        "native_table_ranges": [],
+        "source_history_preserved": true,
+        "credentials_sharing_or_identity_changes": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261230-neo-home-03",
+        "public_plan_sha256": "11ad3369c226ae403c8dbcf30da9758be70cbf69bd77f52c1a868072a4df460d",
+        "private_payload_sha256": null,
+        "cells_checked": 7,
+        "differences": 0,
+        "neighbour_cells_checked": 25,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "readback_scope": "Fresh native reads of all 279 rows and 32 columns of Humanoids through separate range and multi-range calls, compared with the immediate pre-write copy. Unrelated tabs were excluded.",
+      "plan_review": {
+        "pr": 1263,
+        "ci": 52965192204,
+        "commit": "4a12e5ba1082886b49df98c5fb75510dbba7d986"
+      },
+      "imports": [
+        {
+          "scope": "humanoids-ids",
+          "ids": [
+            "hum_jUNp5jzYUfI8jgCn"
+          ],
+          "simulation": 52975001829,
+          "run": 52975301419,
+          "snapshot": "2026-12-31T13:44:03.000Z",
+          "added": 0,
+          "changed": 1,
+          "removed": 0,
+          "unchanged": 274,
+          "confirmation": 52975511597,
+          "residual_changes": 0
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261230-2047-alcance-siniestros",
+  "tarea": "Aclarar el alcance de las indemnizaciones en cinco expedientes británicos",
+  "origen": "Tarea programada de seguros de robots",
+  "fecha": "2026-12-30T20:47:57+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Las resoluciones permiten distinguir la parte de una indemnización atribuible al robot y los pagos por otros bienes. El panel recoge dos preguntas sobre los equipos declarados y el límite compartido por incidente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Resoluciones británicas",
+      "url": "https://whyhumanoid.com/insurance/#uk-claims"
+    },
+    {
+      "etiqueta": "Equipo declarado",
+      "url": "https://whyhumanoid.com/insurance/#risk-listed"
+    },
+    {
+      "etiqueta": "Límite compartido",
+      "url": "https://whyhumanoid.com/insurance/#risk-shared-limit"
+    },
+    {
+      "etiqueta": "Datos de la segunda edición",
+      "url": "https://whyhumanoid.com/insurance/robot-insurance-data-2026-12-30-v4-r2.zip"
+    }
+  ],
+  "despliegue": [
+    "PR 1264, versión c7ccff953f, CI 52815272100 y Pages 52819541488 correctos."
+  ],
+  "verificaciones": [
+    "56 pruebas del panel. Revisados 48 enlaces entre casos y fichas, además de las 1.241 filas de los doce CSV.",
+    "Ocho descargas en producción y comprobación de las dos ediciones publicadas."
+  ],
+  "pendientes": [
+    "Falta saber cómo terminó la reconsideración de una reclamación y qué valoración se aplica a cada modalidad sudafricana."
+  ],
+  "siguiente_accion": "Seguiremos las resoluciones posteriores y los cambios de las pólizas en las próximas revisiones."
+}

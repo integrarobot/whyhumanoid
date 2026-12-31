@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "source_digest": "47bb5bc252294d59f7c7b0899d4649075257ba7fe331558096f3991a54d20c31",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-31",
+    "edition_id": "wh-daily-2026-12-31",
+    "subject": "WUJI replans at 60 Hz; three robotics funding updates",
+    "preheader": "Two manipulation research reports, financing for Ti5 Robot, ShadowAI and Manifold AI, plus our downloadable robot insurance evidence.",
+    "review": {
+      "reviewed_at": "2026-12-31T12:06:39.069+00:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Today’s lead is WUJI’s fast replanning system for a two-arm catching task. We also examine Kinvas’s geometry-aware robot model and three funding announcements from China. We close with a new way to download and inspect the evidence behind our insurance research.",
+    "glance": [
+      "WUJI reports 23,352 catches in 23,414 throws, using one RTX 5090.",
+      "Kinvas reports 82% mean success across five real-robot tasks in a new lab.",
+      "New funding announcements span joint modules, shoe-factory robots and physical-intelligence models."
+    ],
+    "product_update": {
+      "title": "Download the evidence behind Robot insurance",
+      "summary": "You can now download the data behind our Robot insurance research in one ZIP. The December 31 bundle contains 14 CSV files, the model inputs and calculations in JSON, and a reading guide. Use it to trace coverage records, reported incidents and robot histories to their sources, or inspect the assumptions in the market scenarios. The files distinguish observed evidence from estimates, so you can see which conclusions depend on assumptions.",
+      "url": "https://whyhumanoid.com/insurance/",
+      "link_label": "Explore the data and download the ZIP"
+    },
+    "lead_media": {
+      "type": "video",
+      "image_url": "https://i.ytimg.com/vi/fCtqkbr6PUs/maxresdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=fCtqkbr6PUs",
+      "alt": "WUJI’s official video cover illustrating two robot hands tossing a sandbag.",
+      "credit": "WUJI · official technical demonstration",
+      "credit_url": "https://www.youtube.com/watch?v=fCtqkbr6PUs",
+      "width": 1280,
+      "height": 720
+    },
+    "lead": {
+      "id": "daily-2026-12-31-01",
+      "title": "WUJI runs π0.5 at 60 Hz on a single RTX 5090",
+      "summary": "WUJI Technology’s December 26 report describes a robot policy that updates its movement plan 60 times a second on one NVIDIA RTX 5090. The team fine-tuned π0.5 for a two-arm workstation with WUJI Hand 2 hands, using supervised learning. In its sandbag experiment, the robot threw the bag from one hand to the other and caught 23,352 of 23,414 throws across 32 runs, about 99.7%. Those are the team’s results for this trained task, rather than a measure of general manipulation reliability. A separate comparison found similar catch rates at 30 and 60 Hz when a policy trained on 60 Hz data was run at either rate. WUJI’s official video, published today, shows the setup.",
+      "sources": [
+        "https://arxiv.org/abs/2612.42549",
+        "https://www.youtube.com/watch?v=fCtqkbr6PUs"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-31-02",
+        "title": "Kinvas gives a world action model a picture of its own geometry",
+        "summary": "Kinvas-WAM uses a robot’s known geometry and calibrated cameras to connect joint movements with what its cameras should see. It renders that information as an additional visual canvas and focuses image detail around the gripper. In their December 28 paper, the researchers report 82% mean success across five real Franka tasks, compared with 39% for an RGB-only baseline, over 27 trials per method from matched starting conditions. The transfer test used no demonstrations from the new lab. These results cover the tested tasks and camera setup; the project page still lists code as coming soon.",
+        "sources": [
+          "https://arxiv.org/abs/2612.44926",
+          "https://wrchen530.github.io/kinvas/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-31-03",
+        "title": "Ti5 Robot reports nearly RMB 1 billion across several funding rounds",
+        "summary": "Ti5 Robot, the Chinese joint-module manufacturer also known as 钛虎, has raised nearly RMB 1 billion across several recent rounds, according to a December 31 company interview with 36Kr. The money will support core technology, manufacturing and delivery capacity. The company separately says an automated Shanghai line can complete a joint module in about 90 seconds. That is a stated production cadence, rather than an independently verified output total. The funding figure combines multiple rounds.",
+        "sources": [
+          "https://www.163.com/dy/article/LFFG7A4H05118DFD.html",
+          "https://www.ti5robot.com/index/news/detail?id=147"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-31-04",
+        "title": "ShadowAI raises funding for shoe-factory robots and its 4D models",
+        "summary": "ShadowAI has completed three recent funding rounds totalling several hundred million yuan, according to Cyzone’s December 31 report. The company says its ShadowGlue gluing robots and ShadowPress sole-pressing robots have entered shoe factories in Jinjiang, China. It also reports roughly RMB 400 million in signed orders, with deliveries proceeding in batches. The order figure is not recognised revenue or a count of robots installed. Funding will support manufacturing, delivery teams and training compute for its 4D models.",
+        "sources": [
+          "https://www.cyzone.cn/article/859164.html"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-31-05",
+        "title": "Manifold AI announces an A1 round of more than RMB 300 million",
+        "summary": "Manifold AI has announced an A1 funding round exceeding RMB 300 million, Guandian reported on December 31 via Sina Finance. New investors include funds associated with Zhongguancun Science City and Beijing’s information and AI industries, alongside existing backers. The company says the proceeds will scale its physical-intelligence models. This is a financing announcement; the report provides no new robot deployment results.",
+        "sources": [
+          "https://finance.sina.com.cn/stock/estate/integration/2026-12-31/doc-inkfyxmk4746813.shtml"
+        ],
+        "topic": "funding"
+      }
+    ]
+  }
+}

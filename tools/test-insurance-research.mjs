@@ -66,7 +66,12 @@ test('published evidence is linked and internally consistent',()=>{
   const sites=['andover','erith'].map(id=>data.events.find(e=>e.id===id));
   for (const e of sites){
     assert.equal(e.settlement.scope,'Entire site claim');
-    assert.equal(e.record,null);
+    assert.equal(e.record,'ocado-sites');
+    const filing=records.find(r=>r.id===e.record);
+    assert.equal(filing.type,'Company filing');
+    assert.equal(filing.source,data.sources.accounts.url);
+    assert.equal(filing.cost,null);
+    assert(e.refs.includes('accounts'));
   }
   assert.equal(new Set(sites.map(e=>e.settlement.amount)).size,2);
 });
