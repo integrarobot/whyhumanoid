@@ -11490,6 +11490,32 @@
           "removed": 0
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261230-neo-home-03",
+      "plan": "ops/weekly-update/plans/WP-20261230-neo-home-03.json",
+      "editions": [
+        "source:2026-12-29:1x-neo-2026-update"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 7,
+      "private_cells": 0,
+      "public_plan_sha256": "11ad3369c226ae403c8dbcf30da9758be70cbf69bd77f52c1a868072a4df460d",
+      "source_basis": "2026-12-30T15:38:10.749Z",
+      "preparation_required": false,
+      "scope": "Humanoids only. Existing 1X NEO Home Robot at U2, X2, Z2, AC2, AD2, AE2 and AF2. Keep the seven notes, source history, row identity, evidence grades, all other records and access rules unchanged.",
+      "local_simulation": {
+        "production": false,
+        "cells_changed": 7,
+        "other_cells_in_row_preserved": 25,
+        "public_records": 273,
+        "public_records_changed": 1,
+        "other_public_records_preserved": 272,
+        "added": 0,
+        "removed": 0
+      },
+      "next": "Await specific approval and review. Before writing, confirm the exclusive turn, quota, merged plan hash, header, unique identity, notes and exact previous values. Require independent readback. For publication use only humanoids-ids with hum_jUNp5jzYUfI8jgCn and check for zero additions, removals and unrelated changes. Verify site, API and MCP separately."
     }
   ]
 }
