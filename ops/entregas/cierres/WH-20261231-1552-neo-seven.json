@@ -1,0 +1,71 @@
+{
+  "id": "WH-20261231-1552-neo-seven",
+  "tarea": "Publicar y comprobar las siete correcciones de la ficha existente de 1X NEO Home Robot.",
+  "origen": "Javier Martín, autorización específica del 31 de diciembre de 2026.",
+  "fecha": "2026-12-31T15:52:35+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Se actualizaron software, revisión del modelo, grados de libertad, condiciones de compra, supervisión, comprobaciones del comprador y fuentes.",
+    "La ficha recoge las ofertas que 1X anunciaba el 30 de diciembre. Advierte de que la FAQ y el contrato dan referencias distintas para el reembolso.",
+    "Se conserva el historial de fuentes y la discrepancia entre 842 y 750 Wh. La fase Friends & Family no acredita un despliegue operativo ni la autonomía de una tarea en casa."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha de NEO",
+      "url": "https://whyhumanoid.com/humanoids/1x-neo-home-robot-1/"
+    },
+    {
+      "etiqueta": "Ficha Markdown",
+      "url": "https://whyhumanoid.com/robots/1x-neo-home-robot-1.md"
+    },
+    {
+      "etiqueta": "Catálogo",
+      "url": "https://whyhumanoid.com/data/humanoids-catalogue.json"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/humanoids?limit=1&offset=0"
+    },
+    {
+      "etiqueta": "Acceso para agentes",
+      "url": "https://whyhumanoid.com/agents/"
+    },
+    {
+      "etiqueta": "Plan",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1263"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1277"
+    },
+    {
+      "etiqueta": "Importación acotada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52975301419"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52980653277"
+    },
+    {
+      "etiqueta": "Versión pública",
+      "url": "https://whyhumanoid.com/data/public/release.json"
+    }
+  ],
+  "despliegue": [
+    "El plan WP-20261230-neo-home-03 se integró en 4a12e5ba1082886b49df98c5fb75510dbba7d986 tras la CI 52965192204. Huella SHA-256 11ad3369c226ae403c8dbcf30da9758be70cbf69bd77f52c1a868072a4df460d.",
+    "La simulación 52975001829 y la aplicación 52975301419 seleccionaron solo hum_jUNp5jzYUfI8jgCn. La simulación posterior 52975511597 dio cero diferencias.",
+    "El PR 1277 se integró en 869ce8bc20b68645975448c49942767120aa1e24 tras la CI 52975819149. Pages 52980653277 y la CI de main 52980462340 terminaron correctamente.",
+    "Pages 52980460253 se canceló. La publicación efectiva partió de 4cf59e4ae5957a6ace5a6ce01d9bb29635cc2d5c, que solo añadía dos recibos en ops y conservaba todos los archivos públicos.",
+    "Versión 8d755286e4e2f74e7d3643428397d791762494e426f6f3d0ad5c519654e00e47 con corte 2026-12-31T13:44:03.000Z. Comprobación pública 2026-12-31T14:52:25.465318+00:00."
+  ],
+  "verificaciones": [
+    "Dos lecturas nativas independientes de Humanoids coincidieron con los siete valores y sus 25 vecinos. Se conservaron las siete notas, formatos e identidad. El alcance se limitó a esta pestaña.",
+    "El sitio, el JSON, el CSV, Markdown, la API y MCP mantienen la identidad de NEO, sus fuentes y el nivel Pending_Audit. Se cotejaron los 32 campos en las interfaces de datos.",
+    "Se conservaron las otras 272 fichas públicas. Solo se actualizó el contenido de un registro. La fecha del conjunto se comparte entre filas. Sin altas, bajas, cambios de permisos ni cambios de despliegues.",
+    "La ficha se comprobó a 375, 768 y 1440 píxeles. Los seis enlaces oficiales siguen presentes. El reportaje y su JSON se conservaron."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Revisar futuras pruebas de uso doméstico por separado. Mantener sin verificar el control real de cada tarea mientras falte evidencia suficiente."
+}

@@ -86,13 +86,13 @@
   },
   {
    "id": "integrators",
-   "snapshot": "2026-12-30T15:40:19.000Z",
+   "snapshot": "2026-12-31T18:20:46.000Z",
    "title": "Integrators",
    "description": "Humanoid integrators and service providers: roles, services, platforms, territory, named projects and the evidence behind each claim.",
-   "entries_total": 86,
-   "source_rows_total": 86,
-   "preview_entries": 86,
-   "preview_source_rows": 86,
+   "entries_total": 98,
+   "source_rows_total": 98,
+   "preview_entries": 98,
+   "preview_source_rows": 98,
    "fields": [
     "name",
     "url",

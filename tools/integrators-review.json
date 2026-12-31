@@ -406,6 +406,54 @@
     "int_verve_automation_usa": {
       "group": "offering",
       "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_alisys_robotics": {
+      "group": "technical",
+      "basis": "Technical work or research, customer delivery unconfirmed"
+    },
+    "int_deusens": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_homo_robotis": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_integra_tecnologia": {
+      "group": "partnership",
+      "basis": "Partner confirms the AI training role. Industrial operation and repeat delivery remain unverified."
+    },
+    "int_tecnalia": {
+      "group": "technical",
+      "basis": "Technical work or research, customer delivery unconfirmed"
+    },
+    "int_aimbo": {
+      "group": "corroborated_project",
+      "basis": "Partner-documented proof of concept in a dedicated test environment"
+    },
+    "int_sap_se": {
+      "group": "corroborated_project",
+      "basis": "Operator and partner sources document software integration in named projects"
+    },
+    "int_nucleus_robotics": {
+      "group": "technical",
+      "basis": "Provider-reported factory trial with undisclosed operator"
+    },
+    "int_id_industrial_dynamics": {
+      "group": "technical",
+      "basis": "Internal technical activity only. No customer deployment established."
+    },
+    "int_diligent_robotics": {
+      "group": "corroborated_project",
+      "basis": "ThedaCare and Northwestern Medicine report deliveries. Saint Luke’s confirms a pilot in Kansas City."
+    },
+    "int_hexagon_robotics": {
+      "group": "corroborated_project",
+      "basis": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership."
+    },
+    "int_fill_gurten": {
+      "group": "partnership",
+      "basis": "Joint programme announced. Site acceptance remains unresolved."
     }
   },
   "project_types": {

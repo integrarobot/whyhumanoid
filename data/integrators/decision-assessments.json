@@ -3,23 +3,23 @@
  "version": "1.0.0",
  "framework_version": "1.0.0",
  "note": "The eight criteria of the integrator decision method applied to every provider in the Integrators catalogue, using only the catalogue's existing public source corpus. This is a catalogue source review, not a project assessment: task, site, mandatory gates and suitability are unknown until a buyer scopes them. Evidence coverage describes what the sources say, not supplier quality; there are no scores, rankings or winners. Every statement keeps its attribution and is not independently verified by whyhumanoid. An offer, plan or target is never an achieved result. Unknown means not demonstrated in the reviewed sources, not a failure.",
- "cutoff": "2026-12-30",
- "reviewed_at": "2026-12-30",
+ "cutoff": "2026-12-31",
+ "reviewed_at": "2026-12-31",
  "source_review_dates": "Source-check dates are those on each cited record. Reviewing the catalogue on the review date does not imply a fresh check of every original page.",
  "corpus": {
   "catalogue": {
    "tab": "Integrators",
-   "providers": 86,
-   "snapshot": "2026-12-30T15:40:19.000Z"
+   "providers": 98,
+   "snapshot": "2026-12-31T18:20:46.000Z"
   },
   "linked_evidence": {
    "tabs": [
     "Integrator Capabilities",
     "Integrator Projects"
    ],
-   "exported_at": "2026-12-30T15:40:19.000Z",
-   "capabilities": 115,
-   "projects": 79
+   "exported_at": "2026-12-31T18:20:46.000Z",
+   "capabilities": 126,
+   "projects": 91
   }
  },
  "criteria": [
@@ -343,54 +343,54 @@
   "Whether any requirement is met"
  ],
  "counts": {
-  "providers": 86,
-  "records": 688,
+  "providers": 98,
+  "records": 784,
   "by_criterion": {
    "paid_repetition": {
     "limited": 35,
-    "stated_only": 44,
+    "stated_only": 56,
     "unknown": 7
    },
    "fleet_performance": {
     "limited": 31,
     "stated_only": 5,
-    "unknown": 50
+    "unknown": 62
    },
    "operations_integration": {
     "limited": 19,
-    "stated_only": 55,
-    "unknown": 12
+    "stated_only": 56,
+    "unknown": 23
    },
    "repeatable_delivery": {
     "limited": 15,
     "stated_only": 21,
-    "unknown": 50
+    "unknown": 62
    },
    "economics_contract": {
     "limited": 4,
     "stated_only": 50,
-    "unknown": 32
+    "unknown": 44
    },
    "data_learning": {
     "limited": 10,
     "stated_only": 32,
-    "unknown": 44
+    "unknown": 56
    },
    "team_domain": {
-    "limited": 52,
-    "stated_only": 26,
-    "unknown": 8
+    "limited": 57,
+    "stated_only": 31,
+    "unknown": 10
    },
    "continuity_exit": {
     "limited": 7,
-    "stated_only": 68,
-    "unknown": 11
+    "stated_only": 72,
+    "unknown": 19
    }
   },
   "by_coverage": {
-   "limited": 173,
-   "stated_only": 301,
-   "unknown": 214
+   "limited": 178,
+   "stated_only": 323,
+   "unknown": 283
   }
  },
  "providers": [
@@ -4762,6 +4762,603 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_aimbo",
+   "name": "AIMBO AG",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "group_label": "Named project, corroborated",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "0b656a32f796c09303a2f5ce3bf6826345334aa4f12c09b0f5fb68d8584ffc58",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "AIMBO AG · Robot deployment middleware and on-site integration Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Robot deployment middleware and on-site integration",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Has any facility accepted the workflow, and how would failed missions be reconciled with inventory without double booking?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_aimbo",
+       "field": "roles",
+       "excerpt": "Robot deployment middleware and on-site integration",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "SAP publication 2025-11-05. AIMBO report 2026-06-20. Test dates unconfirmed.",
+       "sources": [
+        {
+         "url": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+         "locator": null
+        },
+        {
+         "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+         "locator": null
+        },
+        {
+         "url": "https://ch.linkedin.com/company/aimborobotics",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "AIMBO AG · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "AIMBO AG · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "AIMBO AG · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "AIMBO AG · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "AIMBO AG · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "AIMBO AG · SAP reports that AIMBO trained and integrated one Anigon in ten working days for three bin configurations and three workstation layouts. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "SAP reports that AIMBO trained and integrated one Anigon in ten working days for three bin configurations and three workstation layouts.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_bosch_aimbo_anigon",
+       "field": "results",
+       "excerpt": "SAP reports that AIMBO trained and integrated one Anigon in ten working days for three bin configurations and three workstation layouts.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "SAP report dated 2025-11-05. AIMBO account dated 2026-06-20. Test dates not stated.",
+       "project_stage": "trial",
+       "sources": [
+        {
+         "url": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+         "locator": "AIMBO proof of concept post and SAP Bosch section"
+        },
+        {
+         "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+         "locator": "AIMBO proof of concept post and SAP Bosch section"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "AIMBO AG · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "int_alisys_robotics",
+   "name": "Alisys Robotics",
+   "status": "humanoid",
+   "group": "technical",
+   "group_label": "Published technical or research work",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "c06c83233ad87701f2d3e59b2e14b1f92c466c9e29b990351b3ba674b9eb4cf5",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Alisys Robotics · Teleoperation software integrator Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Teleoperation software integrator",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Has any plant tested the G1, and how would the system handle tracking loss?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_alisys_robotics",
+       "field": "roles",
+       "excerpt": "Teleoperation software integrator",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Sources reviewed 2026-12-31",
+       "sources": [
+        {
+         "url": "https://alisysrobotics.com/en-robots/",
+         "locator": null
+        },
+        {
+         "url": "https://alisysrobotics.com/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Alisys Robotics · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Alisys Robotics · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Alisys Robotics · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Alisys Robotics · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Alisys Robotics · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "stated_only",
+     "summary": "Alisys Robotics · Alisys reports demonstrating motion mirroring on a Unitree G1 using a suit and gloves. Assembly is a proposed test. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "process_expertise",
+       "label": "Process and quality expertise",
+       "basis": "stated",
+       "note": "Alisys reports demonstrating motion mirroring on a Unitree G1 using a suit and gloves. Assembly is a proposed test.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_alisys_robotics",
+       "field": "description",
+       "excerpt": "Alisys reports demonstrating motion mirroring on a Unitree G1 using a suit and gloves. Assembly is a proposed test.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Sources reviewed 2026-12-31",
+       "sources": [
+        {
+         "url": "https://alisysrobotics.com/en-robots/",
+         "locator": null
+        },
+        {
+         "url": "https://alisysrobotics.com/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Alisys Robotics · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },
@@ -15761,6 +16358,789 @@
    ]
   },
   {
+   "id": "int_deusens",
+   "name": "DeuSens",
+   "status": "humanoid",
+   "group": "offering",
+   "group_label": "Commercial offering",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "b65309224daf45e4e0011ef44613fa170dcff3619e0b46673ecca15638adca29",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "DeuSens · Interaction software integration and event operation Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Interaction software integration and event operation",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which client has used an installed system and who handled interruptions?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_deusens",
+       "field": "roles",
+       "excerpt": "Interaction software integration and event operation",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Sources reviewed 2026-12-31",
+       "sources": [
+        {
+         "url": "https://deusens.com/en/technologies/humanoid-robotics",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/deusens",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "DeuSens · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "DeuSens · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "DeuSens · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "DeuSens · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "DeuSens · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "stated_only",
+     "summary": "DeuSens · DeuSens offers humanoid experience design, conversational AI and operation for events and installations. Illustrative models are not client references. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "process_expertise",
+       "label": "Process and quality expertise",
+       "basis": "stated",
+       "note": "DeuSens offers humanoid experience design, conversational AI and operation for events and installations. Illustrative models are not client references.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_deusens",
+       "field": "description",
+       "excerpt": "DeuSens offers humanoid experience design, conversational AI and operation for events and installations. Illustrative models are not client references.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Sources reviewed 2026-12-31",
+       "sources": [
+        {
+         "url": "https://deusens.com/en/technologies/humanoid-robotics",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/deusens",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "DeuSens · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "int_diligent_robotics",
+   "name": "Diligent Robotics",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "group_label": "Named project, corroborated",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "d556ac26a5f298378a471224f280e29ef9e39c8401a0dc8352237d1a0a285adf",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Diligent Robotics · Manufacturer-led hospital integration Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Manufacturer-led hospital integration",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "If a trip stops, who would take over, how long might recovery take and which shifts, if any, have local support?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_diligent_robotics",
+       "field": "roles",
+       "excerpt": "Manufacturer-led hospital integration",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Northwestern Medicine, 14 February 2023. KCTV, 14 September 2023. Saint Luke’s, 15 September 2023. ThedaCare, 5 April 2024. Diligent company update, 17 August 2026.",
+       "sources": [
+        {
+         "url": "https://www.diligentrobots.com/about",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/blog/not-a-pilot-not-a-prototypediligent-robotics-hits-1-million-humanoid-deliveriesnbspacross-fleetnbspsupportingnbsphealthcare-customers",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/faq",
+         "locator": null
+        },
+        {
+         "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+         "locator": null
+        },
+        {
+         "url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+         "locator": null
+        },
+        {
+         "url": "https://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/contact",
+         "locator": null
+        },
+        {
+         "url": "https://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/",
+         "locator": null
+        },
+        {
+         "url": "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/vivian-chu",
+         "locator": null
+        },
+        {
+         "url": "https://job-boards.greenhouse.io/diligentrobotics/jobs/8201487003?gh_src=austin-ai",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Diligent Robotics · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "stated_only",
+     "summary": "Diligent Robotics · Staff request and load deliveries. Diligent describes manual and autonomous modes. The hospitals do not report intervention rates. Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [
+      {
+       "sub": "remaining_labour",
+       "label": "Teleoperation and the customer's remaining labour",
+       "basis": "stated",
+       "note": "Staff request and load deliveries. Diligent describes manual and autonomous modes. The hospitals do not report intervention rates.",
+       "remaining": "Site acceptance, error recovery, staffing and restoration times need a customer test.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_diligent_robotics",
+       "field": "teleoperation_and_data",
+       "excerpt": "Staff request and load deliveries. Diligent describes manual and autonomous modes. The hospitals do not report intervention rates.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Northwestern Medicine, 14 February 2023. KCTV, 14 September 2023. Saint Luke’s, 15 September 2023. ThedaCare, 5 April 2024. Diligent company update, 17 August 2026.",
+       "sources": [
+        {
+         "url": "https://www.diligentrobots.com/about",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/blog/not-a-pilot-not-a-prototypediligent-robotics-hits-1-million-humanoid-deliveriesnbspacross-fleetnbspsupportingnbsphealthcare-customers",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/faq",
+         "locator": null
+        },
+        {
+         "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+         "locator": null
+        },
+        {
+         "url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+         "locator": null
+        },
+        {
+         "url": "https://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/contact",
+         "locator": null
+        },
+        {
+         "url": "https://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/",
+         "locator": null
+        },
+        {
+         "url": "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/vivian-chu",
+         "locator": null
+        },
+        {
+         "url": "https://job-boards.greenhouse.io/diligentrobotics/jobs/8201487003?gh_src=austin-ai",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Diligent Robotics · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Diligent Robotics · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Diligent Robotics · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "Diligent Robotics · ThedaCare reports two robots, more than 1,200 deliveries and a 20-minute average including pickup, travel and drop-off. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "ThedaCare reports two robots, more than 1,200 deliveries and a 20-minute average including pickup, travel and drop-off.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_moxi_thedacare_neenah",
+       "field": "results",
+       "excerpt": "ThedaCare reports two robots, more than 1,200 deliveries and a 20-minute average including pickup, travel and drop-off.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "5 April 2024 report covering the first six weeks",
+       "project_stage": "deployment",
+       "sources": [
+        {
+         "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+         "locator": "Hospital results after six weeks and statements from both parties"
+        },
+        {
+         "url": "https://thedacare.org/from-socials/meet-moxi/",
+         "locator": "Hospital results after six weeks and statements from both parties"
+        },
+        {
+         "url": "https://www.linkedin.com/posts/thedacare_healthcareinnovation-patientcare-moxi-activity-7266768848291262466-XoFA",
+         "locator": "Hospital results after six weeks and statements from both parties"
+        },
+        {
+         "url": "https://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ",
+         "locator": "Hospital results after six weeks and statements from both parties"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "stated_only",
+     "summary": "Diligent Robotics · An Austin job posting describes overnight fleet monitoring and live troubleshooting duties. Site staffing, service levels and response times remain unconfirmed. Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [
+      {
+       "sub": "service_capacity",
+       "label": "Service capacity",
+       "basis": "stated",
+       "note": "An Austin job posting describes overnight fleet monitoring and live troubleshooting duties. Site staffing, service levels and response times remain unconfirmed.",
+       "remaining": "Spares, supported versions and the handover process are not established for a specific site.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_diligent_robotics",
+       "field": "support",
+       "excerpt": "An Austin job posting describes overnight fleet monitoring and live troubleshooting duties. Site staffing, service levels and response times remain unconfirmed.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Northwestern Medicine, 14 February 2023. KCTV, 14 September 2023. Saint Luke’s, 15 September 2023. ThedaCare, 5 April 2024. Diligent company update, 17 August 2026.",
+       "sources": [
+        {
+         "url": "https://www.diligentrobots.com/about",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/blog/not-a-pilot-not-a-prototypediligent-robotics-hits-1-million-humanoid-deliveriesnbspacross-fleetnbspsupportingnbsphealthcare-customers",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/faq",
+         "locator": null
+        },
+        {
+         "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+         "locator": null
+        },
+        {
+         "url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+         "locator": null
+        },
+        {
+         "url": "https://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/contact",
+         "locator": null
+        },
+        {
+         "url": "https://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/",
+         "locator": null
+        },
+        {
+         "url": "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+         "locator": null
+        },
+        {
+         "url": "https://www.diligentrobots.com/vivian-chu",
+         "locator": null
+        },
+        {
+         "url": "https://job-boards.greenhouse.io/diligentrobotics/jobs/8201487003?gh_src=austin-ai",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "int_dobot",
    "name": "DOBOT Robotics",
    "status": "humanoid",
@@ -19648,6 +21028,326 @@
         },
         {
          "url": "https://www.figure.ai/news/ramping-figure-03-production",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "int_fill_gurten",
+   "name": "Fill Maschinenbau",
+   "status": "humanoid",
+   "group": "partnership",
+   "group_label": "Partnership announced",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "9dce4b25b43649ac516db3df8467f31373919251b44dda13aad436b7e3e810fa",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Fill Maschinenbau · Production system engineering and humanoid evaluation Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Production system engineering and humanoid evaluation",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Has AEON performed a physical task in Gurten or at a customer site? If so, what work, if any, did Fill commission?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_fill_gurten",
+       "field": "roles",
+       "excerpt": "Production system engineering and humanoid evaluation",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Hexagon 2026-04-28. Fill partnership announcement 2026-04-30. Industriemagazin 2026-05-21. Teleservice page undated.",
+       "sources": [
+        {
+         "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+         "locator": null
+        },
+        {
+         "url": "https://www.fill.co.at/en/contact",
+         "locator": null
+        },
+        {
+         "url": "https://industriemagazin.at/maschinenbau/humanoide-roboter-warum-fill-den-naechsten-automatisierungsschritt-prueft/",
+         "locator": null
+        },
+        {
+         "url": "https://www.fill.co.at/en/products/teleservice-enhanced-hotline-service",
+         "locator": null
+        },
+        {
+         "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Fill Maschinenbau · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Fill Maschinenbau · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Fill Maschinenbau · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Fill Maschinenbau · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Fill Maschinenbau · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "unknown",
+     "summary": "Fill Maschinenbau · Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": []
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "stated_only",
+     "summary": "Fill Maschinenbau · Fill offers telephone troubleshooting, online software assistance, on-site repair coordination and spare parts for its systems. Extended hotline hours require a paid agreement. Check whether AEON is covered. Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [
+      {
+       "sub": "service_capacity",
+       "label": "Service capacity",
+       "basis": "stated",
+       "note": "Fill offers telephone troubleshooting, online software assistance, on-site repair coordination and spare parts for its systems. Extended hotline hours require a paid agreement. Check whether AEON is covered.",
+       "remaining": "Spares, supported versions and the handover process are not established for a specific site.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_fill_gurten",
+       "field": "support",
+       "excerpt": "Fill offers telephone troubleshooting, online software assistance, on-site repair coordination and spare parts for its systems. Extended hotline hours require a paid agreement. Check whether AEON is covered.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Hexagon 2026-04-28. Fill partnership announcement 2026-04-30. Industriemagazin 2026-05-21. Teleservice page undated.",
+       "sources": [
+        {
+         "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+         "locator": null
+        },
+        {
+         "url": "https://www.fill.co.at/en/contact",
+         "locator": null
+        },
+        {
+         "url": "https://industriemagazin.at/maschinenbau/humanoide-roboter-warum-fill-den-naechsten-automatisierungsschritt-prueft/",
+         "locator": null
+        },
+        {
+         "url": "https://www.fill.co.at/en/products/teleservice-enhanced-hotline-service",
+         "locator": null
+        },
+        {
+         "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
          "locator": null
         }
        ]
@@ -24595,6 +26295,374 @@
    ]
   },
   {
+   "id": "int_hexagon_robotics",
+   "name": "Hexagon Robotics",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "group_label": "Named project, corroborated",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "b7cf1a9bf0fdfb04614c965880dae576c9873d86b3dc4744ecf82fd1a5dfd7ce",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Hexagon Robotics · OEM-led application engineering and validation Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "OEM-led application engineering and validation",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Has any task passed site acceptance? Who would recover a failed cycle and what response times, if any, are contracted?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_hexagon_robotics",
+       "field": "roles",
+       "excerpt": "OEM-led application engineering and validation",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Volvo 2026-11-26. BMW 2026-09-21. Pilatus 2026-10-01. Hexagon on Schaeffler 2026-12-18. Fill 2026-04-30.",
+       "sources": [
+        {
+         "url": "https://robotics.hexagon.com/imprint/",
+         "locator": null
+        },
+        {
+         "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+         "locator": null
+        },
+        {
+         "url": "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+         "locator": null
+        },
+        {
+         "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+         "locator": null
+        },
+        {
+         "url": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+         "locator": null
+        },
+        {
+         "url": "https://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/",
+         "locator": null
+        },
+        {
+         "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Hexagon Robotics · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Hexagon Robotics · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Hexagon Robotics · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Hexagon Robotics · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Hexagon Robotics · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "Hexagon Robotics · BMW describes line-side material delivery at Leipzig. Hexagon reports production tasks alongside training. BMW describes gradual integration and evaluation at workstations. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "BMW describes line-side material delivery at Leipzig. Hexagon reports production tasks alongside training. BMW describes gradual integration and evaluation at workstations.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_aeon_bmw_leipzig",
+       "field": "results",
+       "excerpt": "BMW describes line-side material delivery at Leipzig. Hexagon reports production tasks alongside training. BMW describes gradual integration and evaluation at workstations.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Hexagon update in June 2026. BMW account dated 21 September 2026.",
+       "project_stage": "pilot",
+       "sources": [
+        {
+         "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+         "locator": "BMW on practical testing at Leipzig, 21 September. Hexagon on milestones and next steps, June."
+        },
+        {
+         "url": "https://robotics.hexagon.com/new-milestone-with-bmw-group-industrial-humanoid-deployment/",
+         "locator": "BMW on practical testing at Leipzig, 21 September. Hexagon on milestones and next steps, June."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "stated_only",
+     "summary": "Hexagon Robotics · Engineering collaboration at named sites. Confirm service teams, spares and response times separately. Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [
+      {
+       "sub": "service_capacity",
+       "label": "Service capacity",
+       "basis": "stated",
+       "note": "Engineering collaboration at named sites. Confirm service teams, spares and response times separately.",
+       "remaining": "Spares, supported versions and the handover process are not established for a specific site.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_hexagon_robotics",
+       "field": "support",
+       "excerpt": "Engineering collaboration at named sites. Confirm service teams, spares and response times separately.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Volvo 2026-11-26. BMW 2026-09-21. Pilatus 2026-10-01. Hexagon on Schaeffler 2026-12-18. Fill 2026-04-30.",
+       "sources": [
+        {
+         "url": "https://robotics.hexagon.com/imprint/",
+         "locator": null
+        },
+        {
+         "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+         "locator": null
+        },
+        {
+         "url": "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+         "locator": null
+        },
+        {
+         "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+         "locator": null
+        },
+        {
+         "url": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+         "locator": null
+        },
+        {
+         "url": "https://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/",
+         "locator": null
+        },
+        {
+         "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "int_hive_robots",
    "name": "HIVE Robots",
    "status": "humanoid",
@@ -25026,6 +27094,302 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_homo_robotis",
+   "name": "Homo Robotis Labs",
+   "status": "humanoid",
+   "group": "offering",
+   "group_label": "Commercial offering",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "68a1d68a3afd0d2a03926bc470e4e0d8359be3966d7c72b221a346587c34602c",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Homo Robotis Labs · Integration adviser and training provider Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Integration adviser and training provider",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which pilot did your team commission directly and who owned integration acceptance?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_homo_robotis",
+       "field": "roles",
+       "excerpt": "Integration adviser and training provider",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Sources reviewed 2026-12-31",
+       "sources": [
+        {
+         "url": "https://homorobotis.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/homo-robotis-labs",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Homo Robotis Labs · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Homo Robotis Labs · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Homo Robotis Labs · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Homo Robotis Labs · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Homo Robotis Labs · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "stated_only",
+     "summary": "Homo Robotis Labs · Homo Robotis Labs offers process analysis, selection, integration planning and training. The reviewed material leaves site commissioning unverified. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "process_expertise",
+       "label": "Process and quality expertise",
+       "basis": "stated",
+       "note": "Homo Robotis Labs offers process analysis, selection, integration planning and training. The reviewed material leaves site commissioning unverified.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_homo_robotis",
+       "field": "description",
+       "excerpt": "Homo Robotis Labs offers process analysis, selection, integration planning and training. The reviewed material leaves site commissioning unverified.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Sources reviewed 2026-12-31",
+       "sources": [
+        {
+         "url": "https://homorobotis.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/homo-robotis-labs",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Homo Robotis Labs · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },
@@ -27814,6 +30178,275 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_id_industrial_dynamics",
+   "name": "ID: Industrial Dynamics GmbH",
+   "status": "humanoid",
+   "group": "technical",
+   "group_label": "Published technical or research work",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "9e918910f601f585a22c25de2ca833881dd4095b4e3a89fb46063cdb42b94a94",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "ID: Industrial Dynamics GmbH · Industrial automation and robot programming Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Industrial automation and robot programming",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Has a customer tested a task since the internal walking trial? If so, did the customer accept the result?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_id_industrial_dynamics",
+       "field": "roles",
+       "excerpt": "Industrial automation and robot programming",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Internal Unitree test reported 2026-06-02. Company and contact pages undated.",
+       "sources": [
+        {
+         "url": "https://www.industrialdynamics.de/",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+         "locator": null
+        },
+        {
+         "url": "https://www.industrialdynamics.de/kontakt/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "ID: Industrial Dynamics GmbH · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "ID: Industrial Dynamics GmbH · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "ID: Industrial Dynamics GmbH · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "ID: Industrial Dynamics GmbH · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "ID: Industrial Dynamics GmbH · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "unknown",
+     "summary": "ID: Industrial Dynamics GmbH · Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": []
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "ID: Industrial Dynamics GmbH · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },
@@ -31478,6 +34111,326 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_integra_tecnologia",
+   "name": "Integra Tecnología",
+   "status": "humanoid",
+   "group": "partnership",
+   "group_label": "Partnership announced",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "2b4b07a7359e52dc117b5147afc431476f65d14096757935740aac55e2245ea5",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Integra Tecnología · Physical AI software development Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Physical AI software development",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "What interaction tasks did Pepe perform and how much operator assistance was needed?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_integra_tecnologia",
+       "field": "roles",
+       "excerpt": "Physical AI software development",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "COGITIAR, 17 December 2025. Integra, 19 November and 1 December 2025. Sources reviewed 2026-12-31.",
+       "sources": [
+        {
+         "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+         "locator": null
+        },
+        {
+         "url": "https://www.integratecnologia.es/noticias/integra-reune-mas-de-400-profesionales-en-la-segunda-edicion-de-liderando-la-ia",
+         "locator": null
+        },
+        {
+         "url": "https://www.integratecnologia.es/noticias/integra-y-cogitiar-se-alian-para-impulsar-la-robotica-humanoide-en-aragon",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/integra-tecnologia",
+         "locator": null
+        },
+        {
+         "url": "https://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Integra Tecnología · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Integra Tecnología · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Integra Tecnología · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Integra Tecnología · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Integra Tecnología · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "stated_only",
+     "summary": "Integra Tecnología · COGITIAR assigned AI training for Pepe, its Unitree G1, to Integra. Integra reports that the robot appeared at a public event in Zaragoza. The sources establish an outreach role. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "process_expertise",
+       "label": "Process and quality expertise",
+       "basis": "stated",
+       "note": "COGITIAR assigned AI training for Pepe, its Unitree G1, to Integra. Integra reports that the robot appeared at a public event in Zaragoza. The sources establish an outreach role.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_integra_tecnologia",
+       "field": "description",
+       "excerpt": "COGITIAR assigned AI training for Pepe, its Unitree G1, to Integra. Integra reports that the robot appeared at a public event in Zaragoza. The sources establish an outreach role.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "COGITIAR, 17 December 2025. Integra, 19 November and 1 December 2025. Sources reviewed 2026-12-31.",
+       "sources": [
+        {
+         "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+         "locator": null
+        },
+        {
+         "url": "https://www.integratecnologia.es/noticias/integra-reune-mas-de-400-profesionales-en-la-segunda-edicion-de-liderando-la-ia",
+         "locator": null
+        },
+        {
+         "url": "https://www.integratecnologia.es/noticias/integra-y-cogitiar-se-alian-para-impulsar-la-robotica-humanoide-en-aragon",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/integra-tecnologia",
+         "locator": null
+        },
+        {
+         "url": "https://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Integra Tecnología · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },
@@ -39971,6 +42924,354 @@
         },
         {
          "url": "https://nort3d.com/hube-robotica-humanoide-aplicada-a-entornos-industriales-reales/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "int_nucleus_robotics",
+   "name": "Nucleus Robotics",
+   "status": "humanoid",
+   "group": "technical",
+   "group_label": "Published technical or research work",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "4e3dddc36cffe03b27bcc789586a9d76225b0e6d43ba7db97ff4100549a454a3",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Nucleus Robotics · Intralogistics system integration, commissioning and operating support Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Intralogistics system integration, commissioning and operating support",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Can the operator confirm the task, completed units, scheduled hours, human interventions and whether service continued?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_nucleus_robotics",
+       "field": "roles",
+       "excerpt": "Intralogistics system integration, commissioning and operating support",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Nucleus I report 2026-08-05. Nucleus II report 2026-09-08. igus announcement 2026-11-25. Terms dated 2026-12-20. Rates checked 2026-12-31.",
+       "sources": [
+        {
+         "url": "https://nucleuslab.ai/",
+         "locator": null
+        },
+        {
+         "url": "https://nucleuslab.ai/agb/",
+         "locator": null
+        },
+        {
+         "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+         "locator": null
+        },
+        {
+         "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_weve-deployed-one-of-europes-most-industrial-activity-7502976749702483969-kpPt",
+         "locator": null
+        },
+        {
+         "url": "https://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Nucleus Robotics · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Nucleus Robotics · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Nucleus Robotics · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Nucleus Robotics · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Nucleus Robotics · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "Nucleus Robotics · Melvin Schwarz describes a Nucleus I robot in a customer logistics department in Germany. The operator, accepted output and trial duration are undisclosed. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "Melvin Schwarz describes a Nucleus I robot in a customer logistics department in Germany. The operator, accepted output and trial duration are undisclosed.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_nucleus_factory_logistics",
+       "field": "results",
+       "excerpt": "Melvin Schwarz describes a Nucleus I robot in a customer logistics department in Germany. The operator, accepted output and trial duration are undisclosed.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Nucleus I account published 2026-08-05. Trial dates unknown.",
+       "project_stage": "trial",
+       "sources": [
+        {
+         "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+         "locator": "First Nucleus I factory report by Melvin Schwarz. Operator undisclosed."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "stated_only",
+     "summary": "Nucleus Robotics · Define service hours, uptime and response times in the site agreement. The Premium hourly rate includes Servicing Plus. Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [
+      {
+       "sub": "service_capacity",
+       "label": "Service capacity",
+       "basis": "stated",
+       "note": "Define service hours, uptime and response times in the site agreement. The Premium hourly rate includes Servicing Plus.",
+       "remaining": "Spares, supported versions and the handover process are not established for a specific site.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_nucleus_robotics",
+       "field": "support",
+       "excerpt": "Define service hours, uptime and response times in the site agreement. The Premium hourly rate includes Servicing Plus.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Nucleus I report 2026-08-05. Nucleus II report 2026-09-08. igus announcement 2026-11-25. Terms dated 2026-12-20. Rates checked 2026-12-31.",
+       "sources": [
+        {
+         "url": "https://nucleuslab.ai/",
+         "locator": null
+        },
+        {
+         "url": "https://nucleuslab.ai/agb/",
+         "locator": null
+        },
+        {
+         "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+         "locator": null
+        },
+        {
+         "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_weve-deployed-one-of-europes-most-industrial-activity-7502976749702483969-kpPt",
+         "locator": null
+        },
+        {
+         "url": "https://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/",
          "locator": null
         }
        ]
@@ -52893,6 +56194,323 @@
    ]
   },
   {
+   "id": "int_sap_se",
+   "name": "SAP SE",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "group_label": "Named project, corroborated",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "ab6d22f6fc58ca146fc0569743331eaf511c191312c6588510d5f28265cb6fde",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "SAP SE · Enterprise software and warehouse management integration Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Enterprise software and warehouse management integration",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Who would reconcile differences between warehouse records and physical robot movements?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_sap_se",
+       "field": "roles",
+       "excerpt": "Enterprise software and warehouse management integration",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "SAP and NEURA reports dated 2025-11-05. Humanoid reported the Martur Fompak test on 2026-03-30. Accenture reported the Duisburg pilot on 2026-04-22. SAP described the wider Martur Fompak programme on 2026-05-20.",
+       "sources": [
+        {
+         "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+         "locator": null
+        },
+        {
+         "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+         "locator": null
+        },
+        {
+         "url": "https://marturfompak.com/newsroom/sap-innovation-awards-2026",
+         "locator": null
+        },
+        {
+         "url": "https://neura-robotics.com/neura-sap-bitzer-redefining-logistics/",
+         "locator": null
+        },
+        {
+         "url": "https://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/",
+         "locator": null
+        },
+        {
+         "url": "https://www.sap.com/corporate/de/legal/impressum.html",
+         "locator": null
+        },
+        {
+         "url": "https://news.sap.com/2026/05/martur-fompak-international-throughput-efficiency-intelligent-robotics-joule-embodied-ai/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "SAP SE · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "SAP SE · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "SAP SE · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "SAP SE · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "SAP SE · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "SAP SE · SAP reports that AIMBO trained and integrated one Anigon in ten working days for three bin configurations and three workstation layouts. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "SAP reports that AIMBO trained and integrated one Anigon in ten working days for three bin configurations and three workstation layouts.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_bosch_aimbo_anigon",
+       "field": "results",
+       "excerpt": "SAP reports that AIMBO trained and integrated one Anigon in ten working days for three bin configurations and three workstation layouts.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "SAP report dated 2025-11-05. AIMBO account dated 2026-06-20. Test dates not stated.",
+       "project_stage": "trial",
+       "sources": [
+        {
+         "url": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+         "locator": "AIMBO proof of concept post and SAP Bosch section"
+        },
+        {
+         "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+         "locator": "AIMBO proof of concept post and SAP Bosch section"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "SAP SE · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
+    }
+   ]
+  },
+  {
    "id": "int_saphai",
    "name": "SAPHAI",
    "status": "humanoid",
@@ -58018,6 +61636,302 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_tecnalia",
+   "name": "TECNALIA",
+   "status": "humanoid",
+   "group": "technical",
+   "group_label": "Published technical or research work",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "795a0a9f3d38ddad08d0d1733f0e75e5ecd5643e9e65046cdbdfe7ec6564a096",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "TECNALIA · Research and industrial systems integration Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Research and industrial systems integration",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which interfaces, if any, have been tested in the laboratory or at an industrial site?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_tecnalia",
+       "field": "roles",
+       "excerpt": "Research and industrial systems integration",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Sources reviewed 2026-12-31",
+       "sources": [
+        {
+         "url": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/tecnalia",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "TECNALIA · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "TECNALIA · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "TECNALIA · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "TECNALIA · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "TECNALIA · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "stated_only",
+     "summary": "TECNALIA · TECNALIA leads ZUTIK, a project targeting laboratory demonstrators for industrial humanoid adaptation. A TRL 4 target is not a plant deployment. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "process_expertise",
+       "label": "Process and quality expertise",
+       "basis": "stated",
+       "note": "TECNALIA leads ZUTIK, a project targeting laboratory demonstrators for industrial humanoid adaptation. A TRL 4 target is not a plant deployment.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_tecnalia",
+       "field": "description",
+       "excerpt": "TECNALIA leads ZUTIK, a project targeting laboratory demonstrators for industrial humanoid adaptation. A TRL 4 target is not a plant deployment.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Sources reviewed 2026-12-31",
+       "sources": [
+        {
+         "url": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/tecnalia",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "TECNALIA · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },
