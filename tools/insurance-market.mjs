@@ -1,3 +1,4 @@
+import {fleetExample} from './insurance-fleet.mjs';
 import {checkKorea,koreaPanels} from './insurance-korea.mjs';
 import {checkIreland,irelandPanels} from './insurance-renewal.mjs';
 import {readFileSync} from 'node:fs';
@@ -528,6 +529,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
       </div>
     </div>
     ${extra.fees}
+    ${fleetExample({sources:publicSources,table,details,link})}
     <div class="mr-call">
     <h4>First test for a new programme</h4>
     <p>Compare a supervised rental fleet at indoor events with mobile logistics fleets in controlled sites. Rentals expose gaps at transport, handover, public interaction and return. Logistics can offer more repeatable exposure and larger renewal pools. Ask which risk is already paid for and where a second policy would duplicate it.</p>
@@ -535,7 +537,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v7-r2.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 7 · Revision 2 · 151 KB · 14 CSV files, the model in JSON and a reading guide</small></div>
+   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v7-r3.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 7 · Revision 3 · 153 KB · 15 CSV files, the model in JSON and a reading guide</small></div>
    <p>The ZIP includes the original inputs and <a href="#uk-claims">five UK claims decisions</a>. In the model JSON, <b>timeOnCover</b> gives the <a href="#market-timing">calendar estimates</a> by segment and year. <b>ageSensitivity</b> gives the <a href="#market-renewal">older-unit price tests</a> and <b>distributionFloor</b> gives the fee needed to cover the stated costs. <span class="js">To keep your changes, download the scenario CSV or the full model before you reload the page.</span></p>
    <h4 class="mr-sub">Individual downloads</h4>
    <p>Use the motor and robot CSVs to check observations by market, period and unit. Match each source ID to its link in the JSON. For annual drone premiums, subsidies and charges per hire, see the drone price file. The use and price file compares billing periods, rental groups and missing readings. Its examples are separate from the five market assumptions. For South Korea the robot CSV includes drone contracts and amounts paid. The motor CSV contains ten years of underwriting results and twelve company rows for each of the last three years.</p>
