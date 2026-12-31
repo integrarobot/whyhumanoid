@@ -1,3 +1,4 @@
+import {checkKorea,koreaPanels} from './insurance-korea.mjs';
 import {checkIreland,irelandPanels} from './insurance-renewal.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -45,7 +46,8 @@ export function checkMarket(d,asOf){
     for(const a of series(groups))assert(a.premium>0 && a.paid>0 && Number.isFinite(a.premium));
   });
   const {usProgramme:u,korea:k,ningbo:n}=d.observations;
-  assert.equal(d.version,6);
+  assert.equal(d.version,7);
+  checkKorea(d,refs);
   checkIreland(d,refs);
   const worked=d.motor.timeExample;
   assert(refs.has(worked.source)&&worked.source==='naictime');
@@ -175,6 +177,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
   const end=period.find(r=>r.id==='close');
   const calendarTable=table('Steady change · premium for time covered, 2025 USD',['Year',...d.cases],
     years.slice(1).map(y=>[y,...d.cases.map((_,i)=>usd(periodRows(inputs(d,i),y).find(r=>r.id==='even').total))]),'mr-short');
+  const korea=koreaPanels({d,table,details,refs,link});
   const extra=irelandPanels({d,table,details,refs,cell});
   const timeGraphic=`<div id="market-timing" class="mr-halves mr-notes mr-focus">
     <div><span class="eyebrow">Time on cover</span>
@@ -215,7 +218,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     ${kpi('2035 · without humanoids',usd(impact.withoutHumanoids),'Same assumptions for the other four groups')}
   </div>
   <p class="mr-note">The slow and expansion cases reach ${usd(scenarios[0].at(-1).premium)} and ${usd(scenarios[2].at(-1).premium)} in 2035. They combine different adoption, price and equipment lives. They carry no probability weights and set no statistical bounds.</p>
-  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-timing">Time on cover</a><a href="#market-renewal">Older robots</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-mix">Fleet &amp; take-up</a><a href="#market-evidence">02 Evidence</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-robots">Delivery fleets</a><a href="#motor-quotes">Quote ranges</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#motor-reserves">Reserves</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
+  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-timing">Time on cover</a><a href="#market-renewal">Older robots</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-mix">Fleet &amp; take-up</a><a href="#market-evidence">02 Evidence</a><a href="#korea-drones">Drone premiums</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-robots">Delivery fleets</a><a href="#motor-quotes">Quote ranges</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#motor-reserves">Reserves</a><a href="#korea-motor">Underwriting cycle</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
   const sourceTable=table('Year-end stock or annual sales · 2025 inputs',['Segment','Starting point','Measure','Source'],
     d.segments.map(g=>[E(g.label),n(g.base),g.metric==='stock'?'Active / installed':g.metric==='sales'?'Reported sales ≈':'Estimated shipments ≈',link(d.sources.find(r=>r.id===g.source).url,({industrial:'IFR',humanoid:'Omdia',consumer:'IFR',logistics:'IFR',surgery:'Intuitive'})[g.id])]));
   const assumptionsTables=d.segments.map((g,i)=>details(E(g.long)+' · assumptions by case',`<p>${E(g.cover)}</p><p>${E(g.reason)}</p>
@@ -366,6 +369,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
       <p>That perimeter includes manufacturers’ product liability and robot-specific cyber policies, and focuses on humanoid and industrial machines. Our figures include consumer devices and a surgical proxy. The dates and measures differ. The external estimate is a comparison. It cannot validate the number of paying machines.</p>${refs('other')}</div>
     </div>
     ${airExample({sources:publicSources,drones:obs.drones,records,table,details,lineBar,link,n,pct,refs})}
+    ${korea.markets}
     <h4 class="mr-sub">What would change the working case?</h4>
     <p>Track three numbers together for each market and use. How many machines are still operating, how many pay a separate premium and what did comparable customers actually pay after renewal? Then test incurred claims against robot-hours, repair bills and time out of service. A higher shipment total alone cannot establish growth in premiums.</p>${more}`;
   const u=obs.usProgramme, nb=obs.ningbo;
@@ -477,6 +481,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
       <small>Source components and totals are rounded independently. Gross and net ratios must stay on their respective bases.</small>`)}
     ${refs('espana','unefiva')}
     ${extra.profit}
+    ${korea.margins}
     <div class="mr-halves mr-notes">
      <div><h4>China’s new energy vehicles show the cost of growth</h4>
       <p>In 2025 insurers covered 43.58m new energy vehicles in China. CNY 190bn of premiums came with a CNY 5.6bn underwriting loss. The reported CNY 159tn was the amount of protection. Treating it as revenue would overstate premiums by more than 800 times.</p>
@@ -530,10 +535,10 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v6-r2.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 6 · Revision 2 · 146 KB · 14 CSV files, the model in JSON and a reading guide</small></div>
+   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v7-r2.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 7 · Revision 2 · 151 KB · 14 CSV files, the model in JSON and a reading guide</small></div>
    <p>The ZIP includes the original inputs and <a href="#uk-claims">five UK claims decisions</a>. In the model JSON, <b>timeOnCover</b> gives the <a href="#market-timing">calendar estimates</a> by segment and year. <b>ageSensitivity</b> gives the <a href="#market-renewal">older-unit price tests</a> and <b>distributionFloor</b> gives the fee needed to cover the stated costs. <span class="js">To keep your changes, download the scenario CSV or the full model before you reload the page.</span></p>
    <h4 class="mr-sub">Individual downloads</h4>
-   <p>Use the motor and robot CSVs to check observations by market, period and unit. Match each source ID to its link in the JSON. For annual drone premiums, subsidies and charges per hire, see the drone price file. The use and price file compares billing periods, rental groups and missing readings. Its examples are separate from the five market assumptions.</p>
+   <p>Use the motor and robot CSVs to check observations by market, period and unit. Match each source ID to its link in the JSON. For annual drone premiums, subsidies and charges per hire, see the drone price file. The use and price file compares billing periods, rental groups and missing readings. Its examples are separate from the five market assumptions. For South Korea the robot CSV includes drone contracts and amounts paid. The motor CSV contains ten years of underwriting results and twelve company rows for each of the last three years.</p>
    <p>The scenario CSV covers five segments at six year-ends. It includes the three published scenarios and your current case. The combinations CSV tests 81 sets of assumptions per year from 2030 to 2035. The JSON adds input data, definitions, cohort calculations, the humanoid price table and both local examples.</p>
    <div class="mr-links js"><button id="mk-motor-csv">Motor insurance data · CSV</button><button id="mk-evidence-csv">Robot evidence · CSV</button><button id="mk-download-csv">Scenario data · CSV</button><button id="mk-mix-csv">All combinations · CSV</button><button id="mk-download-json">Download full model · JSON</button></div>
    <p id="mk-export-note" class="mr-status" role="status"></p>

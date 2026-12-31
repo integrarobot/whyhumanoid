@@ -273,6 +273,18 @@
         rows.push([id,'China',y,'drone activity','hours',hours,'Flight hours during the year. Insured hours unknown.']);
       }
     }
+    if(d.version>=7){
+      const a=d.observations.drones.korea;
+      for(const row of [...a.annual,...a.products]){
+        const what=row.product??'Both products';
+        const note=row.product?'Breakdown of the 2024 total. Product-level payment counts unavailable.':'Two-product estimate. Contracts can differ from aircraft. Payments can relate to earlier losses.';
+        for(const [k,unit] of [['contracts','count'],['premiumKrwM','KRW million'],['payments','count'],['paidKrwM','KRW million'],['reportedPaidPct','pct of paid amount']]){
+          if(row[k]!==undefined)rows.push([a.source,'South Korea',row.year,what+' '+k,unit,row[k],note]);
+        }
+      }
+      const r=a.reports;
+      rows.push([a.source,'South Korea',r.year,'Drone accident reports','reports',r.accidentReports,r.scope]);
+    }
     for(const [measure,unit,value] of [['rate ceiling','percent',n.maxRatePct],['support ceiling','percent of premium',n.subsidyCeilingPct],['absolute cap','CNY',n.subsidyCapCny]]){
       rows.push([n.source,'Ningbo, China',n.start+' to '+n.end,measure,unit,value,n.scope]);
     }
@@ -378,6 +390,22 @@
       }
       for(const p of a.profit)ie(a.source,p.year,'operating_result',{
         current_year:['EUR_m',p.currentEurM],prior_reserves:['EUR_m',p.priorEurM],total:['EUR_m',p.operatingEurM]});
+    }
+    if(d.version>=7){
+      const k=a.korea;
+      const addKorea=(series,{year,...row})=>{
+        const values={};
+        for(const [name,value] of Object.entries(row)){
+          if(value!==null)values[name]=[name.endsWith('Pct')?'pct':'KRW_m',value];
+        }
+        add(k.source,'South Korea',year,series,values);
+      };
+      for(const row of k.annual)addKorea('motor_market',row);
+      for(const row of k.distribution)addKorea('motor_channels',row);
+      for(const f of k.firms)for(const row of f.annual){
+        const id=f.label==='Carrot'&&row.year===2025?'Carrot_Jan_Sep':f.label;
+        addKorea('motor_'+id,row);
+      }
     }
     const v=a.cnNev2025,u=a.uk2025;
     add('ia2','China',2025,'new_energy_vehicles',{exposure:['vehicles_m',v.unitsM],premiums:['CNY_bn',v.premiumsCnyBn],protection:['CNY_tn',v.limitsCnyTn],underwriting:['CNY_bn',v.underwritingCnyBn]});

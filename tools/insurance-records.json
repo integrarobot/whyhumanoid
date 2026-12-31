@@ -2663,6 +2663,29 @@
       "gap": "The lease assigns duties. It supplies no policy, price or proof of cover in transit or between seasons. Check custody, exchange of machines and when the rental term restarts.",
       "source": "https://www.cceals.fr/static/ac66a1644dbc77c8f0e6d5c30ace2cae/dec-25-22-loc-robot-nettoyage-piscine-ggn.pdf#page=12",
       "checked": "2026-12-31"
+    },
+    {
+      "id": "kr-nh-agri",
+      "category": "Drone",
+      "alsoCategories": [
+        "Agriculture"
+      ],
+      "market": "South Korea",
+      "robot": "Agricultural spraying drones",
+      "company": "NH Property & Casualty Insurance · agricultural machinery",
+      "type": "Reported programme",
+      "risks": [
+        "Damage",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Gyeongju lists spraying drones under farm machinery insurance. Its summary covers machine damage, injury to the operator and third-party injury and property damage. Eligible farmers can apply and report losses through the local agricultural cooperative.",
+      "gap": "Gyeongju lists 70% premium support. This is a local subsidy. Confirm the current budget, applicant, use, liability options and policy limits before estimating the farmer’s share. Neither the gross premium nor an individual payment is disclosed.",
+      "source": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=3459",
+      "checked": "2026-12-31"
     }
   ],
   "rates": [
