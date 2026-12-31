@@ -804,10 +804,10 @@
           "int_madlab_italy",
           "int_scuola_robotica"
         ],
-        "row": "corroborated",
-        "label": "Research team reports group sessions at Galliera",
+        "row": "provider",
+        "label": "Project partners report supervised sessions at Galliera",
         "excerpt": "21 December 2021",
-        "evidence_excerpt": "Partner and cultural institution accounts"
+        "evidence_excerpt": "Partner"
       },
       {
         "id": "geo-meridiana-monza-nao",
@@ -844,7 +844,7 @@
         "row": "provider",
         "label": "MadLab reports a visitor study at MuBa",
         "excerpt": "28 August 2019",
-        "evidence_excerpt": "Partner and cultural institution accounts"
+        "evidence_excerpt": "Partner"
       }
     ],
     "not_counted": [
@@ -862,6 +862,21 @@
         "provider": "int_innov8",
         "excerpt": "Bleu technical update: 2026-11-20",
         "reason": "The same follow-up note on the Novares proof of concept."
+      },
+      {
+        "provider": "int_omitech",
+        "excerpt": "2017",
+        "reason": "The Padua donation has a year only."
+      },
+      {
+        "provider": "int_infinite_machines",
+        "excerpt": "October 2026",
+        "reason": "The internal Turin footage has a month only."
+      },
+      {
+        "provider": "int_madlab_italy",
+        "excerpt": "Econocom installation date undisclosed",
+        "reason": "The provider reports an installation without a date."
       }
     ]
   },

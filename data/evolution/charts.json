@@ -2103,8 +2103,8 @@
     },
     {
      "id": "geo-galliera-genoa-rosa",
-     "label": "Research team reports group sessions at Galliera",
-     "row": "corroborated",
+     "label": "Project partners report supervised sessions at Galliera",
+     "row": "provider",
      "date": "2021-12-21",
      "precision": "day",
      "x": "2021-12-21",
@@ -2690,14 +2690,14 @@
    "final": {
     "events": 53,
     "by_row": {
-     "corroborated": 24,
+     "corroborated": 23,
      "announcement": 10,
-     "provider": 14,
+     "provider": 15,
      "simulation": 2,
      "external": 3
     }
    },
-   "summary": "53 dated events from 2016 to 2026-12-18: 24 corroborated by a customer, partner or university; 10 partnership or programme announced; 14 reported by the provider only; 2 simulation only; 3 reported by a third party. An announcement is not delivered work.",
+   "summary": "53 dated events from 2016 to 2026-12-18: 23 corroborated by a customer, partner or university; 10 partnership or programme announced; 15 reported by the provider only; 2 simulation only; 3 reported by a third party. An announcement is not delivered work.",
    "coverage": {
     "included": 35,
     "total": 103,
@@ -2942,6 +2942,18 @@
      {
       "reason": "The same follow-up note on the Novares proof of concept.",
       "count": 1
+     },
+     {
+      "reason": "The Padua donation has a year only.",
+      "count": 1
+     },
+     {
+      "reason": "The internal Turin footage has a month only.",
+      "count": 1
+     },
+     {
+      "reason": "The provider reports an installation without a date.",
+      "count": 1
      }
     ],
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
@@ -3012,9 +3024,9 @@
      ],
      [
       "2021-12-21",
-      "Research team reports group sessions at Galliera",
+      "Project partners report supervised sessions at Galliera",
       "MadLab 2.0 and Scuola di Robotica",
-      "Corroborated by a customer, partner or university"
+      "Reported by the provider only"
      ],
      [
       "2022-01-26",
