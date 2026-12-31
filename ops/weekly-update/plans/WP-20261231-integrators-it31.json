@@ -1,0 +1,3389 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261231-integrators-it31",
+  "created_at": "2026-12-31T20:43:34Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-31T18:18:53.692Z",
+    "preconditions": [
+      "Exclusive writer. Recheck all headers, prior values, unique keys, blank rows and native bounds."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:integrators-it31-row-1",
+      "url": "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+      "title": "AIspiria (Casa degli Umanoidi)",
+      "published": null,
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-it31-row-2",
+      "url": "https://www.infinite-machines.ai/",
+      "title": "Infinite Machines (Infinite Five)",
+      "published": null,
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-it31-row-3",
+      "url": "https://omitech.it/robot/progetti-rd/",
+      "title": "Omitech Robot",
+      "published": null,
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:2019-12-10:integrators-it31-row-4",
+      "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "title": "MadLab 2.0",
+      "published": "2019-12-10",
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2019-12-10:integrators-it31-row-5",
+      "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "title": "Scuola di Robotica",
+      "published": "2019-12-10",
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-it31-row-6",
+      "url": "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+      "title": "Test an agreed task against customer targets",
+      "published": null,
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-it31-row-7",
+      "url": "https://www.infinite-machines.ai/come-lavoriamo/index.html",
+      "title": "Define a pilot for one workplace task",
+      "published": null,
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-it31-row-8",
+      "url": "https://omitech.it/robot/progetti-rd/",
+      "title": "Donated Pepper to a paediatric unit in Padua",
+      "published": null,
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:2019-12-10:integrators-it31-row-9",
+      "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "title": "Provide and program Pepper with a research partner",
+      "published": "2019-12-10",
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2021-05-05:integrators-it31-row-10",
+      "url": "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+      "title": "Program and facilitate group activities",
+      "published": "2021-05-05",
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-08:integrators-it31-row-11",
+      "url": "https://umotion.ai/en/news/g1-edu-vipahelda",
+      "title": "Deliver equipment",
+      "published": "2026-10-08",
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2019-12-10:integrators-it31-row-12",
+      "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "title": "RO.SA exercise sessions at Galliera",
+      "published": "2019-12-10",
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2021-03-30:integrators-it31-row-13",
+      "url": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+      "title": "NAO group activities at Il Paese Ritrovato",
+      "published": "2021-03-30",
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2019-08-28:integrators-it31-row-14",
+      "url": "https://madlab2.it/pepper-al-muba/",
+      "title": "Pepper at Palazzo Reale",
+      "published": "2019-08-28",
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2019-08-28:integrators-it31-row-15",
+      "url": "https://madlab2.it/pepper-al-muba/",
+      "title": "Pepper museum research in Milan",
+      "published": "2019-08-28",
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-it31-row-16",
+      "url": "https://madlab2.it/umanoidi-progetti/",
+      "title": "Pepper in an Econocom reception area",
+      "published": null,
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-it31-row-17",
+      "url": "https://omitech.it/robot/progetti-rd/",
+      "title": "Pepper introduction in Padua",
+      "published": null,
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-it31-row-18",
+      "url": "https://www.infinite-machines.ai/",
+      "title": "Turin reception and guidance tests",
+      "published": null,
+      "section": "Italian integration research and a separate equipment delivery",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "row-1",
+      "edition_id": "source:undated:integrators-it31-row-1",
+      "order": 1,
+      "title": "AIspiria (Casa degli Umanoidi)",
+      "link": "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "row-2",
+      "edition_id": "source:undated:integrators-it31-row-2",
+      "order": 1,
+      "title": "Infinite Machines (Infinite Five)",
+      "link": "https://www.infinite-machines.ai/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "row-3",
+      "edition_id": "source:undated:integrators-it31-row-3",
+      "order": 1,
+      "title": "Omitech Robot",
+      "link": "https://omitech.it/robot/progetti-rd/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "row-4",
+      "edition_id": "source:2019-12-10:integrators-it31-row-4",
+      "order": 1,
+      "title": "MadLab 2.0",
+      "link": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "row-5",
+      "edition_id": "source:2019-12-10:integrators-it31-row-5",
+      "order": 1,
+      "title": "Scuola di Robotica",
+      "link": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "row-6",
+      "edition_id": "source:undated:integrators-it31-row-6",
+      "order": 1,
+      "title": "Test an agreed task against customer targets",
+      "link": "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "row-7",
+      "edition_id": "source:undated:integrators-it31-row-7",
+      "order": 1,
+      "title": "Define a pilot for one workplace task",
+      "link": "https://www.infinite-machines.ai/come-lavoriamo/index.html",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "row-8",
+      "edition_id": "source:undated:integrators-it31-row-8",
+      "order": 1,
+      "title": "Donated Pepper to a paediatric unit in Padua",
+      "link": "https://omitech.it/robot/progetti-rd/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "row-9",
+      "edition_id": "source:2019-12-10:integrators-it31-row-9",
+      "order": 1,
+      "title": "Provide and program Pepper with a research partner",
+      "link": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "row-10",
+      "edition_id": "source:2021-05-05:integrators-it31-row-10",
+      "order": 1,
+      "title": "Program and facilitate group activities",
+      "link": "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "row-11",
+      "edition_id": "source:2026-10-08:integrators-it31-row-11",
+      "order": 1,
+      "title": "Deliver equipment",
+      "link": "https://umotion.ai/en/news/g1-edu-vipahelda",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing Umotion profile preserved. Add a hardware delivery capability only."
+      },
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "row-12",
+      "edition_id": "source:2019-12-10:integrators-it31-row-12",
+      "order": 1,
+      "title": "RO.SA exercise sessions at Galliera",
+      "link": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "row-13",
+      "edition_id": "source:2021-03-30:integrators-it31-row-13",
+      "order": 1,
+      "title": "NAO group activities at Il Paese Ritrovato",
+      "link": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+      "new_information": "Site and task evidence at stage pilot.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-013"
+      ]
+    },
+    {
+      "item_id": "row-14",
+      "edition_id": "source:2019-08-28:integrators-it31-row-14",
+      "order": 1,
+      "title": "Pepper at Palazzo Reale",
+      "link": "https://madlab2.it/pepper-al-muba/",
+      "new_information": "Site and task evidence at stage demonstration.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "row-15",
+      "edition_id": "source:2019-08-28:integrators-it31-row-15",
+      "order": 1,
+      "title": "Pepper museum research in Milan",
+      "link": "https://madlab2.it/pepper-al-muba/",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-015"
+      ]
+    },
+    {
+      "item_id": "row-16",
+      "edition_id": "source:undated:integrators-it31-row-16",
+      "order": 1,
+      "title": "Pepper in an Econocom reception area",
+      "link": "https://madlab2.it/umanoidi-progetti/",
+      "new_information": "Site and task evidence at stage deployment.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "row-17",
+      "edition_id": "source:undated:integrators-it31-row-17",
+      "order": 1,
+      "title": "Pepper introduction in Padua",
+      "link": "https://omitech.it/robot/progetti-rd/",
+      "new_information": "Site and task evidence at stage demonstration.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "row-18",
+      "edition_id": "source:undated:integrators-it31-row-18",
+      "order": 1,
+      "title": "Turin reception and guidance tests",
+      "link": "https://www.infinite-machines.ai/",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-018"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "row-1",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 100,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_aispiria"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "AIspiria (Casa degli Umanoidi)"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.casadegliumanoidi.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "AIspiria (Casa degli Umanoidi)"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "AIspiria (Casa degli Umanoidi)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.casadegliumanoidi.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "AIspiria offers an on-site test against agreed targets before a customer signs off on a purchase or rental. Its published process includes maintenance and on-site support."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_aispiria"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "AIspiria (Casa degli Umanoidi)"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "UBTECH distribution and site integration"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Italy. The profile mentions Brescia and the footer lists Arma di Taggia. The service base is unclear."
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Italy, according to AIspiria. Regional response times are unknown."
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "UBTECH Walker S2 and Walker C"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Map workflows and test an agreed task at the customer site"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Warehousing and manufacturing"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: UBTECH Walker S2 and Walker C"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Provider describes an integration offer. Customer acceptance remains unverified."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "ERP and WMS review during assessment"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Maintenance, on-site assistance and updates offered"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Test followed by purchase or operating rental"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.casadegliumanoidi.com/chi-siamo-aispiria\nhttps://www.casadegliumanoidi.com/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Service description reviewed in December 2026"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Provider describes an integration offer. Customer acceptance remains unverified."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Which Italian operator signed the acceptance report, for which task, and where are the technicians based?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+          "publisher": "www.casadegliumanoidi.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.casadegliumanoidi.com/",
+          "publisher": "www.casadegliumanoidi.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "row-2",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 101,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_infinite_machines"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Infinite Machines (Infinite Five)"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.infinite-machines.ai/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Infinite Machines (Infinite Five)"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Infinite Machines (Infinite Five)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.infinite-machines.ai/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "The Infinite Five group uses its Turin print facility to test humanoid applications. Its original footage concerns reception and guidance. The inspection video comes from a manufacturer."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_infinite_machines"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Infinite Machines (Infinite Five)"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Site assessment and pilot engineering"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Turin, Italy, group test facility"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Humanoid, model undisclosed"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Test visitor reception and guidance"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Visitor services and industrial sites"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Humanoid, model undisclosed"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Provider reports an internal trial"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Stamperia Artistica Nazionale in Turin"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Workflow integration proposed"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Infinite Machines includes updates, maintenance and assistance in its service model. For purchased robots, the contract defines training and service. On-site response times are unknown."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Purchase, rental or payment for work performed under a service contract"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Pricing depends on the task, environment and integration requirements. No public amount in the reviewed offer."
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.infinite-machines.ai/\nhttps://www.infinite-machines.ai/come-lavoriamo/index.html\nhttps://www.infinite-machines.ai/real-work-torino/index.html\nhttps://www.infinite-machines.ai/chi-siamo/index.html"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Turin test footage labelled October 2026. Service options undated."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Provider reports an internal trial"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "What task has a customer outside the group accepted, and what results and interventions were logged?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.infinite-machines.ai/",
+          "publisher": "www.infinite-machines.ai",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.infinite-machines.ai/come-lavoriamo/index.html",
+          "publisher": "www.infinite-machines.ai",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.infinite-machines.ai/real-work-torino/index.html",
+          "publisher": "www.infinite-machines.ai",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.infinite-machines.ai/chi-siamo/index.html",
+          "publisher": "www.infinite-machines.ai",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "row-3",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 102,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_omitech"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Omitech Robot"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://omitech.it/robot/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Omitech Robot"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Omitech Robot"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://omitech.it/robot/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Omitech donated Pepper to a paediatric unit in Padua. Its current robotics work includes Vivaldi, a cloud orchestration platform. The hospital reference only establishes a donation and interaction."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_omitech"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Omitech Robot"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Social robotics research and software development"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Padua, Italy"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Pepper"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Donated Pepper to a paediatric unit in Padua"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Social robotics and research"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Pepper"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Provider account of a donation and demonstration"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Padua paediatric unit"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Vivaldi is a separate offering. Its use at the hospital is unconfirmed."
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Donation in the cited case. Commercial terms unknown."
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://omitech.it/robot/progetti-rd/\nhttps://www.sdb.unipd.it/sites/sdb.unipd.it/files/PresentazionePepper_Gazzettino.PDF\nhttps://omitech.it/robot/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Donation listed under 2017 by Omitech"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Provider account of a donation and demonstration"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Who configured Pepper, how long did staff use it and which team provided on-site support?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://omitech.it/robot/progetti-rd/",
+          "publisher": "omitech.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.sdb.unipd.it/sites/sdb.unipd.it/files/PresentazionePepper_Gazzettino.PDF",
+          "publisher": "www.sdb.unipd.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://omitech.it/robot/",
+          "publisher": "omitech.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "row-4",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 103,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_madlab_italy"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "MadLab 2.0"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://madlab2.it/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "MadLab 2.0"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "MadLab 2.0"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://madlab2.it/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "MadLab has programmed Pepper for activities at a Genoa hospital and worked on visitor interactions in museums and a corporate reception."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_madlab_italy"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "MadLab 2.0"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Social robot programming and visitor experiences"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Genoa, Italy"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Pepper"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Program interactive sessions and visitor activities"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Museums, research and corporate reception"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Pepper"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Partner and cultural institution accounts"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Galliera, Palazzo Reale, MuBa and Econocom"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Social robot applications"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Application projects and facilitated events"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://madlab2.it/umanoidi-progetti/\nhttps://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/\nhttps://digitallibrary.cultura.gov.it/progetti/pepper/\nhttps://madlab2.it/pepper-al-muba/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Palazzo Reale event on 18 May 2019. MuBa report on 28 August 2019. Galliera project announced in 2019 and sessions described on 21 December 2021. Econocom installation date undisclosed."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Partner and cultural institution accounts"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Which installations continued after the first sessions, and who maintained the applications?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2019-12-10",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://madlab2.it/pepper-al-muba/",
+          "publisher": "madlab2.it",
+          "published": "2019-08-28",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://madlab2.it/umanoidi-progetti/",
+          "publisher": "madlab2.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://digitallibrary.cultura.gov.it/progetti/pepper/",
+          "publisher": "digitallibrary.cultura.gov.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "row-5",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 104,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_scuola_robotica"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Scuola di Robotica"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.scuoladirobotica.it/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Scuola di Robotica"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Scuola di Robotica"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.scuoladirobotica.it/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "The Genoa organisation develops activities with social robots with local staff. It worked with the Galliera hospital and La Meridiana in Monza."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_scuola_robotica"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Scuola di Robotica"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Research, programming and education"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Genoa, Italy"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Pepper and NAO"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Program staff-led group activities"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Research, education and residential care"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Pepper and NAO"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Operator confirms staff-led sessions with NAO in Monza"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Galliera, Il Paese Ritrovato and MuBa"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Activity programming for social robots"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Support availability by model and site is unknown."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Collaborative research and training"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.scuoladirobotica.it/contattaci/\nhttps://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/\nhttps://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/\nhttps://www.scuoladirobotica.it/un-piccolo-robot-nel-paese-ritrovato/\nhttps://www.scuoladirobotica.it/il-robot-nao-al-paese-ritrovato-un-nuovo-assistente-per-i-residenti-della-struttura-assistenziale/5/\nhttps://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/\nhttps://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Galliera programme report on 21 December 2021. La Meridiana follow-up on 5 May 2021. Milan Digital Week article on 11 May 2020."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "La Meridiana identifies Scuola di Robotica as a partner. Further work at Galliera is reported by the project team."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Which facilities continued using the applications and how much staff time did sessions require?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2019-12-10",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2021-12-21",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.scuoladirobotica.it/un-piccolo-robot-nel-paese-ritrovato/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2020-05-27",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.scuoladirobotica.it/il-robot-nao-al-paese-ritrovato-un-nuovo-assistente-per-i-residenti-della-struttura-assistenziale/5/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2021-04-01",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+          "publisher": "cooplameridiana.it",
+          "published": "2021-03-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+          "publisher": "cooplameridiana.it",
+          "published": "2021-05-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.scuoladirobotica.it/contattaci/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "row-6",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 128,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "4d9df5bf884d6e0ccf06bbf9317b71573e7659acdb3abf0e7d648c8768280ef1"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1874ffa284a30ad1c024e312a3e0835b4d4e373e69ebb2ed298ea86938f28c95"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6bfa86243be5a9ce99f41003a07d8bdacb01821b26e8447d8c8aeb49fe4da2cf"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "48c890e5b1747bdcb483dd5609e5e6a80717a71ec707d20f055098215b862a30"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6ab7485a53dc98b9659d2a4bb062267a0f3710521d815adb9602d1b07f0b80c8"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "14b9eb3de0465822d1a6b0b37599509819bd210fa4d6cb90aa1cb68447d5fcdc"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "71fcd0bea474f5d27ca374fef7116b92cc6f0153e80a6fa1def551d641346bab"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ddd9d7c6ede247eacdf7f3e6d8a018d61da9a02cb41304a55aefd09265511217"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "81bc7af4e6dc7068da88aec94f8044d06d5592597233315e28e89caa22a82599"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6aac10d19bd2b196ce73e0be28aa7d75e5a13e7022f9124c5166efdfac85657c"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3d46a4c8a2f0c133c9a315591f321e5e9a5d885a3a95c2eb20dc0a303aa6e2ab"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a13c99e43cc464b2b39ca7016bfde9a69c2787bd59e8b5abad2488e97329ccbb"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "26af20caa6807cc072aea126a4f938c8da229112c6fc116544be2a8bc03d5f50"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d803c782a3f51a8d2d83caa81c9322bf4ce877d64fa0d14e4df5e82de3d1efdf"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "73ee9763aad369d443ff5a88d56b828db1bb05a4b86689dbd2cbd87ff344131b"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f33c4b4a5a35732656fc7445d8e7c240e3b639671e3ee80a82fbda7a92d6ef6d"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+          "publisher": "www.casadegliumanoidi.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "row-7",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 129,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "eb818e108fde93fbf1b202f58725d27a52f4055483401a2e1a43a62a7cc34d14"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18e8c2555c619baae9d66928a1f0be73204a253c2925c32879af6ddb3e1a5e0e"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a4ce86fb3299ca999e5c38452d4a5e5e6871abd55db1eaff4dc84e46f8321982"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7217af7d3f53f33e42553af4cd203c1c4347772afc810ac6dfb6fa7c5abad5d5"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "017d72c44d18da7073c0aee612cf52de4f5d89b6e2f282624a940547ef09f398"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "389541599a5f0aa84d41dba6f280d7bc1a6dcc0d7f8bf4832ae28470ab86b91d"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e41790e4a6e5c043735225a729e7cd5b94f5db75c21090ff30136d020b9ba80b"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2cfe51a5bea2592a1c5af3a180fdbbe24a7dad442ed99ef40ad30a39ad48be24"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8d8f31eb5ebf4fa9f6d72c48f5e04b36634dbca8ffb83e032d8117b5c15e8cbc"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4718ae4473c73f8b8dfdbd3823457fc7b40f78253f79ac696fb48b60d2bae1fb"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5fcaf57f4b4cfb63fa4a6a8290936d88473bfb9ef5b76f0fe86580c5108d1579"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "792f6b32ee55e32ffaa7caa3277469ed3de83aadd014442b91a7c977cf4fad81"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b891a80ff33518917caf86fc0b2972315a5cf4696354f4150b13d489f2a6fa96"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "feb083175bcc2f0f5396cd4810bb0c7ecb41f7211e90b06eb81dc63341c1dfb4"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b15eeed83582ad510c67b8661dd6d2871c55be158e95ffe7354de5c919105c9"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5c96bb9afd1d083da616fd20045eb7f4d33c8fa4b1c856d11fdbc6141d55b70b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.infinite-machines.ai/come-lavoriamo/index.html",
+          "publisher": "www.infinite-machines.ai",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "row-8",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 130,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "cbc5bb82a121b3e0c25d73c367cc12fce205b81280bad158e5fdae9cc38550d3"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5e27c2d16cf93c32edf280ab132d82f88471a4331877b691386c9ccb5dac5dc"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "80f632cb6406b39767234a21f84a5bd8906eaef41b6f39f4878ed4c46357b128"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "527f12ebefaa16af3c0a33a88932abf8b3a17f8782eb3c7e7ae0a50743706eca"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "105dc54754938a400bfd852095fa7babe210d11fbf2e9e8fab3acf555416e9a6"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "63c4f16a3e275ade852293f45b67245e5ad34b5f9386648f4c6669be37817f98"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "35aed14206b141173550b4cdd038bbf3b9c07fe300ad9a3beb04abf8bab0b2a5"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "37272685913e9237adedac9f67d914a71ac5c9fec044c20d2a7dec7fe9defc6d"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6247434c719c5046a53a5e6d24d6ab3d4485a40517675a748a2d06d29afbf96a"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f4d27b81415002baef5268c7d4eb53a111bbb63eec7a2855a257c0e59dc1e40b"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50d9988b3593249eaff9536e5c5fb25f0ef0441a6cb8340445851fa167b16f6a"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0fa0cc7af3caedbe46cf6e34dbe4a1c3a7e998ad250438b44ce371a33c07c1c5"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7608f7c9d252ad5292bc4fa3518196453af1744cf33502652e25071293bfb60a"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cc62176cdea4e6769a242f4b8bfc312c96656817c3303c4973be76e783a4e15a"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0d591dd18ba6e5e4fc055d801433f131d833c75f6408dc5377a80634b7afa8ac"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b0986f083f423a354074d4eb7750af9e80867ea21ad783e3463d43ec31ed4b13"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://omitech.it/robot/progetti-rd/",
+          "publisher": "omitech.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "row-9",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 131,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "b0cc4e8f34754969a9518f98c1fb9d2c6302b19a3fafc9bda27f8e9c735bc1b6"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f197bc997b325cdf0a48d68b7d93b7afd39e680369768e404d06d20eddb93132"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3d714956449c81fece3ac28599561b5eae2ad4c00fe70331d99cd70640a59175"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c51fafbe70124a8c3263612cc219974be1f7d9958392ee4e3d3a7070537f2199"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "68332a32bc377dc9a4f1dc8732642047321e409fd75ec2cb52212a4df58741aa"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a03dfe90854a33533b28d3cfab9095ce295c96f4f395425ae0502e0b73ec22cb"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bad51d2f775b22a7e32a497c6e57f7185a689ddec907ab8790852203392a8d89"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "119b1901bbddd0f773e3fc8b14f8a0a27e21653f93e360b9b823985d71ae26ba"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "72307febf52a39c5dc381a1fbac49e7082af2bf0c5ff77fe82842be29b7b26ac"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a805dbfed4f4fcb878719fcf774666c5832c10b7911417c9b1b0dbfa16e22a2"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "06955a265894cf404358468798ee0330ffb7c49c3abff2e0a9a9d353b436086f"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d3f27442d52af42f4c97b936638e7d5972467f74ac8dc09acb7cd2bb7f5a6149"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5a67f8a155b6309bcb696d51defc9b854c339765a8e5cddcb1e990f321f481e2"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d0aca17d6203fc0e6e305f6b9b1157ac9cc81ca8b7f99e67b4cd42e3e370f7ac"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7601bbb3f47285fc60629bf728588b9fcd7d5a5739cedb5bd0f3f98f117fb27d"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7f3508ae2da9386483098a7d37d9a8800145818170a08330677077f29a04e8d0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2019-12-10",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "row-10",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 132,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "8aec2c45370fd31ea7cb7292004851df416509fb7c02a26b1d02bbd0e9b0a1cb"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "58a4fe86aa37cbf3f940f842d4b82c70f14def7cb2f60a200ffa7f7ab7d5954d"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5aebfff39701064593596e79fe3bca97482f57aeacec6e8d087accbaedf6ff8f"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "99aa35dd9ad52fb6729de28bbc1bbd8ec3392181fa336c6844f17b2223f80f63"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6c379fd987a52c7295548ccf1e01f58f7b811fbd1976e027bd6ffd83f48cf09c"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9744014cb07a1bab75913e217c923c4a7ffa5145b6b887024f5fed46185cd01d"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc4812202420880b09215b6938948950816aa14b7d4ae035961bb0a422d00bc7"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f1d918db0f9585b5dd26aa40c0fb4c33191b0733c6341a18f2e18935f9321686"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ce741a148fec4479162ca9a8cdaae7a2989ae1b63bcfe5f1f752b56fa3f96431"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c4c0b1632c89bab66209de3d37ca223cc0445f043ec2e42fb67848a2581020c"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1e4cef8a0cccc198ae7e3e8c4cf942842f81550c57ded3508d762dc842994ab4"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c066380b12bb0e819caa933f04eddab68b4674cd06f3d5c5d7f4cd21fd5b15c"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "277dbe99b51265cb7f22ed573dcb2fe23b7cc0f4614796ed23510668406db7fe"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bf1a811a6288e67b17327cba1e5299906279838ccb3ef3b694510a5734c1af47"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ab8158ac3392bd76f07d813f5e25727c704a4e61bed90604fc1411c57f63edf5"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e46ea9445122f3c37ea8a207d6ea7a4442322310669a7f36bd75c8ec91ce235a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+          "publisher": "cooplameridiana.it",
+          "published": "2021-05-05",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "row-11",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 133,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "bf236062a974a6fb8e072b5d256badedad8f1bb2d83568372f44097c0026aaf8"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f81eb6ebf59f813c86d80e14ecb754d75c941d46dd85698e9b059b9d428bdf51"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3ed9dd8971a096f7d8919a98613d56c47e44917256fd89bffe847241c26a30cf"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "772ce37b5bd6a16e402b3275648be3d85fa6cac17a00d24b9632f919b7402f4b"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "30d97ada8e49a6815fa49aa91e0d0095b84ccc02eb61ecbc5cc406e1edc3e0d8"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dab0ef8c1e2010cf5214ebf38e4e453fb48a959a51d4ca96842236621c5180ca"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ae1ca92ad5e481630a84f72dc195af478d0a6743059d7185e9d2b58a8b912851"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1232402f6762a6ef6bbc073a79069a7d410e1ee65f9e3aa0d00ff14b0b98cb05"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f338ba1afa89fe0cffa58bb78e3d2c9b3594390fc64dae4ffbe31add5958169d"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ed49ca2876859b42a26c2a2afccb691f14745793efbb9a083c59a5efb14778db"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d4fa08e9d038fa5c6f24e2f48f96890fc01d97c885961397ec053d0666baa549"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a1fddc57e21c6b030e5488a0a09276f9bd7e3b25e35f725d6baabf55e4e38e40"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "47c6f0d4d336c790009c0a01af523bab573f813d8d3f95ec72cbd596b0129402"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c4d2d6490106a64611a2b2d3206093b046d4698fc98f762d4b838efc80512f37"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a3a34b297285733e6b4e214079e9bd1aa3dd5475038e8b8739b9547f6f914d1c"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ac3369badeb749bc7828aaa1a44b850ae41575aae76fd2b5dc2632c043693e9f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://umotion.ai/en/news/g1-edu-vipahelda",
+          "publisher": "umotion.ai",
+          "published": "2026-10-08",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "row-12",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 93,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "bbba8a50e677bbb509b2ac257cf3c1fe72079313528b88f05e1a207beabb3587"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5cff87858f2db66ca2ff1636cd96cce5375dcb80292b24dc7d08b6af98ca600d"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7284bf5d934f679e683428898772ab5aa707e37b16686d7df34d7a952978c00b"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc2b2d98d0631ad99e1b7b6e19ff7549d071674c0b0b503d8da596499574d560"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f433314ef4baca5bee3edbfd8101d3a8d1399bbcfbc656621722e5a2a0df28a7"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ba779b33f85c619df89c08cc885671f15c86c3a6f410cd2a241e0872f5590c12"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a5c407a1bc2a931b289dd7eb64746388906e1368ae813dbe3bc8067f60ba7ba1"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "26ba16e38fdea1df18ecee90dae1fe271e2efe1f76a98c3fc821b0dc6edb7f62"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9fab4599180a46456bfc4613162ea760fa0100d90453157fa02fd2502b82eb5c"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a08dceb72623ed45e75c922dcfd6d39e37a84003c2165b61c0e61e764e5d4f7d"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "86605e38758a46fa3b59fe72357ef9db3cc6f1347e594e3fcda85c0975fcb370"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3dd34a2db87f478971131fbcf26fc02e3bec74c1923f783ae19fe90bdfcd81e3"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e1dbcde8a86fd5228c0c09d89097b7716ee1f27e04506bd78fc1d52f6bd2baf"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "81db5b71d18aa8e09574dc18784659d05cdd802bf9594134b7931d6ed83db86e"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "42e593c8d2842c44881e95098a54c39e7a7f416cf990c8247884f6df9bae7e82"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a32d62bca4c9bf9ef6117ca25ed2246c63c4f7d40a9add79ebb1ebe9201b392"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2d4f6d7965c809ae5af2989be5c2c01c646691fd904df2e969c78f154e89ded8"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2019-12-10",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2021-12-21",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://madlab2.it/umanoidi-progetti/",
+          "publisher": "madlab2.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "row-13",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 94,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "f48a99738730bd7258f27e0a5a88df604b13a69634e1e9e5ba25b0da1dc41bb3"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "26253e17690ae9f9784c07e0d941ad42812d401a3a2e36a3ffa94bf7ea4d3533"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e46409612b5341204966a78f26725b985e4f7296763e4b52476f1e8194ec789"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a45813aafe42b04116119747c2703797aa94e4551c3d5cd9b25c328e16c96cbd"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9d98494774afe9440426ae1973992b80c5d96acef11abc0e7374a478f240d6b4"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3cf05e1fe1720fdf311e10844db361995f4e5347b283eb5812e12b2e07283b14"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "908a6836bcb456f044284b6b582c38f692ebabd4b75bbe6e2bbb0b36d185265f"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9a5dfa68e0de5ced0c60c90c7b61b17c2967a2b54b648814f9d81a6d6f0af474"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "05f5d2c7b821bbc484baccbbee0d2965857a1ff9afd669d8999c9d49567c1e25"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e1c1c77bbecc6c188bd0fd110133d94739ca066e02f14682550f38605072353e"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "19d8a6c1ca1c276903177f6c8e69d9559178cf8bac43040e188ead28c9936da8"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "761d5d630df6aed3394a42d0c68da55b7c82953d5c27546082d496b1ad1a48ed"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9984bf7788cb66e64b1ca705aaee119e2300977d11ef5ed08927ff98ef9cb899"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1d235b077b7d2fc9cdc42a5b8687939ce9c3256f4cef426c08abebf0bfe5d506"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "37b985391989033af00df020cbfc668cbb3e81cd544ad81c9c51c0cd3a3f1207"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4e2fbaadad801b6f87cd40aed4e4fcc031b0d19068971dd4f705a114d9b86ede"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "845e2036301296aa62aff6e5adb03444d037c300ac9747dd8451f015151621d4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+          "publisher": "cooplameridiana.it",
+          "published": "2021-03-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+          "publisher": "cooplameridiana.it",
+          "published": "2021-05-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.scuoladirobotica.it/un-piccolo-robot-nel-paese-ritrovato/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2020-05-27",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "row-14",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 95,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "b87d9bbb181de37d12a4d5a84d2aa4b415ae627fc093751b62f803712cc0d9a7"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc9401f03534bc782192470571bfc768f8a32c281bee3bfea76e1fbccee62277"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b729ac0825ca994c01b1b456dee6ce3db43846e553bbae9789dd728635766b65"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d8e5232667c4a4f3b1ebfb96694f9e1ce8c98a73524f0846b790716975302d1d"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aad626bb7abb4e15a515a406496bdbca7f5a4f8327452e0184436ef412f4e93a"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ccd96a342fc785b72f8526a2e02e487246da956c14643955864a74004c8973c7"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dbdc318f25109fd3a84de3ace7997bd4aa664281875287ef8239d93b2e3aede4"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "80ccaa6332c1ddcd6151766e61f904add6f0c9e22ac54a5fa4ddf6edf843209c"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c558c07c65ce5cd0f5d6304b1f12746182caeb7207436eb77a8cdbbe089cc7b0"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2fb3a357cec83a8d937e9ad0a686c36cc815f39c3c94156a17e2e7287e2e3634"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e25ce8ffe5720effc7eb965dd08c54e1408ef2375de01445931ab0c7b106935f"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1ada308ca3b6e04b3c282cbd5784fe69f608af2863c2a620ce458b6971727a19"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f7dd1bc48cb9856f2c0a5df6ae67f54e9b799a9a27bd8b28a5b1bd8268978fea"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea4b40b54b11db917a2e1269cde0280dddee3d2fcc2b4ae7ba1a8ef075388747"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "19a7d790f8cb1b18d8d4bc6a9add5de78c615e04533b693a73545f206de623c9"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dab6bce3fcd7f35034a758e59a0d3d81c98e4d6e477613ab14b2bcbef3609b2f"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b98919a39b8d9643a202961a3708c71ab4f76fe14fd31fcd3afe4fc9e495f189"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://madlab2.it/pepper-al-muba/",
+          "publisher": "madlab2.it",
+          "published": "2019-08-28",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.visitgenoa.it/en/node/5974",
+          "publisher": "www.visitgenoa.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://digitallibrary.cultura.gov.it/progetti/pepper/",
+          "publisher": "digitallibrary.cultura.gov.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://madlab2.it/umanoidi-progetti/",
+          "publisher": "madlab2.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "row-15",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 96,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "49793190e52af007983ea0aa952127c2232b2f819163992e5c9abd018843ab67"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e75418b523e526fb6936add151680b730ea888ce3baca610f8786f430ba8e0b6"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ef75d9bd5427d805ca4dda68a0c4acb5b26243b02435a43c16247f576d3b9fd"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d33ff127ccd483b917223b772742ebebdcb9709f75beac206368fa4198982db0"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "23e0062f0c21de98ec67e39f1254f4bb21b7f732a596549a255f79ef16edd9a6"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a8008c30cb5b7443360850099d053bbdca17d4ac05988784b9b5e37458975fb"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b9f457cfbad2c287d63d965bcc745d2b071ba978679d92d994b340d5d3df380f"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d3d35717c4dc329d6f167276d9060cc45dafafd03ea9bf0c8a5ff803bc960d4a"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6af816576bae8e750c1d8ca33293979aba42a7ae0a4e8d985b0f7e56c685da1f"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cdabcf9fb4887e1e0775240fb59fc697f0043f8f73847435ee2598759e666015"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "80c998c0cb38b32a45d92b0ae04ceb1dbb49c498fdafdf8835bd2e623820af21"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2d457bd18ee3286008f098ab3ab2b63be47ad78a0431e4ea5768e965adb10472"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f1a37550008dc1f02a8558ea777013e7ca2879ddcf1a4429df3d0d5ede6087b2"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5abb343fb0cf7b1c862660950290125382434aa7604ca5cc6530444c16683ede"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c81a3375775cda1be6fe517e6629f8568327d87adaadbe9f257bc41eebe16035"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "43e75bb55736f67363c2159047519c570576de54ebdec8fad75403f9177441ae"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "14678e3f3c25f7568413bb26b9c57fbfd81b7acd9dc37cdc6867c5d04a3c5d81"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://madlab2.it/pepper-al-muba/",
+          "publisher": "madlab2.it",
+          "published": "2019-08-28",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.scuoladirobotica.it/il-robot-pepper-al-muba-nella-digital-week-milano-2020/",
+          "publisher": "www.scuoladirobotica.it",
+          "published": "2020-05-11",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "row-16",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 97,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "cc2b3abed3c9e6fd7b11b7cf54f5eccaa6ac45a50ce869a53b4bc70a2a23056d"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d1a99f80d686b442236d64e29951eb496004181e2f68b0f69079839efd212958"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e4644c53f9272349e1c9883bbed9d42594613ba61f2fa26f80e3697630f4465"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b1a389446ff0bff5063f0aa6408d2dda17c74c982621ee19ba961c7391d9ce1"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3a4eaefb1fcbe2537f36f30bed5c80cf787375da5df5acd0e85ae697b7c83fce"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6929f3ad50167887f7121e7c9af67ed5a9ae1ee9797fb29a35ee038a4273c40d"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "110939837af9dd4d7c8f59aa974db83e1d4f52b91c1a3b639f966b976083ac4d"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "609c9f6510d14dad8c0d5f2d3f3319cc1189c2ba39cb6c8ac07eaa4e18034f6e"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b635fa031486b6f89ebb9f47cf4fbbdd32a6837960a2d22a69fedfd7278cf50"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "79853a2b2057e731152f6e19f6f1bb0fa269cdc113d0241c5c38a4889e0c8da9"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9d40548873b25a00e4cde451ec5548b7e16074846bf18500e6491e0a56d617c0"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "696474fe6b98a8a71afc2d03a45857366b582e1b243373395a052c6845695515"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7fd06f160107f4b80530fe66bfd44ce1d65d0e9256b2927eaabc5d0a56b222a8"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "212b09061a44d777812328f10e7186e35f4c938d6c0cba72036acda8b17e0df9"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f2ce9cbefeb1dd50fd23fa4ec9de7db9906e09d7a012bdc04c70edaebc5285db"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "93a6f839e4f2db173dafa871bcbfe08ee5f08fed86e47ba15af62234c10e9ef6"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b8d23bc4d45a06d783ccce945eaccbb24eed87fa8b7e01fb1b346cb59339f7f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://madlab2.it/umanoidi-progetti/",
+          "publisher": "madlab2.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "row-17",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 98,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "31218368ecc813ae66a357ae7707fc59ac58f71214f8d8909a6168dacad68f45"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "51e8295e60fee03c8c680c5feaccede71bc71784ea511032c356d840d5391f32"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "887ed64d51972aef1f5e2ac4ea3a792bbbbea613b0037e65a116302d3a69ba15"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ae4b23da280dcb8f1a76155d2bff1146d7bd1d1326780bd94dbc7471d71582f"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9d176e53144d928e7471be3d3cfe4e0b7362de652bf9f591aeb043065c71f353"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d6f5a5f0a17477d9400198c8637c50a9cfe09fef9090c7a3d62f89bdebe97146"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2ce3749326f7177aa16f5335e21a1c0e2c5c50ec58e4dbcd83a366609b1f1efd"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "79d5cbd3dfa8ec9f24aba9118f63138c05649996cb640c15b3d3c973cc0392ba"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e094f13539291090c941e5c1386efe0342eb4027b48d46710d40cef358224ee9"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "65b225489f99cfc53ab9183437e7e0c1a3ba08f65712af8ad35aecc65cfce70a"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "adc40884023c64e5ef79a1c61b6091d61ab304345e1d16024e345e24e2b7aac2"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9ee3f39e41b585ba4634e28c362ddfb83e55c67cce29549ab3c0251cfdf784ce"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cf3102a4a05c20d7f155f74db1721f0e4ab5cc2a0b41c00de0722b75cda55588"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fa5168bbec7f6fc018907bd016a57d533d322515ab5bfe88c14405cb07b5d8cb"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b9456cb6f27946a9ead2cd7632d45a1fa8f2ce461b67b542da682fa520da298e"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4f12ac993fe79d44a9bd49b9ed1c6f2033cf8e787fe9ca1c2128b1bd1677aa1e"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "22f8317b60a5f77b7f96f5e9be029f5e926e0787bda923eb47924332d91499e0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://omitech.it/robot/progetti-rd/",
+          "publisher": "omitech.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.sdb.unipd.it/sites/sdb.unipd.it/files/PresentazionePepper_Gazzettino.PDF",
+          "publisher": "www.sdb.unipd.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "row-18",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 99,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "54d941be4fdac489330708968b92610dc3238ed56aff11d48fd7665848bb6687"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9dd20ab9a74bd0ffa2459ab1c3a227d95ebee52e4374177d9be4e294b2382d18"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d612ae048db6ee9f64981820617b9b3bcc32ffc6eda4d435100c6f30f300f141"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2853941b7cf54b5c914a7930781018d1727ddafc5367e3406b9f6bb836a603a2"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ade685c870d9bc5033efb33c567dcd09e8f788df13ce0cbbf7941f113f369e88"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f85241ac8deb4cac6cfda8da4c064c9e9832f7be8d0dea68bdd066449d24ae0f"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4f389d33dc7d470d4ba1f298f21534552e029fa3695f3be303c2c0e757cae0dd"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f62ea76e61e97819a5816c0adc83a8b9a07e7ea5b9079311d18fe94dbb9277a"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cf28076311a2fe206524751f478fcd1c7998ffcce4d38d394be9f29c0aecbc6c"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2fd8614cd6581aaf397c108fa22d1c6f58486c51896440294b4f2d7bc256dc3a"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "53fe8b5b014a261af854846e8d5b493c803c711d192ae732ec59b59ea634147e"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8eb9e8f0d88c2b0c3f4696dd959d2c77b1bec110846b5583e9825c652c6ad20c"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6d35344ab0cb29904d24a5119c74adbe2a452e374b821e906a9dd01c89240325"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4f2acd81d7c82f6109983abf83b6d4d4ee9bc241b11f10495e2af662cffee1f0"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "68e5bb7a4663a549f2e4ecf40ae2b4f5ff178831084b6e7d071b0c3e6ee10d14"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "55ce1699b57459108fc62ecfe25fe313ae95fd18fa08f99b857c9c239f6caf9c"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "577addbdec5536e6066e0f721f8e69f07d488ce5f7dc3f40065ded5425d6fd90"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.infinite-machines.ai/",
+          "publisher": "www.infinite-machines.ai",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.infinite-machines.ai/real-work-torino/index.html",
+          "publisher": "www.infinite-machines.ai",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private native writer handoff outside Git.",
+    "cells": 202,
+    "sha256": "6f7bcbbc05d5740e299d0a0ea95ddb0eda50d82c666400cf8306fefd8e47fdf9"
+  }
+}
