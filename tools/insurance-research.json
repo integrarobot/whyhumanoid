@@ -944,6 +944,26 @@
       "name": "Spain · portfolio transfer order",
       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-669",
       "checked": "2026-12-31"
+    },
+    "jinan-rental": {
+      "name": "Legal Daily via Beijing Daily · 21 Apr 2026",
+      "url": "https://xinwen.bjd.com.cn/content/s69e74056e4b0687a289460f9.html",
+      "checked": "2026-12-31"
+    },
+    "pedaily-hire": {
+      "name": "PEDaily · Hangzhou G1 purchase · 30 Apr 2025",
+      "url": "https://news.pedaily.cn/202504/549107.shtml",
+      "checked": "2026-12-31"
+    },
+    "dallas-fleet": {
+      "name": "CBS Texas · 4 Apr 2026",
+      "url": "https://www.cbsnews.com/texas/news/north-dallas-humanoid-robot-rentals-growing-demand-the-robot-studio/",
+      "checked": "2026-12-31"
+    },
+    "dallas-staff": {
+      "name": "The Robot Studio · service and staffing",
+      "url": "https://therobot.studio/",
+      "checked": "2026-12-31"
     }
   },
   "events": [
@@ -1876,6 +1896,29 @@
       "risk": "listed",
       "record": "de-pool",
       "checked": "2026-12-31"
+    },
+    {
+      "id": "jinan-fair",
+      "kind": "Incident",
+      "market": "China",
+      "robot": "Rented humanoid · Jinan",
+      "title": "A fall on a trade show floor",
+      "use": "Rental · live performance",
+      "occurred": null,
+      "reported": "2026-04-21",
+      "impact": "A rental operator told Legal Daily that a dancing humanoid fell on a smooth wooden floor at a trade show in Jinan. The account does not identify the model, event date or extent of damage.",
+      "evidence": "The interview describes a dispute over who should bear the loss. It gives no technical finding, insurance decision or payment. The floor is a reported condition. What caused the fall remains unconfirmed.",
+      "question": "Who approved the surface and the routine? Which clause covers damage to the machine if nobody collides with it first, and who bears the excess?",
+      "refs": [
+        "jinan-rental"
+      ],
+      "risk": "fall",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-31"
     }
   ],
   "histories": [
@@ -1890,6 +1933,11 @@
           "when": "Aug 2024",
           "entry": "Unitree presented the G1 at the World Robot Conference in Beijing.",
           "ref": "wrc"
+        },
+        {
+          "when": "Apr 2025",
+          "entry": "PEDaily reported that a Hangzhou rental venture bought five G1-U2 units for further development. This purchase does not establish how many were still active, insured or on the same contract.",
+          "ref": "pedaily-hire"
         },
         {
           "when": "Jul 2025",
@@ -2823,11 +2871,12 @@
       "example": "A robot loses balance during a permitted manoeuvre and breaks its camera. Nobody is hurt.",
       "impact": "The owner may owe the full repair bill even when an event has liability cover.",
       "question": "Is an unassisted fall accidental damage? Ask for the clause, repair valuation, excess and settlement after wear or defect exclusions.",
-      "control": "Record operating mode, floor, load, maintenance and commands. Preserve the sequence before impact and a dated estimate. Compare the final invoice and net payment with that estimate.",
-      "contrast": "PICC’s documented payment followed a collision. A proposed 1B design mentions fall damage and conditions on location and autonomy. Its draft legal notice gives no assurance of availability. Ask for the issued wording for a fall without a collision.",
+      "control": "Record who approved the surface, the routine and the operating mode. Keep the floor inspection, the command log, maintenance history and footage from before impact. Compare the estimate, invoice and payment.",
+      "contrast": "An operator in Jinan reported a dispute after a dance routine. PICC’s separate payment followed a collision. A proposed 1B design mentions fall damage, but its legal notice does not establish availability. A Dallas provider sends an operator with the robot. Ask who may stop a show if the surface changes.",
       "events": [
         "shanghai",
-        "leicester"
+        "leicester",
+        "jinan-fair"
       ],
       "records": [
         "drimbot",
@@ -2847,7 +2896,10 @@
         "robo-bao-underwriting",
         "posevo",
         "oneb-zone",
-        "oneb-terms"
+        "oneb-terms",
+        "jinan-rental",
+        "dallas-fleet",
+        "dallas-staff"
       ],
       "checked": "2026-12-31",
       "consequence": "Equipment damage"
