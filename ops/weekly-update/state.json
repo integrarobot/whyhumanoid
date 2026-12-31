@@ -11597,6 +11597,67 @@
         "removed": 0,
         "deployments_changed": 0
       }
+    },
+    {
+      "plan_id": "WP-20261231-integrators-es31",
+      "plan": "ops/weekly-update/plans/WP-20261231-integrators-es31.json",
+      "editions": [
+        "source:undated:integrators-es31-row-1",
+        "source:undated:integrators-es31-row-2",
+        "source:undated:integrators-es31-row-3",
+        "source:undated:integrators-es31-row-4",
+        "source:undated:integrators-es31-row-5",
+        "source:undated:integrators-es31-row-6",
+        "source:undated:integrators-es31-row-7",
+        "source:undated:integrators-es31-row-8",
+        "source:undated:integrators-es31-row-9",
+        "source:undated:integrators-es31-row-10",
+        "source:undated:integrators-es31-row-11",
+        "source:undated:integrators-es31-row-12"
+      ],
+      "status": "awaiting_write",
+      "operations": 12,
+      "cells": 246,
+      "private_cells": 90,
+      "public_plan_sha256": "9a3d5601b10362a515ebfae80cdda0d4420a69bd3ff8eb1e5a34022bee180110",
+      "private_payload": {
+        "sha256": "db5ad74c9f2476a75f0ce3e6a150d5e0b54ebbb126f042a53fba7b31e0875211",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-31T13:39:46.635Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 246,
+        "native_grid_bounds_verified": true
+      },
+      "local_simulation": {
+        "providers": 92,
+        "capabilities": 121,
+        "projects": 79,
+        "pending": [
+          74,
+          102
+        ],
+        "changes": {
+          "integrators": {
+            "added": 6,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 86
+          }
+        },
+        "previousPreserved": true,
+        "deploymentsUnchanged": 917,
+        "uniqueDeploymentCases": 449,
+        "hypotheticalCells": 246,
+        "remainingOriginal": [
+          58,
+          85
+        ],
+        "relativeTo": "NEO closeout and three fresh native reads, 31 December.",
+        "production": false
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal integrators import and publication."
     }
   ]
 }
