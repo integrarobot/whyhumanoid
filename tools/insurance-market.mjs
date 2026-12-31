@@ -1,3 +1,4 @@
+import {lossPanel} from './insurance-exposure.mjs';
 import {fleetExample} from './insurance-fleet.mjs';
 import {checkKorea,koreaPanels} from './insurance-korea.mjs';
 import {checkIreland,irelandPanels} from './insurance-renewal.mjs';
@@ -457,6 +458,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     ${details('All four series, definitions and exclusions',`${claimsTable}
     <p>ISO paid data combine limits. Bodily injury omits Massachusetts and most no-fault states. Third-party property omits Massachusetts, Michigan and New Jersey. Both include loss adjustment expenses. Physical cover uses a $500 deductible and omits Massachusetts, Michigan and Puerto Rico. Comprehensive counts glass but omits wind and water.</p>
     <p>These are different exposure pools. Do not sum the series or divide this paid-only measure by average written expenditure to infer an industry loss ratio. Download the JSON for frequency and severity by year.</p>`)}
+    ${lossPanel({sources:publicSources,table,details,link})}
     <div class="mr-halves mr-notes">
      <div><h4>The most common claim can be a small part of payments</h4>
       <p>Spanish motor insurers paid €10.189bn in 2024. Roadside assistance made up ${pct(mix[0].events,2)} of cases and ${pct(mix[0].payouts,2)} of payments. Bodily injury represented only ${pct(mix[4].events,2)} of cases but ${pct(mix[4].payouts,2)} of payouts. Average payments were €149 and €7,218 respectively.</p>
@@ -537,10 +539,12 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v7-r3.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 7 · Revision 3 · 153 KB · 15 CSV files, the model in JSON and a reading guide</small></div>
+   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v7-r4.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 7 · Revision 4 · 155 KB · 16 CSV files, the model in JSON and a reading guide</small></div>
    <p>The ZIP includes the original inputs and <a href="#uk-claims">five UK claims decisions</a>. In the model JSON, <b>timeOnCover</b> gives the <a href="#market-timing">calendar estimates</a> by segment and year. <b>ageSensitivity</b> gives the <a href="#market-renewal">older-unit price tests</a> and <b>distributionFloor</b> gives the fee needed to cover the stated costs. <span class="js">To keep your changes, download the scenario CSV or the full model before you reload the page.</span></p>
+   <div class="mr-links" id="dec-31-editions"><b>Earlier editions · 31 Dec 2026</b><a href="./robot-insurance-data-2026-12-31-v7-r2.zip" title="Model 7 · Revision 2 · 151 KB · 14 CSV files" download>Revision 2 · 151 KB<br>14 CSV files · ZIP ↓</a><a href="./robot-insurance-data-2026-12-31-v7-r3.zip" title="Model 7 · Revision 3 · 153 KB · 15 CSV files" download>Revision 3 · 153 KB<br>15 CSV files · ZIP ↓</a></div>
+   <p>Revision 2 covers motor and drone insurance in South Korea. Revision 3 adds rental fleet sizes. Revision 4 adds a table of paid claims per insured robot-year. All three include the same market model and a guide to that edition.</p>
    <h4 class="mr-sub">Individual downloads</h4>
-   <p>Use the motor and robot CSVs to check observations by market, period and unit. Match each source ID to its link in the JSON. For annual drone premiums, subsidies and charges per hire, see the drone price file. The use and price file compares billing periods, rental groups and missing readings. Its examples are separate from the five market assumptions. For South Korea the robot CSV includes drone contracts and amounts paid. The motor CSV contains ten years of underwriting results and twelve company rows for each of the last three years.</p>
+   <p>Use the motor and robot CSVs to check observations by market, period and unit. Match each source ID to its link in the JSON. The <a href="#loss-exposure">robot-year examples</a> use hypothetical claims. For annual drone premiums, subsidies and charges per hire, see the drone price file. The use and price file compares billing periods, rental groups and missing readings. Its examples are separate from the five market assumptions. For South Korea the robot CSV includes drone contracts and amounts paid. The motor CSV contains ten years of underwriting results and twelve company rows for each of the last three years.</p>
    <p>The scenario CSV covers five segments at six year-ends. It includes the three published scenarios and your current case. The combinations CSV tests 81 sets of assumptions per year from 2030 to 2035. The JSON adds input data, definitions, cohort calculations, the humanoid price table and both local examples.</p>
    <div class="mr-links js"><button id="mk-motor-csv">Motor insurance data · CSV</button><button id="mk-evidence-csv">Robot evidence · CSV</button><button id="mk-download-csv">Scenario data · CSV</button><button id="mk-mix-csv">All combinations · CSV</button><button id="mk-download-json">Download full model · JSON</button></div>
    <p id="mk-export-note" class="mr-status" role="status"></p>

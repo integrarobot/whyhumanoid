@@ -358,12 +358,12 @@
     "jzb-products": {
       "name": "具智保 · service robot rate table",
       "url": "https://www.robot-bao.com/products/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "jzb-faq": {
       "name": "具智保 · excess tiers",
       "url": "https://www.robot-bao.com/faq/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "jzb-about": {
       "name": "具智保 · operator and broker",
@@ -963,6 +963,16 @@
     "dallas-staff": {
       "name": "The Robot Studio · service and staffing",
       "url": "https://therobot.studio/",
+      "checked": "2026-12-31"
+    },
+    "tongzhou-news": {
+      "name": "Hubei Daily · towing robot report · 25 Nov 2025",
+      "url": "https://news.hubeidaily.net/pc/c_4826533.html",
+      "checked": "2026-12-31"
+    },
+    "tongzhou-print": {
+      "name": "Hubei Daily · print edition of the same report · 26 Nov 2025",
+      "url": "https://epaper.hubeidaily.net/pc/attachment/202511/26/11b17dba-7990-4907-826e-1b8ece7a1535.pdf#page=1",
       "checked": "2026-12-31"
     }
   },
@@ -1919,6 +1929,35 @@
       "downtime": null,
       "record": null,
       "checked": "2026-12-31"
+    },
+    {
+      "id": "tongzhou",
+      "kind": "Paid claim",
+      "market": "China",
+      "robot": "Automated towing robot",
+      "title": "A tug hits a factory access system",
+      "use": "Material transport at a customer site",
+      "occurred": null,
+      "reported": "2025-11-25",
+      "impact": "A manufacturer in Wuhan described a collision at a factory in Tongzhou. Its towing robot struck the customer’s access control system. The report gives no repair bill or incident date.",
+      "evidence": "Hubei Daily reported a CNY 3,000 payment to the manufacturer in late 2024. The article also describes a separate purchase of cover for two research humanoids. It does not identify the carrier or policy section behind the factory payment.",
+      "settlement": {
+        "currency": "CNY",
+        "amount": 3000,
+        "scope": "One reported factory loss",
+        "note": "Reported payment to the manufacturer. The split between costs, the excess and the full loss are unknown."
+      },
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Which policy responds if a robot damages a gate belonging to its customer, and who pays while the entrance is closed?",
+      "refs": [
+        "tongzhou-news",
+        "tongzhou-print"
+      ],
+      "risk": "site-property",
+      "record": null,
+      "checked": "2026-12-31"
     }
   ],
   "histories": [
@@ -2861,6 +2900,36 @@
       ],
       "risk": "handover",
       "checked": "2026-12-31"
+    },
+    {
+      "id": "tongzhou-tugs",
+      "robot": "Factory towing robots",
+      "scope": "Fleet",
+      "use": "Material transport · China",
+      "note": "One manufacturer described an earlier payment and a later renewal. The report gives neither a fleet register nor the number of machines insured when the accident happened.",
+      "steps": [
+        {
+          "when": "Date not given",
+          "entry": "A towing robot hits the access control system at a customer’s factory in Tongzhou. The model and control mode are not stated.",
+          "ref": "tongzhou-news"
+        },
+        {
+          "when": "Late 2024",
+          "entry": "The manufacturer reportedly receives CNY 3,000 under insurance. The report does not separate damage to the machine from damage to the customer’s property.",
+          "ref": "tongzhou-news"
+        },
+        {
+          "when": "Early 2025",
+          "entry": "Cover is renewed for more than 60 towing robots. The insurer, number of policies, price and earlier exposure are unknown. This renewal cannot supply the denominator for a loss in a previous period.",
+          "ref": "tongzhou-print"
+        }
+      ],
+      "events": [
+        "tongzhou"
+      ],
+      "records": [],
+      "risk": "site-property",
+      "checked": "2026-12-31"
     }
   ],
   "scenarios": [
@@ -3512,6 +3581,29 @@
         "us-skywatch-terms"
       ],
       "checked": "2026-12-31"
+    },
+    {
+      "id": "site-property",
+      "title": "A tug damages the customer’s gate",
+      "exposure": "Property at a customer site",
+      "example": "A robotic tug carrying stock through a factory strikes the powered entrance during normal operation.",
+      "impact": "Damage to the entrance, lost production and a repair to the tug can fall under different sections or exclusions.",
+      "question": "Who owns and controls the gate? Ask which party is insured, whether damage to property in its care is excluded, and how the contract handles the customer’s lost production.",
+      "control": "Keep the site agreement, route approval, commissioning record, mode of operation, gate log, repair invoice and time to reopen the route.",
+      "contrast": "A manufacturer reported an insurance payment after a factory collision. Its policy wording was not published. Separately, Ju Zhi Bao describes third-party property damage during normal use and lists test products among exclusions. Its service robot illustration does not establish cover for this tug.",
+      "events": [
+        "tongzhou"
+      ],
+      "records": [
+        "juzhibao"
+      ],
+      "refs": [
+        "tongzhou-news",
+        "jzb-products",
+        "jzb-faq"
+      ],
+      "checked": "2026-12-31",
+      "consequence": "A blocked entrance can cost more than the repair"
     }
   ],
   "profiles": [
@@ -3575,7 +3667,8 @@
         "substitution",
         "surge",
         "handover",
-        "missing-log"
+        "missing-log",
+        "site-property"
       ]
     },
     {
@@ -3601,7 +3694,8 @@
         "substitution",
         "surge",
         "handover",
-        "missing-log"
+        "missing-log",
+        "site-property"
       ]
     },
     {
@@ -3638,7 +3732,8 @@
         "function",
         "substitution",
         "surge",
-        "handover"
+        "handover",
+        "site-property"
       ]
     },
     {

@@ -81,7 +81,8 @@ test('each public CSV is built from the same directory, with distinct units of o
     'drone-prices.csv':38,
     'mower-prices.csv':16,
     'usage-prices.csv':15,
-    'fleet-size.csv':5
+    'fleet-size.csv':5,
+    'claim-exposure.csv':3
   };
   assert.deepEqual(files.map(f=>f.file),Object.keys(counts));
   for(const {file,count,csv} of files){

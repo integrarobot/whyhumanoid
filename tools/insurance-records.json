@@ -15,10 +15,10 @@
       "cost": "≈ CNY 5,000 / year",
       "limit": "Up to CNY 500,000 per robot",
       "excess": null,
-      "scope": "In November 2025 the buyer reported paying just under CNY 5,000 per unit for one year of physical damage protection on two research robots.",
-      "gap": "The model was not identified. This is not a G1 rate or a quotation for rentals.",
+      "scope": "In November 2025 the buyer reported separate policies for two humanoids being adapted for research. Physical damage cover cost nearly CNY 5,000 per unit for one year.",
+      "gap": "Neither the model nor any renewal price is disclosed. A different company in the same report received a payment involving a factory tug. No rental or G1 rate is established.",
       "source": "https://news.hubeidaily.net/pc/c_4826533.html",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     {
       "id": "automower",
@@ -1228,10 +1228,10 @@
       "cost": "CNY 1,600 / robot / year",
       "limit": "CNY 1 million for third-party liability in the example. The rate table lists limits up to CNY 5 million.",
       "excess": "Higher tier shown as CNY 1,000 / 10%, lower tier as CNY 500 / 5%. Confirm how the amount and percentage interact.",
-      "scope": "The mainland China platform shows an annual example for ten low-speed service robots. The liability rate at the first limit is 0.16% for the higher excess tier and 0.20% for the lower tier. Equipment damage is a separate option.",
-      "gap": "This is a calculator example. Actual premium, issuing insurer, taxes and acceptance need confirmation. The table does not establish a humanoid rate. Check eligibility for testing, modified units, transport and overseas operation.",
+      "scope": "The platform describes third-party property damage from collisions in normal use and excludes test products. Its ten-unit illustration uses 0.16% of the liability limit for the higher excess and 0.20% for the lower one. Equipment cover is optional.",
+      "gap": "The illustration concerns low-speed service robots in mainland China. It does not establish eligibility for industrial tugs, prototypes or humanoids. Verify the issuing insurer, final premium, taxes, changes to equipment, transport and overseas operation.",
       "source": "https://www.robot-bao.com/products/",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "illustration": {
         "units": 10,
         "annualTotal": 16000,
