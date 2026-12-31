@@ -11605,42 +11605,39 @@
         "source:undated:integrators-es31-row-1",
         "source:undated:integrators-es31-row-2",
         "source:undated:integrators-es31-row-3",
-        "source:undated:integrators-es31-row-4",
+        "source:2025-12-17:integrators-es31-row-4",
         "source:undated:integrators-es31-row-5",
         "source:undated:integrators-es31-row-6",
         "source:undated:integrators-es31-row-7",
         "source:undated:integrators-es31-row-8",
-        "source:undated:integrators-es31-row-9",
-        "source:undated:integrators-es31-row-10",
-        "source:undated:integrators-es31-row-11",
-        "source:undated:integrators-es31-row-12"
+        "source:2025-12-17:integrators-es31-row-9"
       ],
       "status": "awaiting_write",
-      "operations": 12,
-      "cells": 246,
-      "private_cells": 90,
-      "public_plan_sha256": "9a3d5601b10362a515ebfae80cdda0d4420a69bd3ff8eb1e5a34022bee180110",
+      "operations": 9,
+      "cells": 190,
+      "private_cells": 60,
+      "public_plan_sha256": "d1d4f0d7b3ca796acc9a15de6e7a476ee06e8a59ba18ac6fa249016d9db79c9a",
       "private_payload": {
-        "sha256": "db5ad74c9f2476a75f0ce3e6a150d5e0b54ebbb126f042a53fba7b31e0875211",
+        "sha256": "466cc5bd730b625a01c2b96aa4d78480bcf0c0b0e9f01d1b262958d27914847e",
         "channel": "Private native writer payload outside Git"
       },
       "source_basis": "2026-12-31T13:39:46.635Z",
       "preparation_required": false,
       "preparation": {
-        "blank_cells": 246,
+        "blank_cells": 190,
         "native_grid_bounds_verified": true
       },
       "local_simulation": {
-        "providers": 92,
-        "capabilities": 121,
+        "providers": 91,
+        "capabilities": 119,
         "projects": 79,
         "pending": [
-          74,
+          75,
           102
         ],
         "changes": {
           "integrators": {
-            "added": 6,
+            "added": 5,
             "changed": 0,
             "removed": 0,
             "unchanged": 86
@@ -11649,9 +11646,9 @@
         "previousPreserved": true,
         "deploymentsUnchanged": 917,
         "uniqueDeploymentCases": 449,
-        "hypotheticalCells": 246,
+        "hypotheticalCells": 190,
         "remainingOriginal": [
-          58,
+          59,
           85
         ],
         "relativeTo": "NEO closeout and three fresh native reads, 31 December.",

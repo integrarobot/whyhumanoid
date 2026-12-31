@@ -1,7 +1,7 @@
 {
   "contract": "whyhumanoid/workbook-plan@1",
   "plan_id": "WP-20261231-integrators-es31",
-  "created_at": "2026-12-31T16:10:27Z",
+  "created_at": "2026-12-31T16:13:25Z",
   "created_by": "Codex",
   "basis": {
     "workbook_modified_time": "2026-12-31T13:39:46.635Z",
@@ -41,27 +41,15 @@
       "observed_at": "2026-12-31"
     },
     {
-      "edition_id": "source:undated:integrators-es31-row-4",
-      "url": "https://anima-humanoides.es/asociados/integra-tecnologia",
+      "edition_id": "source:2025-12-17:integrators-es31-row-4",
+      "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
       "title": "Integra Tecnología",
-      "published": null,
+      "published": "2025-12-17",
       "section": "Integrator capability evidence",
-      "item_count": 1,
-      "publication_date_status": "not_stated",
-      "observed_at": "2026-12-31"
+      "item_count": 1
     },
     {
       "edition_id": "source:undated:integrators-es31-row-5",
-      "url": "https://sisteplant.com/que-ofrecemos/r-bot/",
-      "title": "Sisteplant",
-      "published": null,
-      "section": "Integrator capability evidence",
-      "item_count": 1,
-      "publication_date_status": "not_stated",
-      "observed_at": "2026-12-31"
-    },
-    {
-      "edition_id": "source:undated:integrators-es31-row-6",
       "url": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
       "title": "TECNALIA",
       "published": null,
@@ -71,7 +59,7 @@
       "observed_at": "2026-12-31"
     },
     {
-      "edition_id": "source:undated:integrators-es31-row-7",
+      "edition_id": "source:undated:integrators-es31-row-6",
       "url": "https://alisysrobotics.com/en-robots/",
       "title": "Map an operator's movement to a humanoid",
       "published": null,
@@ -81,7 +69,7 @@
       "observed_at": "2026-12-31"
     },
     {
-      "edition_id": "source:undated:integrators-es31-row-8",
+      "edition_id": "source:undated:integrators-es31-row-7",
       "url": "https://deusens.com/en/technologies/humanoid-robotics",
       "title": "Connect dialogue, content and sensors to visitor interactions",
       "published": null,
@@ -91,7 +79,7 @@
       "observed_at": "2026-12-31"
     },
     {
-      "edition_id": "source:undated:integrators-es31-row-9",
+      "edition_id": "source:undated:integrators-es31-row-8",
       "url": "https://homorobotis.com/",
       "title": "Assess a process and select a platform before a pilot",
       "published": null,
@@ -101,34 +89,12 @@
       "observed_at": "2026-12-31"
     },
     {
-      "edition_id": "source:undated:integrators-es31-row-10",
-      "url": "https://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide",
-      "title": "Train and integrate robot perception and behaviour",
-      "published": null,
+      "edition_id": "source:2025-12-17:integrators-es31-row-9",
+      "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+      "title": "Train AI for interaction with a humanoid at outreach events",
+      "published": "2025-12-17",
       "section": "Integrator capability evidence",
-      "item_count": 1,
-      "publication_date_status": "not_stated",
-      "observed_at": "2026-12-31"
-    },
-    {
-      "edition_id": "source:undated:integrators-es31-row-11",
-      "url": "https://sisteplant.com/que-ofrecemos/r-bot/",
-      "title": "Connect robot workflows to plant information systems",
-      "published": null,
-      "section": "Integrator capability evidence",
-      "item_count": 1,
-      "publication_date_status": "not_stated",
-      "observed_at": "2026-12-31"
-    },
-    {
-      "edition_id": "source:undated:integrators-es31-row-12",
-      "url": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
-      "title": "Develop robot interfaces to plant OT and IT systems",
-      "published": null,
-      "section": "Integrator capability evidence",
-      "item_count": 1,
-      "publication_date_status": "not_stated",
-      "observed_at": "2026-12-31"
+      "item_count": 1
     }
   ],
   "items": [
@@ -182,10 +148,10 @@
     },
     {
       "item_id": "row-4",
-      "edition_id": "source:undated:integrators-es31-row-4",
+      "edition_id": "source:2025-12-17:integrators-es31-row-4",
       "order": 1,
       "title": "Integra Tecnología",
-      "link": "https://anima-humanoides.es/asociados/integra-tecnologia",
+      "link": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
       "new_information": "Organisation and documented role.",
       "outcome": "planned",
       "entity": {
@@ -200,8 +166,8 @@
       "item_id": "row-5",
       "edition_id": "source:undated:integrators-es31-row-5",
       "order": 1,
-      "title": "Sisteplant",
-      "link": "https://sisteplant.com/que-ofrecemos/r-bot/",
+      "title": "TECNALIA",
+      "link": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
       "new_information": "Organisation and documented role.",
       "outcome": "planned",
       "entity": {
@@ -216,13 +182,13 @@
       "item_id": "row-6",
       "edition_id": "source:undated:integrators-es31-row-6",
       "order": 1,
-      "title": "TECNALIA",
-      "link": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
-      "new_information": "Organisation and documented role.",
+      "title": "Map an operator's movement to a humanoid",
+      "link": "https://alisysrobotics.com/en-robots/",
+      "new_information": "Specific capability with a bounded source.",
       "outcome": "planned",
       "entity": {
         "exists": false,
-        "where": "Organisation absent from Integrators."
+        "where": "New capability for a provider in this plan."
       },
       "ops": [
         "op-006"
@@ -232,8 +198,8 @@
       "item_id": "row-7",
       "edition_id": "source:undated:integrators-es31-row-7",
       "order": 1,
-      "title": "Map an operator's movement to a humanoid",
-      "link": "https://alisysrobotics.com/en-robots/",
+      "title": "Connect dialogue, content and sensors to visitor interactions",
+      "link": "https://deusens.com/en/technologies/humanoid-robotics",
       "new_information": "Specific capability with a bounded source.",
       "outcome": "planned",
       "entity": {
@@ -248,8 +214,8 @@
       "item_id": "row-8",
       "edition_id": "source:undated:integrators-es31-row-8",
       "order": 1,
-      "title": "Connect dialogue, content and sensors to visitor interactions",
-      "link": "https://deusens.com/en/technologies/humanoid-robotics",
+      "title": "Assess a process and select a platform before a pilot",
+      "link": "https://homorobotis.com/",
       "new_information": "Specific capability with a bounded source.",
       "outcome": "planned",
       "entity": {
@@ -262,10 +228,10 @@
     },
     {
       "item_id": "row-9",
-      "edition_id": "source:undated:integrators-es31-row-9",
+      "edition_id": "source:2025-12-17:integrators-es31-row-9",
       "order": 1,
-      "title": "Assess a process and select a platform before a pilot",
-      "link": "https://homorobotis.com/",
+      "title": "Train AI for interaction with a humanoid at outreach events",
+      "link": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
       "new_information": "Specific capability with a bounded source.",
       "outcome": "planned",
       "entity": {
@@ -274,54 +240,6 @@
       },
       "ops": [
         "op-009"
-      ]
-    },
-    {
-      "item_id": "row-10",
-      "edition_id": "source:undated:integrators-es31-row-10",
-      "order": 1,
-      "title": "Train and integrate robot perception and behaviour",
-      "link": "https://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide",
-      "new_information": "Specific capability with a bounded source.",
-      "outcome": "planned",
-      "entity": {
-        "exists": false,
-        "where": "New capability for a provider in this plan."
-      },
-      "ops": [
-        "op-010"
-      ]
-    },
-    {
-      "item_id": "row-11",
-      "edition_id": "source:undated:integrators-es31-row-11",
-      "order": 1,
-      "title": "Connect robot workflows to plant information systems",
-      "link": "https://sisteplant.com/que-ofrecemos/r-bot/",
-      "new_information": "Specific capability with a bounded source.",
-      "outcome": "planned",
-      "entity": {
-        "exists": false,
-        "where": "New capability for a provider in this plan."
-      },
-      "ops": [
-        "op-011"
-      ]
-    },
-    {
-      "item_id": "row-12",
-      "edition_id": "source:undated:integrators-es31-row-12",
-      "order": 1,
-      "title": "Develop robot interfaces to plant OT and IT systems",
-      "link": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
-      "new_information": "Specific capability with a bounded source.",
-      "outcome": "planned",
-      "entity": {
-        "exists": false,
-        "where": "New capability for a provider in this plan."
-      },
-      "ops": [
-        "op-012"
       ]
     }
   ],
@@ -428,7 +346,7 @@
           "column": "L",
           "header": "HUMANOID CLAIM STATUS",
           "expected_previous": "",
-          "proposed": "An operator wearing an Xsens suit and MANUS gloves controlled the G1. The demonstration does not establish autonomous assembly."
+          "proposed": "Alisys reports that an operator wearing an Xsens suit and MANUS gloves controlled the G1. The demonstration does not establish autonomous assembly."
         },
         {
           "column": "M",
@@ -500,7 +418,7 @@
           "column": "X",
           "header": "LIMITATIONS",
           "expected_previous": "",
-          "proposed": "Open question for Alisys Robotics: Which plant, if any, tested the G1 and what happened when tracking failed?"
+          "proposed": "Open question for Alisys Robotics: Has any plant tested the G1, and how would the system handle tracking loss?"
         },
         {
           "column": "Y",
@@ -840,7 +758,7 @@
           "column": "L",
           "header": "HUMANOID CLAIM STATUS",
           "expected_previous": "",
-          "proposed": "The Castellón team offers selection and training. Identify who will commission the system and maintain it after handover."
+          "proposed": "Homo Robotis Labs is based in Borriol, Castellón. The company offers process assessment and training."
         },
         {
           "column": "M",
@@ -992,7 +910,7 @@
           "column": "C",
           "header": "DESCRIPTION",
           "expected_previous": "",
-          "proposed": "Integra describes a humanoid software development line. Engineering recruitment describes technical priorities, without showing customer delivery."
+          "proposed": "COGITIAR assigned AI training for Pepe, its Unitree G1, to Integra. Integra reports that the robot appeared at a public event in Zaragoza. The sources establish an outreach role."
         },
         {
           "column": "D",
@@ -1028,43 +946,43 @@
           "column": "I",
           "header": "HUMANOID PLATFORMS",
           "expected_previous": "",
-          "proposed": "Platform not established"
+          "proposed": "Unitree G1"
         },
         {
           "column": "J",
           "header": "SERVICES",
           "expected_previous": "",
-          "proposed": "Train and integrate robot perception and behaviour"
+          "proposed": "Train AI for interaction with a humanoid at outreach events"
         },
         {
           "column": "K",
           "header": "SECTORS",
           "expected_previous": "",
-          "proposed": "Industrial robotics and research"
+          "proposed": "Engineering education and outreach"
         },
         {
           "column": "L",
           "header": "HUMANOID CLAIM STATUS",
           "expected_previous": "",
-          "proposed": "The engineering role covers perception and simulation. The listing does not establish hardware repair or customer acceptance."
+          "proposed": "COGITIAR assigns AI training for its Unitree G1 to Integra. This agreement does not establish field support or industrial use."
         },
         {
           "column": "M",
           "header": "EVIDENCE STAGE",
           "expected_previous": "",
-          "proposed": "Technical work or research, customer delivery unconfirmed"
+          "proposed": "Partner confirms the AI training role. Industrial operation and repeat delivery remain unverified."
         },
         {
           "column": "N",
           "header": "HUMANOID PROJECT",
           "expected_previous": "",
-          "proposed": "Not established in reviewed sources"
+          "proposed": "Pepe, the Unitree G1 owned by COGITIAR"
         },
         {
           "column": "O",
           "header": "SOFTWARE STACK",
           "expected_previous": "",
-          "proposed": "Perception, simulation and software training"
+          "proposed": "AI training for human interaction"
         },
         {
           "column": "P",
@@ -1076,7 +994,7 @@
           "column": "Q",
           "header": "SUPPORT",
           "expected_previous": "",
-          "proposed": "Perception, simulation and software training"
+          "proposed": "Not established in reviewed sources"
         },
         {
           "column": "R",
@@ -1094,13 +1012,13 @@
           "column": "T",
           "header": "SOURCE URLS",
           "expected_previous": "",
-          "proposed": "https://anima-humanoides.es/asociados/integra-tecnologia\nhttps://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide"
+          "proposed": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/\nhttps://www.integratecnologia.es/noticias/integra-reune-mas-de-400-profesionales-en-la-segunda-edicion-de-liderando-la-ia\nhttps://www.integratecnologia.es/noticias/integra-y-cogitiar-se-alian-para-impulsar-la-robotica-humanoide-en-aragon\nhttps://anima-humanoides.es/asociados/integra-tecnologia\nhttps://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide"
         },
         {
           "column": "U",
           "header": "SOURCE DATES",
           "expected_previous": "",
-          "proposed": "Sources reviewed 2026-12-31"
+          "proposed": "COGITIAR, 17 December 2025. Integra, 19 November and 1 December 2025. Sources reviewed 2026-12-31."
         },
         {
           "column": "V",
@@ -1112,13 +1030,13 @@
           "column": "W",
           "header": "VERIFICATION",
           "expected_previous": "",
-          "proposed": "Public-source review. Technical work or research, customer delivery unconfirmed."
+          "proposed": "COGITIAR confirms the agreed role. Integra describes the event appearance."
         },
         {
           "column": "X",
           "header": "LIMITATIONS",
           "expected_previous": "",
-          "proposed": "Open question for Integra Tecnología: Which software component has been tested on physical hardware at a client site?"
+          "proposed": "Open question for Integra Tecnología: What interaction tasks did Pepe perform and how much operator assistance was needed?"
         },
         {
           "column": "Y",
@@ -1134,6 +1052,24 @@
         }
       ],
       "sources": [
+        {
+          "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+          "publisher": "www.cogitiar.es",
+          "published": "2025-12-17",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.integratecnologia.es/noticias/integra-reune-mas-de-400-profesionales-en-la-segunda-edicion-de-liderando-la-ia",
+          "publisher": "www.integratecnologia.es",
+          "published": "2025-11-19",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.integratecnologia.es/noticias/integra-y-cogitiar-se-alian-para-impulsar-la-robotica-humanoide-en-aragon",
+          "publisher": "www.integratecnologia.es",
+          "published": "2025-12-01",
+          "reviewed": "2026-12-31"
+        },
         {
           "url": "https://anima-humanoides.es/asociados/integra-tecnologia",
           "publisher": "anima-humanoides.es",
@@ -1156,219 +1092,6 @@
       "kind": "append_row",
       "sheet": "Integrators",
       "row": 92,
-      "header_row": 1,
-      "record": {
-        "key": {
-          "column": "D",
-          "header": "PROVIDER ID",
-          "value": "int_sisteplant"
-        },
-        "unique": [
-          {
-            "column": "A",
-            "header": "NAME",
-            "value": "Sisteplant"
-          },
-          {
-            "column": "B",
-            "header": "URL",
-            "value": "https://sisteplant.com/que-ofrecemos/r-bot/"
-          },
-          {
-            "column": "E",
-            "header": "CANONICAL NAME",
-            "value": "Sisteplant"
-          }
-        ]
-      },
-      "cells": [
-        {
-          "column": "A",
-          "header": "NAME",
-          "expected_previous": "",
-          "proposed": "Sisteplant"
-        },
-        {
-          "column": "B",
-          "header": "URL",
-          "expected_previous": "",
-          "proposed": "https://sisteplant.com/que-ofrecemos/r-bot/"
-        },
-        {
-          "column": "C",
-          "header": "DESCRIPTION",
-          "expected_previous": "",
-          "proposed": "Sisteplant offers R-Bot for industrial integration and lists biped devices. A supported device class does not establish an installed humanoid."
-        },
-        {
-          "column": "D",
-          "header": "PROVIDER ID",
-          "expected_previous": "",
-          "proposed": "int_sisteplant"
-        },
-        {
-          "column": "E",
-          "header": "CANONICAL NAME",
-          "expected_previous": "",
-          "proposed": "Sisteplant"
-        },
-        {
-          "column": "F",
-          "header": "ROLES",
-          "expected_previous": "",
-          "proposed": "Industrial software integration"
-        },
-        {
-          "column": "G",
-          "header": "EVIDENCED LOCATION",
-          "expected_previous": "",
-          "proposed": "Spain"
-        },
-        {
-          "column": "H",
-          "header": "SERVICE COVERAGE",
-          "expected_previous": "",
-          "proposed": "Not established in reviewed sources"
-        },
-        {
-          "column": "I",
-          "header": "HUMANOID PLATFORMS",
-          "expected_previous": "",
-          "proposed": "Biped class listed, model unconfirmed"
-        },
-        {
-          "column": "J",
-          "header": "SERVICES",
-          "expected_previous": "",
-          "proposed": "Connect robot workflows to plant information systems"
-        },
-        {
-          "column": "K",
-          "header": "SECTORS",
-          "expected_previous": "",
-          "proposed": "Manufacturing"
-        },
-        {
-          "column": "L",
-          "header": "HUMANOID CLAIM STATUS",
-          "expected_previous": "",
-          "proposed": "R-Bot lists biped robots. Confirm the model, plant interfaces and commissioning team before specifying a system."
-        },
-        {
-          "column": "M",
-          "header": "EVIDENCE STAGE",
-          "expected_previous": "",
-          "proposed": "Declared offering, no named customer delivery established"
-        },
-        {
-          "column": "N",
-          "header": "HUMANOID PROJECT",
-          "expected_previous": "",
-          "proposed": "Not established in reviewed sources"
-        },
-        {
-          "column": "O",
-          "header": "SOFTWARE STACK",
-          "expected_previous": "",
-          "proposed": "R-Bot industrial orchestration"
-        },
-        {
-          "column": "P",
-          "header": "TELEOPERATION AND DATA",
-          "expected_previous": "",
-          "proposed": "Not established in reviewed sources"
-        },
-        {
-          "column": "Q",
-          "header": "SUPPORT",
-          "expected_previous": "",
-          "proposed": "Not established in reviewed sources"
-        },
-        {
-          "column": "R",
-          "header": "DELIVERY MODEL",
-          "expected_previous": "",
-          "proposed": "Industrial software integration"
-        },
-        {
-          "column": "S",
-          "header": "PRICING",
-          "expected_previous": "",
-          "proposed": "Project-specific pricing not established"
-        },
-        {
-          "column": "T",
-          "header": "SOURCE URLS",
-          "expected_previous": "",
-          "proposed": "https://sisteplant.com/que-ofrecemos/r-bot/\nhttps://sisteplant.com/\nhttps://anima-humanoides.es/asociados/sisteplant"
-        },
-        {
-          "column": "U",
-          "header": "SOURCE DATES",
-          "expected_previous": "",
-          "proposed": "Sources reviewed 2026-12-31"
-        },
-        {
-          "column": "V",
-          "header": "REVIEWED AT",
-          "expected_previous": "",
-          "proposed": "2026-12-31"
-        },
-        {
-          "column": "W",
-          "header": "VERIFICATION",
-          "expected_previous": "",
-          "proposed": "Public-source review. Declared offering, no named customer delivery established."
-        },
-        {
-          "column": "X",
-          "header": "LIMITATIONS",
-          "expected_previous": "",
-          "proposed": "Open question for Sisteplant: Which biped has exchanged live work orders through R-Bot at a plant?"
-        },
-        {
-          "column": "Y",
-          "header": "CATALOG STATUS",
-          "expected_previous": "",
-          "proposed": "Humanoid-specific provider"
-        },
-        {
-          "column": "Z",
-          "header": "SELECTION BASIS",
-          "expected_previous": "",
-          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://sisteplant.com/que-ofrecemos/r-bot/",
-          "publisher": "sisteplant.com",
-          "published": null,
-          "reviewed": "2026-12-31",
-          "publication_date_status": "not_stated"
-        },
-        {
-          "url": "https://sisteplant.com/",
-          "publisher": "sisteplant.com",
-          "published": null,
-          "reviewed": "2026-12-31",
-          "publication_date_status": "not_stated"
-        },
-        {
-          "url": "https://anima-humanoides.es/asociados/sisteplant",
-          "publisher": "anima-humanoides.es",
-          "published": null,
-          "reviewed": "2026-12-31",
-          "publication_date_status": "not_stated"
-        }
-      ]
-    },
-    {
-      "op_id": "op-006",
-      "item_id": "row-6",
-      "kind": "append_row",
-      "sheet": "Integrators",
-      "row": 93,
       "header_row": 1,
       "record": {
         "key": {
@@ -1435,7 +1158,7 @@
           "column": "G",
           "header": "EVIDENCED LOCATION",
           "expected_previous": "",
-          "proposed": "Basque Country, Spain (research programme)"
+          "proposed": "Spain"
         },
         {
           "column": "H",
@@ -1465,7 +1188,7 @@
           "column": "L",
           "header": "HUMANOID CLAIM STATUS",
           "expected_previous": "",
-          "proposed": "ZUTIK targets laboratory validation at TRL 4. A factory acceptance test would require separate evidence."
+          "proposed": "ZUTIK targets TRL 4 laboratory validation in the Basque Country. Factory acceptance would require separate evidence."
         },
         {
           "column": "M",
@@ -1537,7 +1260,7 @@
           "column": "X",
           "header": "LIMITATIONS",
           "expected_previous": "",
-          "proposed": "Open question for TECNALIA: Which interface has been demonstrated and what site validation has followed?"
+          "proposed": "Open question for TECNALIA: Which interfaces, if any, have been tested in the laboratory or at an industrial site?"
         },
         {
           "column": "Y",
@@ -1570,8 +1293,8 @@
       ]
     },
     {
-      "op_id": "op-007",
-      "item_id": "row-7",
+      "op_id": "op-006",
+      "item_id": "row-6",
       "kind": "append_row",
       "sheet": "Integrator Capabilities",
       "row": 117,
@@ -1580,7 +1303,7 @@
         "key": {
           "column": "A",
           "header": "CAPABILITY ID",
-          "value_hmac": "913f72f8d12637ed1dd3928b036c47259a264045ebd91a153c4acc7e226fc361"
+          "value_hmac": "d334fa143ec8e5bbbc101e4ab9d29b9822dedf7ed25a86891df3f40e03e65284"
         },
         "unique": []
       },
@@ -1590,105 +1313,105 @@
           "header": "CAPABILITY ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b7f710d789574b82d669acb7eb82d4f89071b9c73b2596c07694a526e6845884"
+          "proposed_hmac": "5dd786af35dbd3c5144146afe6e3ade18ef229a2ad260bd0788ab19cbffa1ce6"
         },
         {
           "column": "B",
           "header": "PROVIDER ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e82a30edaaf8ac790ab39f90d9a75b24aca9ca0356cc32ab7049c2a6b4ffba36"
+          "proposed_hmac": "25a3f386c04b341fc4e95a2c756b25d466a26f23eeb6c8887581e55d4eafb04a"
         },
         {
           "column": "C",
           "header": "SERVICE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f8d15df0dc3ad132de1f326ed1a25536afa42e629b2ab2769c9cb01bb91ba117"
+          "proposed_hmac": "be0a3aa1224c15e5993e46d9b40a22c7a4172f3b5618ba524467eeb4c6dd4bfb"
         },
         {
           "column": "D",
           "header": "TASK",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "4663fdc15ec67078d0bf2905cfc76c457fb8584fe70738bce428acc4ee77b4f8"
+          "proposed_hmac": "7ea2e138e7ea16374518d14c22694b577fa261846a800d27e59698b38b844ac4"
         },
         {
           "column": "E",
           "header": "PLATFORM",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "99c3cf2a29f5c60e767d8ffac6ab563e8b8c37d78028669038e5792117df6c23"
+          "proposed_hmac": "e6164b958b99ad006920161553fe0c35781cb0b62ecb6fc7f0a471bc267252e7"
         },
         {
           "column": "F",
           "header": "SERVICE TERRITORY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1c6031382cfd65a0d98334acc5e132d0fc87740e586518c9f1f1d288bf65f534"
+          "proposed_hmac": "1d2a095f47d4d2673f5594c4de4d0e8479c15d31246977025d4ea2f9483c74db"
         },
         {
           "column": "G",
           "header": "DELIVERY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6dfdf13689eb3aa5dad9c21fcccfecdbc07a245e94af60077c3cd9aff4c82d06"
+          "proposed_hmac": "2365eb7d2b17c0b787de0664c1640839fd446c14c99b8850224b2d25db7c8333"
         },
         {
           "column": "H",
           "header": "INTERFACES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "05d992ee1baea404a551087eea27a5d55ebdab72380edf304c659433e286fe82"
+          "proposed_hmac": "2585a5de108d6833fcdd8be0066e527f86d47dbd9806e8d3d9d1081af0a27cea"
         },
         {
           "column": "I",
           "header": "SUPPORT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "74ffbfa471c3c4210c9ebf3cf20b11cd433ddc7d0d19bfa48df46104adaec312"
+          "proposed_hmac": "97acd196abed9084eb88cd26faccef01e5091159045e9fbda4263ff1a101e6c6"
         },
         {
           "column": "J",
           "header": "EVIDENCE STAGE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "242a362b21304011a9142c66cb2141e0f3c53b49e2b5421f4de0f6ceddacdf96"
+          "proposed_hmac": "a5caec4899acb8afadb6aa242c382de8d56ed0f801b65fd16ac24f749217c593"
         },
         {
           "column": "K",
           "header": "STATEMENT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8aae8cc042009fdd21cd72b1234e83031a56aa8b099cf131ff3e0b6959d00e29"
+          "proposed_hmac": "3e431d419ca9c604ba7133987082e7e30c55966e6fc2b0412438dc9422630a2a"
         },
         {
           "column": "L",
           "header": "SOURCE URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "790a76573f56f85d433633d7c4b6568b6efab4a5f08a66f8415cd32fdfdab608"
+          "proposed_hmac": "705987aa0a106210e9c8ebcfa6f16c7e95336d2ff9566d27ce43de6d66cd142d"
         },
         {
           "column": "M",
           "header": "SOURCE LOCATOR",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "738c1e995a56593fe4f9539dd7805d51138125f1b24d5ffbb271a0205c1221f7"
+          "proposed_hmac": "2da21f627438dc7bf63741c8356cd6ead366c3f135ae09d15923b6fe8053bb01"
         },
         {
           "column": "N",
           "header": "CHECKED AT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6a7a22c4a328587518d960c7a810bc4abfe297c886620a417729129e133665b6"
+          "proposed_hmac": "1bfb4edf2a4ace6dd12c25e36f15cebb33edf693f79bc0406ddd5fc722e7e523"
         },
         {
           "column": "O",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "fac11b2aac9cd755d6dfb5a6fb68affc50991e70aca8b45f6c9775eaff00c2a9"
+          "proposed_hmac": "389441e1894274c1b8f2cc07dcd4aeb489a7b6ada952dfed98719f92a9bba45d"
         }
       ],
       "sources": [
@@ -1702,8 +1425,8 @@
       ]
     },
     {
-      "op_id": "op-008",
-      "item_id": "row-8",
+      "op_id": "op-007",
+      "item_id": "row-7",
       "kind": "append_row",
       "sheet": "Integrator Capabilities",
       "row": 118,
@@ -1712,7 +1435,7 @@
         "key": {
           "column": "A",
           "header": "CAPABILITY ID",
-          "value_hmac": "b8e21ea3dde55a2049cb7b15eac8b417b3da8e1bfe48dee77339f8624f963b14"
+          "value_hmac": "df1a9a699ee87b32bfed33cef5a0ab6d01ef2f3d8bf4d09f60d66cceb9207a9a"
         },
         "unique": []
       },
@@ -1722,105 +1445,105 @@
           "header": "CAPABILITY ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "01f6563791b5f062eb0cd4b63264b96927771c556ee476adfedf335c6efb40c1"
+          "proposed_hmac": "5959b1a4910a9bf1b910d7381fadc53f8a7fa3dc1e05a68728c17929e205767f"
         },
         {
           "column": "B",
           "header": "PROVIDER ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b8a739437f789e6359128e150be3e7502ca7835ec44c4a3c09d3fc970178b5ca"
+          "proposed_hmac": "54c1d3bf8e0b73f514f9ab1edb6e0bb910fab33f0b8aa55c2aa6c1c72ca60cba"
         },
         {
           "column": "C",
           "header": "SERVICE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1914963ea0aabffeba1921113cb62bbbfac92c6e55a2d09ed6d06b79dd25ba76"
+          "proposed_hmac": "a3a0f7b16cf40183394c4fe1d20b0a158744de111b3fe97ae5dc56f2e18d779a"
         },
         {
           "column": "D",
           "header": "TASK",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "a62ed62b64864c319865d2694c6531cf32323ae8f31307ef798f847131c5f807"
+          "proposed_hmac": "4a072c83b15a2f43ac7c2821e1546e0d1333859fd165c9c80658a3623661761d"
         },
         {
           "column": "E",
           "header": "PLATFORM",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "16735bff09027f5020f0b3ed31e30f51c3055adf4462883d36edcdc4aeb06530"
+          "proposed_hmac": "26270bd38ab549d3975439e22bc0858084e10abfa1ab770c74e8e477a1bbde8a"
         },
         {
           "column": "F",
           "header": "SERVICE TERRITORY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "a24adfa41a2b082b72e7f05bf2216484df091866422e4173bb196ba6b34b7b35"
+          "proposed_hmac": "f7cab82853c557db6ad21b7be914c3daf64eb7dd62743caa48ace883587cf121"
         },
         {
           "column": "G",
           "header": "DELIVERY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2521487f3d6e116c135dd81da49cffc1a1ef77ea097623cfaa376ae46063115b"
+          "proposed_hmac": "b64f417709baefe76f07b283fbf4982026aa7106566f0c468454e7b6652a2f09"
         },
         {
           "column": "H",
           "header": "INTERFACES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e23cbec66213fdd552d49cf80ed8d72242e921d7f26bfd502d74c63ddb60c533"
+          "proposed_hmac": "9acd86311f13510fd0490333f7331a90e70ef1db25b1d11fdd3bcdbecf1c85b5"
         },
         {
           "column": "I",
           "header": "SUPPORT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "13c6da26b7a0130eecb17d7bf1c8bb34849b30aaf7533e9d720f2fec6115ea64"
+          "proposed_hmac": "e577a4b2412482745b45f0d9a355b0b39c4630dedda00151c87f7c440e753071"
         },
         {
           "column": "J",
           "header": "EVIDENCE STAGE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "93c6cb81730dd3252891a9cbfb8ce182930a9976b6877ed83f82e10eecb593d4"
+          "proposed_hmac": "2c3e0d2846bf6fcb5e7cc4c94e39bf3f5b38c6ee671d1a00597ceb047846a1a3"
         },
         {
           "column": "K",
           "header": "STATEMENT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "44d25c9ab054d27239d86939f30d0f98d43bd685e009390035e84e5188ed5d55"
+          "proposed_hmac": "e834e8aba7c2dbbfd8501c0776535f48be95810c5e716824d71e0879b0b7d143"
         },
         {
           "column": "L",
           "header": "SOURCE URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0daf5edc9b937e01eda4fbad32866b1bb90a94cf98728fef59a31b78d1e520f6"
+          "proposed_hmac": "81ce5f06f175a08f6f3c915df5210ad871a4e65c5387363ef3bc465c7ba672e0"
         },
         {
           "column": "M",
           "header": "SOURCE LOCATOR",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e49774d73b59079d5dd887354900fdc754d67ce859a66f143b3809a97953e56d"
+          "proposed_hmac": "a2f17646a72d23e8f2df7c0ca5767c001588ad7d06764da78211d7c017238b1b"
         },
         {
           "column": "N",
           "header": "CHECKED AT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b361f9136d724dfdb52f2414759f1a491db814e05700ee85a58b695f95b9c8ee"
+          "proposed_hmac": "e0c61a03da627fece809ff2e123de008f9bba895403e313070aa13a2b5770f81"
         },
         {
           "column": "O",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8e5ef345fa79edabab074950cb032df49d06a26e4fdb7ffc95c25e085b6a0e9d"
+          "proposed_hmac": "a49c28f74a850e5a4dcecb8399570d5e2d643eddb92e6a71dda2d7773e98cef7"
         }
       ],
       "sources": [
@@ -1834,8 +1557,8 @@
       ]
     },
     {
-      "op_id": "op-009",
-      "item_id": "row-9",
+      "op_id": "op-008",
+      "item_id": "row-8",
       "kind": "append_row",
       "sheet": "Integrator Capabilities",
       "row": 119,
@@ -1844,7 +1567,7 @@
         "key": {
           "column": "A",
           "header": "CAPABILITY ID",
-          "value_hmac": "63803e60a81d19e7012414ad21836299d7edd60996872eef350de5fc4833d1e2"
+          "value_hmac": "7c74b1d96d352d588f6d248ac8d3a7b29c4c407395b91a1e42f28ac04a47584b"
         },
         "unique": []
       },
@@ -1854,105 +1577,105 @@
           "header": "CAPABILITY ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8321601414e9559109b2d352d58bff82205f505f97542714b90da7c2d922a457"
+          "proposed_hmac": "cfe67d53b9bdc058ffb780a85f0dad77ff3f701d11219b83ea7464e4bef0dd2f"
         },
         {
           "column": "B",
           "header": "PROVIDER ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "24bba594f3375719d7a0ee722a72d8dbb69663c0b8098770281a68dcc7333167"
+          "proposed_hmac": "939825b541aaabfc5c8f021b3342295754381df66db8ae2931a725442bdd0d96"
         },
         {
           "column": "C",
           "header": "SERVICE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3c624c83aaf8803f526f0f8bbdf4c7b42e7969c4dc6b087204e4db2d8a2341e1"
+          "proposed_hmac": "a7e37517a5c7ab0804070e1f821f6bee1eda3fdb45af182f94e1217087d93dea"
         },
         {
           "column": "D",
           "header": "TASK",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ff605bb99460dac6002ca14497878919337f62a2b5477ccdf9b4bd7e4e841115"
+          "proposed_hmac": "6833ce8ad3b5c34d5f8696501372cc4f66639a9960bd58c6396c4a3b6eb7d8b1"
         },
         {
           "column": "E",
           "header": "PLATFORM",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "11802c7d61369557707f33add92254b8efb0dd254e9bbd516e4bb845e7f2f1e9"
+          "proposed_hmac": "a5e9371ced527b2cfb45906bef4d870703124ed42ca629f55c8c880357b3a60a"
         },
         {
           "column": "F",
           "header": "SERVICE TERRITORY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "94e0db2559fd5c47c52ba3cbb1b190fcf2e729ed0d9569b86268d917a0f1e94d"
+          "proposed_hmac": "e2ba8ce439eeea4874551abe5a1072589f72abe34c81d7fa1999a6a3e48e934d"
         },
         {
           "column": "G",
           "header": "DELIVERY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "9033e525e3c540e63b02420872619d56b3bfff60ba99f4ecdae863438c74f3e0"
+          "proposed_hmac": "4f663b9f7611faa5ea6c276a5a2252122b9358afece151771ce3200d5f61a86b"
         },
         {
           "column": "H",
           "header": "INTERFACES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "fc76dfdc4ffef02f1b3664eecaf137633d07ca258e517d1913c90fd1ddcf6d31"
+          "proposed_hmac": "b211383b75f601a25e8d27da211e656aeefd30e7d396a2af4c4fbb6042f78a79"
         },
         {
           "column": "I",
           "header": "SUPPORT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "db22b436c202cd3ddb290cc17580215e76e5d0b0a7edb2fc4a2ab2a29d6b2cbe"
+          "proposed_hmac": "87582372b2eb0846d1fc30325410506f34fc0c76e8ce28591830ddd6c3703671"
         },
         {
           "column": "J",
           "header": "EVIDENCE STAGE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "72bbfa561573bda6adab6061502160f0ca2f59121607665b70235527e96f4ab3"
+          "proposed_hmac": "3c4f1d024337453289ea82429b97bb6a9bc09fbbe6c55f4162e802d642bb6d23"
         },
         {
           "column": "K",
           "header": "STATEMENT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b43d1cdc172b520253e71c67105fa1333b72a17e6bca38bb497c27149006df72"
+          "proposed_hmac": "ee8006bd894c9c5549593895e155e810dd8430d2bc2437408248e54f4c2b3d3c"
         },
         {
           "column": "L",
           "header": "SOURCE URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5bf01139708fa1c75157f0507cc993812cd286388c33b257cc0b788d494240b5"
+          "proposed_hmac": "efd58cbf7a7f31f81f83591b090054b386a256ebdab22e4cb68ec92d58ad5a05"
         },
         {
           "column": "M",
           "header": "SOURCE LOCATOR",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2a9b3662e759cb31e3ec1c686e7ea554f681b5cbe2f78512747d362fafea305c"
+          "proposed_hmac": "361dbe5618219e505c9d3f5ffd6ab8ad4155b902a8e60cdbc2ec55019ad312cf"
         },
         {
           "column": "N",
           "header": "CHECKED AT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0f0931b97e51b42fbb9bb5b7800205cb7ddfb66aab50237a3252ed4ae02ef0f1"
+          "proposed_hmac": "6a8482c0bf58b3051d8279888a369cdf5cb7fd38a65404b9e218c762775c77ab"
         },
         {
           "column": "O",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "dfc17745d035164641a9565ae957c182e68a01c8ed351a50a56ed20e3d596ff7"
+          "proposed_hmac": "e701290c5f4f13efe4c423c8630f848c694b150182701806a005e9b4c7052e4a"
         }
       ],
       "sources": [
@@ -1966,8 +1689,8 @@
       ]
     },
     {
-      "op_id": "op-010",
-      "item_id": "row-10",
+      "op_id": "op-009",
+      "item_id": "row-9",
       "kind": "append_row",
       "sheet": "Integrator Capabilities",
       "row": 120,
@@ -1976,7 +1699,7 @@
         "key": {
           "column": "A",
           "header": "CAPABILITY ID",
-          "value_hmac": "422d824350c4ee9ebcdc36be3bf448ae1577c443ab10354c86a70afd6815320f"
+          "value_hmac": "28051878987eda09c1fd511425b1b2e5a85f3d97013a71dcfd22fc4b5d6d94df"
         },
         "unique": []
       },
@@ -1986,385 +1709,120 @@
           "header": "CAPABILITY ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c72f1fcf5b6f897fbfb87d935f32e6454abebd966e0222d4239124f559655db8"
+          "proposed_hmac": "167126d2fa91f72e9d66c36db173f1adc25b8963453492ac9d0e44183f4c9278"
         },
         {
           "column": "B",
           "header": "PROVIDER ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3648b3783faa3583e6adad9566dee0c0adf42591588a794963c9ed48ac18f87d"
+          "proposed_hmac": "82649ca371d4b599096a30647fd2b7313300ecd1c9a527c6590eca5307a34157"
         },
         {
           "column": "C",
           "header": "SERVICE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "aa5ee743e6c8ac2864d99f1e3a63c6bd7e0bf2235f50808a5b09571b1716d3f2"
+          "proposed_hmac": "b084368e81aadad154574be5fe2fea21805920c213d1b7e4cc8c8a1b7a947b99"
         },
         {
           "column": "D",
           "header": "TASK",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "fbe9fca8e2d9c03973b5aa87b0ba2531cc45e99900b52394f42b4f7faf7be67a"
+          "proposed_hmac": "07a29c1fb68197fc29ccf4b01f1dbe368b1a8c7134f1417ed5b16b8cf0295296"
         },
         {
           "column": "E",
           "header": "PLATFORM",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "216e8c77b5526335edea951276ccd1dbf7270a302dfcc57178294d97cb311453"
+          "proposed_hmac": "8b2e9fe4a7a2560085bce3e0373a390f21ca10535eb246397a02ae562418a1e7"
         },
         {
           "column": "F",
           "header": "SERVICE TERRITORY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "626d152f9f5cf5f7e9e5f36790917828479c81991177656eb006b50c467128e7"
+          "proposed_hmac": "77a9c6083e63bdf128dde5438f3eb990e302773fe2d79c339df8caf204ee1abb"
         },
         {
           "column": "G",
           "header": "DELIVERY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f4d3119d72810a7461491597d46479f341e00be9b830929e6566bbd2ebfb4cf7"
+          "proposed_hmac": "0c567a3341612b5bce87e468df009d9a0c0e0bd6b61c0c57314210a73f091faf"
         },
         {
           "column": "H",
           "header": "INTERFACES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "4e6812b656da246d24186cd29ae74b6f93efee6c6688e1d79fd5123030f56444"
+          "proposed_hmac": "5612be4a75b591de6c2539ce4145955c6dae0d4530b60cef1a9e85bdce56a591"
         },
         {
           "column": "I",
           "header": "SUPPORT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e34461e3dba2faa9e673b46c1798be1f0851fc9e2b576a130cbd54dec2947081"
+          "proposed_hmac": "eb8ce66f7268dcf5b60b8055aa78e019dd1dae2bf9d20ed7f12adfb408953640"
         },
         {
           "column": "J",
           "header": "EVIDENCE STAGE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "09816975e2a77dfef361475a6b9031d03b4d5d75b440fa29cd3146ac0d55b983"
+          "proposed_hmac": "912d83264b3ba6954f944bbc15724066d4b39cde75e22b062c54be386ea6955a"
         },
         {
           "column": "K",
           "header": "STATEMENT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b14f7c9142efc9b7b4f686fff66d61c49a3cccb784cdb3b69b0ac95832161a7b"
+          "proposed_hmac": "12711d34e084c1bccd10cfe0808edb7a541dbf01f40a79e4e8a801a82a38bcfb"
         },
         {
           "column": "L",
           "header": "SOURCE URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e9978385e3122a06262d0ac2d068dfec6c3768e10dcceb771db21080e0ed3121"
+          "proposed_hmac": "6a786266cc8c03fae53d55e00649de707a4650904ac9530bf8c6c29cf91d8738"
         },
         {
           "column": "M",
           "header": "SOURCE LOCATOR",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6bb58555ed0fc20708fb2d32075e10603b97eda9103dca1fc548791acb45d4d9"
+          "proposed_hmac": "f3eb63e2df9480c2732146394b9fb90796315518d0ea2507446a39d364816241"
         },
         {
           "column": "N",
           "header": "CHECKED AT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2130ef9fa49c2393536c746722d87c0c8c6e6680b755a42fc74566dd4c7f8d13"
+          "proposed_hmac": "404e73e908f53e9d47c58913656f00c3c5782585c267963e8183b97c3aab0c18"
         },
         {
           "column": "O",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "54fd02244d62bcbd9b6dee66829b2ad221a7847e84fc59718181abc8459e7ffa"
+          "proposed_hmac": "3883a4fc91ebdb16f32d7ef75530ed1bdb994bb827d884434fe58947f1e9cc59"
         }
       ],
       "sources": [
         {
-          "url": "https://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide",
-          "publisher": "talento.integratecnologia.es",
-          "published": null,
-          "reviewed": "2026-12-31",
-          "publication_date_status": "not_stated"
-        }
-      ]
-    },
-    {
-      "op_id": "op-011",
-      "item_id": "row-11",
-      "kind": "append_row",
-      "sheet": "Integrator Capabilities",
-      "row": 121,
-      "header_row": 1,
-      "record": {
-        "key": {
-          "column": "A",
-          "header": "CAPABILITY ID",
-          "value_hmac": "58c79c7f852ee0f7ee43308946dc477ec5d39d9c21647b8ec0fd66df50190130"
-        },
-        "unique": []
-      },
-      "cells": [
-        {
-          "column": "A",
-          "header": "CAPABILITY ID",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "1524cdbaae9fd05465dec1d8223bc889f50f727bb6375f723a065fd876db9941"
-        },
-        {
-          "column": "B",
-          "header": "PROVIDER ID",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "69535e343019050b7e1dc5dc5fd80b13404f293bd149de5777f65246dae9254b"
-        },
-        {
-          "column": "C",
-          "header": "SERVICE",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "4a6375525b866cfa9cfe84165bee098585f9852b66c8c7f9f1d3dadac05d3935"
-        },
-        {
-          "column": "D",
-          "header": "TASK",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "e8cb89b23b36e2cc5345dca3a204d894d95b418170f9397ae4b97e7738d0ecd2"
-        },
-        {
-          "column": "E",
-          "header": "PLATFORM",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "c30256c841d47e8f6aafd5f40c773804215ee0512ed748ae69dccb46b11b0ed3"
-        },
-        {
-          "column": "F",
-          "header": "SERVICE TERRITORY",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "1170191e713d92c4ae0deaced46f78fb677e15d2736a3a3d88ca191328a309cb"
-        },
-        {
-          "column": "G",
-          "header": "DELIVERY",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "6e048ef566598241ddfbe391e781b805bea7a4e525e32811d65ff8fe61de6875"
-        },
-        {
-          "column": "H",
-          "header": "INTERFACES",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "6db15c07c1b63b49f9d3c438b83354e6287f9527fc96eb178641f975cdea4b2d"
-        },
-        {
-          "column": "I",
-          "header": "SUPPORT",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "801ce2fd683e400743a02756f978d64d1132929199e1a20408d6bc6cc420131a"
-        },
-        {
-          "column": "J",
-          "header": "EVIDENCE STAGE",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "269398e631e6175727d5bb7b2031e2c8aececaf16c5f09445d7ef31671f3a113"
-        },
-        {
-          "column": "K",
-          "header": "STATEMENT",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "0fc2b7a1d9cadd10a9e6c7f412b4d5881e41e3bf1f97258c1f40716136caafdb"
-        },
-        {
-          "column": "L",
-          "header": "SOURCE URL",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "693bec8a103bae9ebdf169d195b3386ed36f78942dc66109c1b72482d9ebcd9c"
-        },
-        {
-          "column": "M",
-          "header": "SOURCE LOCATOR",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "d6c0646a84f3c9ca052d252b47bf1293f34b523ce4ba6fadf1c36532fab38da4"
-        },
-        {
-          "column": "N",
-          "header": "CHECKED AT",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "e4294fa3396f3b741b7b71cf8e7a431267e2a367ea1ead7bb382412fe482cc08"
-        },
-        {
-          "column": "O",
-          "header": "LIMITATIONS",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "ed4060dbcc91ac3a3d927c4756996306635ebad8598db096037af3563f46a89f"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://sisteplant.com/que-ofrecemos/r-bot/",
-          "publisher": "sisteplant.com",
-          "published": null,
-          "reviewed": "2026-12-31",
-          "publication_date_status": "not_stated"
-        }
-      ]
-    },
-    {
-      "op_id": "op-012",
-      "item_id": "row-12",
-      "kind": "append_row",
-      "sheet": "Integrator Capabilities",
-      "row": 122,
-      "header_row": 1,
-      "record": {
-        "key": {
-          "column": "A",
-          "header": "CAPABILITY ID",
-          "value_hmac": "2ea20559cf03a08a3d904b86b6e7eb5574c2a82a0cb0f3e4264ece3dd7c1abcb"
-        },
-        "unique": []
-      },
-      "cells": [
-        {
-          "column": "A",
-          "header": "CAPABILITY ID",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "1fd6364b1aff8a1dfd60bcc8474881cc816f290327e7ca802dcfa4bcdefab1b4"
-        },
-        {
-          "column": "B",
-          "header": "PROVIDER ID",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "22807840ee3b75e5e52d36d9b6b800a0c9c87283d72e882033959eaaa7fa7dc7"
-        },
-        {
-          "column": "C",
-          "header": "SERVICE",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "f5a809b034ab913ae35059247c5887a3588465d7d335cbe383bd03925ac6fd1d"
-        },
-        {
-          "column": "D",
-          "header": "TASK",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "71de193d013087c53a2063b20981e3b3644f9623f97b033b59839d2cb842fefe"
-        },
-        {
-          "column": "E",
-          "header": "PLATFORM",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "1069b3bbcc4243c417de97da7bdb7f40ca845cba06497b9f3dc1a599ec3f5d97"
-        },
-        {
-          "column": "F",
-          "header": "SERVICE TERRITORY",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "e796a6d63ac13fa134378e9a518d16094d9384c4832dd801fc5a98005450189e"
-        },
-        {
-          "column": "G",
-          "header": "DELIVERY",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "25f39bb1753c6cf70695e35bca5592252f249faee7e82cc4260ef94b0ccfd368"
-        },
-        {
-          "column": "H",
-          "header": "INTERFACES",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "292fdf1a2bfa26a5507a5fb2aae967814a7d5535b97795a23a4fbd43fe322e47"
-        },
-        {
-          "column": "I",
-          "header": "SUPPORT",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "314e13977d7c7a62cf7429c81ecb4a203f2185963c0d1cc0adddea17b5bd7221"
-        },
-        {
-          "column": "J",
-          "header": "EVIDENCE STAGE",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "5cc6572035374966e4c427a938f98e98a91be0c8bf8485678ec9a6ad9cebca0a"
-        },
-        {
-          "column": "K",
-          "header": "STATEMENT",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "6d6adedecd6028832489c117671f9aa872bcc0adf3a240f0a0fff05f0f395130"
-        },
-        {
-          "column": "L",
-          "header": "SOURCE URL",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "bd617a860ec938ccb2340e6d6f6f1ac1d7aa0a3f637a906e19b5e521da8e87e0"
-        },
-        {
-          "column": "M",
-          "header": "SOURCE LOCATOR",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "74270c24cc505c100b4bbb11c24508dd1960d1650d16ccbc2520d61eb88c06f7"
-        },
-        {
-          "column": "N",
-          "header": "CHECKED AT",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "b6d2c43c9d21344da270e755b91467d5565fa33f9abcdd70a3d295fa408799c1"
-        },
-        {
-          "column": "O",
-          "header": "LIMITATIONS",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "661bd8638de65790c7d2ca26aed15179958f59038bd5aee285980f2f8f111069"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
-          "publisher": "www.tecnalia.com",
-          "published": null,
-          "reviewed": "2026-12-31",
-          "publication_date_status": "not_stated"
+          "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+          "publisher": "www.cogitiar.es",
+          "published": "2025-12-17",
+          "reviewed": "2026-12-31"
         }
       ]
     }
   ],
   "private_payload": {
     "delivery": "Private native writer handoff outside Git.",
-    "cells": 90,
-    "sha256": "db5ad74c9f2476a75f0ce3e6a150d5e0b54ebbb126f042a53fba7b31e0875211"
+    "cells": 60,
+    "sha256": "466cc5bd730b625a01c2b96aa4d78480bcf0c0b0e9f01d1b262958d27914847e"
   }
 }
