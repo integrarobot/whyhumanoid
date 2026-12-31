@@ -1,0 +1,61 @@
+:root{color-scheme:dark;--ink:#0b0c0e;--panel:#111316;--bone:#eae6dd;--muted:#b2b2ad;--amber:#f0a23b;--rule:#303338}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--bone);font:15px/1.48 "Instrument Sans",Arial,sans-serif}
+header>div,main{max-width:1240px;margin:auto;padding:15px 3%}
+header{border-bottom:1px solid var(--rule)}
+a,summary{color:var(--amber);text-underline-offset:4px}
+a{text-decoration:none}a:hover{text-decoration:underline}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--ink);padding:9px}
+.brand,.bar,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:21px;letter-spacing:-.045em;font-weight:bold;color:var(--bone)}
+.bar,footer{justify-content:space-between}header nav{gap:20px}
+header nav a:first-child{color:var(--bone)}
+.intro{margin-top:10px}
+.kicker,.mono,.times,td:not(:first-child),#off,#events{font:13px/1.55 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.kicker{font-size:11px;font-weight:bold;letter-spacing:.12em;color:var(--amber);text-transform:uppercase}
+h1{font:normal clamp(32px,4.1vw,52px)/1.1 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;margin:6px 0}
+p{margin:6px 0 14px;color:var(--muted)}
+#cases{margin:18px 0;gap:6px}
+button,select{background:#171a1e;color:var(--bone);border:1px solid #44474b;border-radius:6px;font:600 14px Arial,sans-serif;min-height:42px;padding:8px 14px;cursor:pointer}
+button:hover,button[aria-pressed=true],#save{border-color:var(--amber);color:var(--amber)}
+button[aria-pressed=true]{background:#342718}
+#play{background:var(--amber);border-color:transparent;color:var(--ink);min-width:92px}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #b9fa69;outline-offset:2px}
+section,article,aside{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(310px,1fr);gap:14px}
+canvas{display:block;width:100%;height:clamp(265px,29vw,360px);margin:12px 0;border-radius:6px;touch-action:none}
+input{width:100%;margin:8px 0 13px;accent-color:var(--amber)}
+#state{font-size:17px}#duration,.mono,footer,.key{color:var(--muted)}
+#verdict{font-size:27px;letter-spacing:-.04em;font-weight:bold}
+#msg{border-left:2px solid var(--amber);padding:6px 10px;background:#211e19;color:var(--bone)}
+#off{float:right;color:var(--amber)}
+h2{font-size:19px;letter-spacing:-.025em;margin:5px 0}
+#paths p{border-top:1px solid var(--rule);margin:0;padding:7px 0}
+#paths b{color:var(--bone)}.key{font-size:13px;margin-top:12px}
+i{display:inline-block;width:10px;height:10px;background:#df5441;border-radius:2px}i+i{background:#b9fa69}
+summary{cursor:pointer;padding:6px 0}#events{padding-left:26px}
+article{margin-top:14px}.scroll{overflow:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}
+td,th{padding:9px;border-bottom:1px solid var(--rule)}th{font-size:13px;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+.active{background:#2c2318;color:#ffba5e}
+footer{padding:22px 0}
+@media(max-width:760px){
+ .grid{display:block}aside{margin-top:10px}body{font-size:14px}
+ section,aside,article{padding:11px}button,select{padding:8px 11px}
+ canvas{height:236px}header>div{padding-block:10px}header nav{font-size:13px}
+ #cases{display:grid;grid-template-columns:1fr 1fr}
+ .times{gap:4px;font-size:11px}#play{min-width:62px}
+ .intro{margin:0 0 8px}#offset{margin-top:14px}
+}
+
+#comparison{border-left:2px solid var(--amber);padding:4px 12px;margin:12px 0}
+#comparison p{color:var(--bone);margin:5px 0}
+th{white-space:normal;vertical-align:bottom}
+th:first-child{white-space:nowrap}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--panel)}
+.active td:first-child{background:#2c2318}
+@media(max-width:760px){td,th{padding:7px 5px}#cases button{min-height:44px}}
+canvas[hidden]{display:none}
+@media(max-width:760px){.scroll::before{content:"Scroll across for all metrics →";display:block;color:var(--muted);font-size:12px;padding-bottom:6px;position:sticky;left:0}}

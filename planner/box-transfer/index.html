@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare a manual cart and a simulated gantry moving a box between two stations. Test a detour and a blocked path in this synthetic Planner exercise.">
+<link rel="canonical" href="https://whyhumanoid.com/planner/box-transfer/">
+<title>Box transfer simulator · Planner · whyhumanoid</title>
+<link rel="stylesheet" href="transfer.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to simulator</a>
+<header><div class="bar"><a class="brand" href="/"><img src="/assets/whyhumanoid-logo.svg" width="32" height="32" alt="">whyhumanoid</a><nav aria-label="Services"><a href="/planner/">Planner</a> <a href="/robot-deployment-report/">Deployment report</a></nav></div></header>
+<main id="main">
+<div class="bar intro"><div><div class="kicker">Planner &nbsp;/&nbsp; Synthetic exercise</div><h1>Box transfer simulator</h1></div><button id="save">Export JSON ↓</button></div>
+<p>Can a gantry match a manual cart? Compare good boxes delivered from A to B in one simulated hour. Routes are checked against simplified geometry. Physical safety is unverified.</p>
+<nav id="cases" aria-label="Scenario"><button>Manual cart</button><button>Direct route</button><button>Detour</button><button>Blocked path</button></nav>
+<noscript>Enable JavaScript to calculate routes and replay this fictional task.</noscript>
+<div class="grid">
+<section aria-label="Motion preview">
+<div class="bar"><b id="state" role="status"></b><div><button id="rot">Rotate</button> <button id="top">Top view</button></div></div>
+<canvas aria-label="Gantry, box and stations A and B. Drag the scene or use Rotate and Top view."></canvas>
+<div id="warning" role="alert"></div>
+<div class="bar times"><span id="clock"></span><span id="duration"></span></div>
+<input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Cycle position">
+<div class="bar"><div><button id="play">Play</button> <button id="reset">Reset</button></div>
+<label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+</section>
+<aside>
+<div class="kicker">Model result</div><div id="verdict" aria-live="polite"></div><p id="msg"></p>
+<label for="offset">Shift station B along X <b id="off"></b></label>
+<input id="offset" type="range" min="-1" max="1" step=".05" value="0">
+<p id="geometry"></p><h2>Candidate routes</h2><div id="paths"></div>
+<p class="key"><i></i> Barrier &nbsp; <i></i> Selected path &nbsp; · &nbsp; 0.5 m grid</p>
+<details><summary>Planned events</summary><ol id="events"></ol></details>
+</aside></div>
+<article><div class="bar"><h2>One hour of simulated flow</h2><span class="mono">240 arrivals · Seed 83</span></div>
+<p>Good boxes reach the end of the line and pass the simulated quality check.</p>
+<div id="comparison" aria-live="polite"></div>
+<div class="scroll" role="region" tabindex="0" aria-label="Scenario comparison. Scroll horizontally for all metrics.">
+<table><thead><tr><th>Scenario</th><th>Good boxes/h</th><th>Routes available</th><th>Cycle</th><th>Per cycle</th><th>Transfer time in flow model (s)</th><th>In process</th><th>Rejects</th><th>Faults</th><th>Assists</th></tr></thead><tbody></tbody></table></div>
+<p>The cart takes an assumed 18 seconds per box at every distance. The gantry cycle includes its empty return. A rejected route has no output estimate. These figures cannot establish savings or a return on investment.</p>
+<details><summary>Assumptions and limits</summary>
+<p>Station A starts with one box. B is empty. The tool starts above A. Motion follows one axis at a time with a fixed box orientation and an ideal grip. Red marks the barrier. The model checks travel limits and swept volumes against that barrier with a 5 cm allowance. This is not a safety distance.</p>
+<p>The flow model rounds each transfer up to a whole second. Infeed takes 6 s and outfeed 8 s. Each operation has a 2% fault probability and a 3% chance of assistance, adding 60 s and 30 s respectively. Final rejection probability is 2%. Queues have no capacity limit. Playback speed only changes viewing time.</p>
+<p>All geometry, speeds and rates are synthetic. There is no real robot, sensor input, contact physics or certification. Check travel, loads, clearances, grip, assistance and safe stops with a qualified integrator. The JSON export includes candidate routes, model inputs, planned events and flow metrics. Nothing is saved to your account.</p>
+</details>
+<h2>What to measure on site</h2>
+<p>Sketch both stations and the return path. Record the distance between pickup and drop-off, station heights, box dimensions and weight, and the narrowest clearance around obstacles. Time complete cycles, including returns, stops and assistance. Count good boxes over the same interval for each option.</p></article>
+<footer><a href="/planner/">← Planner</a><span>whyhumanoid · 03.1</span></footer>
+</main><script type="module" src="view.mjs"></script></body></html>
