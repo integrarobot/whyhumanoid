@@ -11851,7 +11851,7 @@
         "source:undated:integrators-it31-row-17",
         "source:undated:integrators-it31-row-18"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 18,
       "cells": 332,
       "private_cells": 202,
@@ -11896,7 +11896,54 @@
         "relativeTo": "IND31 verified readback and native bounds, 31 December.",
         "production": false
       },
-      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal integrators import and publication."
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261231-integrators-it31",
+        "main": "cf9a616c8e639714ddc13fb45af78c941e7fb9ee",
+        "plan_sha256": "92688361c81850e00ede030c6163ff437a7e40442317bbe9115cfdc6cb5e2e02",
+        "payload_sha256": "b239e80e8b0e9fb1436787b753385e8c8168501deba6dc870ab2b55c36e82286",
+        "cells_written": 332,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Integrators": 98,
+          "Integrator Capabilities": 126,
+          "Integrator Projects": 91
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-31T21:22:43.278Z",
+        "formats_verified": 332,
+        "neighbors_unchanged": 114,
+        "tables_verified": true,
+        "links_verified": 12
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261231-integrators-it31",
+        "public_plan_sha256": "92688361c81850e00ede030c6163ff437a7e40442317bbe9115cfdc6cb5e2e02",
+        "private_payload_sha256": "b239e80e8b0e9fb1436787b753385e8c8168501deba6dc870ab2b55c36e82286",
+        "cells_checked": 332,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1286,
+        "ci": 53036030143,
+        "commit": "cf9a616c8e639714ddc13fb45af78c941e7fb9ee"
+      },
+      "imports": [
+        {
+          "scope": "integrators",
+          "simulation": 53040479370,
+          "run": 53040602770,
+          "snapshot": "2026-12-31T21:24:20.000Z",
+          "added": 5,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }

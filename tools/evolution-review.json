@@ -795,6 +795,56 @@
         "label": "Hexagon reports training at Schaeffler",
         "excerpt": "2026-12-18",
         "evidence_excerpt": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership."
+      },
+      {
+        "id": "geo-galliera-genoa-rosa",
+        "project": "proj_galliera_genoa_rosa",
+        "date": "2021-12-21",
+        "providers": [
+          "int_madlab_italy",
+          "int_scuola_robotica"
+        ],
+        "row": "corroborated",
+        "label": "Research team reports group sessions at Galliera",
+        "excerpt": "21 December 2021",
+        "evidence_excerpt": "Partner and cultural institution accounts"
+      },
+      {
+        "id": "geo-meridiana-monza-nao",
+        "project": "proj_meridiana_monza_nao",
+        "date": "2021-03-30",
+        "providers": [
+          "int_scuola_robotica"
+        ],
+        "row": "corroborated",
+        "label": "La Meridiana reports staff use of NAO in Monza",
+        "excerpt": "30 March 2021",
+        "evidence_excerpt": "Operator confirms staff-led sessions with NAO in Monza"
+      },
+      {
+        "id": "geo-palazzo-reale-genoa-pepper",
+        "project": "proj_palazzo_reale_genoa_pepper",
+        "date": "2019-05-18",
+        "providers": [
+          "int_madlab_italy"
+        ],
+        "row": "corroborated",
+        "label": "Pepper treasure hunt at Palazzo Reale",
+        "excerpt": "18 May 2019",
+        "evidence_excerpt": "Partner and cultural institution accounts"
+      },
+      {
+        "id": "geo-muba-milan-pepper",
+        "project": "proj_muba_milan_pepper",
+        "date": "2019-08-28",
+        "providers": [
+          "int_madlab_italy",
+          "int_scuola_robotica"
+        ],
+        "row": "provider",
+        "label": "MadLab reports a visitor study at MuBa",
+        "excerpt": "28 August 2019",
+        "evidence_excerpt": "Partner and cultural institution accounts"
       }
     ],
     "not_counted": [

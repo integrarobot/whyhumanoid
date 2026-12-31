@@ -454,6 +454,26 @@
     "int_fill_gurten": {
       "group": "partnership",
       "basis": "Joint programme announced. Site acceptance remains unresolved."
+    },
+    "int_aispiria": {
+      "group": "offering",
+      "basis": "Provider describes an integration offer. Customer acceptance remains unverified."
+    },
+    "int_infinite_machines": {
+      "group": "technical",
+      "basis": "Provider reports an internal trial"
+    },
+    "int_madlab_italy": {
+      "group": "corroborated_project",
+      "basis": "Partner and cultural institution accounts"
+    },
+    "int_omitech": {
+      "group": "technical",
+      "basis": "Provider account of a donation and demonstration"
+    },
+    "int_scuola_robotica": {
+      "group": "corroborated_project",
+      "basis": "Operator confirms staff-led sessions with NAO in Monza"
     }
   },
   "project_types": {
