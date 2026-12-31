@@ -54,5 +54,14 @@ test('the factory and exposure edition preserves the public sources and 16 table
  const name='robot-insurance-data-2026-12-31-v7-r4.zip',b=read('../insurance/'+name);
  assert.equal(b.readUInt16LE(b.length-12),18);
  assert.equal(createHash('sha256').update(b).digest('hex'),'514890a9f2ef41c7c3c891c8a44835fadeae7cc8012225ea5606036c2d5a2e98');
- if(page.includes('id="mk-archive" href="./'+name+'"'))assert(page.includes('Model 7 · Revision 4 · 155 KB · 16 CSV files'));
+ if(page.includes('id="mk-archive" href="./'+name+'"')){
+   assert(page.includes('Model 7 · Revision 4 · 155 KB · 16 CSV files'));
+   for(const rev of [2,3]){
+     const file='robot-insurance-data-2026-12-31-v7-r'+rev+'.zip';
+     const prior=read('../insurance/'+file);
+     assert.equal(prior.readUInt16LE(prior.length-12),14+rev);
+     assert(page.includes('href="./'+file+'" title="Model 7 · Revision '+rev));
+     assert(page.includes('<br>'+String(12+rev)+' CSV files · ZIP ↓'));
+   }
+ }
 });
