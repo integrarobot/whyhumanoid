@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the whyhumanoid master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-31T16:40:59.000Z",
+ "snapshot": "2026-12-31T18:20:46.000Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 91
+  "rows": 98
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 86,
+   "count": 93,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -101,7 +101,14 @@
     "int_deusens",
     "int_homo_robotis",
     "int_integra_tecnologia",
-    "int_tecnalia"
+    "int_tecnalia",
+    "int_aimbo",
+    "int_sap_se",
+    "int_nucleus_robotics",
+    "int_id_industrial_dynamics",
+    "int_diligent_robotics",
+    "int_hexagon_robotics",
+    "int_fill_gurten"
    ]
   },
   {
@@ -134,7 +141,7 @@
    "status": "humanoid",
    "label": "Named project, corroborated",
    "explanation": "A named customer or partner project confirmed by the customer, a partner or a joint announcement. Pilot or proof-of-concept scale unless the sources say more.",
-   "count": 17
+   "count": 21
   },
   {
    "id": "provider_project",
@@ -155,14 +162,14 @@
    "status": "humanoid",
    "label": "Partnership announced",
    "explanation": "An integration or service partnership or agreement announced by the provider, the manufacturer or both. No named end-customer completion.",
-   "count": 10
+   "count": 11
   },
   {
    "id": "technical",
    "status": "humanoid",
    "label": "Published technical or research work",
    "explanation": "Published documentation, code, lab engineering or a university-confirmed collaboration. Not a customer deployment.",
-   "count": 9
+   "count": 11
   },
   {
    "id": "offering",
@@ -194,16 +201,16 @@
   }
  ],
  "counts": {
-  "providers": 91,
-  "humanoid": 86,
+  "providers": 98,
+  "humanoid": 93,
   "projects": 8,
-  "linked_projects": 79,
-  "capabilities": 119,
+  "linked_projects": 91,
+  "capabilities": 126,
   "tasks": [
    {
     "id": "part_handling",
     "label": "Part and material handling",
-    "count": 13
+    "count": 15
    },
    {
     "id": "machine_tending",
@@ -213,12 +220,12 @@
    {
     "id": "tote_handling",
     "label": "Tote, bin and parcel handling",
-    "count": 9
+    "count": 11
    },
    {
     "id": "picking",
     "label": "Picking",
-    "count": 9
+    "count": 10
    },
    {
     "id": "kitting_packing",
@@ -228,12 +235,12 @@
    {
     "id": "assembly",
     "label": "Assembly",
-    "count": 1
+    "count": 2
    },
    {
     "id": "inspection",
     "label": "Inspection",
-    "count": 4
+    "count": 6
    },
    {
     "id": "transport",
@@ -253,7 +260,7 @@
    {
     "id": "research_education",
     "label": "Research and education",
-    "count": 2
+    "count": 3
    },
    {
     "id": "events",
@@ -265,17 +272,17 @@
    {
     "id": "lead",
     "label": "Lead or system integration",
-    "count": 23
+    "count": 27
    },
    {
     "id": "oem",
     "label": "OEM-led delivery",
-    "count": 15
+    "count": 16
    },
    {
     "id": "specialist",
     "label": "Specialist",
-    "count": 23
+    "count": 24
    }
   ],
   "regions": [
@@ -324,13 +331,13 @@
   ],
   "priced": 4,
   "corroborated_projects": 4,
-  "named_projects": 82,
+  "named_projects": 94,
   "reviewed_projects": 9,
   "dossier_stages": [
    {
     "id": "announced",
     "label": "Announced",
-    "count": 11
+    "count": 12
    },
    {
     "id": "demonstration",
@@ -340,17 +347,17 @@
    {
     "id": "trial",
     "label": "Trial",
-    "count": 22
+    "count": 29
    },
    {
     "id": "pilot",
     "label": "Pilot",
-    "count": 18
+    "count": 20
    },
    {
     "id": "deployment",
     "label": "Deployment",
-    "count": 17
+    "count": 19
    }
   ],
   "roles": [
@@ -362,17 +369,17 @@
    {
     "id": "integration",
     "label": "System integration",
-    "count": 61
+    "count": 65
    },
    {
     "id": "software",
     "label": "Software and AI",
-    "count": 45
+    "count": 46
    },
    {
     "id": "engineering",
     "label": "Engineering and R&D",
-    "count": 24
+    "count": 26
    },
    {
     "id": "training",
@@ -382,12 +389,12 @@
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 24
+    "count": 25
    },
    {
     "id": "operations",
     "label": "Operations and pilots",
-    "count": 8
+    "count": 9
    }
   ],
   "services": [
@@ -399,7 +406,7 @@
    {
     "id": "design",
     "label": "Solution and workflow design",
-    "count": 19
+    "count": 20
    },
    {
     "id": "integration",
@@ -409,7 +416,7 @@
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 39
+    "count": 40
    },
    {
     "id": "teleoperation",
@@ -419,7 +426,7 @@
    {
     "id": "pilots",
     "label": "Pilots and proofs of concept",
-    "count": 31
+    "count": 32
    },
    {
     "id": "safety",
@@ -434,7 +441,7 @@
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 46
+    "count": 50
    },
    {
     "id": "operations",
@@ -446,7 +453,7 @@
    {
     "id": "unitree",
     "label": "Unitree (any model)",
-    "count": 34
+    "count": 35
    },
    {
     "id": "unitree-g1",
@@ -551,19 +558,19 @@
    {
     "id": "none",
     "label": "No humanoid platform named",
-    "count": 31
+    "count": 37
    }
   ],
   "sectors": [
    {
     "id": "manufacturing",
     "label": "Manufacturing and industry",
-    "count": 49
+    "count": 55
    },
    {
     "id": "logistics",
     "label": "Warehousing and logistics",
-    "count": 34
+    "count": 38
    },
    {
     "id": "research",
@@ -755,7 +762,7 @@
    {
     "id": "not-established",
     "label": "Not established",
-    "count": 30
+    "count": 37
    }
   ]
  },
@@ -763,61 +770,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 87,
+   "established": 94,
    "unknown": 4
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
    "established": 63,
-   "unknown": 28
+   "unknown": 35
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 86,
+   "established": 93,
    "unknown": 5
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 61,
-   "unknown": 30
+   "established": 67,
+   "unknown": 31
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 83,
+   "established": 90,
    "unknown": 8
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
-   "established": 57,
-   "unknown": 34
+   "established": 59,
+   "unknown": 39
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 66,
-   "unknown": 25
+   "established": 71,
+   "unknown": 27
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 90,
+   "established": 97,
    "unknown": 1
   },
   {
    "field": "pricing",
    "label": "Pricing",
-   "established": 28,
-   "unknown": 63
+   "established": 29,
+   "unknown": 69
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 81,
+   "established": 88,
    "unknown": 10
   }
  ],
@@ -1559,13 +1566,13 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-31T16:40:59.000Z",
+  "exported_at": "2026-12-31T18:20:46.000Z",
   "present": {
    "capabilities": true,
    "projects": true
   },
-  "capabilities": 119,
-  "projects": 79,
+  "capabilities": 126,
+  "projects": 91,
   "linked_to_reviewed": [
    {
     "evidence_id": "proj_mine_txistu_polo_iris",
@@ -15142,6 +15149,891 @@
     "software": null,
     "makers": []
    }
+  },
+  {
+   "id": "int_aimbo",
+   "sheet_row": 92,
+   "name": "AIMBO AG",
+   "display_name": "AIMBO AG",
+   "url": "https://aimbo.ch/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "Partner-documented proof of concept in a dedicated test environment",
+   "tags": {
+    "roles": [
+     "integration"
+    ],
+    "services": [
+     "pilots",
+     "support"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing",
+     "logistics"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "tote_handling"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "lead"
+    ],
+    "delivery_documented": [
+     "lead"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "AIMBO AG",
+    "url": "https://aimbo.ch/",
+    "description": "SAP identifies AIMBO as the team that trained and integrated one Anigon at a European Bosch test facility. The project used dedicated test systems. The country and production acceptance remain unknown.",
+    "provider_id": "int_aimbo",
+    "canonical_name": "AIMBO AG",
+    "roles": "Robot deployment middleware and on-site integration",
+    "evidenced_location": "Altendorf, Schwyz, Switzerland",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Anigon with Bosch dual grippers",
+    "services": "Turn warehouse instructions into robot missions and return the result to the enterprise system",
+    "sectors": "Industrial logistics",
+    "humanoid_claim_status": "Anigon in a Bosch intralogistics proof of concept",
+    "evidence_stage": "Partner-documented proof of concept in a dedicated test environment",
+    "humanoid_project": "Bosch intralogistics test with SAP and AIMBO",
+    "software_stack": "SAP EWM and SAP S/4HANA via SAP embodied AI",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "On-site response times and maintenance coverage are undisclosed.",
+    "delivery_model": "Simulation, pilot preparation and integration",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE\nhttps://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/\nhttps://ch.linkedin.com/company/aimborobotics",
+    "source_dates": "SAP publication 2025-11-05. AIMBO report 2026-06-20. Test dates unconfirmed.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Partner-documented proof of concept in a dedicated test environment",
+    "limitations": "Has any facility accepted the workflow, and how would failed missions be reconciled with inventory without double booking?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "The SAP and AIMBO test involved an Anigon. The Swiss headquarters does not establish a service territory."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "pricing"
+   ],
+   "sources": [
+    "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+    "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+    "https://ch.linkedin.com/company/aimborobotics"
+   ],
+   "projects": [
+    "proj_bosch_aimbo_anigon"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_aimbo_industrial_scope",
+     "provider_id": "int_aimbo",
+     "service": "Robot deployment middleware and on-site integration",
+     "task": "Integrate a humanoid with warehouse management",
+     "tasks": [],
+     "platform": "Anigon with Bosch dual grippers",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Pilot preparation and integration in dedicated test systems",
+     "delivery_kind": "lead",
+     "interfaces": "SAP EWM and SAP S/4HANA via SAP embodied AI",
+     "support": "On-site response times and maintenance coverage are undisclosed.",
+     "evidence_stage": "partner_documented",
+     "statement": "SAP reports that AIMBO trained and integrated one Anigon in a dedicated test environment covering three bin configurations and three workstation layouts.",
+     "source": {
+      "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+      "locator": "Bosch and AIMBO section, dedicated test environment"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Has any facility accepted the workflow, and how would failed missions be reconciled with inventory without double booking?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_bosch_aimbo_anigon",
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "integration",
+      "pilots",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_sap_se",
+   "sheet_row": 93,
+   "name": "SAP SE",
+   "display_name": "SAP SE",
+   "url": "https://www.sap.com/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "Operator and partner sources document software integration in named projects",
+   "tags": {
+    "roles": [
+     "integration",
+     "software"
+    ],
+    "services": [
+     "design"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing",
+     "logistics"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "tote_handling",
+     "picking",
+     "inspection"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [
+     "specialist"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "SAP SE",
+    "url": "https://www.sap.com/",
+    "description": "SAP provides warehouse software and task context for robotics partners. Accenture credits SAP with leading the warehouse management integration in a Duisburg pilot and identifies Lukasz Ostrowski as head of Embodied AI and Robotics in April 2026.",
+    "provider_id": "int_sap_se",
+    "canonical_name": "SAP SE",
+    "roles": "Enterprise software and warehouse management integration",
+    "evidenced_location": "Walldorf, Germany",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Anigon, 4NE1, HMND 01 Alpha Wheeled and an unnamed inspection platform",
+    "services": "Connect warehouse orders, inventory and inspection results to robot workflows",
+    "sectors": "Warehouse logistics and automotive manufacturing",
+    "humanoid_claim_status": "Explicit humanoid application: Anigon, 4NE1, HMND 01 Alpha Wheeled and an unnamed inspection platform",
+    "evidence_stage": "Operator and partner sources document software integration in named projects",
+    "humanoid_project": "Bosch, BITZER and Martur Fompak. Accenture separately documents SAP’s software role in the existing Vodafone Duisburg pilot.",
+    "software_stack": "SAP EWM, S/4HANA, SAP BTP and Joule, depending on the project",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Enterprise software layer delivered with integration partners",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations\nhttps://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/\nhttps://marturfompak.com/newsroom/sap-innovation-awards-2026\nhttps://neura-robotics.com/neura-sap-bitzer-redefining-logistics/\nhttps://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/\nhttps://www.sap.com/corporate/de/legal/impressum.html\nhttps://news.sap.com/2026/05/martur-fompak-international-throughput-efficiency-intelligent-robotics-joule-embodied-ai/",
+    "source_dates": "SAP and NEURA reports dated 2025-11-05. Humanoid reported the Martur Fompak test on 2026-03-30. Accenture reported the Duisburg pilot on 2026-04-22. SAP described the wider Martur Fompak programme on 2026-05-20.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Operator and partner sources document software integration in named projects",
+    "limitations": "Who would reconcile differences between warehouse records and physical robot movements?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Software integration only for the humanoid workflows described here. Robot commissioning and field support require separate verification. Confirm which partner handles exceptions and inventory reconciliation."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "support",
+    "pricing"
+   ],
+   "sources": [
+    "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+    "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+    "https://marturfompak.com/newsroom/sap-innovation-awards-2026",
+    "https://neura-robotics.com/neura-sap-bitzer-redefining-logistics/",
+    "https://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/",
+    "https://www.sap.com/corporate/de/legal/impressum.html",
+    "https://news.sap.com/2026/05/martur-fompak-international-throughput-efficiency-intelligent-robotics-joule-embodied-ai/"
+   ],
+   "projects": [
+    "proj_bosch_aimbo_anigon",
+    "proj_sap_bitzer_rottenburg",
+    "proj_sap_martur_klt"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_sap_se_industrial_scope",
+     "provider_id": "int_sap_se",
+     "service": "Enterprise software and warehouse management integration",
+     "task": "Connect a warehouse inspection to the warehouse management system",
+     "tasks": [
+      "inspection"
+     ],
+     "platform": "Humanoid robot in the Vodafone Duisburg pilot, model not named by Accenture",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Enterprise software layer delivered with integration partners",
+     "delivery_kind": "specialist",
+     "interfaces": "Warehouse management system and SAP Joule",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "partner_documented",
+     "statement": "Accenture credits SAP with leading the warehouse management integration at Vodafone in Duisburg.",
+     "source": {
+      "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+      "locator": "Partner roles in the Duisburg pilot"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Who would reconcile differences between warehouse records and physical robot movements?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "integration",
+      "software"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_nucleus_robotics",
+   "sheet_row": 94,
+   "name": "Nucleus Robotics",
+   "display_name": "Nucleus Robotics",
+   "url": "https://nucleuslab.ai/",
+   "status": "humanoid",
+   "group": "technical",
+   "basis": "Provider-reported factory trial with undisclosed operator",
+   "tags": {
+    "roles": [
+     "integration",
+     "support"
+    ],
+    "services": [],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing",
+     "logistics"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "part_handling"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "lead"
+    ],
+    "delivery_documented": [
+     "lead"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Nucleus Robotics",
+    "url": "https://nucleuslab.ai/",
+    "description": "Nucleus Robotics describes a supervised trial at an unnamed German factory. Its December 2026 terms identify Melvin Schwarz as managing director. igus reports that Nucleus plans to procure up to 100 robots via RBTX.",
+    "provider_id": "int_nucleus_robotics",
+    "canonical_name": "Nucleus Robotics",
+    "roles": "Intralogistics system integration, commissioning and operating support",
+    "evidenced_location": "Gütersloh, North Rhine-Westphalia, Germany",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Nucleus I and Nucleus II. Site continuity between the two reports is unknown.",
+    "services": "Transport and stage materials in existing facilities",
+    "sectors": "Industrial logistics",
+    "humanoid_claim_status": "Explicit humanoid application: Nucleus I and Nucleus II. Site continuity between the two reports is unknown.",
+    "evidence_stage": "Provider-reported factory trial with undisclosed operator",
+    "humanoid_project": "German factory logistics trial reported by the provider",
+    "software_stack": "Nucleus AI, NucleusOS, 3D scanning and simulation",
+    "teleoperation_and_data": "Nucleus describes three weeks of supervised control in its training process. No intervention rate is available for this site.",
+    "support": "Define service hours, uptime and response times in the site agreement. The Premium hourly rate includes Servicing Plus.",
+    "delivery_model": "Hourly service with initial on-site introduction",
+    "pricing": "Published net starting rates are EUR 25 per hour for Standard and EUR 28.75 for Premium. Introduction of the first robot starts at EUR 25,000. Additional robots and operating hours require agreement.",
+    "source_urls": "https://nucleuslab.ai/\nhttps://nucleuslab.ai/agb/\nhttps://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3\nhttps://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_weve-deployed-one-of-europes-most-industrial-activity-7502976749702483969-kpPt\nhttps://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/",
+    "source_dates": "Nucleus I report 2026-08-05. Nucleus II report 2026-09-08. igus announcement 2026-11-25. Terms dated 2026-12-20. Rates checked 2026-12-31.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Provider-reported factory trial with undisclosed operator",
+    "limitations": "Can the operator confirm the task, completed units, scheduled hours, human interventions and whether service continued?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Request the operating log, paid hours and total human support time. Verify responsibility for safe recovery, remote control and use of training data."
+   },
+   "unknown": [
+    "service_coverage"
+   ],
+   "sources": [
+    "https://nucleuslab.ai/",
+    "https://nucleuslab.ai/agb/",
+    "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+    "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_weve-deployed-one-of-europes-most-industrial-activity-7502976749702483969-kpPt",
+    "https://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/"
+   ],
+   "projects": [
+    "proj_nucleus_factory_logistics"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_nucleus_robotics_industrial_scope",
+     "provider_id": "int_nucleus_robotics",
+     "service": "Intralogistics system integration, commissioning and operating support",
+     "task": "Simulate and commission material handling tasks",
+     "tasks": [
+      "part_handling"
+     ],
+     "platform": "Humanoid platforms, specific model not established by igus",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Simulation and on-site commissioning",
+     "delivery_kind": "lead",
+     "interfaces": "Factory modelling and simulation",
+     "support": "Confirm local support and response times separately.",
+     "evidence_stage": "partner_documented",
+     "statement": "igus describes factory modelling, simulation and on-site commissioning by Nucleus. The procurement target is prospective.",
+     "source": {
+      "url": "https://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/",
+      "locator": "Getting a humanoid fleet with RBTX"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Can the operator confirm the task, completed units, scheduled hours, human interventions and whether service continued?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "integration",
+      "software",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_id_industrial_dynamics",
+   "sheet_row": 95,
+   "name": "ID: Industrial Dynamics GmbH",
+   "display_name": "ID: Industrial Dynamics GmbH",
+   "url": "https://www.industrialdynamics.de/",
+   "status": "humanoid",
+   "group": "technical",
+   "basis": "Internal technical activity only. No customer deployment established.",
+   "tags": {
+    "roles": [],
+    "services": [
+     "software"
+    ],
+    "platforms": [
+     "unitree"
+    ],
+    "sectors": [
+     "manufacturing"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "lead"
+    ],
+    "delivery_documented": [
+     "lead"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [
+     "unitree"
+    ],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "ID: Industrial Dynamics GmbH",
+    "url": "https://www.industrialdynamics.de/",
+    "description": "ID Industrial Dynamics lists Danny Rausch as managing director and offers industrial automation from design to commissioning. Andreas Elsäßer described an internal first walk with a Unitree humanoid. No customer task or acceptance is documented.",
+    "provider_id": "int_id_industrial_dynamics",
+    "canonical_name": "ID: Industrial Dynamics GmbH",
+    "roles": "Industrial automation and robot programming",
+    "evidenced_location": "Niederwürschnitz and Lößnitz, Saxony, Germany",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Unitree humanoid, exact model not stated",
+    "services": "Commission a humanoid for internal development",
+    "sectors": "Industrial automation",
+    "humanoid_claim_status": "Explicit humanoid application: Unitree humanoid, exact model not stated",
+    "evidence_stage": "Internal technical activity only. No customer deployment established.",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "Mechanical and software integration",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Industrial system integration. Humanoid delivery terms unconfirmed.",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://www.industrialdynamics.de/\nhttps://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse\nhttps://www.industrialdynamics.de/kontakt/",
+    "source_dates": "Internal Unitree test reported 2026-06-02. Company and contact pages undated.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Internal technical activity only. No customer deployment established.",
+    "limitations": "Has a customer tested a task since the internal walking trial? If so, did the customer accept the result?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "humanoid_project",
+    "teleoperation_and_data",
+    "support",
+    "pricing"
+   ],
+   "sources": [
+    "https://www.industrialdynamics.de/",
+    "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+    "https://www.industrialdynamics.de/kontakt/"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_id_industrial_dynamics_industrial_scope",
+     "provider_id": "int_id_industrial_dynamics",
+     "service": "Internal humanoid robot integration",
+     "task": "Start internal humanoid commissioning",
+     "tasks": [],
+     "platform": "Unitree humanoid, exact model not stated",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Internal walking test only",
+     "delivery_kind": "lead",
+     "interfaces": "Training for a first walk",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "provider_documented",
+     "statement": "Andreas Elsäßer described the first walking test of a Unitree humanoid at ID: Industrial Dynamics. The report does not name a customer task.",
+     "source": {
+      "url": "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+      "locator": "First walking test and start of training"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Has a customer tested a task since the internal walking trial? If so, did the customer accept the result?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [
+      "unitree"
+     ],
+     "services": [
+      "integration",
+      "pilots"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": [
+     "Unitree"
+    ]
+   }
+  },
+  {
+   "id": "int_diligent_robotics",
+   "sheet_row": 96,
+   "name": "Diligent Robotics",
+   "display_name": "Diligent Robotics",
+   "url": "https://www.diligentrobots.com/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "ThedaCare and Northwestern Medicine report deliveries. Saint Luke’s confirms a pilot in Kansas City.",
+   "tags": {
+    "roles": [
+     "integration"
+    ],
+    "services": [
+     "support"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "logistics"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "research_education"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "lead"
+    ],
+    "delivery_documented": [
+     "lead"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Diligent Robotics",
+    "url": "https://www.diligentrobots.com/",
+    "description": "Diligent Robotics, a Serve Robotics company co-founded by Andrea Thomaz and Vivian Chu, supplies Moxi for hospital deliveries. Staff request trips and load supplies. Moxi uses a mobile base and an arm to navigate doors and lifts.",
+    "provider_id": "int_diligent_robotics",
+    "canonical_name": "Diligent Robotics",
+    "roles": "Manufacturer-led hospital integration",
+    "evidenced_location": "Austin, Texas, United States",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Moxi, a wheeled mobile manipulator marketed as a humanoid",
+    "services": "Transport medication, specimens and supplies between departments",
+    "sectors": "Hospital logistics",
+    "humanoid_claim_status": "Explicit humanoid application: Moxi, a wheeled mobile manipulator marketed as a humanoid",
+    "evidence_stage": "ThedaCare and Northwestern Medicine report deliveries. Saint Luke’s confirms a pilot in Kansas City.",
+    "humanoid_project": "ThedaCare Regional Medical Center-Neenah, Northwestern Memorial Hospital and Saint Luke’s Hospital of Kansas City",
+    "software_stack": "Staff requests, locked drawers, secure doors and lift access",
+    "teleoperation_and_data": "Staff request and load deliveries. Diligent describes manual and autonomous modes. The hospitals do not report intervention rates.",
+    "support": "An Austin job posting describes overnight fleet monitoring and live troubleshooting duties. Site staffing, service levels and response times remain unconfirmed.",
+    "delivery_model": "Robot as a service for hospitals",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://www.diligentrobots.com/about\nhttps://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20\nhttps://www.diligentrobots.com/blog/not-a-pilot-not-a-prototypediligent-robotics-hits-1-million-humanoid-deliveriesnbspacross-fleetnbspsupportingnbsphealthcare-customers\nhttps://www.diligentrobots.com/faq\nhttps://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/\nhttps://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/\nhttps://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ\nhttps://www.diligentrobots.com/contact\nhttps://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/\nhttps://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees\nhttps://www.diligentrobots.com/vivian-chu\nhttps://job-boards.greenhouse.io/diligentrobotics/jobs/8201487003?gh_src=austin-ai",
+    "source_dates": "Northwestern Medicine, 14 February 2023. KCTV, 14 September 2023. Saint Luke’s, 15 September 2023. ThedaCare, 5 April 2024. Diligent company update, 17 August 2026.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Operator accounts cover two historical deployments and one pilot. The hiring notice describes support duties. No site response guarantee or current fleet size established.",
+    "limitations": "If a trip stops, who would take over, how long might recovery take and which shifts, if any, have local support?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "pricing"
+   ],
+   "sources": [
+    "https://www.diligentrobots.com/about",
+    "https://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20",
+    "https://www.diligentrobots.com/blog/not-a-pilot-not-a-prototypediligent-robotics-hits-1-million-humanoid-deliveriesnbspacross-fleetnbspsupportingnbsphealthcare-customers",
+    "https://www.diligentrobots.com/faq",
+    "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+    "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+    "https://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ",
+    "https://www.diligentrobots.com/contact",
+    "https://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/",
+    "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+    "https://www.diligentrobots.com/vivian-chu",
+    "https://job-boards.greenhouse.io/diligentrobotics/jobs/8201487003?gh_src=austin-ai"
+   ],
+   "projects": [
+    "proj_moxi_northwestern_chicago",
+    "proj_moxi_saint_lukes_kc",
+    "proj_moxi_thedacare_neenah"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_diligent_robotics_service_scope",
+     "provider_id": "int_diligent_robotics",
+     "service": "Manufacturer-led hospital integration",
+     "task": "Integrate staff requests and secure deliveries into existing hospital routes",
+     "tasks": [],
+     "platform": "Moxi hospital delivery robot",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Hospital delivery workflow",
+     "delivery_kind": "lead",
+     "interfaces": "Staff requests from iPad kiosks",
+     "support": "Confirm local response separately. ThedaCare describes the workflow but gives no service guarantee.",
+     "evidence_stage": "customer_documented",
+     "statement": "ThedaCare describes two robots and requests from tablet stations at Neenah.",
+     "source": {
+      "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+      "locator": "ThedaCare, 5 April 2024, first six weeks"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "If a trip stops, who would take over, how long might recovery take and which shifts, if any, have local support?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_moxi_thedacare_neenah",
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "integration"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_hexagon_robotics",
+   "sheet_row": 97,
+   "name": "Hexagon Robotics",
+   "display_name": "Hexagon Robotics",
+   "url": "https://robotics.hexagon.com/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership.",
+   "tags": {
+    "roles": [
+     "engineering"
+    ],
+    "services": [
+     "support"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "part_handling",
+     "assembly",
+     "inspection"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "oem"
+    ],
+    "delivery_documented": [
+     "oem"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Hexagon Robotics",
+    "url": "https://robotics.hexagon.com/",
+    "description": "Hexagon Robotics develops AEON and trains applications with plant teams. Volvo describes its own staff teaching component placement in Ghent. Pilatus reports joint inspection tests. Hexagon identified Enno de Lange as its Director of Physical AI in December 2026.",
+    "provider_id": "int_hexagon_robotics",
+    "canonical_name": "Hexagon Robotics",
+    "roles": "OEM-led application engineering and validation",
+    "evidenced_location": "Zurich, Switzerland",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "AEON",
+    "services": "Train part placement, line supply and inspection at customer sites",
+    "sectors": "Automotive and aerospace manufacturing",
+    "humanoid_claim_status": "Explicit humanoid application: AEON",
+    "evidence_stage": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership.",
+    "humanoid_project": "Volvo Cars, BMW Group, Pilatus, Schaeffler and Fill",
+    "software_stack": "Imitation learning and integration with existing workstations",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Engineering collaboration at named sites. Confirm service teams, spares and response times separately.",
+    "delivery_model": "Manufacturer and site team share application development",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://robotics.hexagon.com/imprint/\nhttps://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie\nhttps://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/\nhttps://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html\nhttps://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot\nhttps://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/\nhttps://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+    "source_dates": "Volvo 2026-11-26. BMW 2026-09-21. Pilatus 2026-10-01. Hexagon on Schaeffler 2026-12-18. Fill 2026-04-30.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership.",
+    "limitations": "Has any task passed site acceptance? Who would recover a failed cycle and what response times, if any, are contracted?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "pricing"
+   ],
+   "sources": [
+    "https://robotics.hexagon.com/imprint/",
+    "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+    "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+    "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+    "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+    "https://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/",
+    "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership"
+   ],
+   "projects": [
+    "proj_aeon_bmw_leipzig",
+    "proj_aeon_fill_gurten",
+    "proj_aeon_pilatus_stans",
+    "proj_aeon_schaeffler_erlangen",
+    "proj_aeon_volvo_ghent"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_hexagon_robotics_service_scope",
+     "provider_id": "int_hexagon_robotics",
+     "service": "OEM-led application engineering and validation",
+     "task": "Train component placement in fixtures",
+     "tasks": [
+      "part_handling"
+     ],
+     "platform": "AEON",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Manufacturer and site team share application development",
+     "delivery_kind": "oem",
+     "interfaces": "Imitation learning and integration with existing workstations",
+     "support": "Engineering collaboration at named sites. Confirm service teams, spares and response times separately.",
+     "evidence_stage": "customer_documented",
+     "statement": "Volvo Car Gent names Hexagon Robotics as the partner supporting its own staff in training AEON to place components in two fixtures.",
+     "source": {
+      "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+      "locator": "Volvo Cars traint humanoïde robots voor productie, 26 November 2026"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Has any task passed site acceptance? Who would recover a failed cycle and what response times, if any, are contracted?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_aeon_volvo_ghent",
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "pilots",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_fill_gurten",
+   "sheet_row": 98,
+   "name": "Fill Maschinenbau",
+   "display_name": "Fill Maschinenbau",
+   "url": "https://www.fill.co.at/en/",
+   "status": "humanoid",
+   "group": "partnership",
+   "basis": "Joint programme announced. Site acceptance remains unresolved.",
+   "tags": {
+    "roles": [
+     "engineering",
+     "operations"
+    ],
+    "services": [
+     "support"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [
+     "part_handling",
+     "inspection"
+    ],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Fill Maschinenbau",
+    "url": "https://www.fill.co.at/en/",
+    "description": "Fill builds production systems. CEO Andreas Fill and CTO Alois Wiesinger were part of the management team named in its April 2026 announcement. Fill and Hexagon identified machine loading and inspection as potential applications for AEON.",
+    "provider_id": "int_fill_gurten",
+    "canonical_name": "Fill Maschinenbau",
+    "roles": "Production system engineering and humanoid evaluation",
+    "evidenced_location": "Gurten, Upper Austria, Austria",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Hexagon AEON",
+    "services": "Assess machine loading, inspection and production line interfaces",
+    "sectors": "Industrial manufacturing",
+    "humanoid_claim_status": "Explicit humanoid application: Hexagon AEON",
+    "evidence_stage": "Joint programme announced. Site acceptance remains unresolved.",
+    "humanoid_project": "Fill and Hexagon engineering programme. Gurten is the proposed test location.",
+    "software_stack": "Machine and production system interfaces under evaluation",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Fill offers telephone troubleshooting, online software assistance, on-site repair coordination and spare parts for its systems. Extended hotline hours require a paid agreement. Check whether AEON is covered.",
+    "delivery_model": "Machine builder working with the robot manufacturer",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership\nhttps://www.fill.co.at/en/contact\nhttps://industriemagazin.at/maschinenbau/humanoide-roboter-warum-fill-den-naechsten-automatisierungsschritt-prueft/\nhttps://www.fill.co.at/en/products/teleservice-enhanced-hotline-service\nhttps://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+    "source_dates": "Hexagon 2026-04-28. Fill partnership announcement 2026-04-30. Industriemagazin 2026-05-21. Teleservice page undated.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Joint programme announced. Site acceptance remains unresolved.",
+    "limitations": "Has AEON performed a physical task in Gurten or at a customer site? If so, what work, if any, did Fill commission?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "pricing"
+   ],
+   "sources": [
+    "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+    "https://www.fill.co.at/en/contact",
+    "https://industriemagazin.at/maschinenbau/humanoide-roboter-warum-fill-den-naechsten-automatisierungsschritt-prueft/",
+    "https://www.fill.co.at/en/products/teleservice-enhanced-hotline-service",
+    "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/"
+   ],
+   "projects": [
+    "proj_aeon_fill_gurten"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_fill_gurten_service_scope",
+     "provider_id": "int_fill_gurten",
+     "service": "Production system engineering and humanoid evaluation",
+     "task": "Evaluate AEON for machine loading and inspection",
+     "tasks": [
+      "part_handling",
+      "inspection"
+     ],
+     "platform": "Hexagon AEON",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Machine builder working with the robot manufacturer",
+     "delivery_kind": null,
+     "interfaces": "Machine and production system interfaces under evaluation",
+     "support": "Confirm AEON-specific support, on-site response and parts coverage before commissioning.",
+     "evidence_stage": "partner_documented",
+     "statement": "Hexagon names Fill as its manufacturing partner for a proposed AEON pilot. The announcement describes machine tending and inspection. Delivery remains unconfirmed.",
+     "source": {
+      "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+      "locator": "Hexagon, 28 April 2026, planned pilot in Gurten"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Has AEON performed a physical task in Gurten or at a customer site? If so, what work, if any, did Fill commission?",
+     "delivery_kind_basis": null,
+     "project_id": "proj_aeon_fill_gurten",
+     "task_status": "planned",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "pilots",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
   }
  ],
  "projects": [
@@ -15537,6 +16429,312 @@
    "results": [],
    "deployment_case": null,
    "dossier": null
+  },
+  {
+   "id": "proj_aeon_bmw_leipzig",
+   "name": "AEON at BMW Group Plant Leipzig",
+   "type": "linked",
+   "type_label": "Pilot",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_hexagon_robotics",
+     "role": "Robot manufacturer and application engineering partner"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_aeon_bmw_leipzig",
+    "name": "AEON at BMW Group Plant Leipzig",
+    "customer": "BMW Group",
+    "site": "Leipzig, Saxony",
+    "country": "Germany",
+    "platforms": "Hexagon AEON",
+    "task": "Deliver materials to the line and evaluate production tasks",
+    "tasks": [
+     "part_handling"
+    ],
+    "stage": "pilot",
+    "participants": [
+     {
+      "provider_id": "int_hexagon_robotics",
+      "role": "Robot manufacturer and application engineering partner",
+      "kind": "oem",
+      "kind_basis": "Project role names no kind; the provider’s Roles cell states OEM-led delivery"
+     }
+    ],
+    "dates": "Hexagon update in June 2026. BMW account dated 21 September 2026.",
+    "results": "BMW describes line-side material delivery at Leipzig. Hexagon reports production tasks alongside training. BMW describes gradual integration and evaluation at workstations.",
+    "conditions": "Battery assembly in the factory was a future pilot objective in June. The September account gives no acceptance date or shift metrics for that task.",
+    "sources": [
+     {
+      "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+      "locator": "BMW on practical testing at Leipzig, 21 September. Hexagon on milestones and next steps, June."
+     },
+     {
+      "url": "https://robotics.hexagon.com/new-milestone-with-bmw-group-industrial-humanoid-deployment/",
+      "locator": "BMW on practical testing at Leipzig, 21 September. Hexagon on milestones and next steps, June."
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "No sustained shift performance, battery production acceptance or intervention rate established.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_aeon_fill_gurten",
+   "name": "Fill and Hexagon production engineering programme",
+   "type": "linked",
+   "type_label": "Announced",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_fill_gurten",
+     "role": "Machine builder and prospective test host"
+    },
+    {
+     "id": "int_hexagon_robotics",
+     "role": "Robot manufacturer and application partner"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_aeon_fill_gurten",
+    "name": "Fill and Hexagon production engineering programme",
+    "customer": "Fill Maschinenbau (prospective host), end client undisclosed",
+    "site": "Gurten, Upper Austria, intended production setting",
+    "country": "Austria",
+    "platforms": "Hexagon AEON",
+    "task": "Evaluate machine loading and inspection",
+    "tasks": [
+     "part_handling",
+     "inspection"
+    ],
+    "stage": "announced",
+    "participants": [
+     {
+      "provider_id": "int_fill_gurten",
+      "role": "Machine builder and prospective test host",
+      "kind": null,
+      "kind_basis": null
+     },
+     {
+      "provider_id": "int_hexagon_robotics",
+      "role": "Robot manufacturer and application partner",
+      "kind": "oem",
+      "kind_basis": "Project role names no kind; the provider’s Roles cell states OEM-led delivery"
+     }
+    ],
+    "dates": "Hexagon announcement on 28 April 2026. Fill announcement on 30 April. Trade account on 21 May.",
+    "results": "Hexagon identifies a planned pilot in Gurten based on a client use case. Fill confirms the collaboration. The client is unnamed.",
+    "conditions": "Industriemagazin describes preparing the application at the robot maker before further training in a real environment. The sources give no commissioning date in Gurten.",
+    "sources": [
+     {
+      "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+      "locator": "Fill partnership release, Industriemagazin on training sequence and Hexagon on intended location and tasks"
+     },
+     {
+      "url": "https://industriemagazin.at/maschinenbau/humanoide-roboter-warum-fill-den-naechsten-automatisierungsschritt-prueft/",
+      "locator": "Fill partnership release, Industriemagazin on training sequence and Hexagon on intended location and tasks"
+     },
+     {
+      "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+      "locator": "Fill partnership release, Industriemagazin on training sequence and Hexagon on intended location and tasks"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "A physical test at the Gurten plant remains unconfirmed. No external customer acceptance established.",
+    "unknown": [
+     "customer"
+    ],
+    "reported": [
+     {
+      "provider_id": "int_fill_gurten",
+      "capability_id": "cap_fill_gurten_service_scope",
+      "evidence_stage": "partner_documented"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proj_aeon_pilatus_stans",
+   "name": "AEON inspection in Pilatus production hangars",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_hexagon_robotics",
+     "role": "Manufacturer participating in a joint inspection test"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_aeon_pilatus_stans",
+    "name": "AEON inspection in Pilatus production hangars",
+    "customer": "Pilatus Aircraft",
+    "site": "Stans, Nidwalden, as reported by Defence Industry Europe",
+    "country": "Switzerland",
+    "platforms": "Hexagon AEON",
+    "task": "Navigate to a component assembly for inspection",
+    "tasks": [
+     "assembly",
+     "inspection"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_hexagon_robotics",
+      "role": "Manufacturer participating in a joint inspection test",
+      "kind": "oem",
+      "kind_basis": "Project role names no kind; the provider’s Roles cell states OEM-led delivery"
+     }
+    ],
+    "dates": "Pilatus account dated 1 October 2026",
+    "results": "Pilatus reports testing AEON in production hangars and identifies component group inspection as the first use case.",
+    "conditions": "The operator describes testing. Secondary coverage supplies the locality.",
+    "sources": [
+     {
+      "url": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+      "locator": "Testing in a Real Environment and trade report on the final assembly line"
+     },
+     {
+      "url": "https://defence-industry.eu/pilatus-aircraft-tests-aeon-humanoid-robot-to-inspect-aircraft-parts-on-its-final-assembly-line/",
+      "locator": "Testing in a Real Environment and trade report on the final assembly line"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "No evidence of replacement of manual quality checks or accepted defect detection rates.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_aeon_schaeffler_erlangen",
+   "name": "AEON application training at Schaeffler",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_hexagon_robotics",
+     "role": "Robot manufacturer and training partner"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_aeon_schaeffler_erlangen",
+    "name": "AEON application training at Schaeffler",
+    "customer": "Schaeffler",
+    "site": "Humanoid Gym, Erlangen, Bavaria",
+    "country": "Germany",
+    "platforms": "Hexagon AEON",
+    "task": "Train and validate manufacturing tasks at test workstations",
+    "tasks": [],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_hexagon_robotics",
+      "role": "Robot manufacturer and training partner",
+      "kind": "oem",
+      "kind_basis": "Project role names no kind; the provider’s Roles cell states OEM-led delivery"
+     }
+    ],
+    "dates": "Hexagon updates on 19 August and 18 December 2026",
+    "results": "Hexagon reports joint training with Schaeffler at the Humanoid Gym. Its December account identifies Andreas Zeug as Schaeffler project manager and Enno de Lange as Hexagon director of Physical AI.",
+    "conditions": "Training environment. Serial operation is unconfirmed.",
+    "sources": [
+     {
+      "url": "https://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/",
+      "locator": "Training programme and conversation with the Schaeffler project manager"
+     },
+     {
+      "url": "https://robotics.hexagon.com/aeon-trains-at-schaeffler-humanoid-gym/",
+      "locator": "Training programme and conversation with the Schaeffler project manager"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "No serial production or specific role for the Special Machinery division confirmed at this site.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_aeon_volvo_ghent",
+   "name": "AEON fixture placement training in Ghent",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_hexagon_robotics",
+     "role": "Robot manufacturer supporting training by the Volvo plant team"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_aeon_volvo_ghent",
+    "name": "AEON fixture placement training in Ghent",
+    "customer": "Volvo Cars",
+    "site": "Ghent (Gent), East Flanders",
+    "country": "Belgium",
+    "platforms": "Hexagon AEON",
+    "task": "Place components into two fixtures",
+    "tasks": [
+     "part_handling"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_hexagon_robotics",
+      "role": "Robot manufacturer supporting training by the Volvo plant team",
+      "kind": "oem",
+      "kind_basis": "Project role names no kind; the provider’s Roles cell states OEM-led delivery"
+     }
+    ],
+    "dates": "26 November 2026",
+    "results": "Volvo reports that its staff are teaching AEON to place parts in two fixtures with help from Hexagon Robotics.",
+    "conditions": "Training and validation precede a proposed 2027 pilot.",
+    "sources": [
+     {
+      "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+      "locator": "Plant announcement, manufacturer statement, social post and local coverage"
+     },
+     {
+      "url": "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+      "locator": "Plant announcement, manufacturer statement, social post and local coverage"
+     },
+     {
+      "url": "https://nl.linkedin.com/posts/vandestar_volvo-cars-trains-hexagon-robotics-humanoids-activity-7533051188104212480-T3pT",
+      "locator": "Plant announcement, manufacturer statement, social post and local coverage"
+     },
+     {
+      "url": "https://www.vrt.be/vrtnws/en/2026/11/26/volvo-car-testing-humanoid-robots-in-ghent/",
+      "locator": "Plant announcement, manufacturer statement, social post and local coverage"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "Production use is a target. No confirmed acceptance, autonomous cycle count or independent integrator.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_hexagon_robotics",
+      "capability_id": "cap_hexagon_robotics_service_scope",
+      "evidence_stage": "customer_documented"
+     }
+    ]
+   }
   },
   {
    "id": "proj_agibot_asd_retail",
@@ -16288,6 +17486,79 @@
       "provider_id": "int_figure_ai",
       "capability_id": "cap_figure_bmw_failure_lessons",
       "evidence_stage": "provider_documented"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proj_bosch_aimbo_anigon",
+   "name": "Bosch warehouse workflow with AIMBO and SAP",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_aimbo",
+     "role": "Robot training and deployment middleware"
+    },
+    {
+     "id": "int_sap_se",
+     "role": "Enterprise software integration and warehouse task context"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_bosch_aimbo_anigon",
+    "name": "Bosch warehouse workflow with AIMBO and SAP",
+    "customer": "Bosch",
+    "site": "European Bosch facility, site undisclosed",
+    "country": "Not disclosed",
+    "platforms": "Anigon with Bosch dual grippers",
+    "task": "Handle bins from warehouse instructions",
+    "tasks": [
+     "tote_handling"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_aimbo",
+      "role": "Robot training and deployment middleware",
+      "kind": null,
+      "kind_basis": null
+     },
+     {
+      "provider_id": "int_sap_se",
+      "role": "Enterprise software integration and warehouse task context",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "SAP report dated 2025-11-05. AIMBO account dated 2026-06-20. Test dates not stated.",
+    "results": "SAP reports that AIMBO trained and integrated one Anigon in ten working days for three bin configurations and three workstation layouts.",
+    "conditions": "Dedicated test systems with a two-way link to SAP EWM. Ten days describes preparation and integration, not operating time.",
+    "sources": [
+     {
+      "url": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+      "locator": "AIMBO proof of concept post and SAP Bosch section"
+     },
+     {
+      "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+      "locator": "AIMBO proof of concept post and SAP Bosch section"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "No production acceptance, site country, failure rate, autonomy ratio or sustained hours established.",
+    "unknown": [
+     "site",
+     "country"
+    ],
+    "reported": [
+     {
+      "provider_id": "int_aimbo",
+      "capability_id": "cap_aimbo_industrial_scope",
+      "evidence_stage": "partner_documented"
      }
     ]
    }
@@ -17926,6 +19197,235 @@
    }
   },
   {
+   "id": "proj_moxi_northwestern_chicago",
+   "name": "Pharmacy and laboratory errands in Chicago",
+   "type": "linked",
+   "type_label": "Deployment",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_diligent_robotics",
+     "role": "Moxi manufacturer and hospital workflow provider"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_moxi_northwestern_chicago",
+    "name": "Pharmacy and laboratory errands in Chicago",
+    "customer": "Northwestern Medicine",
+    "site": "Northwestern Memorial Hospital, Chicago, Illinois",
+    "country": "United States",
+    "platforms": "Diligent Robotics Moxi",
+    "task": "Deliver laboratory samples and fetch medicines from the pharmacy",
+    "tasks": [
+     "research_education"
+    ],
+    "stage": "deployment",
+    "participants": [
+     {
+      "provider_id": "int_diligent_robotics",
+      "role": "Moxi manufacturer and hospital workflow provider",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "December 2022 introduction reported in February 2023",
+    "results": "Northwestern Medicine reported more than 800 errands and a fleet of four robots in February 2023.",
+    "conditions": "Staff loaded secure compartments. The report covers early use after the December introduction.",
+    "sources": [
+     {
+      "url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+      "locator": "Hospital pharmacy account and supplier release"
+     },
+     {
+      "url": "https://www.diligentrobots.com/blog/diligent-robotics-closes-25-million-to-advance-systemwide-expansions-of-socially-intelligent-service-robots-empower-healthcare-professionals",
+      "locator": "Hospital pharmacy account and supplier release"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "This is a historical reference. Confirm current routes and equipment before comparing suppliers.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_moxi_saint_lukes_kc",
+   "name": "Hospital supply pilot in Kansas City",
+   "type": "linked",
+   "type_label": "Pilot",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_diligent_robotics",
+     "role": "Manufactures the Moxi platform. Local commissioning responsibility remains open."
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_moxi_saint_lukes_kc",
+    "name": "Hospital supply pilot in Kansas City",
+    "customer": "Saint Luke’s Health System",
+    "site": "Saint Luke’s Hospital of Kansas City, Kansas City, Missouri",
+    "country": "United States",
+    "platforms": "Diligent Robotics Moxi",
+    "task": "Dispatch medicines and supplies to hospital units",
+    "tasks": [],
+    "stage": "pilot",
+    "participants": [
+     {
+      "provider_id": "int_diligent_robotics",
+      "role": "Manufactures the Moxi platform. Local commissioning responsibility remains open.",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "KCTV report on 14 September 2023 and hospital confirmation on 15 September 2023",
+    "results": "Saint Luke’s confirms the Moxi pilot. KCTV reports more than 500 items delivered or retrieved during the first 20 days.",
+    "conditions": "A central supply specialist describes staff filling each request before calling the robot.",
+    "sources": [
+     {
+      "url": "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+      "locator": "Saint Luke’s summary of KCTV coverage and the original KCTV interview with supply staff. Diligent Robotics FAQ."
+     },
+     {
+      "url": "https://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/",
+      "locator": "Saint Luke’s summary of KCTV coverage and the original KCTV interview with supply staff. Diligent Robotics FAQ."
+     },
+     {
+      "url": "https://www.diligentrobots.com/faq",
+      "locator": "Saint Luke’s summary of KCTV coverage and the original KCTV interview with supply staff. Diligent Robotics FAQ."
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "The hospital and KCTV describe the same pilot. Items are not trips. No measured time-saving method, permanent rollout or independent installer is established.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_moxi_thedacare_neenah",
+   "name": "Deliveries across nursing units at Neenah",
+   "type": "linked",
+   "type_label": "Deployment",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_diligent_robotics",
+     "role": "Moxi manufacturer and hospital workflow provider"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_moxi_thedacare_neenah",
+    "name": "Deliveries across nursing units at Neenah",
+    "customer": "ThedaCare",
+    "site": "ThedaCare Regional Medical Center-Neenah, Neenah, Wisconsin",
+    "country": "United States",
+    "platforms": "Diligent Robotics Moxi",
+    "task": "Deliver medicines, samples and supplies between departments",
+    "tasks": [],
+    "stage": "deployment",
+    "participants": [
+     {
+      "provider_id": "int_diligent_robotics",
+      "role": "Moxi manufacturer and hospital workflow provider",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "5 April 2024 report covering the first six weeks",
+    "results": "ThedaCare reports two robots, more than 1,200 deliveries and a 20-minute average including pickup, travel and drop-off.",
+    "conditions": "Staff requested deliveries at iPad kiosks. ThedaCare reports nearly 630 active hours across the fleet during the six weeks.",
+    "sources": [
+     {
+      "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+      "locator": "Hospital results after six weeks and statements from both parties"
+     },
+     {
+      "url": "https://thedacare.org/from-socials/meet-moxi/",
+      "locator": "Hospital results after six weeks and statements from both parties"
+     },
+     {
+      "url": "https://www.linkedin.com/posts/thedacare_healthcareinnovation-patientcare-moxi-activity-7266768848291262466-XoFA",
+      "locator": "Hospital results after six weeks and statements from both parties"
+     },
+     {
+      "url": "https://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ",
+      "locator": "Hospital results after six weeks and statements from both parties"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "Active hours are not staff hours saved. No intervention rate or current fleet size is given.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_diligent_robotics",
+      "capability_id": "cap_diligent_robotics_service_scope",
+      "evidence_stage": "customer_documented"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proj_nucleus_factory_logistics",
+   "name": "Nucleus supervised factory logistics trial",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_nucleus_robotics",
+     "role": "Factory scan, simulation and supervised robot integration"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_nucleus_factory_logistics",
+    "name": "Nucleus supervised factory logistics trial",
+    "customer": "Undisclosed industrial customer",
+    "site": "Factory logistics department, city not disclosed",
+    "country": "Germany",
+    "platforms": "Nucleus I, according to the provider",
+    "task": "Support material flow in a factory logistics department",
+    "tasks": [
+     "part_handling"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_nucleus_robotics",
+      "role": "Factory scan, simulation and supervised robot integration",
+      "kind": "lead",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Nucleus I account published 2026-08-05. Trial dates unknown.",
+    "results": "Melvin Schwarz describes a Nucleus I robot in a customer logistics department in Germany. The operator, accepted output and trial duration are undisclosed.",
+    "conditions": "Provider describes initial supervision and human control. Exact task sequence and operating time unknown.",
+    "sources": [
+     {
+      "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+      "locator": "First Nucleus I factory report by Melvin Schwarz. Operator undisclosed."
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "No customer confirmation, uptime figures or second site established. The robot manufacturer is unconfirmed. Neither Nucleus II nor the igus plan confirms this installation.",
+    "unknown": [
+     "customer",
+     "results"
+    ],
+    "reported": []
+   }
+  },
+  {
    "id": "proj_pepper_az_damiaan",
    "name": "AZ Damiaan · Hospital reception, Ostend",
    "type": "linked",
@@ -18879,6 +20379,115 @@
     "checked_at": "2026-12-15",
     "limitations": "Provider-issued release. Whether the hourly rate is per robot or per line, and how often people step in, is not stated.",
     "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_sap_bitzer_rottenburg",
+   "name": "BITZER warehouse picking with 4NE1",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_sap_se",
+     "role": "Warehouse management and business logic interface"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_sap_bitzer_rottenburg",
+    "name": "BITZER warehouse picking with 4NE1",
+    "customer": "BITZER",
+    "site": "Rottenburg warehouse, Baden-Württemberg",
+    "country": "Germany",
+    "platforms": "NEURA Robotics 4NE1",
+    "task": "Pick items in sync with warehouse instructions",
+    "tasks": [
+     "picking"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_sap_se",
+      "role": "Warehouse management and business logic interface",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "NEURA report of 2025-11-05",
+    "results": "NEURA Robotics reports that 4NE1 performed picking tasks in the BITZER warehouse during a proof of concept with SAP warehouse software.",
+    "conditions": "NEURA describes training in NVIDIA Isaac Sim before the physical warehouse test.",
+    "sources": [
+     {
+      "url": "https://neura-robotics.com/neura-sap-bitzer-redefining-logistics/",
+      "locator": "Opening paragraphs and Project Embodied AI Meets Enterprise"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "Continuous operation was described as a possibility. No measured shift results or acceptance were published in the account.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_sap_martur_klt",
+   "name": "Martur Fompak automotive logistics test",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_sap_se",
+     "role": "Task instructions and warehouse context through SAP software"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_sap_martur_klt",
+    "name": "Martur Fompak automotive logistics test",
+    "customer": "Martur Fompak International",
+    "site": "Automotive manufacturing facility, site undisclosed",
+    "country": "Not disclosed",
+    "platforms": "HMND 01 Alpha Wheeled",
+    "task": "Move a KLT box from a pallet to a trolley",
+    "tasks": [],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_sap_se",
+      "role": "Task instructions and warehouse context through SAP software",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "January and February 2026. Humanoid report of 2026-03-30.",
+    "results": "Humanoid reports a January and February 2026 trial in which HMND 01 Alpha Wheeled moved a KLT box from a pallet to a trolley on instructions from SAP software. Martur Fompak confirms the collaboration.",
+    "conditions": "Working logistics area during a proof of concept.",
+    "sources": [
+     {
+      "url": "https://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/",
+      "locator": "Humanoid picking workflow and rollout dates, operator award notice, SAP programme summary"
+     },
+     {
+      "url": "https://marturfompak.com/newsroom/sap-innovation-awards-2026",
+      "locator": "Humanoid picking workflow and rollout dates, operator award notice, SAP programme summary"
+     },
+     {
+      "url": "https://news.sap.com/2026/05/martur-fompak-international-throughput-efficiency-intelligent-robotics-joule-embodied-ai/",
+      "locator": "Humanoid picking workflow and rollout dates, operator award notice, SAP programme summary"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "The operator does not identify a plant here. SAP reports 400 daily line feeds across a wider operation that includes mobile robots. It does not isolate a per-humanoid rate. Its May 2026 account describes a future target of up to five times the work efficiency in mass production.",
+    "unknown": [
+     "site",
+     "country"
+    ],
     "reported": []
    }
   },
