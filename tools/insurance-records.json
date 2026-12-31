@@ -154,10 +154,10 @@
       "cost": "From $62 / month",
       "limit": "$1m liability example",
       "excess": null,
-      "scope": "The provider also illustrates a separate annual policy starting at $750. The insured limit, pilot profile and activities influence the actual price.",
-      "gap": "The provider’s guide is an illustration, not a live quote. Optional hull cover can add physical loss, damage and theft.",
-      "source": "https://www.skywatch.ai/blog/how-to-lower-your-drone-insurance-cost",
-      "checked": "2026-12-30"
+      "scope": "SkyWatch also illustrates about $14 an hour and an annual plan from $750 at $1m liability. The hourly price varies with the flight. Its separate $2m example has a different rate schedule.",
+      "gap": "The hourly option excludes damage to the drone. Monthly plans offer optional hull cover for commercial operations. Check indoor and event restrictions. These are guide prices.",
+      "source": "https://www.skywatch.ai/blog/how-much-should-your-drone-insurance-cost",
+      "checked": "2026-12-31"
     },
     {
       "id": "allianz-pool",
@@ -2581,6 +2581,87 @@
       "scope": "Page 22, clause 3 includes overvoltage, overcurrent and short-circuit damage to milking robots when their cover has been agreed under the contents policy. Recovery is limited to the part that cannot be recovered under another insurance contract.",
       "gap": "Confirm the selected tier, endorsement, other insurance and the remaining sum for the whole event. Check spoiled milk and production loss separately. Form FPP 36.6 dated 3 Feb 2025.",
       "source": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play%20Plus.pdf#page=22",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "fr-automower",
+      "category": "Lawn care",
+      "market": "France",
+      "robot": "Husqvarna Automower · private",
+      "company": "Robot Assur · MMA agency",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft"
+      ],
+      "pricing": "Published rate",
+      "cost": "€92 / year",
+      "limit": "Eligible unit value below €4,600 incl. tax",
+      "excess": "€288 general, except natural catastrophes",
+      "scope": "The advertised amount includes a €6.50 levy. The agency describes five years of replacement value, accidental damage, lightning and theft even without a break-in at the garden fence.",
+      "gap": "The purchase threshold is not a payout cap. The linked wording has indexed amounts. Check the current schedule and theft terms before using either figure.",
+      "source": "https://robot-assur.com/assurance-tranquillite",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "fr-automower-pro",
+      "category": "Lawn care",
+      "market": "France",
+      "robot": "Husqvarna Automower · professional",
+      "company": "Robot Assur · MMA agency",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Rental"
+      ],
+      "pricing": "Published rate",
+      "cost": "€92 or €116 / year",
+      "limit": "€6,000 advertised ceiling",
+      "excess": "€288 advertised",
+      "scope": "Up to five tracked robots. The agency lists €116 per unit for landscapers, local authorities or rented machines. It lists €92 for a business buying outright for its own grounds. Both include the levy.",
+      "gap": "The two groups differ in several ways. The gap cannot be attributed to rental alone. Check the limit per unit or event, tracker requirements and how one loss affecting several machines is treated.",
+      "source": "https://robot-assur.com/assurance-professionnels",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "fr-other-mower",
+      "category": "Lawn care",
+      "market": "France",
+      "robot": "Other robotic mower brands · private",
+      "company": "Robot Assur · MMA agency",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft"
+      ],
+      "pricing": "Published rate",
+      "cost": "From €92 / year",
+      "limit": "Eligible unit value below €4,600 incl. tax",
+      "excess": "€288 general. €600 for specified theft or vandalism without forced entry.",
+      "scope": "The agency advertises three years of replacement value and cover for accessories. The higher excess relates to a garden barrier or lock. Natural catastrophes have separate terms.",
+      "gap": "The general wording includes a recovery-system exception to a special theft excess. Ask what subscription and proof the current policy requires. Do not copy the Husqvarna terms.",
+      "source": "https://robot-assur.com/assurance-autres-marques",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "fr-pool-lease",
+      "category": "Pool cleaning",
+      "market": "France",
+      "robot": "Hexagone MP3 M 450",
+      "company": "Hexagone Manufacture · Gueugnon pool",
+      "type": "Rental contract",
+      "risks": [
+        "Rental",
+        "Transport"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The 2025 decision authorises a five-year arrangement with four months of hire per year. Page 12 assigns insurance at commissioning to the site or, failing that, the renter. Page 14 puts goods in transit at the renter’s risk.",
+      "gap": "The lease assigns duties. It supplies no policy, price or proof of cover in transit or between seasons. Check custody, exchange of machines and when the rental term restarts.",
+      "source": "https://www.cceals.fr/static/ac66a1644dbc77c8f0e6d5c30ace2cae/dec-25-22-loc-robot-nettoyage-piscine-ggn.pdf#page=12",
       "checked": "2026-12-31"
     }
   ],

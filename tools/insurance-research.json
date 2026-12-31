@@ -879,6 +879,71 @@
       "name": "Ostangler · Agrar Fair Play Plus · page 22, clause 3, 3 Feb 2025",
       "url": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play%20Plus.pdf#page=22",
       "checked": "2026-12-31"
+    },
+    "fr-robot-priv": {
+      "name": "Husqvarna · private use",
+      "url": "https://robot-assur.com/assurance-tranquillite",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-pro": {
+      "name": "Husqvarna · professional use",
+      "url": "https://robot-assur.com/assurance-professionnels",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-other": {
+      "name": "Other makes · private use",
+      "url": "https://robot-assur.com/assurance-autres-marques",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-faq": {
+      "name": "Robot Assur · annual terms",
+      "url": "https://robot-assur.com/faq",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-huscg": {
+      "name": "MMA · Automower wording, pp. 3, 6, 20–21",
+      "url": "https://robot-assur.com/bundles/robotassur/document/contrat-assurance-husqvarna-robot-tonte.pdf#page=3",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-cg": {
+      "name": "MMA · other makes, pp. 3 and 21",
+      "url": "https://robot-assur.com/bundles/robotassur/document/contrat-assurance-robot-tonte.pdf#page=3",
+      "checked": "2026-12-31"
+    },
+    "fr-interco": {
+      "name": "Gueugnon · decision 2025-22 and lease, pp. 1, 12 and 14",
+      "url": "https://www.cceals.fr/static/ac66a1644dbc77c8f0e6d5c30ace2cae/dec-25-22-loc-robot-nettoyage-piscine-ggn.pdf#page=1",
+      "checked": "2026-12-31"
+    },
+    "us-skywatch-hour": {
+      "name": "SkyWatch · price illustrations",
+      "url": "https://www.skywatch.ai/blog/how-much-should-your-drone-insurance-cost",
+      "checked": "2026-12-31"
+    },
+    "us-skywatch-terms": {
+      "name": "SkyWatch · terms by duration",
+      "url": "https://faq.skywatch.ai/hc/en-us/articles/360011111399-What-type-of-drone-insurance-policies-are-available",
+      "checked": "2026-12-31"
+    },
+    "uk-bymiles-availability": {
+      "name": "By Miles · fixed charge and mileage",
+      "url": "https://www.bymiles.co.uk/",
+      "checked": "2026-12-31"
+    },
+    "us-allstate-day": {
+      "name": "Allstate · Milewise billing",
+      "url": "https://www.allstate.com/help-support/milewise-support/faqs",
+      "checked": "2026-12-31"
+    },
+    "es-hello-pliego": {
+      "name": "Spain · FLEX renewal, p. 3",
+      "url": "https://helloauto.com/wp-content/uploads/2025/09/Pliego-de-bases-cesion-de-cartera-Hello-Insurance.pdf#page=3",
+      "checked": "2026-12-31"
+    },
+    "es-hello-boe": {
+      "name": "Spain · portfolio transfer order",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-669",
+      "checked": "2026-12-31"
     }
   },
   "events": [
@@ -2713,6 +2778,41 @@
       ],
       "risk": "listed",
       "checked": "2026-12-31"
+    },
+    {
+      "id": "gueugnon",
+      "robot": "MP3 M 450 · seasonal hire",
+      "scope": "Deployment",
+      "use": "Public swimming pool · France",
+      "note": "The intermunicipal authority approved this lease. The later stages are obligations or contingencies in the annex. No loss, delivery date or policy purchase is established.",
+      "steps": [
+        {
+          "when": "18 Apr 2025",
+          "entry": "The authority approves four months of rental per year for five years, including maintenance and technical support. The contract budget is not an insurance price.",
+          "ref": "fr-interco"
+        },
+        {
+          "when": "In transit · p. 14",
+          "entry": "The renter bears transit risk. The agreement sets out checks at receipt and written notice of damage. Establish who insures these legs before dispatch.",
+          "ref": "fr-interco"
+        },
+        {
+          "when": "At commissioning · p. 12",
+          "entry": "Insurance responsibility sits with the site or, failing that, the renter. The renter retains custody and the contract restricts who can use the machine.",
+          "ref": "fr-interco"
+        },
+        {
+          "when": "If replaced · p. 14",
+          "entry": "Theft or accidental write-off does not automatically end the lease. A new term can run from delivery of the replacement. If the parties disagree the contract provides for an equivalent unit until the original end date.",
+          "ref": "fr-interco"
+        }
+      ],
+      "events": [],
+      "records": [
+        "fr-pool-lease"
+      ],
+      "risk": "handover",
+      "checked": "2026-12-31"
     }
   ],
   "scenarios": [
@@ -3315,6 +3415,51 @@
         "hsb-dairy"
       ],
       "checked": "2026-12-31"
+    },
+    {
+      "id": "handover",
+      "title": "A hire starts before the site takes over",
+      "exposure": "Unloading, handover and the return journey",
+      "consequence": "The repair bill can fall between two policies",
+      "example": "A cleaner is damaged while it is unloaded. The owner has stopped recording it as stock and the site starts insurance only at commissioning.",
+      "impact": "Control of the equipment, legal responsibility and insurance can change at different times. A rental agreement may assign the damage without arranging any cover.",
+      "question": "Who insures the outbound trip, unloading, commissioning, overnight storage and return? If a machine is replaced, which serial number is insured and does the hire term restart?",
+      "control": "Ask both insurers to confirm the handover point, site and transit conditions. Keep the delivery record, inspection times and serial numbers. Record any substituted unit before use.",
+      "contrast": "The Gueugnon lease distinguishes transit and commissioning. An annual insurance purchase for a Chinese rental fleet provides a separate example. Neither source resolves this hypothetical loss.",
+      "events": [],
+      "records": [
+        "fr-pool-lease",
+        "qingtianzu",
+        "fr-automower-pro"
+      ],
+      "refs": [
+        "fr-interco",
+        "picc",
+        "fr-robot-pro"
+      ],
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "missing-log",
+      "title": "A robot goes offline during a hire",
+      "exposure": "A missing usage reading",
+      "consequence": "An unrecorded day can change a bill or leave a dispute about cover",
+      "example": "The rental agreement records a supervised demonstration but the robot has no network connection. Its activity log arrives three days later.",
+      "impact": "Billing rules, activation of cover and proof of an accident are three separate issues. A missing message can mean no use, a delayed upload or a device fault.",
+      "question": "When does cover start and end? Which evidence can correct the bill? What happens to a claim if an activation message fails? Does a booking include transit, setup and testing?",
+      "control": "Agree on the time zone, daily cap, default charge and correction deadline. Keep the signed handover and local activation times. Collect only the evidence needed and define retention.",
+      "contrast": "By Miles and Allstate describe different rules for missing car data. SkyWatch offers drone liability in time blocks. None of those billing rules establishes how a robot insurer would decide a claim.",
+      "events": [],
+      "records": [
+        "skywatch",
+        "fr-pool-lease"
+      ],
+      "refs": [
+        "uk-bymiles-availability",
+        "us-allstate-day",
+        "us-skywatch-terms"
+      ],
+      "checked": "2026-12-31"
     }
   ],
   "profiles": [
@@ -3335,7 +3480,9 @@
         "listed",
         "function",
         "renewal",
-        "substitution"
+        "substitution",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -3374,7 +3521,9 @@
         "function",
         "renewal",
         "substitution",
-        "surge"
+        "surge",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -3398,7 +3547,9 @@
         "function",
         "renewal",
         "substitution",
-        "surge"
+        "surge",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -3413,7 +3564,9 @@
         "interruption",
         "power",
         "shared-limit",
-        "substitution"
+        "substitution",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -3432,7 +3585,8 @@
         "correction",
         "function",
         "substitution",
-        "surge"
+        "surge",
+        "handover"
       ]
     },
     {
@@ -3453,7 +3607,9 @@
         "listed",
         "function",
         "renewal",
-        "substitution"
+        "substitution",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -3468,7 +3624,8 @@
         "service",
         "power",
         "listed",
-        "substitution"
+        "substitution",
+        "handover"
       ]
     },
     {
@@ -3483,7 +3640,8 @@
         "power",
         "people",
         "function",
-        "substitution"
+        "substitution",
+        "handover"
       ]
     }
   ],

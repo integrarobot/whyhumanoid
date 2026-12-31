@@ -2,6 +2,7 @@ import {readFileSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {catalogueSearch, contentSearchHead} from './catalogue-search-view.mjs';
 import {buildResearch} from './insurance-research.mjs';
+import {usageExample} from './insurance-usage.mjs';
 import {ageExample} from './insurance-age.mjs';
 import {buildMarket} from './insurance-market.mjs';
 import {evidenceFiles} from './insurance-evidence.mjs';
@@ -44,7 +45,7 @@ const html=`<!doctype html>
 <link rel="stylesheet" href="market.css"><script defer src="market.js"></script>
 <link rel="icon" href="../assets/whyhumanoid-logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="insurance.css"><link rel="stylesheet" href="research.css"><script defer src="insurance.js"></script><script defer src="research.js"></script>
+<link rel="stylesheet" href="insurance.css"><link rel="stylesheet" href="research.css"><script defer src="insurance.js"></script><script defer src="research.js"></script><script defer src="usage.js"></script>
 ${contentSearchHead}
 </head>
 <body><a class="skip" href="#directory">Skip to evidence</a><header>${logo}<nav><a href="https://whyhumanoid.com/research/">Research</a><a href="https://whyhumanoid.com/companies/">Companies</a><a href="#method">Method</a></nav></header>
@@ -74,8 +75,9 @@ ${research.history}
 ${research.riskView}
 ${research.benchmark}
 <section id="prices"><span class="eyebrow">Price evidence</span><h2>What does cover cost?</h2>
-<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters. <a href="#drone-pricing">Compare drone rates and rental costs ↑</a> <a href="#age-pricing">See what changes with age ↓</a> <a href="#mower-cover">Compare home cover for a mower ↓</a>${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}${research.serviceRates?' <a href="#service-rates">Check a service robot rate ↓</a>':''}</p>
+<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters. <a href="#drone-pricing">Compare drone rates and rental costs ↑</a> <a href="#usage-pricing">Annual or by use ↓</a> <a href="#rental-terms">Ownership and hire ↓</a> <a href="#age-pricing">See what changes with age ↓</a> <a href="#mower-cover">Compare home cover for a mower ↓</a>${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}${research.serviceRates?' <a href="#service-rates">Check a service robot rate ↓</a>':''}</p>
 <div class="scroll"><table><thead><tr><th>Market &amp; robot</th><th>Cost</th><th>Basis</th><th>Limit or share</th></tr></thead><tbody>${records.filter(r=>r.cost).map(r=>`<tr><td><a data-open="${r.id}" href="#${r.id}">${esc(r.company)}</a><small>${esc(r.market+' · '+r.robot)}</small></td><td>${esc(r.cost)}</td><td>${esc(r.pricing)}</td><td>${esc(r.limit||'Not disclosed')}</td></tr>`).join('')}</tbody></table></div>
+${usageExample({records,sources:study.sources,esc,link})}
 ${research.hireCosts}
 ${research.serviceRates}
 ${age}
