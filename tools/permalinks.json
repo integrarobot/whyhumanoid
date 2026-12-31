@@ -9433,6 +9433,41 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "int_alisysrobotics.com": {
+      "slugs": [
+        "alisys-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_deusens.com": {
+      "slugs": [
+        "deusens"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_homorobotis.com": {
+      "slugs": [
+        "homo-robotis-labs"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_integratecnologia.es": {
+      "slugs": [
+        "integra-tecnologia"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_tecnalia.com": {
+      "slugs": [
+        "tecnalia"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

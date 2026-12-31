@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the whyhumanoid master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-30T15:40:19.000Z",
+ "snapshot": "2026-12-31T16:40:59.000Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 86
+  "rows": 91
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 81,
+   "count": 86,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -96,7 +96,12 @@
     "int_robotics_center_us",
     "int_verve_automation_usa",
     "int_formic",
-    "int_manhattan_associates"
+    "int_manhattan_associates",
+    "int_alisys_robotics",
+    "int_deusens",
+    "int_homo_robotis",
+    "int_integra_tecnologia",
+    "int_tecnalia"
    ]
   },
   {
@@ -150,21 +155,21 @@
    "status": "humanoid",
    "label": "Partnership announced",
    "explanation": "An integration or service partnership or agreement announced by the provider, the manufacturer or both. No named end-customer completion.",
-   "count": 9
+   "count": 10
   },
   {
    "id": "technical",
    "status": "humanoid",
    "label": "Published technical or research work",
    "explanation": "Published documentation, code, lab engineering or a university-confirmed collaboration. Not a customer deployment.",
-   "count": 7
+   "count": 9
   },
   {
    "id": "offering",
    "status": "humanoid",
    "label": "Commercial offering",
    "explanation": "A described humanoid product or service offering, sometimes with a demonstrator or a proposed protocol. No named completed humanoid project.",
-   "count": 25
+   "count": 27
   },
   {
    "id": "simulation",
@@ -189,11 +194,11 @@
   }
  ],
  "counts": {
-  "providers": 86,
-  "humanoid": 81,
+  "providers": 91,
+  "humanoid": 86,
   "projects": 8,
   "linked_projects": 79,
-  "capabilities": 115,
+  "capabilities": 119,
   "tasks": [
    {
     "id": "part_handling",
@@ -253,14 +258,14 @@
    {
     "id": "events",
     "label": "Events and performances",
-    "count": 3
+    "count": 4
    }
   ],
   "delivery": [
    {
     "id": "lead",
     "label": "Lead or system integration",
-    "count": 22
+    "count": 23
    },
    {
     "id": "oem",
@@ -270,7 +275,7 @@
    {
     "id": "specialist",
     "label": "Specialist",
-    "count": 20
+    "count": 23
    }
   ],
   "regions": [
@@ -357,12 +362,12 @@
    {
     "id": "integration",
     "label": "System integration",
-    "count": 57
+    "count": 61
    },
    {
     "id": "software",
     "label": "Software and AI",
-    "count": 42
+    "count": 45
    },
    {
     "id": "engineering",
@@ -372,7 +377,7 @@
    {
     "id": "training",
     "label": "Training",
-    "count": 16
+    "count": 17
    },
    {
     "id": "support",
@@ -404,7 +409,7 @@
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 38
+    "count": 39
    },
    {
     "id": "teleoperation",
@@ -414,7 +419,7 @@
    {
     "id": "pilots",
     "label": "Pilots and proofs of concept",
-    "count": 30
+    "count": 31
    },
    {
     "id": "safety",
@@ -424,7 +429,7 @@
    {
     "id": "training",
     "label": "Training of people",
-    "count": 20
+    "count": 21
    },
    {
     "id": "support",
@@ -441,12 +446,12 @@
    {
     "id": "unitree",
     "label": "Unitree (any model)",
-    "count": 32
+    "count": 34
    },
    {
     "id": "unitree-g1",
     "label": "Unitree G1",
-    "count": 25
+    "count": 27
    },
    {
     "id": "unitree-h1",
@@ -546,14 +551,14 @@
    {
     "id": "none",
     "label": "No humanoid platform named",
-    "count": 28
+    "count": 31
    }
   ],
   "sectors": [
    {
     "id": "manufacturing",
     "label": "Manufacturing and industry",
-    "count": 46
+    "count": 49
    },
    {
     "id": "logistics",
@@ -563,12 +568,12 @@
    {
     "id": "research",
     "label": "Research and education",
-    "count": 38
+    "count": 41
    },
    {
     "id": "retail",
     "label": "Retail, hospitality and reception",
-    "count": 18
+    "count": 19
    },
    {
     "id": "healthcare",
@@ -578,7 +583,7 @@
    {
     "id": "events",
     "label": "Events and demonstrations",
-    "count": 16
+    "count": 17
    },
    {
     "id": "inspection",
@@ -750,7 +755,7 @@
    {
     "id": "not-established",
     "label": "Not established",
-    "count": 25
+    "count": 30
    }
   ]
  },
@@ -758,61 +763,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 82,
+   "established": 87,
    "unknown": 4
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
    "established": 63,
-   "unknown": 23
+   "unknown": 28
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 81,
+   "established": 86,
    "unknown": 5
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 60,
-   "unknown": 26
+   "established": 61,
+   "unknown": 30
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 78,
+   "established": 83,
    "unknown": 8
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
-   "established": 56,
-   "unknown": 30
+   "established": 57,
+   "unknown": 34
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 65,
-   "unknown": 21
+   "established": 66,
+   "unknown": 25
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 85,
+   "established": 90,
    "unknown": 1
   },
   {
    "field": "pricing",
    "label": "Pricing",
-   "established": 23,
+   "established": 28,
    "unknown": 63
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 76,
+   "established": 81,
    "unknown": 10
   }
  ],
@@ -1554,12 +1559,12 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-30T15:40:19.000Z",
+  "exported_at": "2026-12-31T16:40:59.000Z",
   "present": {
    "capabilities": true,
    "projects": true
   },
-  "capabilities": 115,
+  "capabilities": 119,
   "projects": 79,
   "linked_to_reviewed": [
    {
@@ -14553,6 +14558,589 @@
     "makers": [
      "Agility Robotics"
     ]
+   }
+  },
+  {
+   "id": "int_alisys_robotics",
+   "sheet_row": 87,
+   "name": "Alisys Robotics",
+   "display_name": "Alisys Robotics",
+   "url": "https://alisysrobotics.com/",
+   "status": "humanoid",
+   "group": "technical",
+   "basis": "Technical work or research, customer delivery unconfirmed",
+   "tags": {
+    "roles": [
+     "integration",
+     "software"
+    ],
+    "services": [],
+    "platforms": [
+     "unitree",
+     "unitree-g1"
+    ],
+    "sectors": [
+     "manufacturing",
+     "research"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [
+     "specialist"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [
+     "unitree",
+     "unitree-g1"
+    ],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Alisys Robotics",
+    "url": "https://alisysrobotics.com/",
+    "description": "Alisys reports demonstrating motion mirroring on a Unitree G1 using a suit and gloves. Assembly is a proposed test.",
+    "provider_id": "int_alisys_robotics",
+    "canonical_name": "Alisys Robotics",
+    "roles": "Teleoperation software integrator",
+    "evidenced_location": "Spain",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Unitree G1",
+    "services": "Map an operator's movement to a humanoid",
+    "sectors": "Industrial robotics and research",
+    "humanoid_claim_status": "Alisys reports that an operator wearing an Xsens suit and MANUS gloves controlled the G1. The demonstration does not establish autonomous assembly.",
+    "evidence_stage": "Technical work or research, customer delivery unconfirmed",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "Xsens suit and MANUS gloves",
+    "teleoperation_and_data": "Operator motion captured and mirrored",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Teleoperation software integrator",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://alisysrobotics.com/en-robots/\nhttps://alisysrobotics.com/",
+    "source_dates": "Sources reviewed 2026-12-31",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Technical work or research, customer delivery unconfirmed.",
+    "limitations": "Open question for Alisys Robotics: Has any plant tested the G1, and how would the system handle tracking loss?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "humanoid_project",
+    "support"
+   ],
+   "sources": [
+    "https://alisysrobotics.com/en-robots/",
+    "https://alisysrobotics.com/"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_alisys_robotics_scope",
+     "provider_id": "int_alisys_robotics",
+     "service": "Teleoperation software integrator",
+     "task": "Map an operator's movement to a humanoid",
+     "tasks": [],
+     "platform": "Unitree G1",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Teleoperation software integrator",
+     "delivery_kind": "specialist",
+     "interfaces": "Xsens suit and MANUS gloves",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "provider_documented",
+     "statement": "Alisys reports demonstrating motion mirroring on a Unitree G1 using a suit and gloves. Assembly is a proposed test.",
+     "source": {
+      "url": "https://alisysrobotics.com/en-robots/",
+      "locator": "Alisys Robotics · Map an operator's movement to a humanoid"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Alisys reports that an operator wearing an Xsens suit and MANUS gloves controlled the G1. The demonstration does not establish autonomous assembly.",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [
+      "unitree",
+      "unitree-g1"
+     ],
+     "services": [
+      "software",
+      "teleoperation"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
+    "software": null,
+    "makers": [
+     "Unitree"
+    ]
+   }
+  },
+  {
+   "id": "int_deusens",
+   "sheet_row": 88,
+   "name": "DeuSens",
+   "display_name": "DeuSens",
+   "url": "https://deusens.com/",
+   "status": "humanoid",
+   "group": "offering",
+   "basis": "Declared offering, no named customer delivery established",
+   "tags": {
+    "roles": [
+     "integration",
+     "software"
+    ],
+    "services": [],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "retail",
+     "events"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [
+     "guidance_reception"
+    ],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "DeuSens",
+    "url": "https://deusens.com/",
+    "description": "DeuSens offers humanoid experience design, conversational AI and operation for events and installations. Illustrative models are not client references.",
+    "provider_id": "int_deusens",
+    "canonical_name": "DeuSens",
+    "roles": "Interaction software integration and event operation",
+    "evidenced_location": "Spain",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Model-specific delivery not established",
+    "services": "Connect dialogue, content and sensors to visitor interactions",
+    "sectors": "Events and retail",
+    "humanoid_claim_status": "DeuSens offers on-site event operation and interaction design. Its Zaragoza base does not establish field support at a specific site.",
+    "evidence_stage": "Declared offering, no named customer delivery established",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "Conversational AI, XR and sensor integration",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Interaction software integration and event operation",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://deusens.com/en/technologies/humanoid-robotics\nhttps://anima-humanoides.es/asociados/deusens",
+    "source_dates": "Sources reviewed 2026-12-31",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Declared offering, no named customer delivery established.",
+    "limitations": "Open question for DeuSens: Which client has used an installed system and who handled interruptions?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "humanoid_project",
+    "teleoperation_and_data",
+    "support"
+   ],
+   "sources": [
+    "https://deusens.com/en/technologies/humanoid-robotics",
+    "https://anima-humanoides.es/asociados/deusens"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_deusens_scope",
+     "provider_id": "int_deusens",
+     "service": "Interaction software integration and event operation",
+     "task": "Connect dialogue, content and sensors to visitor interactions",
+     "tasks": [
+      "guidance_reception"
+     ],
+     "platform": "Model-specific delivery not established",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Interaction software integration and event operation",
+     "delivery_kind": "specialist",
+     "interfaces": "Conversational AI, XR and sensor integration",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "offered",
+     "statement": "DeuSens offers humanoid experience design, conversational AI and operation for events and installations. Illustrative models are not client references.",
+     "source": {
+      "url": "https://deusens.com/en/technologies/humanoid-robotics",
+      "locator": "DeuSens · Connect dialogue, content and sensors to visitor interactions"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Check the scope of event operation and support for interruptions before booking.",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "offered",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "design",
+      "integration",
+      "software",
+      "operations"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_homo_robotis",
+   "sheet_row": 89,
+   "name": "Homo Robotis Labs",
+   "display_name": "Homo Robotis Labs",
+   "url": "https://homorobotis.com/",
+   "status": "humanoid",
+   "group": "offering",
+   "basis": "Declared offering, no named customer delivery established",
+   "tags": {
+    "roles": [
+     "integration",
+     "training"
+    ],
+    "services": [
+     "pilots",
+     "training"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "lead"
+    ],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Homo Robotis Labs",
+    "url": "https://homorobotis.com/",
+    "description": "Homo Robotis Labs offers process analysis, selection, integration planning and training. The reviewed material leaves site commissioning unverified.",
+    "provider_id": "int_homo_robotis",
+    "canonical_name": "Homo Robotis Labs",
+    "roles": "Integration adviser and training provider",
+    "evidenced_location": "Spain",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Model not disclosed",
+    "services": "Assess a process and select a platform before a pilot",
+    "sectors": "Industrial automation",
+    "humanoid_claim_status": "Homo Robotis Labs is based in Borriol, Castellón. The company offers process assessment and training.",
+    "evidence_stage": "Declared offering, no named customer delivery established",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "Process assessment and training",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Process assessment and training",
+    "delivery_model": "Integration adviser and training provider",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://homorobotis.com/\nhttps://anima-humanoides.es/asociados/homo-robotis-labs",
+    "source_dates": "Sources reviewed 2026-12-31",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Declared offering, no named customer delivery established.",
+    "limitations": "Open question for Homo Robotis Labs: Which pilot did your team commission directly and who owned integration acceptance?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "humanoid_project",
+    "teleoperation_and_data"
+   ],
+   "sources": [
+    "https://homorobotis.com/",
+    "https://anima-humanoides.es/asociados/homo-robotis-labs"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_homo_robotis_scope",
+     "provider_id": "int_homo_robotis",
+     "service": "Integration adviser and training provider",
+     "task": "Assess a process and select a platform before a pilot",
+     "tasks": [],
+     "platform": "Model not disclosed",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Integration adviser and training provider",
+     "delivery_kind": "lead",
+     "interfaces": "Process assessment and training",
+     "support": "Process assessment and training",
+     "evidence_stage": "offered",
+     "statement": "Homo Robotis Labs offers process analysis, selection, integration planning and training. The reviewed material leaves site commissioning unverified.",
+     "source": {
+      "url": "https://homorobotis.com/",
+      "locator": "Homo Robotis Labs · Assess a process and select a platform before a pilot"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Confirm responsibility for commissioning and maintenance after handover.",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "offered",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "assessment",
+      "design",
+      "integration",
+      "training"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_integra_tecnologia",
+   "sheet_row": 90,
+   "name": "Integra Tecnología",
+   "display_name": "Integra Tecnología",
+   "url": "https://www.integratecnologia.es/",
+   "status": "humanoid",
+   "group": "partnership",
+   "basis": "Partner confirms the AI training role. Industrial operation and repeat delivery remain unverified.",
+   "tags": {
+    "roles": [
+     "software"
+    ],
+    "services": [
+     "software"
+    ],
+    "platforms": [
+     "unitree",
+     "unitree-g1"
+    ],
+    "sectors": [
+     "research"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "events"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [
+     "specialist"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [
+     "unitree",
+     "unitree-g1"
+    ],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Integra Tecnología",
+    "url": "https://www.integratecnologia.es/",
+    "description": "COGITIAR assigned AI training for Pepe, its Unitree G1, to Integra. Integra reports that the robot appeared at a public event in Zaragoza. The sources establish an outreach role.",
+    "provider_id": "int_integra_tecnologia",
+    "canonical_name": "Integra Tecnología",
+    "roles": "Physical AI software development",
+    "evidenced_location": "Spain",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Unitree G1",
+    "services": "Train AI for interaction with a humanoid at outreach events",
+    "sectors": "Engineering education and outreach",
+    "humanoid_claim_status": "COGITIAR assigns AI training for its Unitree G1 to Integra. This agreement does not establish field support or industrial use.",
+    "evidence_stage": "Partner confirms the AI training role. Industrial operation and repeat delivery remain unverified.",
+    "humanoid_project": "Pepe, the Unitree G1 owned by COGITIAR",
+    "software_stack": "AI training for human interaction",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Physical AI software development",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/\nhttps://www.integratecnologia.es/noticias/integra-reune-mas-de-400-profesionales-en-la-segunda-edicion-de-liderando-la-ia\nhttps://www.integratecnologia.es/noticias/integra-y-cogitiar-se-alian-para-impulsar-la-robotica-humanoide-en-aragon\nhttps://anima-humanoides.es/asociados/integra-tecnologia\nhttps://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide",
+    "source_dates": "COGITIAR, 17 December 2025. Integra, 19 November and 1 December 2025. Sources reviewed 2026-12-31.",
+    "reviewed_at": "2026-12-31",
+    "verification": "COGITIAR confirms the agreed role. Integra describes the event appearance.",
+    "limitations": "Open question for Integra Tecnología: What interaction tasks did Pepe perform and how much operator assistance was needed?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "support"
+   ],
+   "sources": [
+    "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+    "https://www.integratecnologia.es/noticias/integra-reune-mas-de-400-profesionales-en-la-segunda-edicion-de-liderando-la-ia",
+    "https://www.integratecnologia.es/noticias/integra-y-cogitiar-se-alian-para-impulsar-la-robotica-humanoide-en-aragon",
+    "https://anima-humanoides.es/asociados/integra-tecnologia",
+    "https://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_integra_tecnologia_scope",
+     "provider_id": "int_integra_tecnologia",
+     "service": "Physical AI software development",
+     "task": "Train AI for interaction with a humanoid at outreach events",
+     "tasks": [
+      "events"
+     ],
+     "platform": "Unitree G1",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Physical AI software development",
+     "delivery_kind": "specialist",
+     "interfaces": "AI training for human interaction",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "partner_documented",
+     "statement": "COGITIAR assigns Integra responsibility for training the AI of its Unitree G1, Pepe, to improve interaction for education and outreach.",
+     "source": {
+      "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+      "locator": "COGITIAR and Integra agreement, paragraph on training responsibility"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "The agreement assigns responsibility. It does not report performance, independent operation or industrial acceptance.",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [
+      "unitree",
+      "unitree-g1"
+     ],
+     "services": [
+      "software"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
+    "software": null,
+    "makers": [
+     "Unitree"
+    ]
+   }
+  },
+  {
+   "id": "int_tecnalia",
+   "sheet_row": 91,
+   "name": "TECNALIA",
+   "display_name": "TECNALIA",
+   "url": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
+   "status": "humanoid",
+   "group": "technical",
+   "basis": "Technical work or research, customer delivery unconfirmed",
+   "tags": {
+    "roles": [
+     "integration"
+    ],
+    "services": [],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing",
+     "research"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "TECNALIA",
+    "url": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
+    "description": "TECNALIA leads ZUTIK, a project targeting laboratory demonstrators for industrial humanoid adaptation. A TRL 4 target is not a plant deployment.",
+    "provider_id": "int_tecnalia",
+    "canonical_name": "TECNALIA",
+    "roles": "Research and industrial systems integration",
+    "evidenced_location": "Spain",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Existing humanoid platforms, models not disclosed",
+    "services": "Develop robot interfaces to plant OT and IT systems",
+    "sectors": "Manufacturing research",
+    "humanoid_claim_status": "ZUTIK targets TRL 4 laboratory validation in the Basque Country. Factory acceptance would require separate evidence.",
+    "evidence_stage": "Technical work or research, customer delivery unconfirmed",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "Modular OT and IT integration under development",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Research and industrial systems integration",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides\nhttps://anima-humanoides.es/asociados/tecnalia",
+    "source_dates": "Sources reviewed 2026-12-31",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Technical work or research, customer delivery unconfirmed.",
+    "limitations": "Open question for TECNALIA: Which interfaces, if any, have been tested in the laboratory or at an industrial site?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "humanoid_project",
+    "teleoperation_and_data",
+    "support"
+   ],
+   "sources": [
+    "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
+    "https://anima-humanoides.es/asociados/tecnalia"
+   ],
+   "projects": [],
+   "capabilities": [],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
    }
   }
  ],
