@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "records": [
     {
       "id": "wuhan",
@@ -216,9 +216,9 @@
       "limit": null,
       "excess": null,
       "scope": "The Spanish offer identifies FIATC as the group damage insurer. Rent and Tech handles claims as part of the arrangement.",
-      "gap": "The offer for eligible BBVA customers runs to 31 December 2026 in mainland Spain and the Balearics. The monthly rental is not a premium. Collision with a diner is unverified.",
+      "gap": "The offer is dated through 31 December 2026 for eligible BBVA customers in mainland Spain and the Balearics. No later terms were verified. The monthly rental combines services. Liability for a collision with a diner remains unconfirmed.",
       "source": "https://rentandtech.com/producto/hiobot-robot-asistente/",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "validUntil": "2026-12-31"
     },
     {
@@ -260,7 +260,7 @@
       "scope": "General liability, technology errors and omissions, cyber and excess insurance. The broker describes additional insured certificates for customers.",
       "gap": "Equipment and on-road liability can require separate underwriting. Aviation and marine risks require specialist review. No named model is guaranteed acceptance.",
       "source": "https://www.koop.ai/singularity-package",
-      "checked": "2026-12-29"
+      "checked": "2026-12-31"
     },
     {
       "id": "verobotics",
@@ -280,7 +280,7 @@
       "scope": "The broker reports arranging general liability and errors and omissions insurance to meet building owners’ contract requirements for exterior cleaning robots.",
       "gap": "The case study does not identify a policy territory, premium or cover for damage to the cleaning robot itself.",
       "source": "https://www.koop.ai/customer-stories/verobotics",
-      "checked": "2026-12-29"
+      "checked": "2026-12-31"
     },
     {
       "id": "sompo",
@@ -302,7 +302,7 @@
       "scope": "The insurer’s 2020 design for autonomous mobile robot trials allows tailored combinations for equipment, operating accidents, cyber events and task failures.",
       "gap": "Pilot programme. Each protection is subject to selection. Ongoing availability and commercial-scale deployment terms need confirmation.",
       "source": "https://www.sompo-japan.co.jp/~/media/SJNK/files/news/2020/20201005_1.pdf",
-      "checked": "2026-12-29"
+      "checked": "2026-12-31"
     },
     {
       "id": "groupama",
@@ -321,7 +321,7 @@
       "scope": "The farm package names milking robots among advanced farm equipment that can be protected.",
       "gap": "Check the actual list of insured machinery, breakdown extension, milk losses and substitute equipment. No particular Lely installation is confirmed.",
       "source": "https://www.groupama.fr/assurance-agricole/exploitation/vos-batiments-et-vos-materiels-de-production/",
-      "checked": "2026-12-29"
+      "checked": "2026-12-31"
     },
     {
       "id": "ruv-milk",
@@ -340,7 +340,7 @@
       "scope": "The July 2026 property wording includes milking robots in the farm’s technical equipment definition on page 53.",
       "gap": "Being listed as equipment does not establish cover for all causes of loss. Check the selected perils and the schedule.",
       "source": "https://www.ruv.de/dam/jcr%3A673b1764-43a7-4488-9157-0f344c8649fb/versicherungsbedingungen-ruv-agrarpolice-sachversicherung.pdf#page=53",
-      "checked": "2026-12-29"
+      "checked": "2026-12-31"
     },
     {
       "id": "industrial",
@@ -1844,6 +1844,744 @@
       "gap": "Historical document. The heading and target market specify commercial operators, but the introduction mentions recreational use. Verify the policy, issuer and current territorial terms before relying on it.",
       "checked": "2026-12-30",
       "source": "https://www.coverdrone.com/wp-content/uploads/2025/06/Coverdrone-Fair-Value-Assessment-Commercial-May-2025.pdf"
+    },
+    {
+      "id": "miimo-included",
+      "category": "Lawn care",
+      "market": "Japan",
+      "robot": "Honda Miimo · purchase protection",
+      "company": "Honda · owner benefits",
+      "type": "Purchase bundle",
+      "risks": [
+        "Theft",
+        "Damage",
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "Liability · JPY 100m for injury and JPY 10m for property damage",
+      "excess": null,
+      "scope": "Honda describes theft and accidental damage benefits for registered buyers, plus liability cover. The period is one year for HRM520 and HRM3000, two years for HRM2500 Live and HRM4000 Live.",
+      "gap": "Honda excludes the two older models from the lightning benefit. Check registration, purchase date and limits. A separate insured value and premium for the optional policy appear in the age table.",
+      "source": "https://www.honda.co.jp/robot-mower/",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "miimo-520",
+      "category": "Lawn care",
+      "market": "Japan",
+      "robot": "Honda Miimo HRM520",
+      "company": "Sompo Japan · via Honda Kaihatsu",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Transit"
+      ],
+      "pricing": "Published rate",
+      "cost": "JPY 8,870 / 7,090 / 5,680 / 5,000",
+      "limit": "Insured values · JPY 548,000 / 438,000 / 351,000 / 274,000",
+      "excess": null,
+      "scope": "Optional property cover includes breakage, theft, transport accidents, lightning and flood. Years 1, 2, 3, then used or year 4+. Premiums in JPY follow the same order as the insured values.",
+      "gap": "First-year purchase benefits exclude lightning and flood. Defects, wear and earthquake are excluded. The October 2025 sheet does not specify the billing interval. Confirm the applicable edition.",
+      "source": "https://www.honda-kaihatsu.co.jp/assets/img/pdf/miimo#page=1",
+      "checked": "2026-12-31",
+      "miimo": [
+        [
+          548000,
+          8870
+        ],
+        [
+          438000,
+          7090
+        ],
+        [
+          351000,
+          5680
+        ],
+        [
+          274000,
+          5000
+        ]
+      ]
+    },
+    {
+      "id": "miimo-3000",
+      "category": "Lawn care",
+      "market": "Japan",
+      "robot": "Honda Grass Miimo HRM3000",
+      "company": "Sompo Japan · via Honda Kaihatsu",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Transit"
+      ],
+      "pricing": "Published rate",
+      "cost": "JPY 10,420 / 8,330 / 6,670 / 5,210",
+      "limit": "Insured values · JPY 644,000 / 515,000 / 412,000 / 322,000",
+      "excess": null,
+      "scope": "Optional property cover includes breakage, theft, transport accidents, lightning and flood. Years 1, 2, 3, then used or year 4+. Premiums in JPY follow the same order as the insured values.",
+      "gap": "First-year purchase benefits exclude lightning and flood. Defects, wear and earthquake are excluded. The October 2025 sheet does not specify the billing interval. Confirm the applicable edition.",
+      "source": "https://www.honda-kaihatsu.co.jp/assets/img/pdf/miimo#page=1",
+      "checked": "2026-12-31",
+      "miimo": [
+        [
+          644000,
+          10420
+        ],
+        [
+          515000,
+          8330
+        ],
+        [
+          412000,
+          6670
+        ],
+        [
+          322000,
+          5210
+        ]
+      ]
+    },
+    {
+      "id": "miimo-2500",
+      "category": "Lawn care",
+      "market": "Japan",
+      "robot": "Honda Miimo HRM2500 Live",
+      "company": "Sompo Japan · via Honda Kaihatsu",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Transit"
+      ],
+      "pricing": "Published rate",
+      "cost": "JPY 5,890 / 5,000",
+      "limit": "Insured values · JPY 364,000 / 284,000",
+      "excess": null,
+      "scope": "Optional property cover includes breakage, theft, transport accidents, lightning and flood. Year 3, then used or year 4+. Premiums in JPY follow the same order as the insured values.",
+      "gap": "The first two years have purchase benefits and no optional price shown. Defects, wear and earthquake are excluded. The October 2025 sheet does not specify the billing interval. Confirm the applicable edition.",
+      "source": "https://www.honda-kaihatsu.co.jp/assets/img/pdf/miimo#page=1",
+      "checked": "2026-12-31",
+      "miimo": [
+        null,
+        null,
+        [
+          364000,
+          5890
+        ],
+        [
+          284000,
+          5000
+        ]
+      ]
+    },
+    {
+      "id": "miimo-4000",
+      "category": "Lawn care",
+      "market": "Japan",
+      "robot": "Honda Grass Miimo HRM4000 Live",
+      "company": "Sompo Japan · via Honda Kaihatsu",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Transit"
+      ],
+      "pricing": "Published rate",
+      "cost": "JPY 7,040 / 5,500",
+      "limit": "Insured values · JPY 435,000 / 340,000",
+      "excess": null,
+      "scope": "Optional property cover includes breakage, theft, transport accidents, lightning and flood. Year 3, then used or year 4+. Premiums in JPY follow the same order as the insured values.",
+      "gap": "The first two years have purchase benefits and no optional price shown. Defects, wear and earthquake are excluded. The October 2025 sheet does not specify the billing interval. Confirm the applicable edition.",
+      "source": "https://www.honda-kaihatsu.co.jp/assets/img/pdf/miimo#page=1",
+      "checked": "2026-12-31",
+      "miimo": [
+        null,
+        null,
+        [
+          435000,
+          7040
+        ],
+        [
+          340000,
+          5500
+        ]
+      ]
+    },
+    {
+      "id": "dji-mg-cn",
+      "category": "Drone",
+      "market": "China",
+      "robot": "DJI MG series · crop sprayers",
+      "company": "ZhongAn Online P&C · DJI",
+      "type": "Policy wording",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "CNY 300,000 stated ceiling, with CNY 200,000 injury, 100,000 property and 30,000 medical limits per accident",
+      "excess": "CNY 200 per accident",
+      "scope": "DJI’s 2018 notice describes 12 months of third-party cover supplied with an agricultural drone. A permitted and qualified operator had to fly lawfully. The aircraft and the operator’s own injuries fall outside third-party cover.",
+      "gap": "Historical MG notice. Check the activation and policy dates. The benefit was non-transferable. No conclusion on spray drift, a fleet-wide aggregate or present availability.",
+      "source": "https://dl.djicdn.com/downloads/mg_1p/20180302/MG_Series_Insurance_Policy.pdf#page=1",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Agriculture"
+      ]
+    },
+    {
+      "id": "dji-t16-cn",
+      "category": "Drone",
+      "market": "China",
+      "robot": "DJI Agras T16 · crop sprayer",
+      "company": "ZhongAn Online P&C · DJI",
+      "type": "Policy wording",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "CNY 300,000 annual aggregate, including 200,000 for injury and 100,000 for property",
+      "excess": "CNY 200 per accident",
+      "scope": "The T16 notice describes 12 months of third-party cover. Injury and property caps apply per event and in aggregate. The CNY 30,000 medical limit sits inside the injury limit.",
+      "gap": "Historical terms supplied by DJI. Check activation and the service agreement. Benefits could not transfer to a buyer. Current availability, chemical application losses and paid hire require separate checks.",
+      "source": "https://dl.djicdn.com/downloads/t16/20181224/T16%E7%AC%AC%E4%B8%89%E8%80%85%E8%B4%A3%E4%BB%BB%E4%BF%9D%E9%99%A9%E6%8A%95%E4%BF%9D%E7%90%86%E8%B5%94%E9%A1%BB%E7%9F%A5.pdf#page=1",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Agriculture"
+      ]
+    },
+    {
+      "id": "ocado-sites",
+      "category": "Industrial",
+      "market": "United Kingdom",
+      "robot": "Ocado · automated warehouses",
+      "company": "Ocado Group · FY 2023",
+      "type": "Company filing",
+      "risks": [
+        "Damage",
+        "Business interruption"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Ocado reported insurance settlements for two UK fulfilment centres. The Andover claim included the rebuild and lost trading income. A separate fire at Erith damaged machinery and inventory.",
+      "gap": "Site-level settlements do not give the insurer, the price of an individual robot policy or the insured population. Check the period for which interruption is covered and how other sites absorb orders.",
+      "source": "https://data.fca.org.uk/artefacts/NSM/Portal/NI-000090912/NI-000090912.pdf#page=246",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Warehouse"
+      ]
+    },
+    {
+      "id": "santam-commercial",
+      "category": "Drone",
+      "market": "South Africa",
+      "robot": "Commercial drones",
+      "company": "Santam Aviation",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Loss",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The insurer describes loss or damage to the drone and damage, loss or injury to others. It requires a South African Civil Aviation Authority registration and a qualified pilot who has passed the medical assessment.",
+      "gap": "The brochure discusses agricultural use. It does not settle spray drift, transfer to another pilot, sensor limits or what a fleet pays. Check the named pilots and exclusions.",
+      "source": "https://www.santam.co.za/media/ontcaxdi/bro_17043-specialist-brochure_a4-v7-low-res-003.pdf#page=4",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Agriculture"
+      ]
+    },
+    {
+      "id": "optimum-farm",
+      "category": "Drone",
+      "market": "South Africa",
+      "robot": "Agricultural drones · starting price",
+      "company": "Optimum Insure Consult · Drone Insurance",
+      "type": "Distributor terms",
+      "risks": [
+        "Damage",
+        "Liability"
+      ],
+      "pricing": "Illustrative premium",
+      "cost": "From ZAR 99 / month",
+      "limit": null,
+      "excess": null,
+      "scope": "This example was calculated on 25 June 2025 for commercial use with no prior claims. The distributor separately advertises cover for spraying, surveying and field operations.",
+      "gap": "The page gives no aircraft value, liability limit, excess or named carrier for the starting figure. Check tax, duration and insured activities before comparing it with a fleet premium.",
+      "source": "https://www.droneinsurance.co.za/agricultural-drone-insurance/",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Agriculture"
+      ]
+    },
+    {
+      "id": "socovered-hull",
+      "category": "Drone",
+      "market": "South Africa",
+      "robot": "Drone hull · pricing guide",
+      "company": "Socovered · DroneInsure",
+      "type": "Distributor review",
+      "risks": [
+        "Damage"
+      ],
+      "pricing": "Reported estimate",
+      "cost": "About 3–7% of hull value / year",
+      "limit": null,
+      "excess": null,
+      "scope": "The guide estimates the annual price for the aircraft alone as a percentage of its insured value. Pilot experience, operations, previous losses, fleet size and excess can change it.",
+      "gap": "Liability and payload are separate. No specific operator, contract, model or premium payment is established. Do not use this range as a price for chemical liability.",
+      "source": "https://droneinsure.co.za/drone-insurance-cost",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "socovered-farm",
+      "category": "Drone",
+      "market": "South Africa",
+      "robot": "DJI Agras · spray operations",
+      "company": "Socovered · DroneInsure",
+      "type": "Distributor terms",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The distributor describes insurance for Agras sprayers, including damage to the aircraft and payload, and third-party liability for chemical drift onto adjacent property.",
+      "gap": "Ask for the named carrier, approved chemicals, crops, weather conditions and claim evidence. Confirm whether the contract distinguishes drift from choosing the wrong field.",
+      "source": "https://droneinsure.co.za/agricultural-drone-insurance",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Agriculture"
+      ]
+    },
+    {
+      "id": "aviag-cover",
+      "category": "Drone",
+      "market": "Australia",
+      "robot": "Spraying drones · farm services",
+      "company": "AviAg",
+      "type": "Operator statement",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The aerial application business says it carries public liability insurance. It describes work in Victoria and surrounding areas.",
+      "gap": "The statement gives no limit, premium, deductible or evidence about chemical drift or aircraft damage. No link to a particular incident is implied.",
+      "source": "https://www.aviag.com.au/",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Agriculture"
+      ]
+    },
+    {
+      "id": "airscope-uae",
+      "category": "Drone",
+      "market": "United Arab Emirates",
+      "robot": "Commercial inspection and filming drones",
+      "company": "Airscope",
+      "type": "Operator statement",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "USD 5m public liability",
+      "excess": null,
+      "scope": "Airscope states a public liability limit for its operations. Its services include industrial surveys, inspections and aerial filming.",
+      "gap": "Check whether this limit is shared across jobs or applies per occurrence. The statement leaves out the premium, deductible, carrier, insured payload and terms for a rented drone.",
+      "source": "https://airscope.ae/",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "asib-illustration",
+      "category": "Drone",
+      "market": "United Arab Emirates",
+      "robot": "Drone hull and liability · international examples",
+      "company": "ASIB · Al Sayegh Insurance Brokers",
+      "type": "Broker illustration",
+      "risks": [
+        "Damage",
+        "Liability"
+      ],
+      "pricing": "Illustrative premium",
+      "cost": "AED 750–1,800 / year · hull example",
+      "limit": "Separate liability example · about AED 3.67m (USD 1m)",
+      "excess": null,
+      "scope": "This Dubai broker uses international figures to illustrate annual costs in AED. A hull worth AED 15,000 gives AED 750 to 1,800 at 5–12%. Payload, fees, VAT and liability are separate.",
+      "gap": "The annual liability example is AED 1,800 to 5,500 at a different limit from Airscope’s. These are illustrative international figures. Local underwriters set actual UAE prices.",
+      "source": "https://asib.ae/blog/drone-insurance-cost-in-uae/",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "gargash-uae",
+      "category": "Drone",
+      "market": "United Arab Emirates",
+      "robot": "Commercial drones and accessories",
+      "company": "Gargash Insurance Services",
+      "type": "Broker offering",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Business interruption"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The broker describes accidental damage to accessories, third-party claims and possible income loss following an accident. It asks which operators and technicians require cover.",
+      "gap": "Verify the waiting period, the business income calculation, the named insurer and how long a replacement part may take. A list of options leaves the actual insured terms open.",
+      "source": "https://www.gargashinsurance.com/drone-insurance/",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "hayes-subsea",
+      "category": "Subsea",
+      "market": "United Kingdom",
+      "robot": "ROVs and autonomous underwater vehicles",
+      "company": "Hayes Parsons",
+      "type": "Broker offering",
+      "risks": [
+        "Damage",
+        "Recovery",
+        "Rental"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The marine broker lists potential cover for owned and hired underwater equipment, operator negligence, recovery costs and wreck removal.",
+      "gap": "Confirm the loss trigger and depth, the search budget, whether an unsuccessful recovery qualifies and whether the same limit pays for the lost vehicle.",
+      "source": "https://www.hayesparsons.co.uk/specialisms/marine/rovs-sub-sea-equipment/",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "risklytics-fleet",
+      "category": "Mixed fleet",
+      "market": "United States",
+      "robot": "Mobile robots and teleoperated fleets",
+      "company": "Risklytics Insurance Services",
+      "type": "Broker guidance",
+      "risks": [
+        "Equipment",
+        "Liability",
+        "Professional"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The broker describes how a newly acquired robot can fall outside an equipment list and how customer contracts can require evidence of liability insurance before deployment.",
+      "gap": "Ask for the automatic acquisition clause, reporting period and limits. A certificate alone cannot establish that the additional machine is insured. No placement is verified here.",
+      "source": "https://www.risklytics.com/solutions/robotics/",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Humanoid",
+        "Mobile robot"
+      ]
+    },
+    {
+      "id": "global-uas",
+      "category": "Drone",
+      "market": "Multiple markets",
+      "robot": "Uncrewed aircraft systems · fleet cover",
+      "company": "Global Aerospace",
+      "type": "Underwriting programme",
+      "risks": [
+        "Equipment",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The underwriter describes aircraft, payload, ground equipment and privacy protection. It also describes a separate on-demand third-party route through SkyWatch.",
+      "gap": "Check the local issuing entity, covered territory and whether the equipment is owned or hired. SkyWatch’s US price example cannot be applied to an entire system or fleet.",
+      "source": "https://www.global-aero.com/aviation-insurance-coverage/unmanned-aircraft-systems-uas-insurance/",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "oneb-humanoid",
+      "category": "Humanoid",
+      "market": "Switzerland",
+      "robot": "Humanoid · HUMANO-SURE",
+      "company": "1B · proposed design",
+      "type": "Product concept",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Business interruption",
+        "Privacy"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The design describes falls, wrong navigation, battery damage, injury, privacy and replacement costs during an outage. It excludes operation outside the approved zone or above the approved autonomy level.",
+      "gap": "1B says the designs are in development. Issuer, permissions, availability by country and contract terms remain unconfirmed. No issued G1 policy or unassisted-fall payment is evidenced.",
+      "source": "https://www.1b-insurance.com/en/products/humano-sure",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "oneb-cobot",
+      "category": "Industrial",
+      "market": "Switzerland",
+      "robot": "Collaborative robot · COBO-SURE",
+      "company": "1B · proposed design",
+      "type": "Product concept",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Business interruption"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The proposal describes contact injuries, damage to a cobot and lost income following an outage. It distinguishes a mismatch with the documented assessment from operating without a current one.",
+      "gap": "1B says the designs are in development. Issuer, permissions, availability by country and contract terms remain unconfirmed. Check the final tool and application against the assessment.",
+      "source": "https://www.1b-insurance.com/en/products/cobo-sure",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Cobot"
+      ]
+    },
+    {
+      "id": "oneb-industrial",
+      "category": "Industrial",
+      "market": "Switzerland",
+      "robot": "Industrial robot cell · MACHINA-SURE",
+      "company": "1B · proposed design",
+      "type": "Product concept",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Business interruption",
+        "Product"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The proposed modules include machinery damage, documented interventions, loss of income and recall costs for the integrator. Missing safeguards and known defects appear among the exclusions.",
+      "gap": "1B says the designs are in development. Issuer, permissions, availability by country and contract terms remain unconfirmed. Verify who pays if one defect affects an entire series.",
+      "source": "https://www.1b-insurance.com/en/products/machina-sure",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "hsb-micro",
+      "category": "Components",
+      "market": "Canada",
+      "robot": "Electronic controls · breakdown test",
+      "company": "HSB Canada · TechAdvantage",
+      "type": "Equipment comparison",
+      "risks": [
+        "Breakdown"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "HSB’s 2019 explanation describes a test for microelectronics. Replacing the electronic component or whole machine and restoring function can establish damage even when there is no visible proof.",
+      "gap": "Check the current contract and eligible equipment. This general test does not identify a policy for the dairy incident or establish any payment. Software-only failure needs separate confirmation.",
+      "source": "https://www.munichre.com/hsbcanada/en/hsb-insights/microelectronics-equipment-breakdown.html",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "hsb-ag",
+      "category": "Agriculture",
+      "market": "Canada",
+      "robot": "Mobile farm implements · control electronics",
+      "company": "HSB Canada · Precision Ag",
+      "type": "Equipment comparison",
+      "risks": [
+        "Breakdown",
+        "Business interruption"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The product description covers mobile implements such as sprayers and seeders, including hidden circuit damage and firmware failure in their controls. It lists interruption and extra expense.",
+      "gap": "The list describes farm implements. Confirm autonomous operation and specific equipment in writing. An aerial sprayer, a fixed milking robot or an entire vehicle cannot be assumed eligible.",
+      "source": "https://www.munichre.com/hsbcanada/en/products/commercial-lines-insurers/precision-ag-farm-insurance.html",
+      "checked": "2026-12-31",
+      "alsoCategories": [
+        "Components"
+      ]
+    },
+    {
+      "id": "baloise-be",
+      "category": "Drone",
+      "market": "Belgium",
+      "robot": "Professional drone · change of terms",
+      "company": "Baloise · 2024 and 2025 terms",
+      "type": "Policy wording",
+      "risks": [
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "Set in the individual terms",
+      "scope": "From July 2025, the comparison sheet applies depreciation when technical obsolescence prevents repair or replacement. The earlier wording referred to a total loss. The new basis is the declared value.",
+      "gap": "The reduction is 2% a month starting in month 13, capped at 50%. Count from first use or, if unknown, the date of manufacture. Check which edition applies and how the loss is valued.",
+      "source": "https://www.baloise.be/dam/baloise-be/prive/documents/fr/Modification-CG/B6926-MAR-03-26-Fiche-Comparaison-Drones.pdf#page=8",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "air-fr-liability",
+      "category": "Drone",
+      "market": "France",
+      "robot": "Professional drones · liability",
+      "company": "XL Insurance Company SE · Air Courtage",
+      "type": "Distributor terms",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "Property damage · 10%, EUR 250–1,000 per loss. Tests and experiments · 10%, EUR 600–3,000",
+      "scope": "The February 2026 guide includes third-party liability. It lists inspections, farming and test flights among the uses, each subject to conditions. A higher excess applies to property damage in tests.",
+      "gap": "Check pilot, territory and operations. Test flights and a routine customer inspection can have different costs for the same property damage. Multiple aircraft flown by one pilot require separate checks.",
+      "source": "https://www.air-assurances.com/pdf_doc/P146_2026/FICHE_CONSEIL_DRONE_PRO_2026_v06_02_26.pdf#page=2",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "air-fr-hull",
+      "category": "Drone",
+      "market": "France",
+      "robot": "Professional drones · optional hull cover",
+      "company": "XL Insurance Company SE · Air Courtage",
+      "type": "Distributor terms",
+      "risks": [
+        "Damage",
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Declared value, up to EUR 100,000 per aircraft in the description, subject to any lower selected limit",
+      "excess": "10% of damage, EUR 250 minimum and EUR 3,000 maximum up to EUR 50,000 insured, then EUR 6,000 maximum to EUR 100,000. Doubled on disappearance.",
+      "scope": "The 2026 guide includes attached sensors owned by third parties if a drone accident damages them. Replacement value is reduced by 10% at 13–24 months, 20% at 25–36 and 30% from month 37.",
+      "gap": "Confirm declared value, policy limit and deductible order. The same page sets a EUR 100,000 cap per aircraft yet refers to values above it in the excess table. Get written terms before relying on higher cover.",
+      "source": "https://www.air-assurances.com/pdf_doc/P146_2026/FICHE_CONSEIL_DRONE_PRO_2026_v06_02_26.pdf#page=2",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "air-fr-substitute",
+      "category": "Drone",
+      "market": "France",
+      "robot": "Professional drones · extra expenses",
+      "company": "XL Insurance Company SE · Air Courtage",
+      "type": "Distributor terms",
+      "risks": [
+        "Continuity costs",
+        "Recovery",
+        "Rental"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "EUR 5,000 per insurance year for extra expense. Replacement hire up to 30 days.",
+      "excess": null,
+      "scope": "The Casse Premium option describes documented additional expenses after insured damage. Examples include search, diagnosis, transport, extra labour and hire of a replacement with equivalent capacity if an identical one is unavailable.",
+      "gap": "Check the extra expense relative to normal operations. Separate the cost of hiring the substitute from insurance on that machine. Confirm any lost-margin protection separately.",
+      "source": "https://www.air-assurances.com/pdf_doc/P146_2026/FICHE_CONSEIL_DRONE_PRO_2026_v06_02_26.pdf#page=3",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "zhongan-dji",
+      "category": "Drone",
+      "market": "China",
+      "robot": "Commercial DJI aircraft · 2026 online wording",
+      "company": "ZhongAn Online P&C",
+      "type": "Policy wording",
+      "risks": [
+        "Damage",
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Agreed sublimits and total on the schedule",
+      "excess": "Amount or rate agreed in the contract",
+      "scope": "Scheduled DJI aircraft and related equipment can qualify for accidental direct physical loss in permitted operations. The insurer may pay cash, supply an equivalent replacement or have the machine restored. The default term is one year.",
+      "gap": "Keep flight data, proof of value and operator qualifications. Check consent before dismantling or repair. The wording excludes unofficial upgrades and some accessories. Improvement costs remain with the owner.",
+      "source": "https://static.zhongan.com/upload/online/material/1763288913780.pdf#page=5",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "de-pool",
+      "category": "Pool cleaning",
+      "market": "Germany",
+      "robot": "Pool cleaner · theft from the property",
+      "company": "Household insurer · unnamed",
+      "type": "Ombudsman report",
+      "risks": [
+        "Theft"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The home policy expressly included robotic mowers and garden equipment for simple theft on the property. The insurer disputed whether the outdoor pool cleaner counted as garden equipment.",
+      "gap": "The parties accepted a compromise. Check the exact definition of outdoor equipment and appliances in use. The outcome does not establish a general entitlement.",
+      "source": "https://www.versicherungsombudsmann.de/uploads/Jahresbericht_2025_7b1c82d1a2.pdf#page=68",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "oab-fair",
+      "category": "Agriculture",
+      "market": "Germany",
+      "robot": "Milking robot · electrical damage",
+      "company": "Ostangler · Agrar Fair Play",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment",
+        "Electrical damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Page 22, clause 3 covers certain electrical losses to equipment generally but excludes overvoltage, overcurrent and short-circuit damage to milking robots, even where the robot is insured under the contents policy.",
+      "gap": "The exclusion concerns three causes of damage. Check direct lightning, other perils and separate machinery cover individually. Compare the Plus wording. Form FP 36.6 dated 3 Feb 2025.",
+      "source": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play.pdf#page=22",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "oab-plus",
+      "category": "Agriculture",
+      "market": "Germany",
+      "robot": "Milking robot · electrical damage",
+      "company": "Ostangler · Agrar Fair Play Plus",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment",
+        "Electrical damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Agreed total sum insured per event for the listed electrical losses",
+      "excess": null,
+      "scope": "Page 22, clause 3 includes overvoltage, overcurrent and short-circuit damage to milking robots when their cover has been agreed under the contents policy. Recovery is limited to the part that cannot be recovered under another insurance contract.",
+      "gap": "Confirm the selected tier, endorsement, other insurance and the remaining sum for the whole event. Check spoiled milk and production loss separately. Form FPP 36.6 dated 3 Feb 2025.",
+      "source": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play%20Plus.pdf#page=22",
+      "checked": "2026-12-31"
     }
   ],
   "rates": [
@@ -1964,6 +2702,14 @@
       "DJI counts multiple agricultural models. The number of insured drones is unknown. A Japanese tariff for the Agras T25 cannot price the global fleet.",
       "dji-hull",
       "https://www.dji.com/media-center/announcements/dji-release-agri-drone-t100st70t55"
+    ],
+    [
+      "Ocado grid bots",
+      "Over 17,000 at work",
+      "Automated warehouses · 12 Aug 2026",
+      "Ocado reports a network-wide count of retrieval robots. The earlier UK settlements covered entire sites. The network figure cannot provide the denominator for the cost or frequency of those fires.",
+      "ocado-sites",
+      "https://www.ocadogroup.com/newsroom/stories/meet-the-bots-that-power-ocado-groups-online-grocery-fulfilment-across-the-globe"
     ]
   ]
 }
