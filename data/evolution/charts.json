@@ -24,7 +24,7 @@
    "precision": "year",
    "domain": {
     "start": "2004-01-01",
-    "end": "2026-12-23"
+    "end": "2026-12-31"
    },
    "columns": [
     {
@@ -368,7 +368,7 @@
     {
      "key": "2026",
      "label": "2026",
-     "t": "2026-12-23",
+     "t": "2026-12-31",
      "value": 89,
      "partial": true,
      "items": [
@@ -533,7 +533,7 @@
      "2026": 89
     }
    },
-   "summary": "239 dated introductions from 2004 to 2026; 2026 has the most (89). 239 dated + 33 date unknown = 272 catalogue entries. 2026 counts to 2026-12-23.",
+   "summary": "239 dated introductions from 2004 to 2026; 2026 has the most (89). 239 dated + 33 date unknown = 272 catalogue entries. 2026 counts to 2026-12-31.",
    "coverage": {
     "included": 239,
     "total": 272,
@@ -590,7 +590,7 @@
    "status_note": "239 of 272 entries have a documented introduction date (88%). 33 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
-     "label": "Free Humanoids catalogue, snapshot 2026-12-23",
+     "label": "Free Humanoids catalogue, snapshot 2026-12-31",
      "url": "/data/humanoids-catalogue.json"
     }
    ],

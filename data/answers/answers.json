@@ -2,12 +2,12 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-0842489a5aad",
+ "snapshot_id": "answers-ac9f04e3f5fd",
  "inputs": [
   {
    "id": "humanoids",
    "label": "Humanoids catalogue",
-   "date": "2026-12-23",
+   "date": "2026-12-31",
    "meaning": "catalogue export (snapshot) date"
   },
   {
@@ -62,7 +62,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -531,7 +531,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -2097,7 +2097,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -13855,7 +13855,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -15564,7 +15564,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {
