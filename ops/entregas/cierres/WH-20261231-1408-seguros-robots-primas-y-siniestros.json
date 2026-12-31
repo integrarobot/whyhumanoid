@@ -1,0 +1,49 @@
+{
+  "id": "WH-20261231-1408-seguros-robots-primas-y-siniestros",
+  "tarea": "Ampliar el estudio mundial de seguros de robots y comparar primas, costes y siniestros con el automóvil",
+  "origen": "Investigación diaria de seguros de robots",
+  "fecha": "2026-12-31T14:08:50+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Se incorporan 37 fichas y se aclaran cuatro. Hay 126 referencias de cobertura, 27 con importes. Una recoge una prima anual declarada por el comprador.",
+    "El estudio añade datos de automóvil de Irlanda y Corea del Sur, precios por antigüedad y uso, tamaño de las flotas y pagos por año de cobertura. Distingue las primas del asegurador de los ingresos de distribución.",
+    "El panel reúne 31 sucesos y ocho retiradas, 25 historiales con 111 hitos y 22 escenarios de riesgo. Conserva las descargas de 14 y 15 tablas junto a la ampliada de 16."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Tamaño del mercado y automóvil",
+      "url": "https://whyhumanoid.com/insurance/#market-size"
+    },
+    {
+      "etiqueta": "Tamaño de las flotas",
+      "url": "https://whyhumanoid.com/insurance/#fleet-size"
+    },
+    {
+      "etiqueta": "Pagos por año asegurado",
+      "url": "https://whyhumanoid.com/insurance/#loss-exposure"
+    },
+    {
+      "etiqueta": "Datos y método",
+      "url": "https://whyhumanoid.com/insurance/#market-data"
+    }
+  ],
+  "despliegue": [
+    "PR 1269, versión d4e4d2c139, CI 52938989578 y Pages 52943672504 correctos.",
+    "PR 1270, versión 9ed70b02b8, CI 52944431846 y Pages 52948138071 correctos.",
+    "PR 1271, versión 8ea129c523, CI 52948975547 y Pages 52952346371 correctos.",
+    "PR 1272, versión d0f78ed702, CI 52953359748 y Pages 52956477524 correctos.",
+    "PR 1273, versión 34b78cc046, CI 52958956032 y Pages 52963304187 correctos.",
+    "PR 1274, versión 7c448f9e63, CI 52964971675 y Pages 52969533271 correctos."
+  ],
+  "verificaciones": [
+    "Se superaron 103 pruebas del panel y de seguridad del navegador, y se cotejaron 120 escenarios anuales, 2.916 comparaciones y 4.800 cálculos por mes.",
+    "El archivo de datos contiene 16 tablas CSV con 1.727 filas, un modelo con 50 fuentes y una guía. Se contrastaron las descargas y el acceso desde la portada en producción, también en móvil y sin JavaScript.",
+    "Se comprobaron los destinos de 1.006 enlaces internos y de 312 referencias de las tablas públicas."
+  ],
+  "pendientes": [
+    "Faltan primas reales de flotas comparables, periodos cubiertos y pérdidas pendientes para evaluar la rentabilidad observada. Las cifras de 2035 son escenarios."
+  ],
+  "siguiente_accion": "El próximo pase diario verificará si se prorroga la oferta española de HIOBOT y revisará las fuentes y riesgos pendientes."
+}
