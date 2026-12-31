@@ -1,3 +1,4 @@
+import {checkIreland,irelandPanels} from './insurance-renewal.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import '../insurance/market.js';
@@ -44,7 +45,8 @@ export function checkMarket(d,asOf){
     for(const a of series(groups))assert(a.premium>0 && a.paid>0 && Number.isFinite(a.premium));
   });
   const {usProgramme:u,korea:k,ningbo:n}=d.observations;
-  assert.equal(d.version,5);
+  assert.equal(d.version,6);
+  checkIreland(d,refs);
   const worked=d.motor.timeExample;
   assert(refs.has(worked.source)&&worked.source==='naictime');
   assert.equal(worked.effective,'2008-10-01');
@@ -173,6 +175,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
   const end=period.find(r=>r.id==='close');
   const calendarTable=table('Steady change · premium for time covered, 2025 USD',['Year',...d.cases],
     years.slice(1).map(y=>[y,...d.cases.map((_,i)=>usd(periodRows(inputs(d,i),y).find(r=>r.id==='even').total))]),'mr-short');
+  const extra=irelandPanels({d,table,details,refs,cell});
   const timeGraphic=`<div id="market-timing" class="mr-halves mr-notes mr-focus">
     <div><span class="eyebrow">Time on cover</span>
       <h4>How much premium belongs to the year?</h4>
@@ -212,7 +215,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     ${kpi('2035 · without humanoids',usd(impact.withoutHumanoids),'Same assumptions for the other four groups')}
   </div>
   <p class="mr-note">The slow and expansion cases reach ${usd(scenarios[0].at(-1).premium)} and ${usd(scenarios[2].at(-1).premium)} in 2035. They combine different adoption, price and equipment lives. They carry no probability weights and set no statistical bounds.</p>
-  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-timing">Time on cover</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-mix">Fleet &amp; take-up</a><a href="#market-evidence">02 Evidence</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-robots">Delivery fleets</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
+  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-timing">Time on cover</a><a href="#market-renewal">Older robots</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-mix">Fleet &amp; take-up</a><a href="#market-evidence">02 Evidence</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-robots">Delivery fleets</a><a href="#motor-quotes">Quote ranges</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#motor-reserves">Reserves</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
   const sourceTable=table('Year-end stock or annual sales · 2025 inputs',['Segment','Starting point','Measure','Source'],
     d.segments.map(g=>[E(g.label),n(g.base),g.metric==='stock'?'Active / installed':g.metric==='sales'?'Reported sales ≈':'Estimated shipments ≈',link(d.sources.find(r=>r.id===g.source).url,({industrial:'IFR',humanoid:'Omdia',consumer:'IFR',logistics:'IFR',surgery:'Intuitive'})[g.id])]));
   const assumptionsTables=d.segments.map((g,i)=>details(E(g.long)+' · assumptions by case',`<p>${E(g.cover)}</p><p>${E(g.reason)}</p>
@@ -307,6 +310,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
       </div>
     </div>
     ${timeGraphic}
+    ${extra.ages}
     <h4 class="mr-sub">How much growth comes from more robots?</h4>
     <p>Keep the 2030 paid share and price for each segment. Move to the 2035 fleet, then apply the 2035 paid share. This assigns the interaction between volume and take-up to the second step. Change the segment inputs above to update this five-year comparison.</p>
     <div class="mr-bridge">
@@ -412,6 +416,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <p>A vehicle identification number links use and claims to a vehicle. For robots, record the serial number alongside the controller, attachments, software release, operator and environment. Count both insured time and actual hours worked. A machine stored for ten months has a different exposure from one moving near visitors every day.</p>
     ${refs('motores')}<div class="mr-links"><a href="#history-g1">Inspect the G1 history →</a><a href="#risk-fall">Test a rental fall →</a></div></div>
     ${deliveryExample({sources:publicSources,records,table,details,lineBar,link,n,pct})}
+    ${extra.quotes}
     <div class="mr-halves"><div>
     <h4>US premium growth came mostly from spending per car-year</h4>
     <p>From 2020 to 2024, US private passenger liability car-years grew ${pct(diff(older.liability.carYears,us.liability.carYears))}. Average expenditure rose ${pct(diff(older.expenditure,us.expenditure))}. Multiplying those factors explains the ${pct(diff(total(older),total(us)))} rise in written premium across liability, collision and comprehensive cover.</p>
@@ -470,6 +475,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
       ${table('DGSFP · net basis, separate denominator',['Year','Technical','Financial','Technical account'],a.spain.map(r=>[r.year,...[r.netTechnical,r.netFinancial,r.netAccount].map(v=>pct(v,2))]))}
       <small>Source components and totals are rounded independently. Gross and net ratios must stay on their respective bases.</small>`)}
     ${refs('espana','unefiva')}
+    ${extra.profit}
     <div class="mr-halves mr-notes">
      <div><h4>China’s new energy vehicles show the cost of growth</h4>
       <p>In 2025 insurers covered 43.58m new energy vehicles in China. CNY 190bn of premiums came with a CNY 5.6bn underwriting loss. The reported CNY 159tn was the amount of protection. Treating it as revenue would overstate premiums by more than 800 times.</p>
@@ -511,9 +517,11 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
          ${kpi('After stated costs',cell('sales-net',usd(sales.contribution)),'Illustrative annual contribution')}
        </div>
        <p id="mk-break">At ${usd(sales.unit)} per unit after variable costs, ${n(sales.minBound)} paying units cover the fixed cost.</p>
+       ${extra.floor}
        ${details('Check the channel math',`<p>In the example, 200 accounts × 20 robots × 25% conversion gives 1,000 covered units. The insurer receives $650,000 in premium. A hypothetical 12% fee generates $78,000 for the distributor.</p><p>Subtract $35 per covered unit and $50,000 of fixed annual costs. The shortfall is $7,000. The minimum scale depends on the fee and costs per renewal.</p><p>If only 80 of those 200 accounts need separate cover, and 25% of those 80 choose the distributor, enter 80 reachable accounts with 25% conversion. That yields ${n(eligible.bound)} paying units and a ${usd(-eligible.contribution)} shortfall. Entering all 200 with a 10% overall conversion rate gives the same answer. Applying both adjustments would count the loss twice.</p><p> These are illustrative inputs, independent of any actual agreement.</p>`)}
       </div>
     </div>
+    ${extra.fees}
     <div class="mr-call">
     <h4>First test for a new programme</h4>
     <p>Compare a supervised rental fleet at indoor events with mobile logistics fleets in controlled sites. Rentals expose gaps at transport, handover, public interaction and return. Logistics can offer more repeatable exposure and larger renewal pools. Ask which risk is already paid for and where a second policy would duplicate it.</p>
@@ -521,8 +529,8 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v5.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 5 · 132 KB · 13 CSV files, the model in JSON and a reading guide</small></div>
-   <p>The ZIP includes the original inputs and <a href="#uk-claims">five UK claims decisions</a>. In the model JSON, <b>timeOnCover</b> gives the <a href="#market-timing">calendar estimates</a> by segment and year. <span class="js">To keep your changes, download the scenario CSV or the full model before you reload the page.</span></p>
+   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v6.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 6 · 141 KB · 13 CSV files, the model in JSON and a reading guide</small></div>
+   <p>The ZIP includes the original inputs and <a href="#uk-claims">five UK claims decisions</a>. In the model JSON, <b>timeOnCover</b> gives the <a href="#market-timing">calendar estimates</a> by segment and year. <b>ageSensitivity</b> gives the <a href="#market-renewal">older-unit price tests</a> and <b>distributionFloor</b> gives the fee needed to cover the stated costs. <span class="js">To keep your changes, download the scenario CSV or the full model before you reload the page.</span></p>
    <h4 class="mr-sub">Individual downloads</h4>
    <p>Use the motor and robot CSVs to check observations by market, period and unit. Match each source ID to its link in the JSON. For annual drone premiums, subsidies and charges per hire, see the drone price file.</p>
    <p>The scenario CSV covers five segments at six year-ends. It includes the three published scenarios and your current case. The combinations CSV tests 81 sets of assumptions per year from 2030 to 2035. The JSON adds input data, definitions, cohort calculations, the humanoid price table and both local examples.</p>
