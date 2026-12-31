@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-30",
-  "version": 5,
+  "date": "2026-12-31",
+  "version": 6,
   "baseYear": 2025,
   "units": "Annualised USD at 2025 prices per year-end machine with identifiable paid coverage. Scenario estimate. Written premium totals remain unobserved.",
   "cases": [
@@ -417,6 +417,279 @@
     "droneFromUsd": 750
   },
   "motor": {
+    "ireland": {
+      "online": {
+        "source": "iequotes",
+        "month": "2026-06",
+        "insurers": 8,
+        "marketShareAbovePct": 90,
+        "pair": [
+          1,
+          10
+        ],
+        "additionalPenaltyPoints": 6,
+        "profiles": [
+          {
+            "profile": 1,
+            "valueEur": 28000,
+            "carYear": 2023,
+            "annualKm": 20000,
+            "lowEur": 334.74,
+            "medianEur": 442.165,
+            "highEur": 554.52
+          },
+          {
+            "profile": 2,
+            "valueEur": 15000,
+            "carYear": 2017,
+            "annualKm": 18000,
+            "lowEur": 322.67,
+            "medianEur": 461.745,
+            "highEur": 617.41
+          },
+          {
+            "profile": 3,
+            "valueEur": 13000,
+            "carYear": 2016,
+            "annualKm": 15000,
+            "lowEur": 384.04,
+            "medianEur": 463.755,
+            "highEur": 705.57
+          },
+          {
+            "profile": 4,
+            "valueEur": 7000,
+            "carYear": 2015,
+            "annualKm": 16000,
+            "lowEur": 323.23,
+            "medianEur": 487.015,
+            "highEur": 1155.1
+          },
+          {
+            "profile": 5,
+            "valueEur": 20000,
+            "carYear": 2019,
+            "annualKm": 15000,
+            "lowEur": 372.16,
+            "medianEur": 523.05,
+            "highEur": 833
+          },
+          {
+            "profile": 6,
+            "valueEur": 20000,
+            "carYear": 2021,
+            "annualKm": 15000,
+            "lowEur": 416.51,
+            "medianEur": 525.44,
+            "highEur": 644.1
+          },
+          {
+            "profile": 7,
+            "valueEur": 12000,
+            "carYear": 2019,
+            "annualKm": 5000,
+            "lowEur": 360.28,
+            "medianEur": 610.75,
+            "highEur": 905.02
+          },
+          {
+            "profile": 8,
+            "valueEur": 35000,
+            "carYear": 2022,
+            "annualKm": 10000,
+            "lowEur": 490.92,
+            "medianEur": 614.835,
+            "highEur": 1130.62
+          },
+          {
+            "profile": 9,
+            "valueEur": 24000,
+            "carYear": 2020,
+            "annualKm": 25000,
+            "lowEur": 507.44,
+            "medianEur": 619.465,
+            "highEur": 864.01
+          },
+          {
+            "profile": 10,
+            "valueEur": 28000,
+            "carYear": 2023,
+            "annualKm": 20000,
+            "lowEur": 520.78,
+            "medianEur": 620.55,
+            "highEur": 720.87
+          },
+          {
+            "profile": 11,
+            "valueEur": 35000,
+            "carYear": 2022,
+            "annualKm": 20000,
+            "lowEur": 516.94,
+            "medianEur": 629.285,
+            "highEur": 910.43
+          },
+          {
+            "profile": 12,
+            "valueEur": 23000,
+            "carYear": 2021,
+            "annualKm": 4000,
+            "lowEur": 385.16,
+            "medianEur": 629.29,
+            "highEur": 800.49
+          },
+          {
+            "profile": 13,
+            "valueEur": 12000,
+            "carYear": 2017,
+            "annualKm": 15000,
+            "lowEur": 592.61,
+            "medianEur": 673.92,
+            "highEur": 980.29
+          },
+          {
+            "profile": 14,
+            "valueEur": 7000,
+            "carYear": 2013,
+            "annualKm": 5000,
+            "lowEur": 834.28,
+            "medianEur": 1377.26,
+            "highEur": 4909.37
+          },
+          {
+            "profile": 15,
+            "valueEur": 11000,
+            "carYear": 2018,
+            "annualKm": 20000,
+            "lowEur": 951.02,
+            "medianEur": 1679.845,
+            "highEur": 3138.74
+          },
+          {
+            "profile": 16,
+            "valueEur": 5000,
+            "carYear": 2012,
+            "annualKm": 9000,
+            "lowEur": 1344.91,
+            "medianEur": 1732.84,
+            "highEur": 3848.75
+          }
+        ]
+      },
+      "switching": {
+        "source": "iequotes",
+        "fromMonth": "2026-06",
+        "throughMonth": "2026-08",
+        "surveySize": 127,
+        "switchedPct": 9
+      },
+      "annual": {
+        "source": "iencid",
+        "year": 2025,
+        "premiumsSamplePct": 97,
+        "claimsSamplePct": 94,
+        "incomeSamplePct": 94,
+        "claims": {
+          "writtenPerPolicyEur": 655,
+          "claimsPerPolicyEur": 424,
+          "lossRatioPct": 67,
+          "grossCombinedPct": 93,
+          "netCombinedPct": 94,
+          "currentGrossPct": 99.1,
+          "currentNetPct": 99.1,
+          "beforeInterestTaxPct": 7,
+          "afterTaxPct": 5
+        },
+        "income": {
+          "earnedEurM": 1545,
+          "investmentEurM": 83,
+          "otherIncomeEurM": 23,
+          "underwritingEurM": -1432,
+          "reinsuranceEurM": -52,
+          "otherExpensesEurM": -38,
+          "interestTaxEurM": -23,
+          "ifrs17EurM": -17,
+          "beforeInterestTaxEurM": 112,
+          "afterTaxEurM": 89
+        },
+        "underwritingCosts": {
+          "incurredEurM": -926,
+          "handlingEurM": -87,
+          "mibiEurM": -53,
+          "commissionEurM": -116,
+          "managementEurM": -249
+        },
+        "distribution": {
+          "directPct": 36,
+          "relatedPct": 16,
+          "thirdPartyPct": 48,
+          "thirdPartySalesPct": 10,
+          "thirdPartyServicesPct": 2,
+          "thirdPartyTotalPct": 12
+        },
+        "profit": [
+          {
+            "year": 2016,
+            "currentEurM": 17.5,
+            "priorEurM": -49.8,
+            "operatingEurM": -32.3
+          },
+          {
+            "year": 2017,
+            "currentEurM": 127.2,
+            "priorEurM": -35.4,
+            "operatingEurM": 91.8
+          },
+          {
+            "year": 2018,
+            "currentEurM": 84.6,
+            "priorEurM": 50.3,
+            "operatingEurM": 134.9
+          },
+          {
+            "year": 2019,
+            "currentEurM": 61.5,
+            "priorEurM": 89.3,
+            "operatingEurM": 150.8
+          },
+          {
+            "year": 2020,
+            "currentEurM": 70.9,
+            "priorEurM": 87.5,
+            "operatingEurM": 158.5
+          },
+          {
+            "year": 2021,
+            "currentEurM": 129.9,
+            "priorEurM": 64.5,
+            "operatingEurM": 194.5
+          },
+          {
+            "year": 2022,
+            "currentEurM": 59.7,
+            "priorEurM": 100.8,
+            "operatingEurM": 160.5
+          },
+          {
+            "year": 2023,
+            "currentEurM": -18.2,
+            "priorEurM": 123.2,
+            "operatingEurM": 105
+          },
+          {
+            "year": 2024,
+            "currentEurM": 14.1,
+            "priorEurM": 59.5,
+            "operatingEurM": 73.6
+          },
+          {
+            "year": 2025,
+            "currentEurM": 39.3,
+            "priorEurM": 49.4,
+            "operatingEurM": 88.7
+          }
+        ]
+      }
+    },
     "timeExample": {
       "source": "naictime",
       "classification": "Illustration of calendar exposure, not a price observation",
@@ -999,6 +1272,18 @@
     ]
   },
   "sources": [
+    {
+      "id": "iequotes",
+      "label": "Central Bank of Ireland · motor quotes",
+      "scope": "June 2026 online new business. Minimum, median and maximum by profile. Separate survey of 127 policyholders, June to August. Published November 2026.",
+      "url": "https://www.centralbank.ie/publication/insurance-publications/understanding-your-motor-insurance-premium"
+    },
+    {
+      "id": "iencid",
+      "label": "Central Bank of Ireland · private motor 2025",
+      "scope": "NCID report 8, October 2026. Scope and premiums pp. 5–7, loss ratio pp. 22–23, results pp. 24–25, reserves and commissions pp. 38–41. Rounded figures.",
+      "url": "https://www.centralbank.ie/docs/default-source/statistics/data-and-analysis/national-claims-information-database/ncid-private-motor-insurance-report-8.pdf#page=7"
+    },
     {
       "id": "naictime",
       "label": "NAIC · Motor exposure and premium timing",

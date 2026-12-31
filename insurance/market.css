@@ -83,6 +83,23 @@
 .mr-series,.mr-mix>div{display:grid;grid-template-columns:48px minmax(0,1fr) 78px;align-items:center;gap:10px;margin:18px 0;font-size:15px}
 .mr-series b{text-align:right;font-weight:500}
 .mr-series .mr-bar{height:17px}
+.mr-ranges .mr-series{margin:7px 0;font-size:14px}
+.mr-ranges .mr-series .mr-bar{height:14px}
+.mr-ranges [data-profile="14"] b,.mr-reserves [data-year="2025"] b{color:var(--amber)}
+.mr-ranges .mr-axis,.mr-reserves .mr-axis{margin-top:16px}
+.mr-axis small:nth-child(2){display:flex;justify-content:space-between}
+.mr-axis small:last-child{text-align:right}
+#motor-quotes .mr-call{margin-block:20px 14px;padding-block:20px}
+#market-size #motor-quotes .mr-call h4{font-size:18px;margin-block:0 6px}
+#market-size #motor-quotes .mr-call p{font-size:15px;margin-block:6px 12px}
+#market-size #motor-quotes .mr-call a,#motor-reserves a{font-size:14px}
+.mr-reserves .mr-series{margin:13px 0;grid-template-columns:40px minmax(0,1fr) 80px;font-size:14px}
+.mr-reserves .mr-series .mr-bar{height:18px}
+#mk-age-results .mr-result{margin-block:18px}
+#mk-age-results .mr-line{gap:4px 16px}
+#mk-age-results .mr-result .mr-bar{height:11px}
+#mk-age-results .mr-bar line,.mr-ranges .mr-bar line{stroke-width:3}
+#market-size #mk-fee-floor{font-weight:600}
 .mr-us .mr-series{margin:11px 0}
 .mr-us .mr-series .mr-bar{height:11px}
 .mr-us label,.mr-us .mr-line{margin-block:16px}
