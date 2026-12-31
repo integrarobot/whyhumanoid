@@ -1,0 +1,4933 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261231-integrators-ind31",
+  "created_at": "2026-12-31T17:41:36Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-31T16:39:19.514Z",
+    "preconditions": [
+      "Exclusive writer. Recheck all headers, prior values, unique keys, blank rows and native bounds."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-06-20:integrators-ind31-row-1",
+      "url": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+      "title": "AIMBO AG",
+      "published": "2026-06-20",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-04-22:integrators-ind31-row-2",
+      "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+      "title": "SAP SE",
+      "published": "2026-04-22",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-20:integrators-ind31-row-3",
+      "url": "https://nucleuslab.ai/agb/",
+      "title": "Nucleus Robotics",
+      "published": "2026-12-20",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-06-02:integrators-ind31-row-4",
+      "url": "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+      "title": "ID: Industrial Dynamics GmbH",
+      "published": "2026-06-02",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-08-17:integrators-ind31-row-5",
+      "url": "https://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20",
+      "title": "Diligent Robotics",
+      "published": "2026-08-17",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-26:integrators-ind31-row-6",
+      "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+      "title": "Hexagon Robotics",
+      "published": "2026-11-26",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-04-30:integrators-ind31-row-7",
+      "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+      "title": "Fill Maschinenbau",
+      "published": "2026-04-30",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-11-05:integrators-ind31-row-8",
+      "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+      "title": "Integrate a humanoid with warehouse management",
+      "published": "2025-11-05",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-04-22:integrators-ind31-row-9",
+      "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+      "title": "Connect a warehouse inspection to the warehouse management system",
+      "published": "2026-04-22",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-25:integrators-ind31-row-10",
+      "url": "https://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/",
+      "title": "Simulate and commission material handling tasks",
+      "published": "2026-11-25",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-06-02:integrators-ind31-row-11",
+      "url": "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+      "title": "Start internal humanoid commissioning",
+      "published": "2026-06-02",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-04-05:integrators-ind31-row-12",
+      "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+      "title": "Integrate staff requests and secure deliveries into existing hospital routes",
+      "published": "2024-04-05",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-26:integrators-ind31-row-13",
+      "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+      "title": "Train component placement in fixtures",
+      "published": "2026-11-26",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-04-28:integrators-ind31-row-14",
+      "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+      "title": "Evaluate AEON for machine loading and inspection",
+      "published": "2026-04-28",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-06-20:integrators-ind31-row-15",
+      "url": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+      "title": "Bosch warehouse workflow with AIMBO and SAP",
+      "published": "2026-06-20",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-11-05:integrators-ind31-row-16",
+      "url": "https://neura-robotics.com/neura-sap-bitzer-redefining-logistics/",
+      "title": "BITZER warehouse picking with 4NE1",
+      "published": "2025-11-05",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-03-30:integrators-ind31-row-17",
+      "url": "https://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/",
+      "title": "Martur Fompak automotive logistics test",
+      "published": "2026-03-30",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-08-05:integrators-ind31-row-18",
+      "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+      "title": "Nucleus supervised factory logistics trial",
+      "published": "2026-08-05",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-04-05:integrators-ind31-row-19",
+      "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+      "title": "Deliveries across nursing units at Neenah",
+      "published": "2024-04-05",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2023-02-14:integrators-ind31-row-20",
+      "url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+      "title": "Pharmacy and laboratory errands in Chicago",
+      "published": "2023-02-14",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2023-09-15:integrators-ind31-row-21",
+      "url": "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+      "title": "Hospital supply pilot in Kansas City",
+      "published": "2023-09-15",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-26:integrators-ind31-row-22",
+      "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+      "title": "AEON fixture placement training in Ghent",
+      "published": "2026-11-26",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-09-21:integrators-ind31-row-23",
+      "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+      "title": "AEON at BMW Group Plant Leipzig",
+      "published": "2026-09-21",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-01:integrators-ind31-row-24",
+      "url": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+      "title": "AEON inspection in Pilatus production hangars",
+      "published": "2026-10-01",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-04-30:integrators-ind31-row-25",
+      "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+      "title": "Fill and Hexagon production engineering programme",
+      "published": "2026-04-30",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-08-19:integrators-ind31-row-26",
+      "url": "https://robotics.hexagon.com/aeon-trains-at-schaeffler-humanoid-gym/",
+      "title": "AEON application training at Schaeffler",
+      "published": "2026-08-19",
+      "section": "Industrial and hospital integration evidence",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "row-1",
+      "edition_id": "source:2026-06-20:integrators-ind31-row-1",
+      "order": 1,
+      "title": "AIMBO AG",
+      "link": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "row-2",
+      "edition_id": "source:2026-04-22:integrators-ind31-row-2",
+      "order": 1,
+      "title": "SAP SE",
+      "link": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "row-3",
+      "edition_id": "source:2026-12-20:integrators-ind31-row-3",
+      "order": 1,
+      "title": "Nucleus Robotics",
+      "link": "https://nucleuslab.ai/agb/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "row-4",
+      "edition_id": "source:2026-06-02:integrators-ind31-row-4",
+      "order": 1,
+      "title": "ID: Industrial Dynamics GmbH",
+      "link": "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "row-5",
+      "edition_id": "source:2026-08-17:integrators-ind31-row-5",
+      "order": 1,
+      "title": "Diligent Robotics",
+      "link": "https://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing robot or company reference. Distinct directory record only. Reuse company address when available."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "row-6",
+      "edition_id": "source:2026-11-26:integrators-ind31-row-6",
+      "order": 1,
+      "title": "Hexagon Robotics",
+      "link": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing robot or company reference. Distinct directory record only. Reuse company address when available."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "row-7",
+      "edition_id": "source:2026-04-30:integrators-ind31-row-7",
+      "order": 1,
+      "title": "Fill Maschinenbau",
+      "link": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "row-8",
+      "edition_id": "source:2025-11-05:integrators-ind31-row-8",
+      "order": 1,
+      "title": "Integrate a humanoid with warehouse management",
+      "link": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "row-9",
+      "edition_id": "source:2026-04-22:integrators-ind31-row-9",
+      "order": 1,
+      "title": "Connect a warehouse inspection to the warehouse management system",
+      "link": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "row-10",
+      "edition_id": "source:2026-11-25:integrators-ind31-row-10",
+      "order": 1,
+      "title": "Simulate and commission material handling tasks",
+      "link": "https://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "row-11",
+      "edition_id": "source:2026-06-02:integrators-ind31-row-11",
+      "order": 1,
+      "title": "Start internal humanoid commissioning",
+      "link": "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "row-12",
+      "edition_id": "source:2024-04-05:integrators-ind31-row-12",
+      "order": 1,
+      "title": "Integrate staff requests and secure deliveries into existing hospital routes",
+      "link": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "row-13",
+      "edition_id": "source:2026-11-26:integrators-ind31-row-13",
+      "order": 1,
+      "title": "Train component placement in fixtures",
+      "link": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-013"
+      ]
+    },
+    {
+      "item_id": "row-14",
+      "edition_id": "source:2026-04-28:integrators-ind31-row-14",
+      "order": 1,
+      "title": "Evaluate AEON for machine loading and inspection",
+      "link": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "row-15",
+      "edition_id": "source:2026-06-20:integrators-ind31-row-15",
+      "order": 1,
+      "title": "Bosch warehouse workflow with AIMBO and SAP",
+      "link": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-015"
+      ]
+    },
+    {
+      "item_id": "row-16",
+      "edition_id": "source:2025-11-05:integrators-ind31-row-16",
+      "order": 1,
+      "title": "BITZER warehouse picking with 4NE1",
+      "link": "https://neura-robotics.com/neura-sap-bitzer-redefining-logistics/",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "row-17",
+      "edition_id": "source:2026-03-30:integrators-ind31-row-17",
+      "order": 1,
+      "title": "Martur Fompak automotive logistics test",
+      "link": "https://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "row-18",
+      "edition_id": "source:2026-08-05:integrators-ind31-row-18",
+      "order": 1,
+      "title": "Nucleus supervised factory logistics trial",
+      "link": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-018"
+      ]
+    },
+    {
+      "item_id": "row-19",
+      "edition_id": "source:2024-04-05:integrators-ind31-row-19",
+      "order": 1,
+      "title": "Deliveries across nursing units at Neenah",
+      "link": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+      "new_information": "Site and task evidence at stage deployment.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-019"
+      ]
+    },
+    {
+      "item_id": "row-20",
+      "edition_id": "source:2023-02-14:integrators-ind31-row-20",
+      "order": 1,
+      "title": "Pharmacy and laboratory errands in Chicago",
+      "link": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+      "new_information": "Site and task evidence at stage deployment.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-020"
+      ]
+    },
+    {
+      "item_id": "row-21",
+      "edition_id": "source:2023-09-15:integrators-ind31-row-21",
+      "order": 1,
+      "title": "Hospital supply pilot in Kansas City",
+      "link": "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+      "new_information": "Site and task evidence at stage pilot.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-021"
+      ]
+    },
+    {
+      "item_id": "row-22",
+      "edition_id": "source:2026-11-26:integrators-ind31-row-22",
+      "order": 1,
+      "title": "AEON fixture placement training in Ghent",
+      "link": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing robot or company reference. Distinct directory record only. Reuse company address when available."
+      },
+      "ops": [
+        "op-022"
+      ]
+    },
+    {
+      "item_id": "row-23",
+      "edition_id": "source:2026-09-21:integrators-ind31-row-23",
+      "order": 1,
+      "title": "AEON at BMW Group Plant Leipzig",
+      "link": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+      "new_information": "Site and task evidence at stage pilot.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing robot or company reference. Distinct directory record only. Reuse company address when available."
+      },
+      "ops": [
+        "op-023"
+      ]
+    },
+    {
+      "item_id": "row-24",
+      "edition_id": "source:2026-10-01:integrators-ind31-row-24",
+      "order": 1,
+      "title": "AEON inspection in Pilatus production hangars",
+      "link": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing robot or company reference. Distinct directory record only. Reuse company address when available."
+      },
+      "ops": [
+        "op-024"
+      ]
+    },
+    {
+      "item_id": "row-25",
+      "edition_id": "source:2026-04-30:integrators-ind31-row-25",
+      "order": 1,
+      "title": "Fill and Hexagon production engineering programme",
+      "link": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+      "new_information": "Site and task evidence at stage announced.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing robot or company reference. Distinct directory record only. Reuse company address when available."
+      },
+      "ops": [
+        "op-025"
+      ]
+    },
+    {
+      "item_id": "row-26",
+      "edition_id": "source:2026-08-19:integrators-ind31-row-26",
+      "order": 1,
+      "title": "AEON application training at Schaeffler",
+      "link": "https://robotics.hexagon.com/aeon-trains-at-schaeffler-humanoid-gym/",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing robot or company reference. Distinct directory record only. Reuse company address when available."
+      },
+      "ops": [
+        "op-026"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "row-1",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 93,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_aimbo"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "AIMBO AG"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://aimbo.ch/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "AIMBO AG"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "AIMBO AG"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://aimbo.ch/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "SAP identifies AIMBO as the team that trained and integrated one Anigon at a European Bosch test facility. The project used dedicated test systems. The country and production acceptance remain unknown."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_aimbo"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "AIMBO AG"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Robot deployment middleware and on-site integration"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Altendorf, Schwyz, Switzerland"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Anigon with Bosch dual grippers"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Turn warehouse instructions into robot missions and return the result to the enterprise system"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Industrial logistics"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Anigon in a Bosch intralogistics proof of concept"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Partner-documented proof of concept in a dedicated test environment"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Bosch intralogistics test with SAP and AIMBO"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "SAP EWM and SAP S/4HANA via SAP embodied AI"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "On-site response times and maintenance coverage are undisclosed."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Simulation, pilot preparation and integration"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE\nhttps://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/\nhttps://ch.linkedin.com/company/aimborobotics"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "SAP publication dated 2025-11-05. AIMBO also describes this test. Operational dates unconfirmed."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Partner-documented proof of concept in a dedicated test environment"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Which facility accepted the workflow and how were failed missions reconciled with inventory without double booking?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "The AIMBO and SAP test is separate from the HMND 01 work at Bühl. The Swiss headquarters does not establish a service territory."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+          "publisher": "www.linkedin.com",
+          "published": "2026-06-20",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+          "publisher": "news.sap.com",
+          "published": "2025-11-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://ch.linkedin.com/company/aimborobotics",
+          "publisher": "ch.linkedin.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "row-2",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 94,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_sap_se"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "SAP SE"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.sap.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "SAP SE"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "SAP SE"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.sap.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "SAP provides warehouse software and task context for robotics partners. Accenture credits SAP with leading the warehouse management integration in a Duisburg pilot and identifies Lukasz Ostrowski as head of Embodied AI and Robotics in April 2026."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_sap_se"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "SAP SE"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Enterprise software and warehouse management integration"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Walldorf, Germany"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Anigon, 4NE1, HMND 01 Alpha Wheeled and an unnamed inspection platform"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Connect warehouse orders, inventory and inspection results to robot workflows"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Warehouse logistics and automotive manufacturing"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Anigon, 4NE1, HMND 01 Alpha Wheeled and an unnamed inspection platform"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Operator and partner sources document software integration in named projects"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Bosch, BITZER, Martur Fompak and Vodafone Procure & Connect"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "SAP EWM, S/4HANA, SAP BTP and Joule, depending on the project"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Enterprise software layer delivered with integration partners"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations\nhttps://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/\nhttps://marturfompak.com/newsroom/sap-innovation-awards-2026\nhttps://neura-robotics.com/neura-sap-bitzer-redefining-logistics/\nhttps://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/\nhttps://www.sap.com/corporate/de/legal/impressum.html\nhttps://news.sap.com/2026/05/martur-fompak-international-throughput-efficiency-intelligent-robotics-joule-embodied-ai/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "SAP and NEURA reports dated 2025-11-05. Humanoid reported the Martur Fompak test on 2026-03-30. Accenture reported the Duisburg pilot on 2026-04-22. SAP described the wider Martur Fompak programme on 2026-05-20."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Operator and partner sources document software integration in named projects"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Who assumes responsibility on site when warehouse records and physical robot movements disagree?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Software integration only for the humanoid workflows described here. Robot commissioning and field support require separate verification. Confirm which partner handles exceptions and inventory reconciliation."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+          "publisher": "newsroom.accenture.com",
+          "published": "2026-04-22",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+          "publisher": "news.sap.com",
+          "published": "2025-11-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://marturfompak.com/newsroom/sap-innovation-awards-2026",
+          "publisher": "marturfompak.com",
+          "published": "2026-04-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://neura-robotics.com/neura-sap-bitzer-redefining-logistics/",
+          "publisher": "neura-robotics.com",
+          "published": "2025-11-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/",
+          "publisher": "thehumanoid.ai",
+          "published": "2026-03-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://news.sap.com/2026/05/martur-fompak-international-throughput-efficiency-intelligent-robotics-joule-embodied-ai/",
+          "publisher": "news.sap.com",
+          "published": "2026-05-20",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.sap.com/corporate/de/legal/impressum.html",
+          "publisher": "www.sap.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "row-3",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 95,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_nucleus_robotics"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Nucleus Robotics"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://nucleuslab.ai/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Nucleus Robotics"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Nucleus Robotics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://nucleuslab.ai/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Nucleus Robotics describes a supervised trial at an unnamed German factory. Its December 2026 terms identify Melvin Schwarz as managing director. A separate igus announcement concerns a plan to procure up to 100 robots."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_nucleus_robotics"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Nucleus Robotics"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Intralogistics system integration, commissioning and operating support"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Gütersloh, North Rhine-Westphalia, Germany"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Nucleus I and Nucleus II. Site continuity between the two reports is unknown."
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Transport and stage materials in existing facilities"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Industrial logistics"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Nucleus I and Nucleus II. Site continuity between the two reports is unknown."
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Provider-reported factory trial with undisclosed operator"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "German factory logistics trial reported by the provider"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Nucleus AI, NucleusOS, 3D scanning and simulation"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Nucleus describes three weeks of supervised control in its training process. No intervention rate is available for this site."
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Define service hours, uptime and response times in the site agreement. The Premium hourly rate includes Servicing Plus."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Hourly service with initial on-site introduction"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Published net starting rates are EUR 25 per hour for Standard and EUR 28.75 for Premium. Introduction of the first robot starts at EUR 25,000. Additional robots and operating hours require agreement."
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://nucleuslab.ai/\nhttps://nucleuslab.ai/agb/\nhttps://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3\nhttps://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_weve-deployed-one-of-europes-most-industrial-activity-7502976749702483969-kpPt\nhttps://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Nucleus I report 2026-08-05. Nucleus II report 2026-09-08. igus announcement 2026-11-25. Terms dated 2026-12-20. Rates checked 2026-12-31."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Provider-reported factory trial with undisclosed operator"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Can the operator confirm the task, completed units, scheduled hours, human interventions and continued service?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Request the operating log, paid hours and total human support time. Verify responsibility for safe recovery, remote control and use of training data."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://nucleuslab.ai/agb/",
+          "publisher": "nucleuslab.ai",
+          "published": "2026-12-20",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+          "publisher": "www.linkedin.com",
+          "published": "2026-08-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_weve-deployed-one-of-europes-most-industrial-activity-7502976749702483969-kpPt",
+          "publisher": "www.linkedin.com",
+          "published": "2026-09-08",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/",
+          "publisher": "press.igus.eu",
+          "published": "2026-11-25",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://nucleuslab.ai/",
+          "publisher": "nucleuslab.ai",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "row-4",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 96,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_id_industrial_dynamics"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "ID: Industrial Dynamics GmbH"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.industrialdynamics.de/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "ID: Industrial Dynamics GmbH"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "ID: Industrial Dynamics GmbH"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.industrialdynamics.de/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "ID Industrial Dynamics lists Danny Rausch as managing director and offers industrial automation from design to commissioning. Andreas Elsäßer described an internal first walk with a Unitree humanoid. No customer task or acceptance is documented."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_id_industrial_dynamics"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "ID: Industrial Dynamics GmbH"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Industrial automation and robot programming"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Niederwürschnitz and Lößnitz, Saxony, Germany"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Unitree humanoid, exact model not stated"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Commission a humanoid for internal development"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Industrial automation"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Unitree humanoid, exact model not stated"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Internal technical activity only. No customer deployment established."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Mechanical and software integration"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Industrial system integration. Humanoid delivery terms unconfirmed."
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.industrialdynamics.de/\nhttps://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse\nhttps://www.industrialdynamics.de/kontakt/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Internal Unitree test reported 2026-06-02. Company and contact pages undated."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Internal technical activity only. No customer deployment established."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Which task was tested at a customer site after internal training, and who accepted it?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+          "publisher": "de.linkedin.com",
+          "published": "2026-06-02",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.industrialdynamics.de/",
+          "publisher": "www.industrialdynamics.de",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.industrialdynamics.de/kontakt/",
+          "publisher": "www.industrialdynamics.de",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "row-5",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 97,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_diligent_robotics"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Diligent Robotics"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.diligentrobots.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Diligent Robotics"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Diligent Robotics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.diligentrobots.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Diligent Robotics, a Serve Robotics company co-founded by Andrea Thomaz and Vivian Chu, supplies Moxi for hospital deliveries. Staff request trips and load supplies. Moxi uses a mobile base and an arm to navigate doors and lifts."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_diligent_robotics"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Diligent Robotics"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Manufacturer-led hospital integration"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Austin, Texas, United States"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Moxi, a wheeled mobile manipulator marketed as a humanoid"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Transport medication, specimens and supplies between departments"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Hospital logistics"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Moxi, a wheeled mobile manipulator marketed as a humanoid"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "ThedaCare and Northwestern Medicine report deliveries. Saint Luke’s confirms a pilot in Kansas City."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "ThedaCare Regional Medical Center-Neenah, Northwestern Memorial Hospital and Saint Luke’s Hospital of Kansas City"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Staff requests, locked drawers, secure doors and lift access"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Staff request and load deliveries. Diligent describes manual and autonomous modes. The hospitals do not report intervention rates."
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Diligent advertises overnight fleet monitoring and live troubleshooting in Austin. Confirm local staffing and response times separately."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Robot as a service for hospitals"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.diligentrobots.com/about\nhttps://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20\nhttps://www.diligentrobots.com/blog/not-a-pilot-not-a-prototypediligent-robotics-hits-1-million-humanoid-deliveriesnbspacross-fleetnbspsupportingnbsphealthcare-customers\nhttps://www.diligentrobots.com/faq\nhttps://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/\nhttps://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/\nhttps://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ\nhttps://www.diligentrobots.com/contact\nhttps://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/\nhttps://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees\nhttps://www.diligentrobots.com/vivian-chu\nhttps://job-boards.greenhouse.io/diligentrobotics/jobs/8201487003?gh_src=austin-ai"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Northwestern Medicine, 14 February 2023. KCTV, 14 September 2023. Saint Luke’s, 15 September 2023. ThedaCare, 5 April 2024. Diligent company update, 17 August 2026."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Operator accounts cover two historical deployments and one pilot. The hiring notice describes support duties. No site response guarantee or current fleet size established."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Who takes over an interrupted trip, how long does recovery take and which shifts have local support?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20",
+          "publisher": "www.diligentrobots.com",
+          "published": "2026-08-17",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.diligentrobots.com/blog/not-a-pilot-not-a-prototypediligent-robotics-hits-1-million-humanoid-deliveriesnbspacross-fleetnbspsupportingnbsphealthcare-customers",
+          "publisher": "www.diligentrobots.com",
+          "published": "2025-02-17",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+          "publisher": "thedacare.org",
+          "published": "2024-04-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+          "publisher": "news.nm.org",
+          "published": "2023-02-14",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ",
+          "publisher": "www.linkedin.com",
+          "published": "2024-04-06",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/",
+          "publisher": "www.kctv5.com",
+          "published": "2023-09-14",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+          "publisher": "www.saintlukeskc.org",
+          "published": "2023-09-15",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.diligentrobots.com/about",
+          "publisher": "www.diligentrobots.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.diligentrobots.com/faq",
+          "publisher": "www.diligentrobots.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.diligentrobots.com/contact",
+          "publisher": "www.diligentrobots.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.diligentrobots.com/vivian-chu",
+          "publisher": "www.diligentrobots.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/diligentrobotics/jobs/8201487003?gh_src=austin-ai",
+          "publisher": "job-boards.greenhouse.io",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "row-6",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 98,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_hexagon_robotics"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Hexagon Robotics"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://robotics.hexagon.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Hexagon Robotics"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Hexagon Robotics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://robotics.hexagon.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Hexagon Robotics develops AEON and trains applications with plant teams. Volvo describes its own staff teaching component placement in Ghent. Pilatus reports joint inspection tests. Hexagon identified Enno de Lange as its Director of Physical AI in December 2026."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_hexagon_robotics"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Hexagon Robotics"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "OEM-led application engineering and validation"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Zurich, Switzerland"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "AEON"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Train part placement, line supply and inspection at customer sites"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Automotive and aerospace manufacturing"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: AEON"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Volvo Cars, BMW Group, Pilatus, Schaeffler and Fill"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Imitation learning and integration with existing workstations"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Engineering collaboration at named sites. Confirm service teams, spares and response times separately."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Manufacturer and site team share application development"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://robotics.hexagon.com/imprint/\nhttps://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie\nhttps://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/\nhttps://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html\nhttps://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot\nhttps://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/\nhttps://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Volvo 2026-11-26. BMW 2026-09-21. Pilatus 2026-10-01. Hexagon on Schaeffler 2026-12-18. Fill 2026-04-30."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Which tasks have passed site acceptance, who recovers failed cycles and what local response times are contracted?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+          "publisher": "www.volvocargent.be",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+          "publisher": "robotics.hexagon.com",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+          "publisher": "www.bmwgroup.com",
+          "published": "2026-09-21",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+          "publisher": "www.pilatus-aircraft.com",
+          "published": "2026-10-01",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/",
+          "publisher": "robotics.hexagon.com",
+          "published": "2026-12-18",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+          "publisher": "www.fill.co.at",
+          "published": "2026-04-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://robotics.hexagon.com/imprint/",
+          "publisher": "robotics.hexagon.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "row-7",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 99,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_fill_gurten"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Fill Maschinenbau"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.fill.co.at/en/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Fill Maschinenbau"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Fill Maschinenbau"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.fill.co.at/en/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Fill builds production systems. CEO Andreas Fill and CTO Alois Wiesinger were part of the management team named in its April 2026 announcement. Fill and Hexagon identified machine loading and inspection as potential applications for AEON."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_fill_gurten"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Fill Maschinenbau"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Production system engineering and humanoid evaluation"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Gurten, Upper Austria, Austria"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Hexagon AEON"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Assess machine loading, inspection and production line interfaces"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Industrial manufacturing"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Hexagon AEON"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Joint programme announced. Site acceptance remains unresolved."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Fill and Hexagon engineering programme. Gurten is the proposed test location."
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Machine and production system interfaces under evaluation"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Fill offers telephone troubleshooting, online software assistance, on-site repair coordination and spare parts for its systems. Extended hotline hours require a paid agreement. Check whether AEON is covered."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Machine builder working with the robot manufacturer"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership\nhttps://www.fill.co.at/en/contact\nhttps://industriemagazin.at/maschinenbau/humanoide-roboter-warum-fill-den-naechsten-automatisierungsschritt-prueft/\nhttps://www.fill.co.at/en/products/teleservice-enhanced-hotline-service\nhttps://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Hexagon 2026-04-28. Fill partnership announcement 2026-04-30. Industriemagazin 2026-05-21. Teleservice page undated."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Joint programme announced. Site acceptance remains unresolved."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Has a robot run a physical task in Gurten or at an external customer site, and which part of the application was commissioned by Fill?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+          "publisher": "www.fill.co.at",
+          "published": "2026-04-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://industriemagazin.at/maschinenbau/humanoide-roboter-warum-fill-den-naechsten-automatisierungsschritt-prueft/",
+          "publisher": "industriemagazin.at",
+          "published": "2026-05-21",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+          "publisher": "robotics.hexagon.com",
+          "published": "2026-04-28",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.fill.co.at/en/contact",
+          "publisher": "www.fill.co.at",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.fill.co.at/en/products/teleservice-enhanced-hotline-service",
+          "publisher": "www.fill.co.at",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "row-8",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 121,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "66d216e0d51d8ab936abf75a78dc7dd939fac30033d279ee3f37a9306363a3bd"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f9ddd1c563db857f427b098281b8ce19872333b12ce2e8881a5197cf51f3e738"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a0ad8e4fd5ff964ccf230a8f464ca1684ad9ba0435efcbe78d7f32c9d8415713"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dfe764a642cca57d7fe0f19c7146f2e4108cfc70b75bd2f17de58f5d886d79ef"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd1d933bf4db9e69a51ee5928ad352ff4d009eea64f3bb77c18530088b679307"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "335cf5c5b7d1239fa70c078003150666b2f509cbd94525251a45c44ec34b68ed"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f6e21ac1c8c9faf50b1ac3e3d4c89a2b93ab3c1746151ddadd6a9bfd33720713"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5abf8a47a13e266fa30c06b609953a6323e6f3de90c6940861f1a6d94b535c9c"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1570c5a78d3cdb852ec1d6e76f027c1c3ab89ef1de97707a111453ced06793b"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8f18a09aed7f36140b4da30ad21ac306ff27ef9b8722a56389dec53c3562a54f"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1b0a905601f01719aea03793aad24dc785783fc8b0a82262ea70c8e50b66e975"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b371737854f2b3cf3be8010b08f9f13c3b2f90df0c9e492c44d22cae7cd28646"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e771b4f6aefc8161bd44457351ec6e6932e7025c0b06ed5feb56956149ffcd8d"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "49187b639d7b8b747660cd6ab95a3c1bd80053a644781f123cd7c6ec1af9fc52"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a89743292cecbb961827fb16a48ec56c795e8d6433735559d49b850a87255fb"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ad21daa79d0ad17c72717f02a4d638dd38d42aff5fbc8b07305f8af2b6daa0f1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+          "publisher": "news.sap.com",
+          "published": "2025-11-05",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "row-9",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 122,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "39a1afef112322de8dd3265af6da95b854286f38bea7d5eb6b54d60a6bd15338"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a6b8adaa9b87addda6fae7a43efc4c8d3e978ccf942796587b45fa3b555c37f"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "91a16ccca98f426442ab14e5cafeb7b687dadf1459bc9b13549eac8c28b2cec4"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eeab663fdd1f3edd61de8628c3f810443134e9422d8bbb6ba532357235657892"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6f9c05a2c880ad505fe06d31160dca384ae95c5ff6ac1682c61537ebded0e559"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0a63681657b042c5c5f637571e5e465910c706597231d0726a1969faa57b521c"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a212ba44203d3d6fabc6d97b723e92b1bb51809b2c823e236d3af64cfe65cadb"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b56032ac01c789e5a83378583b66228f216ef8984d78169bd0033dc3b26fb7e2"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ef30945b48b8f9dc1ec92fb715577a9ba878e902dbd0e3ddc456826e86aa148"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ab002ed0da2cd1f073c19e98fbdf3fe96061331e27575e80e3c334ae05a52337"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f46d3e8e398c778293012ae3a4ed2c7d5101803bd7bf376de423dd09884d8e00"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "80b3d1a81070903ddbf9cc12c668692c35387def6a2b45f5bb1982df1820606f"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "242fa721aaac7ace1b9b144b8db7dcac1d7544843a714b96c919c5ace703dc0f"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3da25923bf37307ae8974a8c2d33d8d8ab12ed3aa7d5a9f63a79c7f5412b7948"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "431102dd71c352c53225befb38c55d780b819970d3da91c005b68fb2009e45c2"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b52c31c0f2cf54ec7466dc855f2d2291be9a49b94c08ec92b0fd5e6e90e330c3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+          "publisher": "newsroom.accenture.com",
+          "published": "2026-04-22",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "row-10",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 123,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "04d7979bf7ac9ca4241d78226e460543cf5b7d0a713ad3ea2b5bd6333812f6d7"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "11fbb67444e98ce3d9caf72cb41ea7ff6a02023fc037b74a390256dd6ae34696"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18a2b83aeba1e01226f8a2fe9ff9a95b754b100d256c731d05010300a9bf0953"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "da77fd305488e09cff56212499c4922e23455b4cd0ad7d26b08897109f83c675"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e68b98679a53e718c0dc629e9fbae0736565c81574a2f23ded56e31b49969e9f"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8794ecdb399713972ad92bf2def102050e11e1d689a5b57f00607f1735860e19"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "110da0513691ceef0d1e890c9f27a28f13dea2383a55173af73a81e9a0f2ed55"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bb4bc76c1e79f2b2ddf0e339cfc008d96655501b9853b01939e2dc359caef0ec"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e1b01bceaeb4d588b26def9c95ea72ca776c6a0f7c77fd4674203b90db05ddf"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "389e88515db3cfa979762b0e431b3c1b1735b4870a4513fc12b2abf1d3a1e74f"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "719946275f1e68a1c0b537f8f49d08f9d0335511efc94146791abb282d76fdee"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7159b5e98a9bba110691686c245cd9ed305e7145d2f89b887a7fb92162c36c02"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "66c9258a8b9aa2f71b1a089a36a603172b15e42f438675abcbcb4f35f90e5010"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "21c6d4db010ba370a1542d51221daac1967abfb2095cf1a37164f2a2b0139995"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "513f41b2884a1091d2ab446aa56f6e94361d40d99cc225ab58063f848c787692"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d81ebc8204aa92d96621f4a93129b153dbde7964be8ac3aad5b75c80f1e61826"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/",
+          "publisher": "press.igus.eu",
+          "published": "2026-11-25",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "row-11",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 124,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "0acad926adebe551c7c393509894b40e510796fcfd568e40c7272ab6f8ba86c7"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bc0902f3a397851d2008bb29d7a2ca8b2c81f3d18bce35c06e1e2f660274f8cc"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aca8188bdddbb2c6941159c34a20a613071f8d572ae9ecf33404a84bff9e4052"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "77c3f5725e0388ee6a89682c444447f74242be9f6733703ffe6ee2cd0a9af1e8"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b0fd94c6cfff30214f6a9891354dea16ebb39e8a1d6fa7164908017c9edf3e6f"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d604f5ba10379952bc33ace5d098c3986581cdf81a2e164268aa8243d6923868"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "94cdf7275bf22b5e5d1dbb6665b864a1fb0182b88ef8a01fb9e9c0ffba6832b5"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c02020e9a71ad14ccd885a8b265fa22a5d60ccd749934761006ad85e35ddc212"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6f250450de02071f539ba3b6afb0c98131db0ee019f2ca8f16c111025e66f577"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9c9a9f60d2ec7c615102d8dc4da648d37be133a99d803db4936cabfc1f6eb550"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "54f1a67b55786790ba6db8cf0f4225cbfe15e7fca49f60b8f83c3cda778455fb"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a50146a1f77d205b216d43979630e3ebedfd31d81f400d929c74b30bde64a8d"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e94426d3a09e6a8a424e956857c17f2f5ddaf6c496281f3580aacf5205326a8d"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c35dd05856ebc79d674aac486b8dae7a95bc8aff1d5cb5d6b509c2c3aa26ecf"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ecdfc8cfd2ec942a92d47e2e5106d4df25bc8ed9cda63a2ddcfcdb9114bee56b"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a63685bfc8865a6d2f59313c4edce637b7883e5b8cb1eb42731894119597e453"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+          "publisher": "de.linkedin.com",
+          "published": "2026-06-02",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "row-12",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 125,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "18bf2b1cd3f4da7071b0d0dd08bf9a2b6f145cf6276d99febcbbf1fb0582966b"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25f32c3b518d053181cbc2a7de0870fe59ba1b928ab93adb1958f04a1edfcc1b"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4eaede5bc54c25cac999b8bcd393530becae805d64ab51d86e62aa00c36fad3c"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "46e50cd136f561a6dd9e5d44f1a65c85d70691c9a420eeee41fe2caee49355e3"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "45386d99cb7f0a5ff3e76dc27771d7db9826386cca1c8db4176d50831e8ab27e"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "92bec61f7c4eee3b8b6041b613f8a79556bf2548e6251e9139b6f890cc39ce8b"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "39c6c60a4188b52dd7774394d1f94f0b49dfa02b76c5ee583d8920db465c928b"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ce94d6257756e952af540302643b87035a0d5d09c57fe18ba4e3efc7dbb063b3"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "72dab2e3f2317db6c2dcb0240e7bb22527329459bbcee1bc0ea23be9b48825ff"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "96f7fb7dc9ba34ec7c321c80f00ce28d2065444e5bc76a69a2ab4f0f77f73182"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "470fa680adfec5a14748c4cbdff60497741afc627d9b22301c6d6db5f85e8287"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c60a9e655d8e61605161b4ac136573beb298e460d57ae2f644f545248a7ff357"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a245de9cafbb594c295ae1222a5d7a8f958c8e44c932facb567d75f680706be5"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61a52f56de533e676414bbfdee351a5a83463e7599c707597ee31e1f6c0b90db"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3e2df4220ff50ce0b980aac0c9dfbf293ee2ad736ce1db9dc1c5b6a63eecb063"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc377641235975b2c132b657b16a85990a3c0d1a53d4c15090bbebfa64cec891"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+          "publisher": "thedacare.org",
+          "published": "2024-04-05",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "row-13",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 126,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "4b0f23bee903d9fdc22dd14db77944ac23628c3a0e3e16e63e099353c4ec160f"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2d71b9012350faacfccb9667788a592b7294cb55feaf8094b23e1d5cef625fca"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d0d4753d6cce02f6a94e9fb52846ad9217102f7f52aa89bf27aeb554c4123a27"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "db99858b6ef043b83591c1844c6f193f259134292052df0b17dc262c880b755f"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3bcf70347578ae64e0299b16e272de5bb069a1275b9f0e3f044ef3331ca0718c"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "92647ff14673875452b0a668b1ce84dc5de0042bd782b975db1c537e294a934e"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f148a8cbfb51d9f3e11338569b7e8cbc5e31eba6b09b1e7a905fe84d28e00a5"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7a33000bbffe519a9e6f482bc8a52f0731edb66170e34c5b908f934da26a58ce"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fa0e65b44346352525733e390c43371d2c10a23523e18c121559f0013b8ba6b2"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8edb2ff88a06b1c0fc17aedb0bfc2b4159f1856517076de2a0443748d95b194c"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d568aacdf600b14d21398a1870faaffc48207ecb3917ded4972af28d5702c14b"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d59e99571cc8bb1f9c1a55c73c2dd034b368ecfb64898927dcf3639f330b1bc6"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "48cf9aa25e622a7303069b3ece155c16caf06f4276545a7fc5d12069d3ffd905"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4dc773f49513344dd719141e8c2f66650eb921c17fbe709183672d8992fa7769"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4b854d76a0504f084c6007e508eca0e035a7e1d05aae908287421b4d29d55ea5"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b2b5ec6ca513a7ff2b857f7ceb3e7c583171be39bf8942aa4f4ce2e2e94fbea9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+          "publisher": "www.volvocargent.be",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "row-14",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 127,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "e5cf60e1cbf16da896c612b285738167aa832b2b21f6a53d53b6c32120c87761"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f3bb1e56eaf59541691a06384c21df575efe3e96bcdb67646e52057996669d0f"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d79e551963044ba032c8d5dbbb4c903dfb5294b8e2660462259c70ee09a479c0"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "34dcf86792deb5c357d141e8543d048084509a8e2dddfc95832cd41cca3b4211"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e6a25750e11e43903ae4c034264fb4de8638ae60f4d24dc763ad453810cea3f2"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "605590d845037649b4fc25e7110f019d081b15d6ed1baddd948445f03013df8a"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "01f74b60e8871d7976d17edeee3733b5e64b7ecf00ff89d6870e287650312aed"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "58337b048923b2081fd6cad90cab6c847f234a833c50a0a33b1e1d81a1525486"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "323b89a5fa7bb1da5d2c78e5d366adfde8acf6e3ea98126ebf513d8bb3f8453a"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "13f51ce9756a8cabea981210739b3bd787d96e586552cf96787464aa023d32a7"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ad80a9b81602fddc2aff0ea374140169d1a30846687ff287953bc38e90acbea"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "74b71c2f84051739fa3b77de94107d5a17419c3820fb462ee1e5b7f968dc6499"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4247e503223c76c72e197d9aacad2ee0a2697f9b6989328d16c61b013d0e2236"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4b5892a91d32fa1962c0629e2e339be8874246d6d2ea1bb877a1a4759c6da4b0"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "279de17078510221bd08f6e321eb38c5527b256bd0b1b9a36aa4236a2ffe981d"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "74a6586efa16aaa60a708c7c33b723f9acd93ec8725018ad26acceefef7268dd"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+          "publisher": "robotics.hexagon.com",
+          "published": "2026-04-28",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "row-15",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 81,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "a28a69e789f93b06d962ce66d915baf7b088b7095d867f64f5eb9738531a82e0"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a66bd68347edccf39c6d78957093959686119ceb4eb0ba5dbb8254457da5a03"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "620ae1088bcc2022c818322d2c79382fa628405a4196cd45727d436f981b697c"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d13f54ef2398190a1cba0a1f8963f9285923c41ea4fa012911795b9e48cb56eb"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a2c05d955907781771cf238196148c9a4e7b12827ba1a1ed02f6438c97df2a5"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5bb7f492aec75d7a0b36f985528563229d124239bdf000af32d00c6ae85b9adc"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0f7e9c27baf3bbd2e993aa63111e504c067ad3203eb3643fab1ccf30272ab53c"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aee570eba825976ce7ddfe617a0e9f21d721e1a31189e493db1edb1d7c1618e4"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ba48ca35508ff196f8f8e29327d0df8fbac35c2b12af765da80b2923fd485f60"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bd6df1023495fc17b4d6024fc445bdc0403ac555afcbf66f409035581d367e5f"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "75cb619aebdce75cdef1c7707cd49967984fc7b05fbb1671df31b477b01b01f2"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1914b9c7146f917189e1affae34ecb63f1c7285541d054dcfdbbdcacd31e251"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "762ceddc8be7e84a25e339570a1229cb987f09306a9d48c99a3b8de24664b58a"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bd29720bc52630d4f6c2af11a8486c99088fdc5816dfbc1537c9ffc95ebc945e"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7d61e83249ede08ad2613c9cd2c3899127985e6a40e94173fd230a207876e8d3"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ee1b56432382fb408cac50df972587223222c970bb36afba40b73ef3ea3175cd"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "070ff648a93287e6a6de62eb4a5b23fce8dbfbda48430f256223d2e9acf900eb"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+          "publisher": "www.linkedin.com",
+          "published": "2026-06-20",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+          "publisher": "news.sap.com",
+          "published": "2025-11-05",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "row-16",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 82,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "70e373055c9f14c8f761ccc1b9abc22899eb079f92565128c711cea8ddbd5787"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "161d081f7dd94fde0506379402636f7c8916a9b5bdf678f170d8c1cfe5be6e0f"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a518bb38d4f56a7f2bd2d225cb78c5486dcceb67b64ab489a620d9a10c4a44a5"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a87d1a1bff684c5f97f964a48e3eb0d0318add62c22ef090d13e03bfb9621409"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "54c0fa0e12797d9f583036d6ab591ae397eb0202f19750987b4290c88527d0d0"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "12b9e65ca18b4eeedc7b6f7ed454f86a5fc8dc37f0a0a203839ff598f2c41cf5"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "963f2584c3dccee823a2c2db7098d0e60f1e3bcde7e96dd6c0693de6fd6ac979"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b6164a7afffdbd03580656ecd676e99cb676ffc290146aff0cb99d2cf6c12b2a"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7264091dae1defa3b92cb4ff6eaa7980466cabce77f2235ff4ab5814c1d33853"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb0b7ef988e4887f9d67fcee2b16998afbf7e55fa2c32301c37443caeccd4f65"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7a1cc3bb97fc18b66dfd1f0fef2c72ea304ffd7b91e21523dcfc25cfdd32d9dd"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "35d9d891870f7ad7920ebb957117b9fa4a9d9fdc78aeb46dcaeeb9b17905dcc9"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9da00a5a9d1b2a9f79de4a8c4ad6bc5f4c3f529f7ca01b6ed4c3505d513dd899"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5eb81d6e7fdf86708c5d37fdf1899d3c49773d1c6d49ea154325352c910f91f"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "45783153187706f023633fb7d9e0260629ab59bb9506ad23d9c812387e6cc648"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e374990c828fa327cef1637ceb680e46df4b30ea56368fbfdb1b90a302db4dbf"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea7318bc5637579d82b76938d8b2efcbaa0232d645f3ab6293878cbd6729600c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://neura-robotics.com/neura-sap-bitzer-redefining-logistics/",
+          "publisher": "neura-robotics.com",
+          "published": "2025-11-05",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "row-17",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 83,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "5da4daeb6cfbf5c568164a788a21fa645e34a24d34a1b636a240e1b7caba62d0"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c919052d29d841fe7a74b4a72aed9671e56a19bb40055e4739dfd5e37bb2246e"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c97f76b5e1974c5b09f238f591044d9a34cb27e224fd16e4f204762fd293c246"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f35f89e6c633e3934800b8ee04b35eb61331ad7067a46145a5f7ce722220a2d1"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7f0a0fd8da9b7c788d63049bcd58efc59ce7ed4c9e3d02ef6a7c5ed1b493fd27"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1ab7581a8651a0810c1cd6cf1ba1b5a07ba70132913efff72cee80fa4fb1b2a"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f20cb9451e7e3fc3f1777e96f447931d88c728ccc106d58d1ac8661df3b72525"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb628b6656e5cd16fee4e1a7926d53bfd923d63fa8f9c67a2a54de4def53e6a9"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb9653ae7821bfdcc07b91ca1a6684d46e11433cf9a64f6bb744ceb9c38d69ef"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9aa58b0775382fe2c5154f1e2e5ce684dd7d67fa0adb4c9b83f310408e595251"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3632b8e41f2d09a672504b7245a6795e1e1cd036f5e45271b3f2b180b3b00a15"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c42c26c7a6ba6a639d58914801d859363979733270af49ea9910739e17685bff"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fe4f749e0ad2965eb4d90e4b26ef90d744d4332144ca306834664ebabe9f98b2"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "409949ff530d2b596da13f885c927fdc6a8aa0f7f2e20da4a522934461367d3d"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2041d226af79d33a6840f458e19c7f46afb64d5644346611b30f2af6624288b1"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c906f779054f5051d9965bf5f22b938137392acad50cc9373ab10d41657d506"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e8805c167cf2dd76a271acd01344ba06f7257e47214eca0c089446e103451c73"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/",
+          "publisher": "thehumanoid.ai",
+          "published": "2026-03-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://marturfompak.com/newsroom/sap-innovation-awards-2026",
+          "publisher": "marturfompak.com",
+          "published": "2026-04-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://news.sap.com/2026/05/martur-fompak-international-throughput-efficiency-intelligent-robotics-joule-embodied-ai/",
+          "publisher": "news.sap.com",
+          "published": "2026-05-20",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "row-18",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 84,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "89cbc46204cc2f1276badcc7ccd0cadbed2ba5794d1a9cd50477dac6897f9868"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eaedef106d122103a27c98ec059b8dc3bf5bfbee64b6dcb552e4f3ed728a3ec1"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18521e2ceddc21861d9426b722b00bd1b48d0340061492bee81642433c434191"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "98d49ce1dcfe4889899f46db9e52836da6309dadc23d8be72dd20057c910a85e"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3672a767c380582aa455c0adbe2654137aa3cae3c3fd67f4ba095cec7a63ecc7"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a46de04d001132f91843a755c803d2c97131da1e5a1844ee331f832756705bc1"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e00048211646fedc23045f4cf9feeca16d174539e9ef947a9ecb5ffb8f509fc9"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "03626728b76f00d052ba275fa9c5cd16a90ef2650dd0e14b32ddfc677cf5103c"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "440ffe6b2073b10398af0d67df4bd968adc5bd810720bb26f7c1affb5ee5df83"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "83d454049545269c49678777d6cb7b1ad71aae5eab6f0e228d9b244b82cfd357"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "53fa78e59b754fad639fba0d02f2329f603a7a07307c8605199f4f1d2c7723f0"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb9355e9c05d48f2d1494f7f081d0e1f529d898d4abe4fcd6aed555f95a9715d"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ce478e6a062bd92a83803194555dfcaa3b07394741c6d5c0c04edb03daeb8041"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "79b5765366dd1455b195e8b03c1c43877d879f443fd1deea675710267401ca3e"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8566e16314d2ccb264776903671825890a41fc2754c8e09a43cb42d96572d3f7"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7bff9f2dae0f22ac6f4c3f5ad82261328d5958decdbab39bd790beaf9c7745bd"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "af3d16784e0964bb865b7a59c854228ce8360f55da560c835786aa601669da86"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+          "publisher": "www.linkedin.com",
+          "published": "2026-08-05",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "row-19",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 85,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "9262111d8279077d5ead16ac1a50fea3d481b7059ec829ec348613d8d9d87503"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e24ab73f78cf8b43924de6ceaee0b4cc4727c0648c63e8f3f489abeab30e877"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "134ac358090c8182eccbf84ce95e49b23bcd3af9516169bda265d6ac2bb7f2fe"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a6e5351358bccf24f1f0eaabb292d1880c9293497714367e82716b12e0cdf354"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4323540d4ac7faebc0a4252ac544772242797aac50fa521f84e5e257eb8668c2"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "95a6899622f3a9bad9c743ef0341c1c03949b79626e11cfa36e14ce534674c4b"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9c3550e2ca62722e27370aa77f53b8cbc0cc33ec7fa4515160471d435013b9bc"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ce18ebe3f3a3b847111d9c8fd2e9b23e4aff36136cd788321a9e8a540b0200af"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d3c6d7a8eca0b2c04de3607446a5eefa44973608b10803d8acdeaa1e1a86d653"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e399e11a4cf850479cf509d37e7e5141e1829c8d877af92c9ea5f36c5a97c5ab"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3a1547126ae87d1b80a23e5337282f00e4590a002be3e61a19bfc4b9dabf34cb"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "00bf275b2fda2be706cdf6927d63e7bb5a2bc3299fe92deb0c65787c677c19d0"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6819a502bfed322afaae901ee513d6b4fe741df776948b73b49f5599fc05dcce"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3ae3c98a491d444f88d0c3cac0822e57c08fde65e4ff2eaa96386f6e5f84777c"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "53984430c7c566d3afb645425bea39d89046b7bd010373e69eda4b6403153971"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d98383a39cf514ae50044668ac46cdfadaecc3f6764cf9436cfafefa47531d19"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e9efac93ee7addd2ba1ad415beee4ae8c0f231678cb3b209bf21ce385b98cab9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+          "publisher": "thedacare.org",
+          "published": "2024-04-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://thedacare.org/from-socials/meet-moxi/",
+          "publisher": "thedacare.org",
+          "published": "2024-04-12",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/thedacare_healthcareinnovation-patientcare-moxi-activity-7266768848291262466-XoFA",
+          "publisher": "www.linkedin.com",
+          "published": "2024-11-25",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ",
+          "publisher": "www.linkedin.com",
+          "published": "2024-04-06",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "row-20",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 86,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "c638962938e52fb288ea534d527794d21b6324f6481ccdeabaa518695ace03bf"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "344dfc535a93ebf770727af617018a25074d56cbf3f410302414f31a17d223b8"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1ad2de883df652cfc7cd84b14dc638e82138c4292d2b8bce611859d504ebd508"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1098c7454a6732c75c0cf60dfcf6b3bef2ac3724105e7ef28ab269dfbbd3afe0"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2ee1bcb599c0863d6d7b074af635473988e1d394d4a2a51147f885bd39c545be"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9bb49dc97018dd103c15784698b1811377eeb5f4b154e79d244cf891044c749c"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bab8a65e74b6c7d80cbb55bf4e7bd43eaf97b5409ec3f3b2c45c824864e8d8b4"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "215df0e616d741a010e25f289268acc934afb3c0d505b31a97f4b8139e8d57fc"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "088408e76896daca1323a9b2bf76520918d239d3509ace34422680e6c4e77d54"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b87469ba5bc4eab7708d499ce53a94d1f0c60588410e6f9dae9ab7c16060218"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9dce1d6c1f7d86db1e60b6dd912e7cb198697c9defb2f92b9c3077aa74840cff"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2230a71e31bf886d77bc63cc66ce137efd2b6de082a4a051474e288f51c17696"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8de2d7ee734a55254f5b7b40b6cdb1922a19e7e6439faa1146dc3eace08b5208"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f2bef31e862a6266153259ce3bf7e5305a52b90a014f3b819577ff886f4b5be2"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c14b224ba61cc788ccec7eab6b08bbdd692433f5745803c9d5ab361d9541cd20"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2ce4b87819284f878686166d39d24855333a4c6e3e1ee064e1b1fd9dcaeac75d"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "898f3822b44c3d06d40cf803eb746261a580be2b29ed942ae0a53ce5160b04cc"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+          "publisher": "news.nm.org",
+          "published": "2023-02-14",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.diligentrobots.com/blog/diligent-robotics-closes-25-million-to-advance-systemwide-expansions-of-socially-intelligent-service-robots-empower-healthcare-professionals",
+          "publisher": "www.diligentrobots.com",
+          "published": "2023-09-21",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "row-21",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 87,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "0d15bb5f34ee6eb9452e94e4460f15a2753fc347911a0b51d232b64fac002623"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8d08748173a64c42de96cc7f56cd0d30dfe8a58f14b08302e8e2b7b9176e2c86"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f9a2a300678ec4730466afc641626c6d56bd30a67e4bd3686d21d33dc003877"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "982365c4f4baeb9562f69703dab0ff4c8f1b12b88f1ad4b904cace3cb4cdaf3a"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1392e9b77e014382d8141167f1ef4570be4c151b493e764277e50d8b5c018a01"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a767dd52cc77da51c2eee56a393fc6e7edbf522451ded161eec60da915aa5568"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "47fb91b343b4cfb7b84e71f65cdad4beaefd360d180384d0398de33993eb3035"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dfd2a870dfc2ed3409b39a6bd2df5a4dab291d6370fd720421ee3c8f4a81d5b7"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f8e69c9e29c8d5eb88a711737a79b5df051cb304337fb9a5326b6b06a4d01649"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "90181fcc97bfc67b75f2e9e854f1af46e910d51270f49acaeb33a032da2f64dc"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f2506da645ca1cd2de4c0ab7edfe713efa7a208bf2cb960b3a203d4a376a5c20"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "07b2f1feb12859d256b8e09ae0be53020c4d519c74de92b451e197f8ad8dacad"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4c37a8b4e218611774e21cd61e847fbe057e118998645998aa8f61d4e6786ed2"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c6f0099bf422748cbdf0a59b0f00cafc6ec3cf6ba07bcb41141481f295db2342"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "776d9b881c70fb614e816dbe78f45ec5010177acd3f9c7911155baa9e143f94c"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "94b38869635cf654b3be86a28cc37b6b6fce65ba9a1eaa85c257047a97ba68e5"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e291b3a12c426ec69b16a5d9ea33cc11642e997ad59e5297ffc41f92cc690928"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+          "publisher": "www.saintlukeskc.org",
+          "published": "2023-09-15",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/",
+          "publisher": "www.kctv5.com",
+          "published": "2023-09-14",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.diligentrobots.com/faq",
+          "publisher": "www.diligentrobots.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "row-22",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 88,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "c479b0b2d52c14be9578c6b213ae9e1ecf547bab5903740ed471ad784a9c3a4b"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a7538d44178a72ca91b2a44c0f8316a5b5519404a4a64fe4d48dcace13a120be"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ca4fa5d62e5e34bdda2f20ed24d3c191f33a4f7b81b6045efb21e4ce37ce8522"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2101ac23579ea548f7484313e0277010746f3b160ba1e6175c46e875db2af790"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b99cea95b200cbda7171487fbebbf15bdee5b4c5b421b9738c72796ab2ad3398"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ee2c6349babcc63ac100069d9cab22d1717820209728db283c51e986f6bbce8"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1d4d3d32cd34906eff85a150e0c25e10be795cebfc9dea02d47ed534c93284c"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0a193c532efdd7d82f458723ab21425baeb82fae0ef32630447b10122c9e4767"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6119cde3f1e2f42273d860461f2c4e9ce32fa99fcfd7f8d06381347972fa858d"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9826860538324587f8b610ae8f566436599a445ad53211d3e80baf0a88c465ab"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0e9b447e7864a95006dc6a53761bb0d90d2d631c8019a71e1b184c3ff051c137"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bc4a9f2ec568caaa47a68730e8d5f2478f6e9936ab108e968a025d743d1bcccd"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b7df3506b77f15517b923df5b5d8196c099ca39fea7fbcdd9e235e9f78be64d7"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6e02966b7cdc3077346dacb87cb6929fcddc13f9c2ed995e450173df1517fac8"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6d78193deb6b72c741dd062fc1c0c3e85dc7c854ceee1a90d4bdf45ff895dda0"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5bbc62157429e8e8472217cc78a8fb112d9b5fa01bf11478c1017047371e401"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "197626875241742f10588eaf4f72a7250770b7f61adc808f61567545bb1173de"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+          "publisher": "www.volvocargent.be",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+          "publisher": "robotics.hexagon.com",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://nl.linkedin.com/posts/vandestar_volvo-cars-trains-hexagon-robotics-humanoids-activity-7533051188104212480-T3pT",
+          "publisher": "nl.linkedin.com",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.vrt.be/vrtnws/en/2026/11/26/volvo-car-testing-humanoid-robots-in-ghent/",
+          "publisher": "www.vrt.be",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "row-23",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 89,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "7a51fafb911fc880ccdd78c1f55ef8b77f446ff9eea0c9eedb7afcdb03511c27"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8abe272b8ed3b9e4ba97cf1f7e447b16247cedf585e96e1b517934f8ae18a9ff"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8267a7df1432dc732acf74e23e6f74ab996fd1761a5fe8cc6362df3bedf0ed6c"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d508d54027c9de6ffdf04cbbdbfddbca07a9c544f461e8a7dc961ee374f2a109"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "af1cac83660ca37e13092e85ab319e66475dad097490176886726b7e2e8acbe7"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dd17f8ea65f3aa52a45c5dfce8eaa5f379d75713775501a1324f10a58d779c58"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c8f533b690480861f23127dfd6c9a9e6efafa123e5efaf0da3d4bd84a4b6f96e"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cce17cd939c506f0cedb6771eeea0d36e3547e4da5106c749d57622e8b3a5c56"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8d7e77773787d22e0d4057af7dc9afef0485caa19630da132a265b11d36fb7dc"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f4d613dadcb0607463dd7c576cc989712b99cdf17844b26122b559953b93163c"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e00521e74079fe84280295cda8a596b1255a18b65dca7a5dee8bae5c21d2ae1c"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "edd5bae917200b61ac80825d79c4657c68785b428682d026e2e59878f74bcf85"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3008c5bbe2b10344f9029e96f1229b45203b1a5835d40c0f10600eb3b7a969b5"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a7ea5f4ad1677eafa77805b73e544c04495f4057431d3117b7382641477eb7e9"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c09cfb1d93f6922ed195ac50f68f1761e657ad3cac1ab6aa751d2e1e0c3e706d"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "82d6eccd3cab9874b907851f66b42f16a730bb3e7d9ba4bc0a124458f3c3006e"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2f8ddb497225d552da3c67eac99c1858b4cf93e634ab2802a8fee725c6b9c38b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+          "publisher": "www.bmwgroup.com",
+          "published": "2026-09-21",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://robotics.hexagon.com/new-milestone-with-bmw-group-industrial-humanoid-deployment/",
+          "publisher": "robotics.hexagon.com",
+          "published": "2026-06-15",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
+      "item_id": "row-24",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 90,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "813c35b572d5bd68178606bd513d159ba92b0bd9dc095259361b609128c67f43"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "28aae73728cc3f05cf90045e0b57beb1a4bc66e83a9b3de8071f66392683c7a3"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fbb702e9f1569e37b6d3647668d0acd1a8efb8b0773a2a61ac10a0b58d79fda4"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c887d48dce8de17f58166de633a6769fd58b114595189d421f99dd1f99f628df"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "be73e19f9e13f8096ee038b0cec9a66a3c9976505fa6922c5b09b9ec3e3ecb9d"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4418e8c8b68019281b0de3f5d7f0ee3856c809eeb0d1833bf7ebac1d1c87d4d4"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c6679a4e90af2d593c07b7cfb996ed2cb068a6a997b0b3e5f4cae0dc645589bd"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "12f9367789d22e691a8b0c772a4982bf0f50006bb63288d90972b7f121596317"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "060d3e2597956e00822294aeaad2dc2af3921c204508632b8e0bad618bc61c71"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "84a497ecef5dbca7f4357c0571285d79f9de734505ba238f5f781251f771a671"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7030c69658c39fb2a667b1c32dbb67c50806ceb2be271b1c7cc32c33c43e54bb"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8051cc4bbcdae19da016bb816f6ff5a29a28ae72d9d5688981c20b45a66fd475"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9994f49dd33637c83290cef07e8fc4580c0366f45403c55bafea9c508b578939"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c1803612672d59da5e15667d6f982e8a77e5692192f3b4d0b44d9799bb0dd50"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "98fc4be7feb90a33840cdd0837ea8302806ea8dd5f36d147ef6e238808c80c03"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ccc7c6efcf18b36cff64219572182970e420b5a1ee53fb9614971bdf768e9378"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "593ba18390a7a67b4046a4794a4594fdb01a9febb5ca5a3f9973aae7b0b7c6b3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+          "publisher": "www.pilatus-aircraft.com",
+          "published": "2026-10-01",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://defence-industry.eu/pilatus-aircraft-tests-aeon-humanoid-robot-to-inspect-aircraft-parts-on-its-final-assembly-line/",
+          "publisher": "defence-industry.eu",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-025",
+      "item_id": "row-25",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 91,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "f1b5af77d6e58bb348821b5e9059f85361da292532282906bb6272c7384d02fa"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "685e9134982a21e0d1c21ef2b93d3e1637b4b23db8c55ed0cd239c441146caef"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6726bdcd1c560fe82aeb7fc2d6c85a65fdf34edaf5f33e1e03bfafe0658bd873"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "84abed15da84b5b34e7a52a434cd2392309d609fbeeb796ae036923e591a1639"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "44da60c1d19b5414a6b76f4cdd34421d44f7bd8a704922d00798b7a0fb4068a3"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7674c919f1844582a9074e99f409bb71fb2ccf8943d1577e759295a2f4ad125e"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "130d249cb5cf8ee00f17f5e66b30df0a19c0ceb65cb0db9e7c5d55947bca0a7f"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5c801a868f4f53ef09ddba0d1c187549491b531c7e5311c8811465921fafde92"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "58e0321f9a17aaddddca310e4bdc7464b0f37145f97d236d272a8cf0ba700245"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7478eb1924b552f1c402c52c04a9fbc5e80b5c8e0b6c868c8b35aad5b378a011"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "51d744bf8d63676a7ecfbd34445742d540fe874d8677942fad6d1f194883e28e"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0d1f250cdd18d82dbff51a84f80f838195542a3b26a74a4a79fa9f9475c4b27d"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6e516ca63d29747df5b43b3374d12190d17138ecc142343d68bc787598ee63f9"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "87c33222376cc032d5c6229a0e80db8bb3e1b9b11d3a5ef24711b1b8e95d04fa"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb45476f971650a6b0f20eb30da3d19ffe802187c1201f3e9070ef3895c7a81c"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5f29bfd715a52b58c026d6359df7b7fbb01c4921542dea0edfcbc7b4df352faa"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a12c7a775afca1f132943f8d4ca294b6cf416dfc8791b86ba668390027685365"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+          "publisher": "www.fill.co.at",
+          "published": "2026-04-30",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://industriemagazin.at/maschinenbau/humanoide-roboter-warum-fill-den-naechsten-automatisierungsschritt-prueft/",
+          "publisher": "industriemagazin.at",
+          "published": "2026-05-21",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+          "publisher": "robotics.hexagon.com",
+          "published": "2026-04-28",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-026",
+      "item_id": "row-26",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 92,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "60217cfd1c2f60f13e8d3ab2e7fd6bf4aa68aef11c70e56a7308194a472ace31"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9342a05aab3a56e530e1276c8e92e273287425f2abd458179db38f29ceffc4c7"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "272607e9b5921d651343d517b9f44298a6db7ff3615fd27eaede98851bb8ca7f"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0852038d15a495a31cf25c6e10b1c9c5003268393a3cf339eb62f71f666c3bb8"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "649532ce4d136e34ceeff23d0171b019fa3c50442ed65b84fc413bc537e0eef6"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ddcbc96d12fab85aecb1b707ff8a1ace33863312f552f5de77c33137b56d3013"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "84080c9a4ea2bd67b13fcb4033d7659c677c582d96dd4289adb5b47a3a6071e8"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "16412094006620e1cbe81fc751fd7623f834fb420916752a9f4e8ebe7c0cd81c"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9228c9a9956d6dd80bf161e722eb3b93a382be2e4b0748ca5b81fd0956a7a3d6"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eafa53032fba35de027aab4f73f72989e6d2b09ada1e2e541434c661fc62746f"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "605caaad7a21836970380a0c5cbb2636ab1b38c00dd91b89c744267c53ca1e8c"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d4c8adbd76a2405dcee1b86e6e86b7da8a9fc1e831397be4a1c3413fc155cffe"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c7008a82b1fd017ecf2c8cc24f15f32edba301bf5f82d72e8d3d87d9edf5dd4e"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ca7a545473e454476d5c4bfe2a5e16e8e6f3b0937a5d1a2abb13d1754a6136a6"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "60960bee1dcdcc7d131524418cef2a9087881a7d20de43a3223306a8478ce604"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "32c1cde07639cc2b158366f7dfc114aefc53e8c65d201d4cc9e35ea3cc5196bc"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61295d39760d2051d1b20a637a0c2412d054b499fb65b84e7ff5cfa8bdba6e6c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robotics.hexagon.com/aeon-trains-at-schaeffler-humanoid-gym/",
+          "publisher": "robotics.hexagon.com",
+          "published": "2026-08-19",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/",
+          "publisher": "robotics.hexagon.com",
+          "published": "2026-12-18",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private native writer handoff outside Git.",
+    "cells": 297,
+    "sha256": "6326b26c52e882ada6df07c914b398d18f81710e31bc923e40ba4e1d9c41e1f8"
+  }
+}

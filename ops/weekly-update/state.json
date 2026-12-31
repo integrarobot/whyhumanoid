@@ -11702,6 +11702,84 @@
           "removed": 0
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261231-integrators-ind31",
+      "plan": "ops/weekly-update/plans/WP-20261231-integrators-ind31.json",
+      "editions": [
+        "source:2026-06-20:integrators-ind31-row-1",
+        "source:2026-04-22:integrators-ind31-row-2",
+        "source:2026-12-20:integrators-ind31-row-3",
+        "source:2026-06-02:integrators-ind31-row-4",
+        "source:2026-08-17:integrators-ind31-row-5",
+        "source:2026-11-26:integrators-ind31-row-6",
+        "source:2026-04-30:integrators-ind31-row-7",
+        "source:2025-11-05:integrators-ind31-row-8",
+        "source:2026-04-22:integrators-ind31-row-9",
+        "source:2026-11-25:integrators-ind31-row-10",
+        "source:2026-06-02:integrators-ind31-row-11",
+        "source:2024-04-05:integrators-ind31-row-12",
+        "source:2026-11-26:integrators-ind31-row-13",
+        "source:2026-04-28:integrators-ind31-row-14",
+        "source:2026-06-20:integrators-ind31-row-15",
+        "source:2025-11-05:integrators-ind31-row-16",
+        "source:2026-03-30:integrators-ind31-row-17",
+        "source:2026-08-05:integrators-ind31-row-18",
+        "source:2024-04-05:integrators-ind31-row-19",
+        "source:2023-02-14:integrators-ind31-row-20",
+        "source:2023-09-15:integrators-ind31-row-21",
+        "source:2026-11-26:integrators-ind31-row-22",
+        "source:2026-09-21:integrators-ind31-row-23",
+        "source:2026-10-01:integrators-ind31-row-24",
+        "source:2026-04-30:integrators-ind31-row-25",
+        "source:2026-08-19:integrators-ind31-row-26"
+      ],
+      "status": "awaiting_write",
+      "operations": 26,
+      "cells": 479,
+      "private_cells": 297,
+      "public_plan_sha256": "ec39658a7c53689d5805f129d4ca5a41fb28b165d934ca8d97d99634592c45cc",
+      "private_payload": {
+        "sha256": "6326b26c52e882ada6df07c914b398d18f81710e31bc923e40ba4e1d9c41e1f8",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-31T16:39:19.514Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 479,
+        "native_grid_bounds_verified": true
+      },
+      "local_simulation": {
+        "providers": 98,
+        "capabilities": 126,
+        "projects": 91,
+        "pending": [
+          68,
+          90
+        ],
+        "changes": {
+          "integrators": {
+            "added": 7,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 91
+          }
+        },
+        "previousPreserved": true,
+        "deploymentsUnchanged": 917,
+        "uniqueDeploymentCases": 449,
+        "hypotheticalCells": 479,
+        "remainingOriginal": {
+          "providers": 52,
+          "capabilities": 55,
+          "projects": 73,
+          "heldWithinProjects": 2
+        },
+        "pendingMeaning": "Providers and projects in public research, including 16 and 17 outside the approved scope",
+        "relativeTo": "ES31 verified readback and current native bounds, 31 December.",
+        "production": false
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal integrators import and publication."
     }
   ]
 }
