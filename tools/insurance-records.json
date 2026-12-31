@@ -2542,6 +2542,46 @@
       "gap": "The parties accepted a compromise. Check the exact definition of outdoor equipment and appliances in use. The outcome does not establish a general entitlement.",
       "source": "https://www.versicherungsombudsmann.de/uploads/Jahresbericht_2025_7b1c82d1a2.pdf#page=68",
       "checked": "2026-12-31"
+    },
+    {
+      "id": "oab-fair",
+      "category": "Agriculture",
+      "market": "Germany",
+      "robot": "Milking robot · electrical damage",
+      "company": "Ostangler · Agrar Fair Play",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment",
+        "Electrical damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Page 22, clause 3 covers certain electrical losses to equipment generally but excludes overvoltage, overcurrent and short-circuit damage to milking robots, even where the robot is insured under the contents policy.",
+      "gap": "The exclusion concerns three causes of damage. Check direct lightning, other perils and separate machinery cover individually. Compare the Plus wording. Form FP 36.6 dated 3 Feb 2025.",
+      "source": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play.pdf#page=22",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "oab-plus",
+      "category": "Agriculture",
+      "market": "Germany",
+      "robot": "Milking robot · electrical damage",
+      "company": "Ostangler · Agrar Fair Play Plus",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment",
+        "Electrical damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Agreed total sum insured per event for the listed electrical losses",
+      "excess": null,
+      "scope": "Page 22, clause 3 includes overvoltage, overcurrent and short-circuit damage to milking robots when their cover has been agreed under the contents policy. Recovery is limited to the part that cannot be recovered under another insurance contract.",
+      "gap": "Confirm the selected tier, endorsement, other insurance and the remaining sum for the whole event. Check spoiled milk and production loss separately. Form FPP 36.6 dated 3 Feb 2025.",
+      "source": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play%20Plus.pdf#page=22",
+      "checked": "2026-12-31"
     }
   ],
   "rates": [

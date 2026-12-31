@@ -521,7 +521,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v5.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 5 · 131 KB · 13 CSV files, the model in JSON and a reading guide</small></div>
+   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v5.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 5 · 132 KB · 13 CSV files, the model in JSON and a reading guide</small></div>
    <p>The ZIP includes the original inputs and <a href="#uk-claims">five UK claims decisions</a>. In the model JSON, <b>timeOnCover</b> gives the <a href="#market-timing">calendar estimates</a> by segment and year. <span class="js">To keep your changes, download the scenario CSV or the full model before you reload the page.</span></p>
    <h4 class="mr-sub">Individual downloads</h4>
    <p>Use the motor and robot CSVs to check observations by market, period and unit. Match each source ID to its link in the JSON. For annual drone premiums, subsidies and charges per hire, see the drone price file.</p>

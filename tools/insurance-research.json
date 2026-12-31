@@ -869,6 +869,16 @@
       "name": "ZhongAn · DJI wording 2026, articles 22–27",
       "url": "https://static.zhongan.com/upload/online/material/1763288913780.pdf#page=5",
       "checked": "2026-12-31"
+    },
+    "oab-fair": {
+      "name": "Ostangler · Agrar Fair Play · page 22, clause 3, 3 Feb 2025",
+      "url": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play.pdf#page=22",
+      "checked": "2026-12-31"
+    },
+    "oab-plus": {
+      "name": "Ostangler · Agrar Fair Play Plus · page 22, clause 3, 3 Feb 2025",
+      "url": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play%20Plus.pdf#page=22",
+      "checked": "2026-12-31"
     }
   },
   "events": [
@@ -2033,7 +2043,9 @@
       "records": [
         "islands-milk",
         "groupama",
-        "ruv-milk"
+        "ruv-milk",
+        "oab-fair",
+        "oab-plus"
       ],
       "risk": "service",
       "checked": "2026-12-31"
@@ -3278,6 +3290,31 @@
         "za-air"
       ],
       "checked": "2026-12-31"
+    },
+    {
+      "id": "surge",
+      "title": "A surge damages a milking robot",
+      "exposure": "Electrical damage and overlapping cover",
+      "consequence": "The owner may have to pay for the controller",
+      "example": "A surge damages an insured milking robot and a separate refrigeration unit. The owner has farm contents and machinery cover.",
+      "impact": "One event can affect several machines, each with a different exclusion. The total limit may apply to all eligible damage from that event.",
+      "question": "Is the robot scheduled? Does this tier cover the electrical cause? Which policy responds first, what excess applies and what remains for the other equipment?",
+      "control": "Record the policy version, endorsements and serial numbers. Keep the fault log, electrical diagnosis, repair estimate and any other insurer’s decision. Track spoiled milk and lost output separately.",
+      "contrast": "On page 22 Ostangler excludes three electrical causes for milking robots under Fair Play and includes them conditionally under Plus. In a separate Canadian dairy account, a surge was suspected but not proven. Neither German contract is linked to that incident.",
+      "events": [
+        "dairy-boards"
+      ],
+      "records": [
+        "oab-fair",
+        "oab-plus",
+        "ruv-milk"
+      ],
+      "refs": [
+        "oab-fair",
+        "oab-plus",
+        "hsb-dairy"
+      ],
+      "checked": "2026-12-31"
     }
   ],
   "profiles": [
@@ -3336,7 +3373,8 @@
         "listed",
         "function",
         "renewal",
-        "substitution"
+        "substitution",
+        "surge"
       ]
     },
     {
@@ -3359,7 +3397,8 @@
         "listed",
         "function",
         "renewal",
-        "substitution"
+        "substitution",
+        "surge"
       ]
     },
     {
@@ -3392,7 +3431,8 @@
         "interruption",
         "correction",
         "function",
-        "substitution"
+        "substitution",
+        "surge"
       ]
     },
     {

@@ -57,12 +57,32 @@ test('unconfirmed designs and reported losses stay separate from policies and cl
   for(const event of ['andover','erith'])assert(fleet.events.includes(event));
 });
 
+test('the two Ostangler forms distinguish a listed robot from an insured electrical loss',()=>{
+  const [fair,plus]=['oab-fair','oab-plus'].map(id=>records.find(row=>row.id===id));
+  for (const row of [fair,plus]){
+    assert.equal(row.pricing,'Unknown');
+    assert.equal(row.cost,null);
+    assert.equal(row.source,sources[row.id].url);
+    assert(row.source.endsWith('.pdf#page=22'));
+    assert(row.scope.includes('overvoltage, overcurrent and short-circuit'));
+    assert(page.includes('href="#'+row.id+'"'));
+  }
+  assert.notEqual(fair.source,plus.source);
+  assert(fair.scope.includes('excludes'));
+  assert(plus.scope.includes('includes') && plus.scope.includes('another insurance contract'));
+  assert(plus.limit.includes('per event'));
+  assert(page.includes('id="risk-surge"'));
+  const other=events.find(e=>e.id==='dairy-boards');
+  assert(![fair.id,plus.id].includes(other.record));
+  assert.equal(other.settlement,null);
+});
+
 test('the 31 Dec 2026 edition preserves 13 CSV files, the model and the reading guide',()=>{
   const name='robot-insurance-data-2026-12-31-v5.zip';
   const data=readFileSync(new URL('../insurance/'+name,import.meta.url));
-  assert.equal(createHash('sha256').update(data).digest('hex'),'54287dcfdc5373b721f6b56cd8fc82b8eafc9c80fd7c322f4925b5c3173fbfdf');
+  assert.equal(createHash('sha256').update(data).digest('hex'),'f2e3764eccff5b222556f3e77288a3bdcd75720534d66e27884b96d9a32953ed');
   assert.equal(data.readUInt32LE(data.length-22),0x06054b50);
   assert.equal(data.readUInt16LE(data.length-12),15);
   for(const member of ['README.md','mower-prices.csv','whyhumanoid-robot-insurance-market-2026-12-30.json'])assert(data.includes(Buffer.from(member)));
-  if(page.includes('href="./'+name+'"'))assert(page.includes('31 Dec 2026 · Model 5 · 131 KB · 13 CSV files'));
+  if(page.includes('href="./'+name+'"'))assert(page.includes('31 Dec 2026 · Model 5 · 132 KB · 13 CSV files'));
 });
