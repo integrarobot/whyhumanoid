@@ -11497,7 +11497,7 @@
       "editions": [
         "source:2026-12-29:1x-neo-2026-update"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 1,
       "cells": 7,
       "private_cells": 0,
@@ -11515,7 +11515,7 @@
         "added": 0,
         "removed": 0
       },
-      "next": "Verify the public catalogue, profile, source history, API and MCP after Pages. Do not write or import again.",
+      "next": "Closed. Retain the source history and evidence grade. Review future delivery or task evidence separately.",
       "write_receipt": {
         "plan_id": "WP-20261230-neo-home-03",
         "main": "4a12e5ba1082886b49df98c5fb75510dbba7d986",
@@ -11565,7 +11565,38 @@
           "confirmation": 52975511597,
           "residual_changes": 0
         }
-      ]
+      ],
+      "publication": {
+        "pr": 1277,
+        "commit": "869ce8bc20b68645975448c49942767120aa1e24",
+        "pages": 52980653277,
+        "pages_source": "4cf59e4ae5957a6ace5a6ce01d9bb29635cc2d5c",
+        "superseded_pages": 52980460253,
+        "ci": 52975819149,
+        "main_ci": 52980462340,
+        "import_run": 52975301419,
+        "scope": "humanoids-ids",
+        "id": "hum_jUNp5jzYUfI8jgCn",
+        "snapshot": "2026-12-31T13:44:03.000Z",
+        "release_id": "8d755286e4e2f74e7d3643428397d791762494e426f6f3d0ad5c519654e00e47",
+        "checked_at": "2026-12-31T14:52:25.465318+00:00",
+        "rest_and_mcp_verified": true,
+        "site_and_markdown_verified": true,
+        "changed_fields": [
+          "Software",
+          "Model checked",
+          "DoF / grippers",
+          "Price / availability",
+          "Autonomy / supervision",
+          "Buyer checks",
+          "Sources / checked"
+        ],
+        "other_public_records_preserved": 272,
+        "verification_tier": "Pending_Audit",
+        "added": 0,
+        "removed": 0,
+        "deployments_changed": 0
+      }
     }
   ]
 }
