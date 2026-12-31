@@ -3,27 +3,27 @@
     "sh": {
       "name": "Shanghai Financial Commission · 19 May 2026",
       "url": "https://jrj.sh.gov.cn/BX182/20260519/702838a8864045129d1e1680b3e524d2.html",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "picc": {
       "name": "Economic Information Daily · 25 Apr 2026",
       "url": "https://www.jjckb.cn/20260425/329e8e5520314963bda11fc6598dcdec/c.html",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "andover": {
       "name": "Hampshire Fire and Rescue Authority · para. 15",
       "url": "https://hampshire.moderngov.co.uk/documents/s36357/Report.pdf#page=2",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "erith": {
       "name": "Ocado · Erith fire update",
       "url": "https://www.ocadogroup.com/newsroom/news/statement-regarding-incident-at-erith-customer-fulfilment-centre",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "accounts": {
       "name": "Ocado Group FY23 · note 2.5 A–B, p. 244",
       "url": "https://data.fca.org.uk/artefacts/NSM/Portal/NI-000090912/NI-000090912.pdf#page=246",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "face": {
       "name": "Nebraska FACE · 99NE017",
@@ -63,7 +63,7 @@
     "matrice": {
       "name": "UK AAIB · Leicester",
       "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-dji-matrice-210-uas-registration-n-a-3-march-2019",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "flight": {
       "name": "NASA · flight investigation",
@@ -103,17 +103,17 @@
     "g1": {
       "name": "Unitree · G1 specifications",
       "url": "https://www.unitree.com/g1/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "wrc": {
       "name": "Unitree · WRC 2024",
       "url": "https://www.unitree.com/news1/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "hubei": {
       "name": "Hubei Daily · G1 policy",
       "url": "https://news.hubeidaily.net/mobile/c_5533455.html",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "injection": {
       "name": "INSST · machine entrapment",
@@ -128,7 +128,7 @@
     "charger": {
       "name": "Ocado · investigation and changes, p. 14",
       "url": "https://data.fca.org.uk/artefacts/NSM/data-migration/219719557.pdf#page=14",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "bunnings": {
       "name": "Bunnings Australia · True Blue notice",
@@ -138,12 +138,12 @@
     "astronaut": {
       "name": "Lely · generations",
       "url": "https://www.lely.com/gb/farming-insights/continuous-development/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "resale": {
       "name": "Lely · certified pre-owned equipment",
       "url": "https://www.lely.com/global/news/lely-expands-certified-pre-owned-programme/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "osha": {
       "name": "OSHA · industrial robot systems",
@@ -153,7 +153,7 @@
     "dutch": {
       "name": "District Court of Midden-Nederland · ECLI:NL:RBMNE:2024:6209",
       "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI%3ANL%3ARBMNE%3A2024%3A6209",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "unive": {
       "name": "Univé · Movable property v4 · pp. 8, 18, 20",
@@ -168,7 +168,7 @@
     "terms": {
       "name": "Tempo Robots · deposit and services",
       "url": "https://www.temporobots.com/how-it-works/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "restart": {
       "name": "US OSHA · accident 172270.015",
@@ -193,17 +193,17 @@
     "sicher": {
       "name": "Sicher Sicher · liability and equipment options",
       "url": "https://sichersicher.eu/roboter-versicherung-2/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "nantes": {
       "name": "Nantes Commercial Court · J2024000033",
       "url": "https://www.courdecassation.fr/decision/69c7211ccdc6046d473c3504",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "nantes-text": {
       "name": "Full decision · Pappers Justice",
       "url": "https://justice.pappers.fr/decision/401deb7acf1efdcb0b94965e47232189ec5413f9",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "oet": {
       "name": "Ocean Exploration Trust · recovery log",
@@ -248,12 +248,12 @@
     "clearai-g1": {
       "name": "ClearAI · G1 rental breakdown",
       "url": "https://clearai.jp/robot-rental/g1",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "clearai-bundle": {
       "name": "ClearAI · customer charges and terms",
       "url": "https://clearai.jp/robot-rental",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "clearai-r1": {
       "name": "ClearAI · R1 pricing",
@@ -273,7 +273,7 @@
     "robo-renta": {
       "name": "ROBO RENTA · rental fee table and FAQ",
       "url": "https://robo-renta.com/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "adrian-flux": {
       "name": "Adrian Flux · home damage FAQ",
@@ -333,7 +333,7 @@
     "robotforhire-au": {
       "name": "RobotForHire · G1 operator and insurance",
       "url": "https://www.robotforhire.com.au/robot/unitree-g1",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "robotforhire-au-home": {
       "name": "RobotForHire · venue documentation",
@@ -373,12 +373,12 @@
     "robo-bao-underwriting": {
       "name": "ROBO保 · incident and loss documentation",
       "url": "https://www.robo-bao.com/underwriting.html",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "robo-bao-solutions": {
       "name": "ROBO保 · programme outline and restrictions",
       "url": "https://www.robo-bao.com/solutions.html",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "china-united-rescue": {
       "name": "Xinjiang Daily · two industrial rescue robots",
@@ -403,22 +403,22 @@
     "emplifai": {
       "name": "EmplifAI · display and demonstration plans",
       "url": "https://emplif.ai/service/rent-unitree-g1",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "emplifai-2025": {
       "name": "EmplifAI · G1 rental launch, 10 July 2025",
       "url": "https://prtimes.jp/main/html/rd/p/000000004.000157243.html",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "posevo": {
       "name": "Posevo · insurance and rules for public events",
       "url": "https://posevo.de/roboter/sicherheit",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "posevo-g1": {
       "name": "Posevo · EVO / Unitree G1 with operator",
       "url": "https://posevo.de/roboter/roboter-mieten/unitree-g1",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "posevo-models": {
       "name": "Posevo · G1, R1 and Go2 Pro",
@@ -528,27 +528,27 @@
     "japan-farm-liability": {
       "name": "Kyoei Fire · liability options, pp. 6–7",
       "url": "https://www.kyoeikasai.co.jp/pdf/ag/agriculture/drone.pdf#page=7",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "haiyan-schedule": {
       "name": "Haiyan County · final schedule, July 2024",
       "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3018/site/attach/0/46cf12a2284e48d6be6797cdb3f6b7fb.pdf#page=5",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "pingan-flight": {
       "name": "Green Transport Insurance Blue Book · PDF p. 39",
       "url": "https://www.pingan.com/app_upload/images/info/upload/e826bf4b-c686-45e9-bd0f-d6c325138bac.pdf#page=39",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "tongling-operator": {
       "name": "People’s Daily · operator account, 12 May 2025",
       "url": "https://www.szzg.gov.cn/2025/xwzx/qwfb/202505/t20250512_5016814.htm",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "tongling-later": {
       "name": "Wuhan financial office · 10 July 2025",
       "url": "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202507/t20250710_2618030.shtml",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "jtsb-sami": {
       "name": "Japan Transport Safety Board · report, pp. 1, 6–7",
@@ -583,17 +583,17 @@
     "xishan-crops": {
       "name": "Xishan district · case account, 19 April 2024",
       "url": "https://www.jsxishan.gov.cn/doc/2024/04/19/4293731.shtml",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "one-uas": {
       "name": "One Underwriting · commercial drones",
       "url": "https://www.oneunderwriting.com.au/Products/Drone.html",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "one-forms": {
       "name": "One Underwriting · proposal form, pp. 1, 3–5",
       "url": "https://www.oneunderwriting.com.au/Au-OneUnderwriting/media/oneunderwriting/Products/Attachments/Drones-Proposal-Form-Updateb93c.pdf?ext=.pdf#page=4",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "mapfre-rpa": {
       "name": "MAPFRE Brazil · aviation terms v1.2, pp. 30–31",
@@ -613,17 +613,357 @@
     "itoo-overview": {
       "name": "iTOO · commercial drone overview",
       "url": "https://itoo.co.za/product/drones/",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "itoo-card": {
       "name": "iTOO · product card",
       "url": "https://itoo.co.za/file/5912",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "agx-referral": {
       "name": "AGX Drone Distributors · insurance referrals",
       "url": "https://www.agxdrone.com.au/pages/drone-insurance",
       "checked": "2026-12-30"
+    },
+    "fos-4921079": {
+      "name": "UK Financial Ombudsman · DRN-4921079",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4921079.pdf",
+      "checked": "2026-12-30"
+    },
+    "date-4921079": {
+      "name": "Decision date · 2024-08-23",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-4921079",
+      "checked": "2026-12-30"
+    },
+    "fos-3292939": {
+      "name": "UK Financial Ombudsman · DRN-3292939",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3292939.pdf",
+      "checked": "2026-12-31"
+    },
+    "date-3292939": {
+      "name": "Decision date · 2022-02-18",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-3292939",
+      "checked": "2026-12-31"
+    },
+    "fos-4882679": {
+      "name": "UK Financial Ombudsman · DRN-4882679",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4882679.pdf",
+      "checked": "2026-12-31"
+    },
+    "date-4882679": {
+      "name": "Decision date · 2024-07-09",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-4882679",
+      "checked": "2026-12-31"
+    },
+    "fos-4986880": {
+      "name": "UK Financial Ombudsman · DRN-4986880",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4986880.pdf",
+      "checked": "2026-12-31"
+    },
+    "date-4986880": {
+      "name": "Decision date · 2024-09-18",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-4986880",
+      "checked": "2026-12-31"
+    },
+    "fos-5015477": {
+      "name": "UK Financial Ombudsman · DRN-5015477",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5015477.pdf",
+      "checked": "2026-12-31"
+    },
+    "date-5015477": {
+      "name": "Decision date · 2024-10-11",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-5015477",
+      "checked": "2026-12-31"
+    },
+    "fo-loss": {
+      "name": "UK Financial Ombudsman · aircraft exclusion",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/case-studies/consumer-unhappy-insurer-declined-claim-replace-lost-drone",
+      "checked": "2026-12-31"
+    },
+    "fo-damage": {
+      "name": "UK Financial Ombudsman · gadget definition",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/case-studies/consumer-unhappy-his-insurance-claim-for-his-damaged-drone-wasnt-covered-by-his-policy",
+      "checked": "2026-12-31"
+    },
+    "uk-starr-commercial": {
+      "name": "Coverdrone and Starr · commercial distributor review, May 2025",
+      "checked": "2026-12-31",
+      "url": "https://www.coverdrone.com/wp-content/uploads/2025/06/Coverdrone-Fair-Value-Assessment-Commercial-May-2025.pdf"
+    },
+    "uk-starr-rec": {
+      "name": "Coverdrone and Starr · recreational distributor review, May 2025",
+      "checked": "2026-12-31",
+      "url": "https://www.coverdrone.com/wp-content/uploads/2025/06/Coverdrone-Fair-Value-Assessment-Recreational-May-2025.pdf"
+    },
+    "hollard-uas": {
+      "name": "Hollard · drone insurance",
+      "url": "https://www.hollard.co.za/business-and-people/specialist-sector-insurance/drone",
+      "checked": "2026-12-31"
+    },
+    "itoo-full": {
+      "name": "iTOO · product guide, PDF p. 32",
+      "url": "https://itoo.co.za/file/9641#page=32",
+      "checked": "2026-12-31"
+    },
+    "itoo-farming": {
+      "name": "iTOO · agricultural use, 13 May 2025",
+      "url": "https://itoo.co.za/the-hub/spotted-itoo-on-your-way-to-nampo-heres-what-were-all-about/",
+      "checked": "2026-12-31"
+    },
+    "tongling-print": {
+      "name": "People’s Daily · print edition, 12 May 2025",
+      "url": "https://paper.people.com.cn/rmrb/pc/attachement/202505/12/c06ba36b-7aef-41d4-83b1-8dbe1f27147e.pdf",
+      "checked": "2026-12-31"
+    },
+    "miimo-2017": {
+      "name": "Honda Japan · HRM520 launch, 28 Jun 2017",
+      "url": "https://global.honda/jp/news/2017/p170628-miimo.html",
+      "checked": "2026-12-31"
+    },
+    "miimo-2024": {
+      "name": "Honda Japan · two Live models, 19 Jul 2024",
+      "url": "https://global.honda/jp/news/2024/p240719-miimo.html",
+      "checked": "2026-12-31"
+    },
+    "miimo-plan": {
+      "name": "Honda Japan · purchase conditions, notes 1 and 2",
+      "url": "https://www.honda.co.jp/robot-mower/",
+      "checked": "2026-12-31"
+    },
+    "miimo-prices": {
+      "name": "Honda Kaihatsu · SJ25-08434, Oct 2025",
+      "url": "https://www.honda-kaihatsu.co.jp/assets/img/pdf/miimo#page=1",
+      "checked": "2026-12-31"
+    },
+    "ocado-q3": {
+      "name": "Ocado Retail · Q3, 14 Sep 2021",
+      "url": "https://www.investegate.co.uk/announcement/rns/ocado-group--ocdo/trading-statement/6825482",
+      "checked": "2026-12-31"
+    },
+    "ocado-q4": {
+      "name": "Ocado Retail · Q4, 14 Dec 2021",
+      "url": "https://www.investegate.co.uk/announcement/rns/ocado-group--ocdo/trading-statement/6829807",
+      "checked": "2026-12-31"
+    },
+    "ocado-bots": {
+      "name": "Ocado Group · fleet, 12 Aug 2026",
+      "url": "https://www.ocadogroup.com/newsroom/stories/meet-the-bots-that-power-ocado-groups-online-grocery-fulfilment-across-the-globe",
+      "checked": "2026-12-31"
+    },
+    "a4-resolution": {
+      "name": "US class counsel · A4 settlement options, 14 Sep 2023",
+      "url": "https://www.stuevesiegel.com/how-news-Lely-A4-Settlement-Final-Approval",
+      "checked": "2026-12-31"
+    },
+    "hsb-dairy": {
+      "name": "HSB Canada · dairy equipment loss, 30 Apr 2019",
+      "url": "https://www.munichre.com/hsbcanada/en/hsb-insights/microelectronic-breakdown-inside-a-dairy-farm.html",
+      "checked": "2026-12-31"
+    },
+    "xiangyin": {
+      "name": "Hunan High Court · Xiangyin case, 30 Nov 2023",
+      "url": "https://gat.hunan.gov.cn/gat/ztzl2/fzyd/yasf/202311/t20231130_32452938.html",
+      "checked": "2026-12-31"
+    },
+    "victoria-spray": {
+      "name": "Agriculture Victoria · Colac case, 9 Apr 2026",
+      "url": "https://agriculture.vic.gov.au/about/media-centre/media-releases/2026-releases/drone-operator-fined-following-spray-drift-incident",
+      "checked": "2026-12-31"
+    },
+    "dji-cn-mg": {
+      "name": "DJI China · MG series liability notice, 2018",
+      "url": "https://dl.djicdn.com/downloads/mg_1p/20180302/MG_Series_Insurance_Policy.pdf#page=1",
+      "checked": "2026-12-31"
+    },
+    "dji-cn-t16": {
+      "name": "DJI China · T16 liability notice",
+      "url": "https://dl.djicdn.com/downloads/t16/20181224/T16%E7%AC%AC%E4%B8%89%E8%80%85%E8%B4%A3%E4%BB%BB%E4%BF%9D%E9%99%A9%E6%8A%95%E4%BF%9D%E7%90%86%E8%B5%94%E9%A1%BB%E7%9F%A5.pdf#page=1",
+      "checked": "2026-12-31"
+    },
+    "oneb-terms": {
+      "name": "1B · draft notice on permissions and product availability",
+      "url": "https://www.1b-insurance.com/en/legal/terms",
+      "checked": "2026-12-31"
+    },
+    "oneb-zone": {
+      "name": "1B · proposed terms for a mobile humanoid",
+      "url": "https://www.1b-insurance.com/en/products/humano-sure",
+      "checked": "2026-12-31"
+    },
+    "oneb-cobot": {
+      "name": "1B · proposed terms for a collaborative robot",
+      "url": "https://www.1b-insurance.com/en/products/cobo-sure",
+      "checked": "2026-12-31"
+    },
+    "oneb-cell": {
+      "name": "1B · proposed terms for an industrial cell",
+      "url": "https://www.1b-insurance.com/en/products/machina-sure",
+      "checked": "2026-12-31"
+    },
+    "risklytics-fleet": {
+      "name": "Risklytics · equipment list and acquisitions",
+      "url": "https://www.risklytics.com/solutions/robotics/",
+      "checked": "2026-12-31"
+    },
+    "za-drift": {
+      "name": "DroneInsure · spraying and chemical drift",
+      "url": "https://droneinsure.co.za/agricultural-drone-insurance",
+      "checked": "2026-12-31"
+    },
+    "hayes-marine": {
+      "name": "Hayes Parsons · hired underwater equipment",
+      "url": "https://www.hayesparsons.co.uk/specialisms/marine/rovs-sub-sea-equipment/",
+      "checked": "2026-12-31"
+    },
+    "hsb-test": {
+      "name": "HSB Canada · TechAdvantage, 24 Apr 2019",
+      "url": "https://www.munichre.com/hsbcanada/en/hsb-insights/microelectronics-equipment-breakdown.html",
+      "checked": "2026-12-31"
+    },
+    "hsb-precision": {
+      "name": "HSB Canada · Precision Ag and electronic controls",
+      "url": "https://www.munichre.com/hsbcanada/en/products/commercial-lines-insurers/precision-ag-farm-insurance.html",
+      "checked": "2026-12-31"
+    },
+    "astronaut-global": {
+      "name": "Lely · generations in the global edition",
+      "url": "https://www.lely.com/farming-insights/continuous-development/",
+      "checked": "2026-12-31"
+    },
+    "islands-dairy": {
+      "name": "Islands · Farm Select, pp. 28–29",
+      "url": "https://www.islands.insure/wp-content/uploads/2022/08/Farm-Select-Policy-Wording.pdf#page=28",
+      "checked": "2026-12-31"
+    },
+    "za-hull": {
+      "name": "DroneInsure · hull pricing guide",
+      "url": "https://droneinsure.co.za/drone-insurance-cost",
+      "checked": "2026-12-31"
+    },
+    "uae-illustration": {
+      "name": "ASIB · international guide in AED",
+      "url": "https://asib.ae/blog/drone-insurance-cost-in-uae/",
+      "checked": "2026-12-31"
+    },
+    "de-pool": {
+      "name": "German insurance ombudswoman · 2025 report, pp. 68–69",
+      "url": "https://www.versicherungsombudsmann.de/uploads/Jahresbericht_2025_7b1c82d1a2.pdf#page=68",
+      "checked": "2026-12-31"
+    },
+    "air-cover": {
+      "name": "Air Courtage · professional drone guide, Feb 2026",
+      "url": "https://www.air-assurances.com/pdf_doc/P146_2026/FICHE_CONSEIL_DRONE_PRO_2026_v06_02_26.pdf#page=1",
+      "checked": "2026-12-31"
+    },
+    "air-changes": {
+      "name": "Air Courtage · contract changes, p. 1",
+      "url": "https://www.air-assurances.com/pdf_doc/DRONE_2021/Fiche_VIE_DU_CONTRAT_DRONE.pdf#page=1",
+      "checked": "2026-12-31"
+    },
+    "baloise-change": {
+      "name": "Baloise · wording comparison, p. 8",
+      "url": "https://www.baloise.be/dam/baloise-be/prive/documents/fr/Modification-CG/B6926-MAR-03-26-Fiche-Comparaison-Drones.pdf#page=8",
+      "checked": "2026-12-31"
+    },
+    "za-air": {
+      "name": "ZhongAn · DJI wording 2026, articles 22–27",
+      "url": "https://static.zhongan.com/upload/online/material/1763288913780.pdf#page=5",
+      "checked": "2026-12-31"
+    },
+    "oab-fair": {
+      "name": "Ostangler · Agrar Fair Play · page 22, clause 3, 3 Feb 2025",
+      "url": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play.pdf#page=22",
+      "checked": "2026-12-31"
+    },
+    "oab-plus": {
+      "name": "Ostangler · Agrar Fair Play Plus · page 22, clause 3, 3 Feb 2025",
+      "url": "https://www.ostangler.de/fileadmin/user_upload/oa_docs/Landwirtschaftliche%20Sachversicherungen/Landwirtschaftliche%20Geb%C3%A4ude_Inhalt/01%20Bedingungen/Fair%20Play%20Plus.pdf#page=22",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-priv": {
+      "name": "Husqvarna · private use",
+      "url": "https://robot-assur.com/assurance-tranquillite",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-pro": {
+      "name": "Husqvarna · professional use",
+      "url": "https://robot-assur.com/assurance-professionnels",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-other": {
+      "name": "Other makes · private use",
+      "url": "https://robot-assur.com/assurance-autres-marques",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-faq": {
+      "name": "Robot Assur · annual terms",
+      "url": "https://robot-assur.com/faq",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-huscg": {
+      "name": "MMA · Automower wording, pp. 3, 6, 20–21",
+      "url": "https://robot-assur.com/bundles/robotassur/document/contrat-assurance-husqvarna-robot-tonte.pdf#page=3",
+      "checked": "2026-12-31"
+    },
+    "fr-robot-cg": {
+      "name": "MMA · other makes, pp. 3 and 21",
+      "url": "https://robot-assur.com/bundles/robotassur/document/contrat-assurance-robot-tonte.pdf#page=3",
+      "checked": "2026-12-31"
+    },
+    "fr-interco": {
+      "name": "Gueugnon · decision 2025-22 and lease, pp. 1, 12 and 14",
+      "url": "https://www.cceals.fr/static/ac66a1644dbc77c8f0e6d5c30ace2cae/dec-25-22-loc-robot-nettoyage-piscine-ggn.pdf#page=1",
+      "checked": "2026-12-31"
+    },
+    "us-skywatch-hour": {
+      "name": "SkyWatch · price illustrations",
+      "url": "https://www.skywatch.ai/blog/how-much-should-your-drone-insurance-cost",
+      "checked": "2026-12-31"
+    },
+    "us-skywatch-terms": {
+      "name": "SkyWatch · terms by duration",
+      "url": "https://faq.skywatch.ai/hc/en-us/articles/360011111399-What-type-of-drone-insurance-policies-are-available",
+      "checked": "2026-12-31"
+    },
+    "uk-bymiles-availability": {
+      "name": "By Miles · fixed charge and mileage",
+      "url": "https://www.bymiles.co.uk/",
+      "checked": "2026-12-31"
+    },
+    "us-allstate-day": {
+      "name": "Allstate · Milewise billing",
+      "url": "https://www.allstate.com/help-support/milewise-support/faqs",
+      "checked": "2026-12-31"
+    },
+    "es-hello-pliego": {
+      "name": "Spain · FLEX renewal, p. 3",
+      "url": "https://helloauto.com/wp-content/uploads/2025/09/Pliego-de-bases-cesion-de-cartera-Hello-Insurance.pdf#page=3",
+      "checked": "2026-12-31"
+    },
+    "es-hello-boe": {
+      "name": "Spain · portfolio transfer order",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-669",
+      "checked": "2026-12-31"
+    },
+    "jinan-rental": {
+      "name": "Legal Daily via Beijing Daily · 21 Apr 2026",
+      "url": "https://xinwen.bjd.com.cn/content/s69e74056e4b0687a289460f9.html",
+      "checked": "2026-12-31"
+    },
+    "pedaily-hire": {
+      "name": "PEDaily · Hangzhou G1 purchase · 30 Apr 2025",
+      "url": "https://news.pedaily.cn/202504/549107.shtml",
+      "checked": "2026-12-31"
+    },
+    "dallas-fleet": {
+      "name": "CBS Texas · 4 Apr 2026",
+      "url": "https://www.cbsnews.com/texas/news/north-dallas-humanoid-robot-rentals-growing-demand-the-robot-studio/",
+      "checked": "2026-12-31"
+    },
+    "dallas-staff": {
+      "name": "The Robot Studio · service and staffing",
+      "url": "https://therobot.studio/",
+      "checked": "2026-12-31"
     }
   },
   "events": [
@@ -637,7 +977,7 @@
       "occurred": null,
       "reported": "2026-05-19",
       "impact": "A collision tipped the robot over. PICC described the camera and other parts as damaged. The public accounts do not identify a model.",
-      "evidence": "The platform recorded time, location, serial number and photographs. The manufacturer supplied a repair estimate. PICC assessed it against the policy.",
+      "evidence": "The operator logged the serial number, timing, location and photographs. PICC used a manufacturer estimate. The reported first batch exceeded CNY 10,000 including this payment. The claim count and covered months are unknown.",
       "settlement": {
         "currency": "CNY",
         "amount": 5976.87,
@@ -654,7 +994,7 @@
       ],
       "risk": "fall",
       "record": "qingtianzu",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     {
       "id": "nantes",
@@ -666,7 +1006,7 @@
       "occurred": "2023-04-24",
       "reported": "2026-02-02",
       "impact": "A used milking robot fell as the buyer moved it on a forklift. The Nantes court found the carrier had already unloaded it and the buyer had taken possession.",
-      "evidence": "A credit note dated 28 August 2023 documented the insurance payment. The court later ordered the buyer to pay the seller and Chubb. The figures below show the revised claim and award in that separate recovery action, excluding interest and expert fees.",
+      "evidence": "The expert’s figures reconcile to EUR 55,320 for the loss. Robot EUR 53,320 plus controller EUR 7,000 less EUR 5,000 salvage. A credit note dated 28 August 2023 evidenced the insurance payment. The separate court award concerns recovery from the buyer, excluding interest and expert fees.",
       "settlement": {
         "currency": "EUR",
         "amount": 54320,
@@ -683,7 +1023,7 @@
       ],
       "risk": "transit",
       "record": "chubb-delivery",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "ruling": {
         "date": "2026-02-02",
         "currency": "EUR",
@@ -731,7 +1071,7 @@
       "occurred": "2021-07-16",
       "reported": "FY 2023",
       "impact": "Ocado attributed the fire to a collision involving three robots. It reported no injuries. Machinery and stock were damaged.",
-      "evidence": "The operator describes evacuation, sprinklers and a fire contained to less than 1% of the grid. The accounts provide the settlement.",
+      "evidence": "Less than 1% of the grid was damaged. After allowing for orders handled elsewhere, Ocado Retail estimated about 300,000 lost orders and £35m in foregone Q3 revenue. That sales estimate and Ocado Group’s whole-site settlement measure different things.",
       "settlement": {
         "currency": "GBP",
         "amount": 8300000,
@@ -740,15 +1080,17 @@
       },
       "repair": null,
       "retained": null,
-      "downtime": "Site operational from 18 July 2021 according to Ocado. The full recovery date and individual robot downtime are unclear.",
-      "question": "Who covers stock and nearby equipment when a collision triggers a wider fire?",
+      "downtime": "Operations restarted on 18 July. The site fulfilled orders within a week of the fire. Peak-day capacity recovered in mid-November 2021. Individual robot downtime remains unknown.",
+      "question": "When does interruption cover stop? Separate first dispatch, fulfilment on site, peak capacity and unrecovered margin.",
       "refs": [
         "erith",
+        "ocado-q3",
+        "ocado-q4",
         "accounts"
       ],
       "risk": "interruption",
-      "record": null,
-      "checked": "2026-12-30"
+      "record": "ocado-sites",
+      "checked": "2026-12-31"
     },
     {
       "id": "andover",
@@ -769,16 +1111,17 @@
       },
       "repair": null,
       "retained": null,
-      "downtime": null,
+      "downtime": "The rebuilt centre opened in August 2021, about 30 months after the fire. In December, Ocado Retail reported around 25,000 orders a week against 60,000 expected at maturity. Reopening and normal throughput are separate milestones.",
       "question": "Check location limits, fire protection conditions and the period for lost trading income.",
       "refs": [
         "charger",
         "andover",
+        "ocado-q4",
         "accounts"
       ],
       "risk": "power",
-      "record": null,
-      "checked": "2026-12-30"
+      "record": "ocado-sites",
+      "checked": "2026-12-31"
     },
     {
       "id": "nereus",
@@ -1261,7 +1604,8 @@
       "refs": [
         "pingan-flight",
         "tongling-operator",
-        "tongling-later"
+        "tongling-later",
+        "tongling-print"
       ],
       "risk": "interruption"
     },
@@ -1335,6 +1679,246 @@
         "aaib-survey"
       ],
       "risk": "flyaway"
+    },
+    {
+      "id": "uk-mower",
+      "kind": "Settlement",
+      "market": "United Kingdom",
+      "robot": "Robot mower · shared limit",
+      "title": "Three items share one theft limit",
+      "use": "Business premises · outbuilding",
+      "occurred": null,
+      "reported": "2024-08-23",
+      "impact": "A theft claim in March 2023 included a robot mower, a conventional mower and a bicycle. The insurer initially indicated about GBP 7,000 across all three. It applied the outbuilding limit in June.",
+      "evidence": "The ombudsman accepted the GBP 3,000 limit. It upheld the complaint about the incorrect information and directed a separate GBP 150 remedy for inconvenience. A GBP 1,500 renewal discount was offered. Neither amount establishes another payment for the robot.",
+      "settlement": {
+        "currency": "GBP",
+        "amount": 3000,
+        "scope": "All three items · one outbuilding theft",
+        "note": "The June 2023 settlement covers the entire mixed claim. The share for the robot mower is unknown. The initial indication, discount offer and remedy are separate."
+      },
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Which machines are named and what is the most the whole fleet can recover from a single theft?",
+      "refs": [
+        "fos-4921079",
+        "date-4921079"
+      ],
+      "risk": "shared-limit",
+      "record": "uki-mower",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-liability",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "Drone · liability only",
+      "title": "Liability cover leaves the drone uninsured",
+      "use": "Loss after an accident",
+      "occurred": null,
+      "reported": "2022-02-18",
+      "impact": "A 2021 customer selected GBP 1 million of liability cover and declined cover for the aircraft. A loss claim followed that autumn.",
+      "evidence": "The quote and schedule showed the aircraft was uninsured. The ombudsman found the decline reasonable. A goodwill offer to return the premium is separate from compensation for the drone. The historical policy cannot establish today’s price.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Can the operator point to a positive sum insured for the machine on the schedule, as well as a liability limit?",
+      "refs": [
+        "fos-3292939",
+        "date-3292939"
+      ],
+      "risk": "listed",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-camera",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "Drone and controller · excluded",
+      "title": "The insurer paid for the camera and lens",
+      "use": "Travel · bag stolen abroad",
+      "occurred": null,
+      "reported": "2024-07-09",
+      "impact": "A bag stolen abroad in 2023 held a drone, its controller, a camera and a lens. The insurer cited an explicit drone exclusion.",
+      "evidence": "Aviva paid GBP 650 each for the camera and lens. The ombudsman reviewed those limits. The GBP 1,300 total excludes the drone and controller, so the robot payment field stays blank.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Does the policy treat sensors, controllers and the machine as one insured set, separate items or excluded property?",
+      "refs": [
+        "fos-4882679",
+        "date-4882679"
+      ],
+      "risk": "listed",
+      "record": "aviva-travel",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-portable",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "Drone · portable equipment",
+      "title": "A drone theft claim goes back for review",
+      "use": "Gadget policy · reported theft",
+      "occurred": null,
+      "reported": "2024-09-18",
+      "impact": "In 2018 the customer was told a drone fell outside gadget cover. The ombudsman found an open list of examples and no express exclusion in the policy it reviewed.",
+      "evidence": "The 2024 decision asked the insurer to reconsider after receiving evidence. It separately directed GBP 1,172.48 for laptop problems and GBP 200 for service. The decision gives no award for the drone.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Can the insurer identify which items count as equipment and what remains to be proved after a claim is reopened?",
+      "refs": [
+        "fos-4986880",
+        "date-4986880"
+      ],
+      "risk": "listed",
+      "record": "evolution-gadget",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-hire-car",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "Drone · business property",
+      "title": "Ownership and cover disputed after a reported theft",
+      "use": "Hired vehicle · business journey",
+      "occurred": null,
+      "reported": "2024-10-11",
+      "impact": "A company reported a loss from a rental car in January 2024. The insurer queried the circumstances and whether the business owned the items. It declined the claim in May.",
+      "evidence": "The ombudsman identified a drone exclusion and found gaps in the purchase and ownership evidence. It did not uphold the complaint. The report alone does not establish that the loss occurred.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "If an employee bought a unit and a company uses it, which documents link the purchase, the insured owner and the trip?",
+      "refs": [
+        "fos-5015477",
+        "date-5015477"
+      ],
+      "risk": "transit",
+      "record": "hiscox-car",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "barongarook",
+      "kind": "Incident",
+      "market": "Australia",
+      "robot": "Agricultural drone · Victoria",
+      "title": "Spray drifts onto pasture",
+      "use": "Farming · aerial spraying",
+      "occurred": null,
+      "reported": "2026-04-09",
+      "impact": "After spraying in May 2024, about ten acres of neighbouring land were damaged. Agriculture Victoria reported about AUD 26,000 in costs and lost income, including reseeding and replacement hay.",
+      "evidence": "A court separately fined the spraying company AUD 15,000. The regulator gives no insurance payment or compensation received by the neighbour. The fine is a separate consequence.",
+      "question": "Which costs are third-party damage, which are penalties, and what records link the drift to this job?",
+      "refs": [
+        "victoria-spray"
+      ],
+      "risk": "drift",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "xiangyin-lotus",
+      "kind": "Incident",
+      "market": "China",
+      "robot": "Agricultural drone · Hunan",
+      "title": "Who decided where to spray?",
+      "use": "Farming · rice and lotus fields",
+      "occurred": "2022-06-23",
+      "reported": "2023-11-30",
+      "impact": "A neighbouring grower noticed damage to lotus plants two days after spraying. The grower sought CNY 92,190. A court put the loss at CNY 48,015.65.",
+      "evidence": "A court summary assigned 60% to the rice growers and 40% to the affected grower. It found no fault by the qualified pilot who helped without pay. No decision date, insurance payment or collection amount is reported.",
+      "question": "Who chose the product and instructed the pilot? Were neighbours warned and did either grower act promptly to limit the loss?",
+      "refs": [
+        "xiangyin"
+      ],
+      "risk": "drift",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "dairy-boards",
+      "kind": "Incident",
+      "market": "Canada",
+      "robot": "Robotic milking equipment",
+      "title": "Controllers replaced, cause unresolved",
+      "use": "Dairy · electronic controls",
+      "occurred": null,
+      "reported": "2019-04-30",
+      "impact": "HSB Canada reports a property loss of $30,000 in a dairy example. Its account does not specify the currency code, site, machine model or any insurance payment.",
+      "evidence": "A surge was suspected. Examination of the boards did not establish a breakdown. The power supply and wiring were unaffected. The account gives no confirmed cause.",
+      "repair": "Replacing meter boards, touch controls and the smart controller restored operation. The repair bill is not itemised.",
+      "question": "Would a documented loss of function be sufficient, or must the owner show physical damage to a specific component?",
+      "refs": [
+        "hsb-dairy"
+      ],
+      "risk": "function",
+      "settlement": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "pool-theft",
+      "kind": "Incident",
+      "market": "Germany",
+      "robot": "Pool cleaning robot",
+      "title": "Does a pool cleaner count as garden equipment?",
+      "use": "Home · cleaning an outdoor pool",
+      "occurred": null,
+      "reported": "FY 2025",
+      "impact": "A pool robot was stolen while cleaning an outdoor pool. The insurer declined the claim of about EUR 550. The wording named robotic mowers and did not define garden equipment.",
+      "evidence": "The insurance ombudswoman proposed half the amount claimed. Both sides accepted. The annual report gives no exact settlement amount or proof of transfer. The event date is unknown.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Does the policy name this machine and allow it to work outside when nobody is at home?",
+      "refs": [
+        "de-pool"
+      ],
+      "risk": "listed",
+      "record": "de-pool",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "jinan-fair",
+      "kind": "Incident",
+      "market": "China",
+      "robot": "Rented humanoid · Jinan",
+      "title": "A fall on a trade show floor",
+      "use": "Rental · live performance",
+      "occurred": null,
+      "reported": "2026-04-21",
+      "impact": "A rental operator told Legal Daily that a dancing humanoid fell on a smooth wooden floor at a trade show in Jinan. The account does not identify the model, event date or extent of damage.",
+      "evidence": "The interview describes a dispute over who should bear the loss. It gives no technical finding, insurance decision or payment. The floor is a reported condition. What caused the fall remains unconfirmed.",
+      "question": "Who approved the surface and the routine? Which clause covers damage to the machine if nobody collides with it first, and who bears the excess?",
+      "refs": [
+        "jinan-rental"
+      ],
+      "risk": "fall",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-31"
     }
   ],
   "histories": [
@@ -1349,6 +1933,11 @@
           "when": "Aug 2024",
           "entry": "Unitree presented the G1 at the World Robot Conference in Beijing.",
           "ref": "wrc"
+        },
+        {
+          "when": "Apr 2025",
+          "entry": "PEDaily reported that a Hangzhou rental venture bought five G1-U2 units for further development. This purchase does not establish how many were still active, insured or on the same contract.",
+          "ref": "pedaily-hire"
         },
         {
           "when": "Jul 2025",
@@ -1404,7 +1993,7 @@
         "posevo"
       ],
       "risk": "fall",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     {
       "id": "figure",
@@ -1457,18 +2046,40 @@
           "ref": "erith"
         },
         {
+          "when": "Jul 2021 · recovery",
+          "entry": "Erith first handled dispatch. It fulfilled orders on site within a week. Work at other centres partly offset the loss.",
+          "ref": "ocado-q3"
+        },
+        {
+          "when": "Aug 2021",
+          "entry": "The rebuilt Andover centre opened. In December it handled about 25,000 orders per week. Its expected mature volume was 60,000.",
+          "ref": "ocado-q4"
+        },
+        {
+          "when": "Mid-Nov 2021",
+          "entry": "Erith reached its pre-fire peak-day capacity again, several months after the first orders.",
+          "ref": "ocado-q4"
+        },
+        {
           "when": "FY 2022",
           "entry": "The FY23 accounts report final settlements for the two separate sites in the prior accounting period.",
           "ref": "accounts"
+        },
+        {
+          "when": "12 Aug 2026",
+          "entry": "Ocado reported more than 17,000 grid bots across its automated warehouses. This later network count does not measure exposure at either site during the fires.",
+          "ref": "ocado-bots"
         }
       ],
       "events": [
         "andover",
         "erith"
       ],
-      "records": [],
+      "records": [
+        "ocado-sites"
+      ],
       "risk": "interruption",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     {
       "id": "spot",
@@ -1513,12 +2124,27 @@
         {
           "when": "2006–10",
           "entry": "Lely dates the A3 generation to 2006 and the A4 to 2010.",
+          "ref": "astronaut-global"
+        },
+        {
+          "when": "2018",
+          "entry": "Lely dates the A5 to 2018.",
+          "ref": "astronaut-global"
+        },
+        {
+          "when": "2021",
+          "entry": "Lely describes an update to the pre-milking device. For a second-hand unit, check which hardware was actually fitted.",
           "ref": "astronaut"
         },
         {
-          "when": "2018–25",
-          "entry": "The manufacturer dates A5 to 2018 and A5 Next to 2025. Verify the installed generation and arm.",
-          "ref": "astronaut"
+          "when": "1 Sep 2023 · US",
+          "entry": "Counsel reported court approval of an A4 settlement. Its estimated value included about USD 51m in a cash fund and USD 71m in A5 trade-in value. These figures do not establish an insurance payment or an amount per robot.",
+          "ref": "a4-resolution"
+        },
+        {
+          "when": "2025",
+          "entry": "Lely dates the A5 Next to 2025. Verify the generation and replacement parts on any second-hand machine.",
+          "ref": "astronaut-global"
         },
         {
           "when": "Nov 2026",
@@ -1530,10 +2156,12 @@
       "records": [
         "islands-milk",
         "groupama",
-        "ruv-milk"
+        "ruv-milk",
+        "oab-fair",
+        "oab-plus"
       ],
       "risk": "service",
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     {
       "id": "aiper",
@@ -1972,6 +2600,267 @@
       "records": [],
       "risk": "autonomy",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-store",
+      "robot": "Robot mower · business premises",
+      "scope": "Single unit",
+      "use": "UK · settlement for a mixed claim",
+      "note": "The record follows the original mower and its owner’s replacement decision. The model, the mower’s share of the settlement and the final cost to the business are unknown.",
+      "steps": [
+        {
+          "when": "Mar 2023",
+          "entry": "The business reported one theft. The three items were absent from the schedule as individual entries.",
+          "ref": "fos-4921079"
+        },
+        {
+          "when": "23 Mar 2023",
+          "entry": "The insurer indicated about GBP 7,000 in total. The owner bought a replacement robot mower about a week later.",
+          "ref": "fos-4921079"
+        },
+        {
+          "when": "Jun 2023",
+          "entry": "The insurer settled the claim at the shared GBP 3,000 limit. It later offered a discount on renewal.",
+          "ref": "fos-4921079"
+        },
+        {
+          "when": "23 Aug 2024",
+          "entry": "The ombudsman accepted the limit and directed compensation for the earlier misinformation.",
+          "ref": "fos-4921079"
+        }
+      ],
+      "events": [
+        "uk-mower"
+      ],
+      "records": [
+        "uki-mower"
+      ],
+      "risk": "shared-limit",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-choice",
+      "robot": "Drone · selection at purchase",
+      "scope": "Single unit",
+      "use": "UK · equipment and third-party liability",
+      "note": "The policy summary described both sections. The individual schedule recorded the choice. There is no evidence of model, insured hull value or payment for the drone.",
+      "steps": [
+        {
+          "when": "2021",
+          "entry": "The buyer chose liability and left equipment cover out of the quote and policy.",
+          "ref": "fos-3292939"
+        },
+        {
+          "when": "Autumn 2021",
+          "entry": "The buyer reported losing the drone after an accident. Coverdrone declined the claim.",
+          "ref": "fos-3292939"
+        },
+        {
+          "when": "18 Feb 2022",
+          "entry": "The ombudsman did not uphold the complaint. A refund was offered as goodwill.",
+          "ref": "fos-3292939"
+        }
+      ],
+      "events": [
+        "uk-liability"
+      ],
+      "records": [],
+      "risk": "listed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-owner",
+      "robot": "Drone · disputed ownership",
+      "scope": "Single unit",
+      "use": "UK · business equipment in a rental car",
+      "note": "The source describes a claim and the evidence requested. It leaves the underlying theft unverified. Keep the claim history apart from an incident rate.",
+      "steps": [
+        {
+          "when": "Jan 2024",
+          "entry": "The firm reported equipment stolen. The insurer sought an account of the trip and proof of purchase.",
+          "ref": "fos-5015477"
+        },
+        {
+          "when": "May 2024",
+          "entry": "The insurer declined the claim after seeking more information.",
+          "ref": "fos-5015477"
+        },
+        {
+          "when": "11 Oct 2024",
+          "entry": "The ombudsman found the response reasonable and also identified an aircraft exclusion.",
+          "ref": "fos-5015477"
+        }
+      ],
+      "events": [
+        "uk-hire-car"
+      ],
+      "records": [
+        "hiscox-car"
+      ],
+      "risk": "transit",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "miimo",
+      "robot": "Honda Miimo and Grass Miimo",
+      "scope": "Model family",
+      "use": "Lawn care · Japan",
+      "note": "Keep the original purchase date, exact model, registration and resale history. Each affects which benefit or insured value can apply. The manufacturer publishes sales targets, which do not give an active fleet.",
+      "steps": [
+        {
+          "when": "28 Jun 2017",
+          "entry": "Honda launched the HRM520 in Japan.",
+          "ref": "miimo-2017"
+        },
+        {
+          "when": "19 Jul 2024",
+          "entry": "The HRM2500 Live and HRM4000 Live joined the Japanese range.",
+          "ref": "miimo-2024"
+        },
+        {
+          "when": "Oct 2025 schedule",
+          "entry": "Sompo Japan’s optional property cover has separate age bands. Used equipment and units from year four share the final band.",
+          "ref": "miimo-prices"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "Honda describes one year of purchase benefits for HRM520 and HRM3000 and two years for the Live models. Check the original registration before a transfer.",
+          "ref": "miimo-plan"
+        }
+      ],
+      "events": [],
+      "records": [
+        "miimo-included",
+        "miimo-520",
+        "miimo-3000",
+        "miimo-2500",
+        "miimo-4000"
+      ],
+      "risk": "renewal",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "dji-china",
+      "robot": "DJI MG series and Agras T16",
+      "scope": "Model family",
+      "use": "Agricultural spraying · China",
+      "note": "Different aircraft, different notices. Do not infer that the MG text sets the same annual aggregate as the T16. Neither document establishes current cover or protection for another model.",
+      "steps": [
+        {
+          "when": "2018 · MG notice",
+          "entry": "DJI arranged 12 months of ZhongAn liability insurance. The notice sets injury, medical and property limits and a CNY 200 deductible per accident.",
+          "ref": "dji-cn-mg"
+        },
+        {
+          "when": "T16 notice",
+          "entry": "The T16 notice expressly identifies a CNY 300,000 annual ceiling. It also caps injury and property across the year. Confirm activation and the remaining limit after each event.",
+          "ref": "dji-cn-t16"
+        }
+      ],
+      "events": [],
+      "records": [
+        "dji-mg-cn",
+        "dji-t16-cn"
+      ],
+      "risk": "drift",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "controls",
+      "robot": "Robotic dairy installation · control boards",
+      "scope": "Deployment",
+      "use": "Dairy equipment · HSB Canada example",
+      "note": "The account does not identify a model, an incident date or the policy used. The dated article is the source of the sequence, not a date of loss.",
+      "steps": [
+        {
+          "when": "Failure",
+          "entry": "The milking equipment stopped. A possible surge was investigated.",
+          "ref": "hsb-dairy"
+        },
+        {
+          "when": "Diagnosis",
+          "entry": "The boards showed no confirmed breakdown and the supply and wiring were unaffected.",
+          "ref": "hsb-dairy"
+        },
+        {
+          "when": "Restoration",
+          "entry": "Replacing several parts together brought the system back online. The account does not isolate a failed part.",
+          "ref": "hsb-dairy"
+        }
+      ],
+      "events": [
+        "dairy-boards"
+      ],
+      "records": [],
+      "risk": "function",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "pool-cleaner",
+      "robot": "Pool cleaner · disputed wording",
+      "scope": "Single unit",
+      "use": "Outdoor pool · Germany",
+      "note": "A 2025 annual report documents the sequence. It identifies neither the model nor the date of the incident. Acceptance of a proposal and payment are separate facts.",
+      "steps": [
+        {
+          "when": "In use",
+          "entry": "The robot was taken from the insured property while it was cleaning the pool. The owners were away.",
+          "ref": "de-pool"
+        },
+        {
+          "when": "Claim review",
+          "entry": "The insurer distinguished it from a mower and from garden equipment. The owners disputed the second distinction.",
+          "ref": "de-pool"
+        },
+        {
+          "when": "Mediation",
+          "entry": "With no definition of garden equipment in the wording, both sides accepted an offer of half the claimed amount. No exact transfer is documented.",
+          "ref": "de-pool"
+        }
+      ],
+      "events": [
+        "pool-theft"
+      ],
+      "records": [
+        "de-pool"
+      ],
+      "risk": "listed",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "gueugnon",
+      "robot": "MP3 M 450 · seasonal hire",
+      "scope": "Deployment",
+      "use": "Public swimming pool · France",
+      "note": "The intermunicipal authority approved this lease. The later stages are obligations or contingencies in the annex. No loss, delivery date or policy purchase is established.",
+      "steps": [
+        {
+          "when": "18 Apr 2025",
+          "entry": "The authority approves four months of rental per year for five years, including maintenance and technical support. The contract budget is not an insurance price.",
+          "ref": "fr-interco"
+        },
+        {
+          "when": "In transit · p. 14",
+          "entry": "The renter bears transit risk. The agreement sets out checks at receipt and written notice of damage. Establish who insures these legs before dispatch.",
+          "ref": "fr-interco"
+        },
+        {
+          "when": "At commissioning · p. 12",
+          "entry": "Insurance responsibility sits with the site or, failing that, the renter. The renter retains custody and the contract restricts who can use the machine.",
+          "ref": "fr-interco"
+        },
+        {
+          "when": "If replaced · p. 14",
+          "entry": "Theft or accidental write-off does not automatically end the lease. A new term can run from delivery of the replacement. If the parties disagree the contract provides for an equivalent unit until the original end date.",
+          "ref": "fr-interco"
+        }
+      ],
+      "events": [],
+      "records": [
+        "fr-pool-lease"
+      ],
+      "risk": "handover",
+      "checked": "2026-12-31"
     }
   ],
   "scenarios": [
@@ -1982,11 +2871,12 @@
       "example": "A robot loses balance during a permitted manoeuvre and breaks its camera. Nobody is hurt.",
       "impact": "The owner may owe the full repair bill even when an event has liability cover.",
       "question": "Is an unassisted fall accidental damage? Ask for the clause, repair valuation, excess and settlement after wear or defect exclusions.",
-      "control": "Record operating mode, floor, load, maintenance and commands. Preserve the sequence before impact and a dated estimate. Compare the final invoice and net payment with that estimate.",
-      "contrast": "The documented camera payment followed a collision. That precedent leaves this question open.",
+      "control": "Record who approved the surface, the routine and the operating mode. Keep the floor inspection, the command log, maintenance history and footage from before impact. Compare the estimate, invoice and payment.",
+      "contrast": "An operator in Jinan reported a dispute after a dance routine. PICC’s separate payment followed a collision. A proposed 1B design mentions fall damage, but its legal notice does not establish availability. A Dallas provider sends an operator with the robot. Ask who may stop a show if the surface changes.",
       "events": [
         "shanghai",
-        "leicester"
+        "leicester",
+        "jinan-fair"
       ],
       "records": [
         "drimbot",
@@ -1995,7 +2885,8 @@
         "sicher",
         "clearai",
         "robo-renta",
-        "posevo"
+        "posevo",
+        "oneb-humanoid"
       ],
       "refs": [
         "g1",
@@ -2003,9 +2894,14 @@
         "clearai-bundle",
         "robo-renta",
         "robo-bao-underwriting",
-        "posevo"
+        "posevo",
+        "oneb-zone",
+        "oneb-terms",
+        "jinan-rental",
+        "dallas-fleet",
+        "dallas-staff"
       ],
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "consequence": "Equipment damage"
     },
     {
@@ -2072,7 +2968,8 @@
       "control": "Keep dispatch photos, packaging instructions and signed handovers. Log each move between unloading and installation, including who supplied the lifting equipment.",
       "contrast": "In France the court found that custody changed before the robot fell. The seller’s insurer paid first. The buyer then faced a recovery claim.",
       "events": [
-        "nantes"
+        "nantes",
+        "uk-hire-car"
       ],
       "records": [
         "chubb-delivery",
@@ -2080,13 +2977,15 @@
         "beazley-subsea",
         "abra",
         "mcm-delivery",
-        "ccic-fujian"
+        "ccic-fujian",
+        "hiscox-car"
       ],
       "refs": [
         "nantes-text",
         "mcm-g1",
         "mcm-hire",
-        "ccic-fujian"
+        "ccic-fujian",
+        "fos-5015477"
       ],
       "checked": "2026-12-30",
       "consequence": "Loss of equipment"
@@ -2098,8 +2997,8 @@
       "example": "A repair takes three weeks. The operator rents a substitute for one job and loses the second.",
       "impact": "Parts, transport, substitute hire and lost margin can exceed the damage to the machine.",
       "question": "How long is the waiting period? Confirm daily limits, parts delays, substitute costs and lost margin for work that was not recovered.",
-      "control": "Log the stop time, repair estimate, replacement date, cancelled jobs and actual return. Deduct avoided costs and jobs rescued by a substitute.",
-      "contrast": "A paid repair can leave a gap in earnings. Site settlements and daily income limits answer different questions.",
+      "control": "Record the stop time, first dispatch, restart, normal throughput and peak capacity. Track substitute costs separately. Deduct avoided costs and work transferred elsewhere when estimating lost margin.",
+      "contrast": "Erith fulfilled orders within a week but recovered peak-day capacity months later. Lost sales, lost margin and a settlement covering the whole site have different bases. A daily income benefit may end earlier.",
       "events": [
         "erith",
         "andover",
@@ -2111,14 +3010,18 @@
         "intact-subsea",
         "lease",
         "xag-pingan",
-        "one-drone"
+        "one-drone",
+        "ocado-sites",
+        "gargash-uae"
       ],
       "refs": [
         "robo-bao-solutions",
         "pingan-flight",
-        "one-forms"
+        "one-forms",
+        "ocado-q3",
+        "ocado-q4"
       ],
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "consequence": "Lost earnings"
     },
     {
@@ -2329,7 +3232,8 @@
       "control": "Preserve the aircraft and payload IDs, last verified position, control link status, relevant logs, recovery attempts and notification times. Avoid collecting unrelated personal data.",
       "contrast": "MAPFRE Brazil’s version 1.2 excludes flyaways. ICICI Lombard describes disappearance subject to the policy in India. Kyoei’s Japanese conditions exclude an unrecoverable aircraft. None establishes coverage for the UK incident.",
       "events": [
-        "bournemouth"
+        "bournemouth",
+        "uk-liability"
       ],
       "records": [
         "mapfre-drone",
@@ -2344,7 +3248,10 @@
         "icici-rpa",
         "japan-farm",
         "itoo-card",
-        "aero-hull"
+        "aero-hull",
+        "fos-3292939",
+        "itoo-full",
+        "hollard-uas"
       ],
       "consequence": "Equipment loss and search costs",
       "checked": "2026-12-30"
@@ -2356,22 +3263,255 @@
       "example": "A drone completes the planned route without damage to the aircraft. The neighbouring grower then reports damage to crops.",
       "impact": "The loss can arise from drift, choosing the wrong plot or the treatment itself. The owner needs to distinguish liability for damage from a guarantee of results.",
       "question": "Is chemical application listed? Would the wording respond differently to drift, an incorrect field boundary or an ineffective treatment?",
-      "control": "Retain the work order, authorised plot, route, application record, local conditions and inspection of affected property. Identify who selected the plot and what changed.",
-      "contrast": "A Chinese case summary reports CNY 21,600 in damages ordered after spray drift. Payment and insurance are unknown. Kyoei’s Japanese terms distinguish specified drift damage from treating the wrong plot. One Underwriting lists chemical liability as an option in Australia.",
-      "events": [],
+      "control": "Keep the work order, parcel map, pilot log, product selection and weather record. Record warnings to neighbours. Photograph affected areas, invite a joint inspection and document efforts to limit the loss.",
+      "contrast": "In Xiangyin, the court apportioned the loss between growers. The pilot owed no damages. In Victoria, reported costs and a fine are separate. A different Chinese court ordered CNY 21,600. Japan’s Kyoei distinguishes drift from using the wrong plot. One Underwriting lists chemical liability as an option in Australia.",
+      "events": [
+        "barongarook",
+        "xiangyin-lotus"
+      ],
       "records": [
         "kyoei-liability",
         "one-drone",
-        "haiyan"
+        "haiyan",
+        "socovered-farm",
+        "aviag-cover",
+        "santam-commercial",
+        "dji-t16-cn"
       ],
       "refs": [
         "xishan-crops",
         "japan-farm-liability",
         "one-uas",
-        "haiyan-schedule"
+        "haiyan-schedule",
+        "victoria-spray",
+        "xiangyin",
+        "za-drift"
       ],
       "consequence": "Third-party crop and income loss",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "shared-limit",
+      "title": "Several machines share one limit",
+      "exposure": "Accumulation at one site",
+      "consequence": "A shortfall after theft or damage",
+      "example": "One break-in affects several robots, chargers and unrelated equipment in the same store. The owner has a value for each machine on file.",
+      "impact": "A per-location, per-event or shared extension limit can be much lower than the sum of those values. An earlier estimate can change after the insurer checks the schedule.",
+      "question": "For the same theft, what would the insurer pay for one robot, then for every machine at the site, after the deductible and any prior claims?",
+      "control": "Reconcile each location, robot and accessory with the policy schedule. List the applicable shared limits and ask for an example settlement before ordering replacements.",
+      "contrast": "In a UK outbuilding case, GBP 3,000 covered a three-item settlement including a robot mower. In a separate travel case the camera and lens attracted payment while the drone was excluded. Check which property any total represents.",
+      "events": [
+        "uk-mower",
+        "uk-camera"
+      ],
+      "records": [
+        "uki-mower",
+        "aviva-travel"
+      ],
+      "refs": [
+        "fos-4921079",
+        "fos-4882679"
+      ],
       "checked": "2026-12-30"
+    },
+    {
+      "id": "listed",
+      "title": "The machine is missing from the cover",
+      "exposure": "Property, custody and valuation",
+      "consequence": "The owner pays to replace the equipment",
+      "example": "A customer can show a liability certificate after losing a hired robot. The supplier expects a replacement but the equipment section has no insured value.",
+      "impact": "Cover for third parties can leave the machine uninsured. Other contracts may treat an accessory differently or value the machine at a depreciated amount.",
+      "question": "Where does the schedule confirm damage, theft or non-recovery of this model in this use? Who is insured, which valuation applies and who receives any payment?",
+      "control": "Match the equipment register to the policy, including accessories, ownership and changes of operator. Keep the quote, final schedule, invoice and handover record. Request written confirmation of any unclear exclusions.",
+      "contrast": "A German home policy named robotic mowers but did not define garden equipment. The pool robot dispute ended in a compromise. In the UK, an aircraft exclusion supported a decline, while multimedia wording led to reassessment of a different claim. A review does not prove payment.",
+      "events": [
+        "uk-liability",
+        "uk-camera",
+        "uk-portable",
+        "uk-hire-car",
+        "pool-theft"
+      ],
+      "records": [
+        "coverdrone",
+        "starr-commercial",
+        "hiscox-car",
+        "aviva-travel",
+        "evolution-gadget",
+        "itoo-drone",
+        "de-pool"
+      ],
+      "refs": [
+        "fos-3292939",
+        "fos-4986880",
+        "fo-loss",
+        "fo-damage",
+        "uk-starr-commercial",
+        "uk-starr-rec",
+        "itoo-overview",
+        "itoo-card",
+        "itoo-full",
+        "hollard-uas",
+        "itoo-farming",
+        "de-pool"
+      ],
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "function",
+      "title": "A controller fails without a visible break",
+      "exposure": "Hidden damage and firmware failure",
+      "consequence": "The owner pays diagnostics and lost production",
+      "example": "A milking robot stops. The controller looks intact. A replacement restores operation, but the technician cannot identify a burnt component.",
+      "impact": "An equipment policy can require proof of a specific failure. Restoring operation may satisfy one contract while another requires an identified defect.",
+      "question": "Will the insurer accept a successful replacement test? What if reloading firmware alone restores service? Check the evidence needed before returning the removed part.",
+      "control": "Keep fault logs, the firmware version, diagnostics and the technician’s test results before and after each change. Record the maintenance contract, temporary arrangements and lost output separately.",
+      "contrast": "HSB Canada describes a replacement test for microelectronics. Its Precision Ag offer names mobile implements. Islands lists separate dairy extensions and maintenance conditions. No policy is established for the reported dairy loss.",
+      "events": [
+        "dairy-boards"
+      ],
+      "records": [
+        "hsb-micro",
+        "hsb-ag",
+        "islands-milk"
+      ],
+      "refs": [
+        "hsb-dairy",
+        "hsb-test",
+        "hsb-precision",
+        "islands-dairy"
+      ],
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "renewal",
+      "title": "What changes with age or resale?",
+      "exposure": "Transfer and insured value",
+      "consequence": "Loss of benefits or a lower replacement budget",
+      "example": "A second owner expects the original benefits and a full replacement. The equipment list instead uses a lower insured value for a used unit.",
+      "impact": "The purchase benefit can depend on registration. Resale can change the capital available for a loss before the original benefit period ends.",
+      "question": "Does the benefit transfer? Is the claim based on the original invoice, the current insured value or the cost of a new replacement? Which age applies after refurbishment?",
+      "control": "Match the serial number, original sale date, registration, overhaul, ownership change and new insured value. Obtain written confirmation before relying on the old policy.",
+      "contrast": "Miimo’s used machines share the year-four band. The DJI T16 benefit could not transfer. A French drone guide and Belgian wordings also reduce certain claim valuations with age. Price, insured value and settlement each need a separate check.",
+      "events": [],
+      "records": [
+        "miimo-included",
+        "miimo-520",
+        "miimo-2500",
+        "dji-t16-cn",
+        "air-fr-hull",
+        "baloise-be"
+      ],
+      "refs": [
+        "miimo-plan",
+        "miimo-prices",
+        "dji-cn-t16",
+        "air-cover",
+        "baloise-change"
+      ],
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "substitution",
+      "title": "A replacement unit joins the fleet",
+      "exposure": "Changes to insured equipment and permitted tasks",
+      "consequence": "A customer certificate outlasts the equipment list",
+      "example": "A robot is out for repair. To keep the booking, the operator hires another unit with a different sensor, control mode or end effector.",
+      "impact": "The customer’s liability certificate may still be current even when the equipment schedule or deployment assessment no longer describes the job.",
+      "question": "Does cover attach automatically to hired or newly acquired equipment? Confirm reporting deadlines, transport, territory, the operator, the new tool and any separate payload or recovery limit.",
+      "control": "Record the incoming and outgoing serial numbers, ownership and swap times. Match the configuration and task to an updated assessment. Confirm both liability and property cover for the replacement.",
+      "contrast": "One French option limits replacement hire to 30 days. Separate broker instructions require written confirmation of equipment changes. ZhongAn describes replacement with equivalent performance. Check the effective date before the substitute moves.",
+      "events": [],
+      "records": [
+        "risklytics-fleet",
+        "hayes-subsea",
+        "global-uas",
+        "oneb-cobot",
+        "oneb-industrial",
+        "airscope-uae",
+        "air-fr-substitute",
+        "zhongan-dji"
+      ],
+      "refs": [
+        "risklytics-fleet",
+        "hayes-marine",
+        "oneb-cobot",
+        "oneb-cell",
+        "oneb-terms",
+        "air-cover",
+        "air-changes",
+        "za-air"
+      ],
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "surge",
+      "title": "A surge damages a milking robot",
+      "exposure": "Electrical damage and overlapping cover",
+      "consequence": "The owner may have to pay for the controller",
+      "example": "A surge damages an insured milking robot and a separate refrigeration unit. The owner has farm contents and machinery cover.",
+      "impact": "One event can affect several machines, each with a different exclusion. The total limit may apply to all eligible damage from that event.",
+      "question": "Is the robot scheduled? Does this tier cover the electrical cause? Which policy responds first, what excess applies and what remains for the other equipment?",
+      "control": "Record the policy version, endorsements and serial numbers. Keep the fault log, electrical diagnosis, repair estimate and any other insurer’s decision. Track spoiled milk and lost output separately.",
+      "contrast": "On page 22 Ostangler excludes three electrical causes for milking robots under Fair Play and includes them conditionally under Plus. In a separate Canadian dairy account, a surge was suspected but not proven. Neither German contract is linked to that incident.",
+      "events": [
+        "dairy-boards"
+      ],
+      "records": [
+        "oab-fair",
+        "oab-plus",
+        "ruv-milk"
+      ],
+      "refs": [
+        "oab-fair",
+        "oab-plus",
+        "hsb-dairy"
+      ],
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "handover",
+      "title": "A hire starts before the site takes over",
+      "exposure": "Unloading, handover and the return journey",
+      "consequence": "The repair bill can fall between two policies",
+      "example": "A cleaner is damaged while it is unloaded. The owner has stopped recording it as stock and the site starts insurance only at commissioning.",
+      "impact": "Control of the equipment, legal responsibility and insurance can change at different times. A rental agreement may assign the damage without arranging any cover.",
+      "question": "Who insures the outbound trip, unloading, commissioning, overnight storage and return? If a machine is replaced, which serial number is insured and does the hire term restart?",
+      "control": "Ask both insurers to confirm the handover point, site and transit conditions. Keep the delivery record, inspection times and serial numbers. Record any substituted unit before use.",
+      "contrast": "The Gueugnon lease distinguishes transit and commissioning. An annual insurance purchase for a Chinese rental fleet provides a separate example. Neither source resolves this hypothetical loss.",
+      "events": [],
+      "records": [
+        "fr-pool-lease",
+        "qingtianzu",
+        "fr-automower-pro"
+      ],
+      "refs": [
+        "fr-interco",
+        "picc",
+        "fr-robot-pro"
+      ],
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "missing-log",
+      "title": "A robot goes offline during a hire",
+      "exposure": "A missing usage reading",
+      "consequence": "An unrecorded day can change a bill or leave a dispute about cover",
+      "example": "The rental agreement records a supervised demonstration but the robot has no network connection. Its activity log arrives three days later.",
+      "impact": "Billing rules, activation of cover and proof of an accident are three separate issues. A missing message can mean no use, a delayed upload or a device fault.",
+      "question": "When does cover start and end? Which evidence can correct the bill? What happens to a claim if an activation message fails? Does a booking include transit, setup and testing?",
+      "control": "Agree on the time zone, daily cap, default charge and correction deadline. Keep the signed handover and local activation times. Collect only the evidence needed and define retention.",
+      "contrast": "By Miles and Allstate describe different rules for missing car data. SkyWatch offers drone liability in time blocks. None of those billing rules establishes how a robot insurer would decide a claim.",
+      "events": [],
+      "records": [
+        "skywatch",
+        "fr-pool-lease"
+      ],
+      "refs": [
+        "uk-bymiles-availability",
+        "us-allstate-day",
+        "us-skywatch-terms"
+      ],
+      "checked": "2026-12-31"
     }
   ],
   "profiles": [
@@ -2387,7 +3527,14 @@
         "autonomy",
         "update",
         "power",
-        "service"
+        "service",
+        "shared-limit",
+        "listed",
+        "function",
+        "renewal",
+        "substitution",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -2399,7 +3546,11 @@
         "people",
         "fall",
         "update",
-        "service"
+        "service",
+        "shared-limit",
+        "listed",
+        "function",
+        "renewal"
       ]
     },
     {
@@ -2416,7 +3567,15 @@
         "autonomy",
         "fall",
         "correction",
-        "drift"
+        "drift",
+        "shared-limit",
+        "listed",
+        "function",
+        "renewal",
+        "substitution",
+        "surge",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -2434,7 +3593,15 @@
         "autonomy",
         "service",
         "correction",
-        "flyaway"
+        "flyaway",
+        "shared-limit",
+        "listed",
+        "function",
+        "renewal",
+        "substitution",
+        "surge",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -2447,7 +3614,11 @@
         "fall",
         "transit",
         "interruption",
-        "power"
+        "power",
+        "shared-limit",
+        "substitution",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -2463,7 +3634,11 @@
         "power",
         "transit",
         "interruption",
-        "correction"
+        "correction",
+        "function",
+        "substitution",
+        "surge",
+        "handover"
       ]
     },
     {
@@ -2480,7 +3655,13 @@
         "transit",
         "flyaway",
         "drift",
-        "interruption"
+        "interruption",
+        "listed",
+        "function",
+        "renewal",
+        "substitution",
+        "handover",
+        "missing-log"
       ]
     },
     {
@@ -2493,7 +3674,10 @@
         "autonomy",
         "interruption",
         "service",
-        "power"
+        "power",
+        "listed",
+        "substitution",
+        "handover"
       ]
     },
     {
@@ -2506,7 +3690,10 @@
         "interruption",
         "update",
         "power",
-        "people"
+        "people",
+        "function",
+        "substitution",
+        "handover"
       ]
     }
   ],

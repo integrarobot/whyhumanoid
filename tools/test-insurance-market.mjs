@@ -150,7 +150,9 @@ test('robot evidence keeps its own denominator and remains separate from the sce
   const {evidenceCsv}=globalThis.whyhumanoidMarket;
   const u=d.observations.usProgramme;
   const raw=evidenceCsv(d);
-  assert.equal(raw.trim().split('\r\n').length,35);
+  const rows=raw.trim().split('\r\n');
+  assert.equal(rows.length,56);
+  assert.equal(rows.filter(r=>!r.startsWith('"krkiri",')).length,35);
   assert.match(raw,/AMR = 100/);
   assert.match(raw,/Article 24-3/);
   assert.match(raw,/2000000/);

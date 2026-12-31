@@ -13,7 +13,14 @@ import * as digit from './digit.mjs';
 
 import * as helix from './helix.mjs';
 
+import * as pepper from './pepper.mjs';
+
 const entries = [
+  {
+    key:'pepper', date:'2026-12-31', paths:pepper.casePaths, title:pepper.studyTitle, crumb:{es:'Pepper · UZ Brussel',en:'Pepper · UZ Brussel'},
+    jump:{es:'Caso Pepper',en:'Pepper case'}, teaser:pepper.caseTeaser, article:pepper.pepperArticle,
+    pdf:pepper.pdfPath, file:pepper.csvFile, csv:pepper.trialCsv
+  },
   {
     key:'helix', date:'2026-12-30', paths:helix.casePaths, title:helix.studyTitle, crumb:{es:'Figure · Helix 2.5',en:'Figure · Helix 2.5'},
     jump:{es:'Caso Figure',en:'Figure case'}, teaser:helix.caseTeaser, article:helix.helixArticle,

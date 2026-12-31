@@ -161,5 +161,34 @@ export function airExample({sources,drones,records,table,details,lineBar,link,n,
       <p>MAPFRE Brazil lists professional drone insurance. In Australia, AGX describes a referral to an independent provider with possible commission. In China, an insurer paid an authorised repair shop directly after an XAG drone was damaged. These are three different roles in distribution and service.</p>
       <p>For a humanoid fleet, identify the carrier, the party earning any distribution fee and the workshop that settles the repair bill. Record any time without a replacement. A single loss can involve all three firms and still produce only one repair payment.</p>
       ${links('mapfre-line','agx-referral','tongling-operator')}
-      <div class="mr-refs">${open('mapfre-drone','Brazilian cover')} ${open('xag-pingan','Repair channel')}</div></div></div>`;
+      <div class="mr-refs">${open('mapfre-drone','Brazilian cover')} ${open('xag-pingan','Repair channel')}</div></div></div>
+    <div class="mr-halves mr-notes mr-focus" id="uk-claims">
+      <div>
+        <span class="eyebrow">UK · five ombudsman decisions</span>
+        <h4>What did the settlement cover?</h4>
+        <p>As with a motor policy, a liability limit tells us little about the cost of replacing the owner’s machine. One drone buyer chose <b>£1 million</b> of liability cover. The schedule left the aircraft uninsured. The ombudsman accepted the decision to decline the loss claim.</p>
+        <p>In another case, a business replaced its robot mower after receiving an initial figure of around £7,000 for three stolen items. The outbuilding limit reduced the settlement to <b>£3,000 for the lot</b>. The decision does not say how much went to the mower.</p>
+        <div class="mr-refs"><a href="#history-uk-store">Follow the theft claim →</a> <a href="#risk-shared-limit">Check a shared limit →</a></div>
+        <p>These are individual disputes. They cannot tell us the share of claims an insurer pays. The table dates refer to decisions. Losses occurred earlier.</p>
+      </div>
+      <div>
+        ${table('UK decisions · what the figures mean',['Decision','Evidence','Amount for the robot'],[
+          ['<a href="#case-uk-liability">Feb 2022</a>','£1m liability limit','Drone loss declined'],
+          ['<a href="#case-uk-camera">Jul 2024</a>','£1,300 for camera and lens','Drone excluded'],
+          ['<a href="#case-uk-mower">Aug 2024</a>','£3,000 for three items','Mower share unknown'],
+          ['<a href="#case-uk-portable">Sep 2024</a>','Claim to be reconsidered','Payment unknown'],
+          ['<a href="#case-uk-hire-car">Oct 2024</a>','Ownership questioned','Claim declined']
+        ])}
+        ${details('Check the decisions and policy schedules',
+          '<p>A goodwill offer, compensation for poor service and a discount on renewal are different from a payment to replace a robot. Check each amount against the underlying property and the actual policy.</p>'+
+          links('fos-3292939','fos-4882679','fos-4921079','fos-4986880','fos-5015477')+
+          '<p>A separate 2025 distributor review identifies Starr and Coverdrone and distinguishes equipment from liability. It cannot establish the terms of a 2021 purchase.</p>'+
+          links('uk-starr-commercial','uk-starr-rec'))}
+        <div class="mr-refs"><a href="#risk-listed">Find the machine on the schedule →</a></div>
+      </div>
+    </div>
+    ${details('Market value or replacement cost? A South African example',
+      '<p>Hollard describes replacement value for drones up to 86 kg with equipment cover up to ZAR 4 million. One iTOO product guide lists market value, 177 kg and ZAR 5 million on PDF page 32. The iTOO overview also mentions 30 kg and ZAR 2 million. A higher limit can still give a smaller payment if the valuation basis changes.</p>'+
+      '<p>Ask which version applies to the actual model and flight. For a hired humanoid, check how the insurer values a used robot and whether it covers remapping, calibration and replacement hire.</p>'+
+      links('hollard-uas','itoo-full','itoo-overview','itoo-card')+'<div class="mr-refs">'+open('itoo-drone','Compare the published terms')+'</div>')}`;
 }

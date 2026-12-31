@@ -44,8 +44,91 @@
     const rows = groups.map(g=>line(g,y));
     return {year:y,rows,paid:sum(rows.map(r=>r.paid)),premium:sum(rows.map(r=>r.premium))};
   }
+  // A separate price sensitivity. Cohorts identify shipment years, not renewals.
+  function ageSensitivity(groups,year) {
+    const {rows}=estimate(groups,year);
+    const h=rows.find(v=>v.id==='humanoid');
+    const othersUsd=sum(rows.filter(v=>v!==h).map(v=>v.premium));
+    const paidPerUnit=h.kept/100*(h.take/100);
+    const newPaid=h.cohorts[0]*paidPerUnit;
+    const olderPaid=sum(h.cohorts.slice(1))*paidPerUnit;
+    const newUsd=newPaid*h.price;
+    // At parity the humanoid segment equals the other four combined.
+    const parityPriceUsd=olderPaid>0 && othersUsd>=newUsd && othersUsd>0
+      ? (othersUsd-newUsd)/olderPaid : null;
+    const results=[100,90,110].map(factorPct=>{
+      const priceUsd=factorPct*h.price/100;
+      const olderUsd=olderPaid*priceUsd;
+      const humanoidUsd=newUsd+olderUsd;
+      const totalUsd=othersUsd+humanoidUsd;
+      return {factorPct,priceUsd,olderUsd,humanoidUsd,totalUsd,
+        changeUsd:olderPaid*(priceUsd-h.price),
+        sharePct:totalUsd?100*humanoidUsd/totalUsd:null};
+    });
+    return {year,newPaid,olderPaid,newPriceUsd:h.price,newUsd,othersUsd,parityPriceUsd,results};
+  }
+  const agePrice=v=>'$'+number(v,Number.isInteger(v)?0:2);
+  const ageTotal=v=>v<1e6?agePrice(v):'$'+number(v/1e6,1)+'m';
+  const ageLabel=v=>v===null?'No premium':pct(v)+' humanoid';
+  function priceThreshold(v){
+    if(!v.olderPaid)return 'There are no insured humanoids from earlier years in this case.';
+    if(!v.othersUsd)return 'The other four segments have no premium. There is no positive 50% threshold.';
+    if(v.parityPriceUsd===null)return 'New humanoids alone exceed the other four segments combined.';
+    const price=v.parityPriceUsd;
+    const discount=v.newPriceUsd?100*(price/v.newPriceUsd-1):null;
+    const vs=discount===null?'':Math.abs(discount)<0.05?' at the same price to the nearest 0.1%':
+      ', '+pct(Math.abs(discount))+(discount<0?' below':' above')+' the new unit price';
+    return 'Humanoids reach half the market at about '+agePrice(price)+' per older unit'+vs+'.';
+  }
+  function ageData(d,custom){
+    return {
+      basis:'Annualised USD at 2025 prices. Price on earlier humanoid shipments at 100%, 90% or 110% of the current shipment price. Same paid share and overlap for every age. No renewal or retention inference.',
+      parity:'Older price at which humanoids equal other segments. Null if there are no paid older units, no positive total at parity or parity requires a negative price.',
+      cases:[...d.cases,'Custom'].map((name,i)=>({name,annual:years.map(y=>ageSensitivity(i===d.cases.length?custom:inputs(d,i),y))}))
+    };
+  }
+  function channelFloor(v) {
+    const {bound,premium}=economics(v);
+    const cost=bound*v.service+v.fixed;
+    const feePct=premium?100*cost/premium:null;
+    return {cost,feePct};
+  }
+  function floorText(v){
+    const {cost,feePct}=channelFloor(v);
+    if(feePct===null)return cost?'With no premium placed, fees cannot cover the stated costs.':'No premium or costs in this case.';
+    if(feePct>100)return 'Even all the premium would fall short of the stated costs.';
+    const min=Math.ceil(feePct*10-1e-10)/10;
+    return 'At this volume, a fee of '+pct(min)+' covers '+agePrice(cost)+' in stated costs. The rate rounds up to the nearest 0.1 point.';
+  }
   const years = [2030,2031,2032,2033,2034,2035];
   const series = groups => years.map(y=>estimate(groups,y));
+  // Each year-end premium is an annual rate. Integrate the net change over the
+  // calendar year at fixed segment prices. Q1 and Q4 each span a quarter-year.
+  function periodRows(groups,y) {
+    if(!years.includes(y))throw RangeError('Select 2030 to 2035');
+    if(y===years[0])return null; // No paid share for the previous year.
+    const start=estimate(groups,y-1),end=estimate(groups,y);
+    const cases=[['close','Year-end pace',1],['early','First quarter',7/8],
+      ['even','Evenly all year',1/2],['late','Last quarter',1/8]];
+    const amounts=cases.map(([id,label,weight])=>{
+      const rows=end.rows.map((v,i)=>({id:v.id,premium:(1-weight)*start.rows[i].premium+weight*v.premium}));
+      const total=sum(rows.map(r=>r.premium));
+      const humanoids=rows.find(r=>r.id==='humanoid')?.premium??0;
+      return {id,label,weight,rows,total,humanoids,share:total?100*humanoids/total:null};
+    });
+    const scale=Math.max(...amounts.map(r=>r.total));
+    return amounts.map(r=>{
+      const first=scale?100*r.humanoids/scale:0;
+      const second=scale?Math.max(0,100*r.total/scale-first):0;
+      return {...r,first,second};
+    });
+  }
+  const periodShare = r=>r.share===null?'No premium':pct(r.share)+' humanoid';
+  function periodChange(rows) {
+    const delta=rows.find(r=>r.id==='even').total-rows.find(r=>r.id==='close').total;
+    if(Math.abs(delta)<.005)return 'The average matches the year-end pace.';
+    return 'Spreading the change evenly gives '+usd(Math.abs(delta))+(delta<0?' less':' more')+' than the year-end pace.';
+  }
   function driver(groups,y) {
     const p = estimate(groups,y);
     const largest = p.rows.reduce((a,b)=>a.premium>=b.premium?a:b);
@@ -190,11 +273,39 @@
         rows.push([id,'China',y,'drone activity','hours',hours,'Flight hours during the year. Insured hours unknown.']);
       }
     }
+    if(d.version>=7){
+      const a=d.observations.drones.korea;
+      for(const row of [...a.annual,...a.products]){
+        const what=row.product??'Both products';
+        const note=row.product?'Breakdown of the 2024 total. Product-level payment counts unavailable.':'Two-product estimate. Contracts can differ from aircraft. Payments can relate to earlier losses.';
+        for(const [k,unit] of [['contracts','count'],['premiumKrwM','KRW million'],['payments','count'],['paidKrwM','KRW million'],['reportedPaidPct','pct of paid amount']]){
+          if(row[k]!==undefined)rows.push([a.source,'South Korea',row.year,what+' '+k,unit,row[k],note]);
+        }
+      }
+      const r=a.reports;
+      rows.push([a.source,'South Korea',r.year,'Drone accident reports','reports',r.accidentReports,r.scope]);
+    }
     for(const [measure,unit,value] of [['rate ceiling','percent',n.maxRatePct],['support ceiling','percent of premium',n.subsidyCeilingPct],['absolute cap','CNY',n.subsidyCapCny]]){
       rows.push([n.source,'Ningbo, China',n.start+' to '+n.end,measure,unit,value,n.scope]);
     }
     return rows.map(row=>row.map(item=>typeof item==='number'?String(item):'"'+String(item).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
   }
+  const timeData = (d,custom) => ({
+    measure:'USD at 2025 prices. Compare the annual pace at year-end with premiums for the time covered. The first comparable year is 2031.',
+    assumptions:'Constant annual prices within segments. Equal months of risk. Spread the net change evenly within Q1, the whole year or Q4. No inference about cash collected or premiums written.',
+    source:d.motor.timeExample.source,
+    fractionOfChange:{early:7/8,even:1/2,late:1/8},
+    cases:[...d.cases,'Custom'].map((name,i)=>{
+      const groups=i===d.cases.length?custom:inputs(d,i);
+      return {name,periods:years.slice(1).map(year=>({
+        year,startUsd:estimate(groups,year-1).premium,
+        results:periodRows(groups,year).map(({id,weight,total,humanoids,share,rows})=>({
+          id,weight,totalUsd:total,humanoidUsd:humanoids,humanoidSharePct:share,
+          segmentUsd:Object.fromEntries(rows.map(row=>[row.id,row.premium]))
+        }))
+      }))};
+    })
+  });
   const exportsFor = (d,custom,v,c) => ({
     ...d,definitions:{
       year:'Year-end active stock at 2030 to 2035. Annualised premium run rate, not earned revenue.',
@@ -212,6 +323,8 @@
       stress:'Claims per 100 insured robot-years × mean paid / 100, plus expenses. Shock is a single additional payment. Hypothetical.',
       channel:'Accounts × robots per account × conversion / 100 × price × fee / 100, before service and fixed costs. Hypothetical.'
     },
+    ...(d.version>=6?{ageSensitivity:ageData(d,custom),distributionFloor:channelFloor(c)}:{}),
+    ...(d.motor.timeExample?{timeOnCover:timeData(d,custom)}:{}),
     twoFactor2035:{note:'Published working fleet only. Vary the humanoid share with a separate premium and its annual price together. No probability weights. USD at 2025 prices.',rows:twoFactor(d)},
     oneFactor2035:{note:'Only the indicated input changes. Values follow the order of cases. Other inputs stay at Working. Amounts are year-end annualised USD at 2025 prices.',rows:sensitivity(d)},
     presets:d.cases.map((name,i)=>({name,inputs:inputs(d,i),annual:series(inputs(d,i)),growth:growth(inputs(d,i))})),
@@ -257,12 +370,49 @@
       }
       add(r.source,'UK',2026,'motor_'+r.quarter,fields);
     }
+    if(d.version>=6){
+      const {online:o,switching:s,annual:a}=d.motor.ireland;
+      const ie=(id,y,k,fields)=>add(id,'Ireland',y,k,fields);
+      ie(o.source,2026,'online_new_business_June',{
+        insurers:['count',o.insurers],market_share_above:['pct',o.marketShareAbovePct],
+        added_points_profile_10_vs_1:['penalty_points',o.additionalPenaltyPoints]});
+      for(const q of o.profiles)ie(o.source,2026,'online_profile_'+q.profile,{
+        vehicle_value:['EUR',q.valueEur],car_year:['year',q.carYear],annual_distance:['km',q.annualKm],
+        low:['EUR_quoted',q.lowEur],median:['EUR_quoted',q.medianEur],high:['EUR_quoted',q.highEur]});
+      ie(s.source,2026,'switching_survey_June_August',{sample:['policyholders',s.surveySize],switched:['pct',s.switchedPct]});
+      const report=(series,fields)=>ie(a.source,a.year,series,fields);
+      report('samples',{premium:['pct_market',a.premiumsSamplePct],claims:['pct_market',a.claimsSamplePct],income:['pct_market',a.incomeSamplePct]});
+      for(const [k,v] of Object.entries(a.claims))report('private_motor',{[k]:[k.endsWith('Eur')?'EUR_per_policy':'pct',v]});
+      for(const group of ['income','underwritingCosts'])for(const [k,v] of Object.entries(a[group]))report(group,{[k]:['EUR_m',v]});
+      for(const [k,v] of Object.entries(a.distribution)){
+        const channel=['thirdPartySalesPct','thirdPartyServicesPct','thirdPartyTotalPct'].includes(k);
+        report('distribution',{[k]:[channel?'pct_third_party_earned':'pct_gross_earned',v]});
+      }
+      for(const p of a.profit)ie(a.source,p.year,'operating_result',{
+        current_year:['EUR_m',p.currentEurM],prior_reserves:['EUR_m',p.priorEurM],total:['EUR_m',p.operatingEurM]});
+    }
+    if(d.version>=7){
+      const k=a.korea;
+      const addKorea=(series,{year,...row})=>{
+        const values={};
+        for(const [name,value] of Object.entries(row)){
+          if(value!==null)values[name]=[name.endsWith('Pct')?'pct':'KRW_m',value];
+        }
+        add(k.source,'South Korea',year,series,values);
+      };
+      for(const row of k.annual)addKorea('motor_market',row);
+      for(const row of k.distribution)addKorea('motor_channels',row);
+      for(const f of k.firms)for(const row of f.annual){
+        const id=f.label==='Carrot'&&row.year===2025?'Carrot_Jan_Sep':f.label;
+        addKorea('motor_'+id,row);
+      }
+    }
     const v=a.cnNev2025,u=a.uk2025;
     add('ia2','China',2025,'new_energy_vehicles',{exposure:['vehicles_m',v.unitsM],premiums:['CNY_bn',v.premiumsCnyBn],protection:['CNY_tn',v.limitsCnyTn],underwriting:['CNY_bn',v.underwritingCnyBn]});
     add('abi','UK',2025,'motor',{claims:['million',u.claimsM],payout:['GBP_bn',u.payoutGbpBn],vehicle_damage_approx:['GBP_bn',u.vehicleDamageApproxGbpBn],average_Q4:['GBP',u.q4Average]});
     return rows.map(row=>row.map(item=>typeof item==='number'?String(item):'"'+String(item).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
   }
-  const api={mixCases,mixCsv,sensitivity,growth,motorCsv,number,compact,usd,pct,diff,pure,motor,inputs,volume,line,estimate,years,series,driver,
+  const api={ageSensitivity,ageLabel,agePrice,ageTotal,priceThreshold,channelFloor,floorText,periodRows,periodChange,periodShare,mixCases,mixCsv,sensitivity,growth,motorCsv,number,compact,usd,pct,diff,pure,motor,inputs,volume,line,estimate,years,series,driver,
     example,stress,channel,economics,assumptions,lossFields,salesFields,covers,exportsFor,csv,twoFactor,evidenceCsv};
   if(typeof document==='undefined'){
     globalThis.whyhumanoidMarket=Object.freeze(api);
@@ -315,10 +465,47 @@
     el('unit-note').textContent=g.metric==='stock'?'Growth is net of retirements. Do not remove a second cohort.':
       (g.metric==='sales'?'Growth applies to annual sales. ':'Use annual shipments in units. ')+'Years in use sets the number of surviving cohorts.';
   }
+  function showAges(year,label){
+    if(!el('age-results'))return;
+    const v=ageSensitivity(custom,year);
+    put('age-name',label+' · '+year);
+    put('age-new',number(v.newPaid));
+    put('age-older',number(v.olderPaid));
+    put('age-threshold',priceThreshold(v));
+    for(const row of v.results){
+      const id='age-'+row.factorPct;
+      put(id+'-price',agePrice(row.priceUsd));
+      put(id+'-total',ageTotal(row.totalUsd));
+      put(id+'-share',ageLabel(row.sharePct));
+      width(id,row.sharePct??0);
+    }
+  }
+  function showPeriod(year,label){
+    // A cached page from a previous edition can load the newer script.
+    if(!el('time-results'))return;
+    const rows=periodRows(custom,year);
+    el('time-results').hidden=!rows;
+    el('time-empty').hidden=!!rows;
+    if(!rows)return;
+    put('time-name',label+' · '+year);
+    put('time-change',periodChange(rows));
+    for(const row of rows){
+      const key='time-'+row.id;
+      put(key+'-amount',usd(row.total));
+      put(key+'-share',periodShare(row));
+      const rect=el(key).querySelectorAll('rect');
+      rect[1].setAttribute('width',String(row.first));
+      rect[2].setAttribute('x',String(row.first));
+      rect[2].setAttribute('width',String(row.second));
+    }
+  }
   function update(){
     const y=Number(el('year').value);
     const p=estimate(custom,y),s=driver(custom,y);
-    put('case',changed?'Custom':d.cases[Number(el('preset').value)]);
+    const label=changed?'Custom':d.cases[Number(el('preset').value)];
+    put('case',label);
+    showPeriod(y,label);
+    showAges(y,label);
     put('year',y);
     put('total',usd(p.premium));put('paying',number(p.paid));
     put('relative',pct(p.premium/motor(d)*100,3));
@@ -378,7 +565,8 @@
     el('stress').textContent=usd(z.balance)+' before the extra loss, '+usd(z.stressedBalance)+' afterwards.';
   }
   function revenueResult(){
-    const r=economics(readFields('sales'));
+    const v=readFields('sales'),r=economics(v);
+    if(el('fee-floor'))el('fee-floor').textContent=floorText(v);
     put('sales-units',number(r.bound,Number.isInteger(r.bound)?0:2));
     put('sales-premium',usd(r.premium));put('sales-fee',usd(r.fee));put('sales-net',usd(r.contribution));
     el('break').textContent=r.minBound===null?'A non-positive contribution per machine cannot fund fixed costs.':

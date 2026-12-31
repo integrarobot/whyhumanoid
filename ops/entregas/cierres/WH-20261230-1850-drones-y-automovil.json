@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261230-1850-drones-y-automovil",
+  "tarea": "Ampliar la comparación de seguros de robots, drones y automóviles",
+  "origen": "Tarea programada de seguros de robots",
+  "fecha": "2026-12-30T18:50:30+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Once fichas nuevas y seis revisadas. El panel reúne 84 referencias, 28 sucesos, 16 historiales y 13 escenarios de riesgo.",
+    "El estudio incorpora los costes de automóvil en el Reino Unido, el mercado de drones en China y 37 ejemplos de prima anual y un cargo de alquiler. Se mantienen los cinco segmentos del modelo."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Precios de drones",
+      "url": "https://whyhumanoid.com/insurance/#drone-pricing"
+    },
+    {
+      "etiqueta": "Automóvil",
+      "url": "https://whyhumanoid.com/insurance/#motor-uk"
+    },
+    {
+      "etiqueta": "Pago al taller",
+      "url": "https://whyhumanoid.com/insurance/#case-tongling"
+    },
+    {
+      "etiqueta": "Mercado",
+      "url": "https://whyhumanoid.com/insurance/#market-size"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/insurance/#market-data"
+    }
+  ],
+  "despliegue": [
+    "PR 1260, versión 026100410b, CI 52799604871 y Pages 52805351357 correctos."
+  ],
+  "verificaciones": [
+    "52 pruebas del panel. Verificados en producción gráficos, enlaces, filtros y lectura sin JavaScript.",
+    "Cotejadas 1.219 filas en doce CSV, el modelo JSON y las 486 combinaciones de escenarios."
+  ],
+  "pendientes": [
+    "Faltan el número de drones asegurados en China y la prima efectiva de alquiler del T25. Las fuentes discrepan sobre el año de un pago y dos límites de cobertura."
+  ],
+  "siguiente_accion": "Contrastar la renovación de HIOBOT y buscar primas, exposición y pagos de una misma flota durante el mismo periodo."
+}

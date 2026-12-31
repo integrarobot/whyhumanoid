@@ -290,3 +290,31 @@ test('Helix home evaluation preserves both sets of counts and the baseline discr
     for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
   }
 });
+
+test('Pepper trial keeps proposed functions and office outcomes separate from hospital evidence',()=>{
+  const entry=series.find(s=>s.key==='pepper');
+  const csv=read(entry.file);
+  assert.equal(csv,entry.csv());
+  assert.ok(csv.includes('"office_only","calculated","completion_rate","93.48"'));
+  for(const key of ['temperature_measurement','mask_check','wayfinding'])
+    assert.ok(csv.includes('"hospital","proposed","'+key+'",""'));
+  for(const key of ['arrivals','staff_work','help_wait_p90','comprehension','incidents','cost'])
+    assert.ok(csv.includes('"hospital","unknown","'+key+'",""'));
+  for(const lang of ['en','es']){
+    const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
+    const plot=page.split('<figure class="nv-tries">')[1].split('</figure>')[0];
+    assert.equal(plot.split('<circle cx=').length-1,46);
+    assert.equal(plot.split('fill="#f0a23b"').length-1,43);
+    assert.equal(plot.split('fill="none"').length-1,3);
+    assert.ok(page.includes('href="/'+entry.file+'"'));
+    assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
+    assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
+    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    const dated=series.filter(s=>s.date<=entry.date);
+    const featured=seriesBlock(lang,()=>1,dated);
+    assert.equal(featured.jump[0],'#pepper');
+    for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
+  }
+});
