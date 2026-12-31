@@ -9468,6 +9468,20 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "int_aimbo.ch": {
+      "slugs": [
+        "aimbo-ag"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_industrialdynamics.de": {
+      "slugs": [
+        "id-industrial-dynamics-gmbh"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

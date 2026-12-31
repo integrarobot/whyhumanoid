@@ -649,6 +649,152 @@
         "label": "Manhattan Associates and Agility Robotics · announced",
         "excerpt": "2024-04-04",
         "evidence_excerpt": "Integration agreement announced, delivery unconfirmed"
+      },
+      {
+        "id": "geo-bosch-aimbo-anigon",
+        "project": "proj_bosch_aimbo_anigon",
+        "date": "2025-11-05",
+        "providers": [
+          "int_aimbo",
+          "int_sap_se"
+        ],
+        "row": "corroborated",
+        "label": "Bosch warehouse test with AIMBO and SAP",
+        "excerpt": "2025-11-05",
+        "evidence_excerpt": "Partner-documented proof of concept in a dedicated test environment"
+      },
+      {
+        "id": "geo-sap-bitzer-rottenburg",
+        "project": "proj_sap_bitzer_rottenburg",
+        "date": "2025-11-05",
+        "providers": [
+          "int_sap_se"
+        ],
+        "row": "corroborated",
+        "label": "BITZER picking trial with SAP and NEURA",
+        "excerpt": "2025-11-05",
+        "evidence_excerpt": "Operator and partner sources document software integration in named projects"
+      },
+      {
+        "id": "geo-sap-martur-klt",
+        "project": "proj_sap_martur_klt",
+        "date": "2026-03-30",
+        "providers": [
+          "int_sap_se"
+        ],
+        "row": "corroborated",
+        "label": "Martur Fompak logistics trial",
+        "excerpt": "2026-03-30",
+        "evidence_excerpt": "Operator and partner sources document software integration in named projects"
+      },
+      {
+        "id": "geo-nucleus-factory-logistics",
+        "project": "proj_nucleus_factory_logistics",
+        "date": "2026-08-05",
+        "providers": [
+          "int_nucleus_robotics"
+        ],
+        "row": "provider",
+        "label": "Nucleus I factory trial reported by the provider",
+        "excerpt": "2026-08-05",
+        "evidence_excerpt": "Provider-reported factory trial with undisclosed operator"
+      },
+      {
+        "id": "geo-moxi-thedacare-neenah",
+        "project": "proj_moxi_thedacare_neenah",
+        "date": "2024-04-05",
+        "providers": [
+          "int_diligent_robotics"
+        ],
+        "row": "corroborated",
+        "label": "ThedaCare reports Moxi deliveries at Neenah",
+        "excerpt": "5 April 2024",
+        "evidence_excerpt": "ThedaCare and Northwestern Medicine report deliveries. Saint Luke’s confirms a pilot in Kansas City."
+      },
+      {
+        "id": "geo-moxi-northwestern-chicago",
+        "project": "proj_moxi_northwestern_chicago",
+        "date": "2023-02-14",
+        "providers": [
+          "int_diligent_robotics"
+        ],
+        "row": "corroborated",
+        "label": "Northwestern Medicine reports Moxi errands",
+        "excerpt": "14 February 2023",
+        "evidence_excerpt": "ThedaCare and Northwestern Medicine report deliveries. Saint Luke’s confirms a pilot in Kansas City."
+      },
+      {
+        "id": "geo-moxi-saint-lukes-kc",
+        "project": "proj_moxi_saint_lukes_kc",
+        "date": "2023-09-15",
+        "providers": [
+          "int_diligent_robotics"
+        ],
+        "row": "corroborated",
+        "label": "Saint Luke’s Moxi pilot in Kansas City",
+        "excerpt": "15 September 2023",
+        "evidence_excerpt": "ThedaCare and Northwestern Medicine report deliveries. Saint Luke’s confirms a pilot in Kansas City."
+      },
+      {
+        "id": "geo-aeon-volvo-ghent",
+        "project": "proj_aeon_volvo_ghent",
+        "date": "2026-11-26",
+        "providers": [
+          "int_hexagon_robotics"
+        ],
+        "row": "corroborated",
+        "label": "Volvo staff train AEON in Ghent",
+        "excerpt": "2026-11-26",
+        "evidence_excerpt": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership."
+      },
+      {
+        "id": "geo-aeon-bmw-leipzig",
+        "project": "proj_aeon_bmw_leipzig",
+        "date": "2026-09-21",
+        "providers": [
+          "int_hexagon_robotics"
+        ],
+        "row": "corroborated",
+        "label": "BMW logistics pilot in Leipzig",
+        "excerpt": "2026-09-21",
+        "evidence_excerpt": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership."
+      },
+      {
+        "id": "geo-aeon-pilatus-stans",
+        "project": "proj_aeon_pilatus_stans",
+        "date": "2026-10-01",
+        "providers": [
+          "int_hexagon_robotics"
+        ],
+        "row": "corroborated",
+        "label": "Pilatus tests AEON in Stans",
+        "excerpt": "2026-10-01",
+        "evidence_excerpt": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership."
+      },
+      {
+        "id": "geo-aeon-fill-gurten",
+        "project": "proj_aeon_fill_gurten",
+        "date": "2026-04-30",
+        "providers": [
+          "int_fill_gurten",
+          "int_hexagon_robotics"
+        ],
+        "row": "announcement",
+        "label": "Fill and Hexagon announce collaboration",
+        "excerpt": "2026-04-30",
+        "evidence_excerpt": "Joint programme announced. Site acceptance remains unresolved."
+      },
+      {
+        "id": "geo-aeon-schaeffler-erlangen",
+        "project": "proj_aeon_schaeffler_erlangen",
+        "date": "2026-12-18",
+        "providers": [
+          "int_hexagon_robotics"
+        ],
+        "row": "provider",
+        "label": "Hexagon reports training at Schaeffler",
+        "excerpt": "2026-12-18",
+        "evidence_excerpt": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership."
       }
     ],
     "not_counted": [
