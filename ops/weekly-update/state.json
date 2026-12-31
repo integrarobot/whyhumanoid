@@ -11732,15 +11732,15 @@
         "source:2026-09-21:integrators-ind31-row-23",
         "source:2026-10-01:integrators-ind31-row-24",
         "source:2026-04-30:integrators-ind31-row-25",
-        "source:2026-08-19:integrators-ind31-row-26"
+        "source:2026-12-18:integrators-ind31-row-26"
       ],
       "status": "awaiting_write",
       "operations": 26,
       "cells": 479,
       "private_cells": 297,
-      "public_plan_sha256": "c0010f3f09378545e80ede27ba4afa58c2dc084de4360909764cb7b0eb0daf22",
+      "public_plan_sha256": "689f8e966ab27ec434eca49c2f36515a61402c164775911f48a6600ee6107e10",
       "private_payload": {
-        "sha256": "2ee5d03fea22e9d905304bf19f57107721e490f9ef0a77a396b9b2375c19ae0c",
+        "sha256": "d4c2a8cc7d87c72975665eeaf6cb8e6fdc10057c80a38ef649ed34920646818d",
         "channel": "Private native writer payload outside Git"
       },
       "source_basis": "2026-12-31T16:39:19.514Z",
