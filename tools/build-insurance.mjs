@@ -2,6 +2,7 @@ import {readFileSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {catalogueSearch, contentSearchHead} from './catalogue-search-view.mjs';
 import {buildResearch} from './insurance-research.mjs';
+import {ageExample} from './insurance-age.mjs';
 import {buildMarket} from './insurance-market.mjs';
 import {evidenceFiles} from './insurance-evidence.mjs';
 const root=new URL('../',import.meta.url);
@@ -31,6 +32,7 @@ const options=(k,title)=>`<label>${title}<select id="${k}"><option value="">All 
 const logo='<a class="brand" href="https://whyhumanoid.com/"><img width="35" height="35" alt="" src="../assets/whyhumanoid-logo.svg">Why Humanoid?</a>';
 const research=buildResearch({date,records,esc,link,label});
 const study=JSON.parse(readFileSync(new URL('tools/insurance-research.json',root),'utf8'));
+const age=ageExample({records,sources:study.sources,esc,link});
 const exportsData=evidenceFiles({records,models},study);
 const market=buildMarket({date,esc,link,label,records,exportsData,sources:study.sources});
 const tabs=[['directory','Coverage'],['market-size','Market size'],['incidents','Claims &amp; incidents'],['history','Robot histories'],['risk','Risk review'],['benchmark','Cost comparison'],['prices','Prices'],['adoption','Popular robots'],['tests','Coverage gaps']];
@@ -48,14 +50,14 @@ ${contentSearchHead}
 <body><a class="skip" href="#directory">Skip to evidence</a><header>${logo}<nav><a href="https://whyhumanoid.com/research/">Research</a><a href="https://whyhumanoid.com/companies/">Companies</a><a href="#method">Method</a></nav></header>
 ${catalogueSearch()}
 <main><div class="hero"><div><div class="eyebrow">Market research &nbsp; / &nbsp; ${label(date)}</div>
-<h1>Robot <em>insurance</em></h1><p>Who pays when a robot falls, breaks down or injures someone? Compare published terms with real incidents and trace the history of the machines involved.</p><div class="hero-actions"><a class="mr-hero" href="#market-size">${market.summary}</a><a class="callout" href="#risk-fall">Review a G1 rental →</a><a href="#benchmark">Compare costs →</a></div></div>
+<h1>Robot <em>insurance</em></h1><p>Who pays when a robot falls, breaks down or injures someone? Compare published terms with real incidents and trace the history of the machines involved.</p><div class="hero-actions"><a class="mr-hero" href="#market-size">${market.summary}</a><a class="callout" href="#risk-fall">Review a G1 rental →</a><a href="#benchmark">Compare costs →</a><a href="#age-pricing">See age and renewal →</a></div></div>
 <aside><span class="eyebrow">Claim on record &nbsp; / &nbsp; China</span>
 <h2>${research.amount}</h2><p>PICC paid for a damaged camera and parts after a rental robot collided and fell. Would a fall without a collision qualify?</p><div class="refs"><a href="#case-shanghai">Read the claim →</a><a href="#qingtianzu" data-open="qingtianzu">Coverage record →</a></div></aside></div>
 <div class="stats">${[[records.length,'Coverage records'],[research.nClaims+research.nIncidents,'Claims &amp; incidents'],[research.nRecalls,'Recall notices'],[research.nHistories,'Robot histories']].map(([n,l])=>`<div><strong>${n}</strong> ${l}</div>`).join('')}</div>
 <nav class="tabs" aria-label="Research sections">${tabs.map(([id,text])=>`<a href="#${id}">${text}</a>`).join("")}</nav>
 <div class="jump js"><label>Explore<select id="quick-section" autocomplete="off">${tabs.map(([id,text])=>`<option value="${id}">${text}</option>`).join("")}</select></label><button id="jump-top">↑ Top</button></div>
 <section id="directory"><div class="line"><h2>Coverage explorer</h2><button id="clear" class="js">Reset filters</button></div>
-<p>Explore ${count("category")} categories across ${new Set(records.map(r=>r.market).filter(m=>!["Multiple markets","Project specific"].includes(m))).size} named markets. ${priceCount} records disclose a cost. <span class="js">Choose up to three to compare.</span> A market identifies where the evidence comes from. Check the territory in the policy. <a href="./coverage.csv" download>All ${records.length} records · CSV ↓</a></p>
+<p>Explore ${count("category")} categories across ${new Set(records.map(r=>r.market).filter(m=>!["Multiple markets","Project specific"].includes(m))).size} named markets. ${priceCount} records disclose a cost. <span class="js">Choose up to three to compare.</span> The market identifies the source of the evidence. Check the territory in the policy. The directory includes proposals and comparison examples. A product concept has no verified availability. <a href="./coverage.csv" download>All ${records.length} records · CSV ↓</a></p>
 <div class="filters js"><label>Search<input type="search" placeholder="G1, insurer, claim…" id="search"></label>${options('category','Categories')}${options('market','Markets')}${options('risks','Risks')}${options('type','Evidence types')}</div>
 <div class="line mini js"><span id="result" aria-live="polite"></span><label><input id="priced" type="checkbox"> Only with cost data</label><label><input id="plans" type="checkbox" checked> Include service plans</label><button id="resetpicks" hidden>Clear selection</button><button id="compare" disabled>Compare (0)</button></div>
 <div id="empty" hidden>No matches. Try another market or reset the filters.</div>
@@ -64,7 +66,7 @@ ${records.map(r=>`<article id="${r.id}" data-cat="${esc(values(r,'category').joi
 <input type="checkbox" class="pick js" aria-label="Compare ${esc(r.robot+' '+r.company)}">
 <details><summary class="grid"><span></span><span><b>${esc(r.robot)}</b><small>${esc(r.company)}</small></span><span>${esc(r.market)}</span><span>${esc(r.type)}<small>${esc(r.risks.join(' · '))}</small></span><span class="${r.cost?'value':''}">${esc(cost(r))}<small>${r.cost?esc(r.pricing):r.pricing==='Bundled'?'Premium undisclosed':r.individualQuote?'Individually priced':'No separate price'}</small></span><span class="mark"></span></summary>
 <div class="body"><dl>${field('Robot',r.robot)}${field('Provider or operator',r.company)}${field('Market',r.market)}${field('Evidence',r.type)}${field('Cost',cost(r))}${field('Price basis',r.pricing)}${field('Limit or repair share',r.limit)}${field('Deductible or user share',r.excess)}${field('What the source says',r.scope)}${field('What to verify',r.gap)}</dl>
-<div class="line">${link(r.source,'Source · '+new URL(r.source).hostname.replace(/^www\\./,''))}<small>Checked ${label(r.checked)}${r.validUntil?' · Offer dated through '+label(r.validUntil):''}</small><a class="perma" href="#${r.id}">Record link</a></div>${research.related(r.id)}</div></details></article>`).join('\n')}
+<div class="line">${link(r.source,'Source · '+new URL(r.source).hostname.replace(/^www\\./,''))}<small>Checked ${label(r.checked)}${r.validUntil?' · Offer dated through '+label(r.validUntil):''}</small>${r.miimo?'<a href="#age-pricing">Age table →</a>':''}${r.type==='Product concept'?link(study.sources['oneb-terms'].url,'Draft status and limits'):''}<a class="perma" href="#${r.id}">Record link</a></div>${research.related(r.id)}</div></details></article>`).join('\n')}
 </section>
 ${market.html}
 ${research.cases}
@@ -72,10 +74,11 @@ ${research.history}
 ${research.riskView}
 ${research.benchmark}
 <section id="prices"><span class="eyebrow">Price evidence</span><h2>What does cover cost?</h2>
-<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters. <a href="#drone-pricing">Compare drone rates and rental costs ↑</a> <a href="#mower-cover">Compare home cover for a mower ↓</a>${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}${research.serviceRates?' <a href="#service-rates">Check a service robot rate ↓</a>':''}</p>
+<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters. <a href="#drone-pricing">Compare drone rates and rental costs ↑</a> <a href="#age-pricing">See what changes with age ↓</a> <a href="#mower-cover">Compare home cover for a mower ↓</a>${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}${research.serviceRates?' <a href="#service-rates">Check a service robot rate ↓</a>':''}</p>
 <div class="scroll"><table><thead><tr><th>Market &amp; robot</th><th>Cost</th><th>Basis</th><th>Limit or share</th></tr></thead><tbody>${records.filter(r=>r.cost).map(r=>`<tr><td><a data-open="${r.id}" href="#${r.id}">${esc(r.company)}</a><small>${esc(r.market+' · '+r.robot)}</small></td><td>${esc(r.cost)}</td><td>${esc(r.pricing)}</td><td>${esc(r.limit||'Not disclosed')}</td></tr>`).join('')}</tbody></table></div>
 ${research.hireCosts}
 ${research.serviceRates}
+${age}
 <h3>One machine, two different premiums</h3><p>Selected HanseMerkur annual rates in Germany, including insurance tax. The last column refers to theft or total loss for private use. The commercial deductible for those losses is 10%.</p>
 <div class="scroll"><table><thead><tr><th>Husqvarna model</th><th>Private</th><th>Commercial</th><th>Private deductible</th></tr></thead><tbody>${rates.map(([model,a,b,d])=>`<tr><td>${esc(model)}</td><td>€${a.toFixed(2)}</td><td>€${b.toFixed(2)}</td><td>${d}%</td></tr>`).join('')}</tbody></table></div>
 ${link(records.find(r=>r.id==='automower').source,'HanseMerkur tariff and conditions')}

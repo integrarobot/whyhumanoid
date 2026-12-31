@@ -23,7 +23,7 @@ test('the timing study preserves the original 12 tables and publishes a dated ve
   assert.equal(createHash('sha256').update(data).digest('hex'),'54306b0aa6a69eb8f4196f1abd68fc143c074b88fd15a304f56a307e97f0af1d');
   assert.equal(data.readUInt16LE(data.length-12),14);
   assert(data.includes(Buffer.from('README.md')));
-  if(d.version===5)assert(read('insurance/index.html').includes('href="./robot-insurance-data-2026-12-30-v5.zip"'));
+  if(d.version===5)assert.match(read('insurance/index.html'),/id="mk-archive" href="\.\/robot-insurance-data-\d{4}-\d\d-\d\d-v5(?:-r\d+)?\.zip"/);
 });
 
 test('the model export contains every time profile, custom inputs and its reference to car exposure',()=>{
