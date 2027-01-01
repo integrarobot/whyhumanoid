@@ -30,10 +30,12 @@ test('collection requires separate dated evidence and a matching paid claim',()=
   const example=structuredClone(data);
   const event=example.events.find(e=>e.id==='nantes');
   assert.equal(event.ruling.collection,undefined);
-  const sample={date:date,ref:event.refs[0],note:'Test only'};
+  // A later directory release must not move this case’s evidence cut-off.
+  const sample={date:event.checked,ref:event.refs[0],note:'Test only'};
   event.ruling.collection=sample;
   validateResearch(example,records,date);
-  for(const bad of [{date:'2000-01-01'},{ref:'invalid-ref'},{date:'2099-12-30'},{note:''}]){
+  const afterReview=new Date(Date.parse(event.checked+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+  for(const bad of [{date:afterReview},{date:'2000-01-01'},{ref:'invalid-ref'},{date:'2099-12-30'},{note:''}]){
     rejects(d=>{d.events.find(e=>e.id==='nantes').ruling.collection={...sample,...bad}});
   }
   rejects(d=>{d.events.find(e=>e.id==='drenthe').ruling.collection={...sample,ref:'dutch'}});

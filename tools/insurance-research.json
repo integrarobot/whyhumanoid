@@ -28,37 +28,37 @@
     "face": {
       "name": "Nebraska FACE · 99NE017",
       "url": "https://stacks.cdc.gov/view/cdc/166988",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "seagull": {
       "name": "CPSC · Seagull Pro",
       "url": "https://www.cpsc.gov/Recalls/2025/Aiper-Seagull-Pro-Cordless-Robotic-Pool-Vacuum-Cleaners-Recalled-Due-to-Burn-and-Fire-Hazards-Distributed-by-Shenzhen-Aiper-Intelligent-Co",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "elite": {
       "name": "CPSC · Elite Pro",
       "url": "https://www.cpsc.gov/Recalls/2023/Aiper-Elite-Pro-Cordless-Robotic-Pool-Vacuum-Cleaners-Recalled-Due-to-Burn-and-Fire-Hazards-Distributed-by-Shenzhen-Aiper-Intelligent-Co-Recall-Alert",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "wybot": {
       "name": "CPSC · WYBOT",
       "url": "https://www.cpsc.gov/Recalls/2026/Wybotics-Recalls-Robotic-Pool-Vacuums-Due-to-Burn-and-Fire-Hazards",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "stihl": {
       "name": "CPSC · iMOW dock",
       "url": "https://www.cpsc.gov/Recalls/2023/STIHL-Incorporated-Recalls-Docking-Stations-Sold-with-STIHL-iMOW-Robotic-Lawn-Mowers-Due-to-Fire-Hazard",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "husqvarna": {
       "name": "CPSC · AWD batteries",
       "url": "https://www.cpsc.gov/Recalls/2022/Husqvarna-Recalls-All-Wheel-Drive-Robotic-Lawnmowers-Due-to-Fire-Hazard-Recall-Alert",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "uvify": {
       "name": "UK AAIB · Durham",
       "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-uvify-ifo-uas-reg-n-slash-a",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "matrice": {
       "name": "UK AAIB · Leicester",
@@ -83,27 +83,27 @@
     "bmwtest": {
       "name": "BMW Group · US trial",
       "url": "https://www.press.bmwgroup.com/global/article/detail/T0444265EN/successful-test-of-humanoid-robots-at-bmw-group-plant-spartanburg",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "bmw": {
       "name": "BMW Group · production results",
       "url": "https://newsroom.bmwgroup.com/global/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "figure": {
       "name": "Figure · plant results",
       "url": "https://www.figure.ai/news/production-at-bmw",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "retirement": {
       "name": "Figure · decommissioning",
       "url": "https://www.figure.ai/news/f-02-decommission",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "g1": {
       "name": "Unitree · G1 specifications",
       "url": "https://www.unitree.com/g1/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "wrc": {
       "name": "Unitree · WRC 2024",
@@ -148,7 +148,7 @@
     "osha": {
       "name": "OSHA · industrial robot systems",
       "url": "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "dutch": {
       "name": "District Court of Midden-Nederland · ECLI:NL:RBMNE:2024:6209",
@@ -163,7 +163,7 @@
     "tempo": {
       "name": "Tempo Robots · G1 rental options",
       "url": "https://www.temporobots.com/unitree-g1/",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "terms": {
       "name": "Tempo Robots · deposit and services",
@@ -193,7 +193,7 @@
     "sicher": {
       "name": "Sicher Sicher · liability and equipment options",
       "url": "https://sichersicher.eu/roboter-versicherung-2/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "nantes": {
       "name": "Nantes Commercial Court · J2024000033",
@@ -228,22 +228,22 @@
     "nereus-loss": {
       "name": "WHOI · loss of Nereus",
       "url": "https://www.whoi.edu/press-room/news-release/Nereus-Lost/",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "nereus-use": {
       "name": "Nature · allocation of insurance money",
       "url": "https://www.nature.com/articles/528176a",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "nereus-accounts": {
       "name": "WHOI · 2020 Form 990, Part VIII, line 11a",
       "url": "https://www.whoi.edu/wp-content/uploads/2021/11/2020-WHOI-Form-990-signed-no-Sch-B.pdf#page=15",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "nereus-before": {
       "name": "WHOI · 2019 Form 990, Part VIII, line 11a",
       "url": "https://www.whoi.edu/wp-content/uploads/2021/04/2019WHOIForm990.pdf#page=15",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "clearai-g1": {
       "name": "ClearAI · G1 rental breakdown",
@@ -278,12 +278,12 @@
     "adrian-flux": {
       "name": "Adrian Flux · home damage FAQ",
       "url": "https://www.adrianflux.co.uk/domestic-humanoid-robot-insurance/",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "tmhcc-original": {
       "name": "Tokio Marine HCC · UK launch",
       "url": "https://www.tmhcc.com/en/news-and-articles/company-news/tokio-marine-hcc-international-and-adrian-flux-partner-to-launch-domestic-humanoid-robot-coverage",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "go2-spec": {
       "name": "Unitree · Go2 controls and updates",
@@ -303,12 +303,12 @@
     "intuitive-order": {
       "name": "US District Court · Intuitive coverage dispute, order p. 2",
       "url": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_13-cv-04863/pdf/USCOURTS-cand-3_13-cv-04863-21.pdf#page=2",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "intuitive-settlement": {
       "name": "Intuitive · Q2 2017, insurance litigation",
       "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526717000101/isrg-20170630x10q.htm",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "intuitive-retained": {
       "name": "Intuitive · FY 2025, product liability",
@@ -333,17 +333,17 @@
     "robotforhire-au": {
       "name": "RobotForHire · G1 operator and insurance",
       "url": "https://www.robotforhire.com.au/robot/unitree-g1",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "robotforhire-au-home": {
       "name": "RobotForHire · venue documentation",
       "url": "https://www.robotforhire.com.au/",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "robozin": {
       "name": "Robozin · event package",
       "url": "https://robozin.tech/",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "mcm-g1": {
       "name": "MCM Robotics · G1, insured local delivery",
@@ -358,12 +358,12 @@
     "jzb-products": {
       "name": "具智保 · service robot rate table",
       "url": "https://www.robot-bao.com/products/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "jzb-faq": {
       "name": "具智保 · excess tiers",
       "url": "https://www.robot-bao.com/faq/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "jzb-about": {
       "name": "具智保 · operator and broker",
@@ -388,12 +388,12 @@
     "sunshine-fujian": {
       "name": "Wuhan financial office · Fujian demonstration centre",
       "url": "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202608/t20260828_2840127.shtml",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "ccic-fujian": {
       "name": "Sina Finance · China Continent rental programme",
       "url": "https://finance.sina.com.cn/money/insurance/2026-09-08/doc-inirauhy6007003.shtml",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "chinalife-humanoid": {
       "name": "Shanghai insurance briefing · China Life P&C",
@@ -413,7 +413,7 @@
     "posevo": {
       "name": "Posevo · insurance and rules for public events",
       "url": "https://posevo.de/roboter/sicherheit",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "posevo-g1": {
       "name": "Posevo · EVO / Unitree G1 with operator",
@@ -428,7 +428,7 @@
     "posevo-price": {
       "name": "Posevo · what the day rate includes",
       "url": "https://posevo.de/roboter/preise",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "if-terms": {
       "name": "If · December 2026, §3.1.3",
@@ -568,12 +568,12 @@
     "aaib-morlais": {
       "name": "UK AAIB · 9 March 2023",
       "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-dji-inspire-2-uas-registration-n-slash-a-190722",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "aaib-morlais-bulletin": {
       "name": "UK AAIB · film set investigation",
       "url": "https://assets.publishing.service.gov.uk/media/63eb665cd3bf7f62e8c3495c/DJI_Inspire_2_UAS_registration_n-a_03-23.pdf",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     "aaib-survey": {
       "name": "UK AAIB · record-only entry, 8 May 2025",
@@ -588,12 +588,12 @@
     "one-uas": {
       "name": "One Underwriting · commercial drones",
       "url": "https://www.oneunderwriting.com.au/Products/Drone.html",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "one-forms": {
       "name": "One Underwriting · proposal form, pp. 1, 3–5",
       "url": "https://www.oneunderwriting.com.au/Au-OneUnderwriting/media/oneunderwriting/Products/Attachments/Drones-Proposal-Form-Updateb93c.pdf?ext=.pdf#page=4",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "mapfre-rpa": {
       "name": "MAPFRE Brazil · aviation terms v1.2, pp. 30–31",
@@ -974,6 +974,196 @@
       "name": "Hubei Daily · print edition of the same report · 26 Nov 2025",
       "url": "https://epaper.hubeidaily.net/pc/attachment/202511/26/11b17dba-7990-4907-826e-1b8ece7a1535.pdf#page=1",
       "checked": "2026-12-31"
+    },
+    "hea-book": {
+      "name": "HEA · appliance booklet, pp. 7–10, 21",
+      "url": "https://assets.homeemergencyassist.com/f/123266/x/ddd35764f0/app-policy-book-0926-v2.pdf",
+      "checked": "2027-01-01"
+    },
+    "hea-ipid": {
+      "name": "HEA · product summary, p. 1",
+      "url": "https://assets.homeemergencyassist.com/f/123266/x/ad5285773a/appliance-ipid-0926-v2.pdf",
+      "checked": "2027-01-01"
+    },
+    "irobot-terms": {
+      "name": "iRobot · service plan terms, including §11.4",
+      "url": "https://www.irobot.com/en_US/legal/protection-plan/protect-terms.html",
+      "checked": "2027-01-01"
+    },
+    "zhongan-body": {
+      "name": "ZhongAn · damage, arts. 3–10 and 25",
+      "url": "https://static.zhongan.com/upload/online/material/1786435524761.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    "zhongan-tpl": {
+      "name": "ZhongAn · liability, arts. 4–10",
+      "url": "https://static.zhongan.com/upload/online/material/1787545230247.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    "zhongan-register-damage": {
+      "name": "ZhongAn · property disclosure register",
+      "url": "https://www.zhongan.com/channel/public/cpjbxx2021_jtqyccx.html",
+      "checked": "2027-01-01"
+    },
+    "zhongan-register-tpl": {
+      "name": "ZhongAn · liability disclosure register",
+      "url": "https://www.zhongan.com/channel/public/cpjbxx2021_zrx.html",
+      "checked": "2027-01-01"
+    },
+    "ningbo-main": {
+      "name": "CPIC · Ningbo base form, arts. 3, 18, 20, 31 and 48",
+      "url": "https://www.cpic.com.cn/upload/resources/file/2026/03/25/93731.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    "ningbo-liability": {
+      "name": "CPIC · third-party extension, arts. 4–7",
+      "url": "https://www.cpic.com.cn/upload/resources/file/2026/03/25/93729.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    "ningbo-nearby": {
+      "name": "CPIC · surrounding property extension, art. 4",
+      "url": "https://www.cpic.com.cn/upload/resources/file/2026/04/17/95139.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    "ningbo-products": {
+      "name": "CPIC · defect liability, arts. 3–7",
+      "url": "https://www.cpic.com.cn/upload/resources/file/2026/03/25/93733.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    "suzhou-tpl": {
+      "name": "Suzhou financial authority · 12 Nov 2025",
+      "url": "https://jrjgj.suzhou.gov.cn/szdfjr/jrsx/202511/d410ff735a2949d9be33bbb73cae3595.shtml",
+      "checked": "2027-01-01"
+    },
+    "jp-rov-rc": {
+      "name": "Aeroentry · 2026 liability, pp. 2–6",
+      "url": "https://rov.aeroentry.jp/pdf/%E6%B0%B4%E4%B8%AD%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%E8%B3%A0%E5%84%9F%E8%B2%AC%E4%BB%BB%E4%BF%9D%E9%99%BA%E3%83%91%E3%83%B3%E3%83%95%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E9%87%8D%E8%A6%81%E4%BA%8B%E9%A0%85%E8%AA%AC%E6%98%8E%E6%9B%B8%EF%BC%882026%E5%B9%B46%E6%9C%8810%E6%97%A5%E4%BB%A5%E9%99%8D%E4%BF%9D%E9%99%BA%E5%A7%8B%E6%9C%9F%E7%94%A8%EF%BC%89.pdf#page=5",
+      "checked": "2027-01-01"
+    },
+    "jp-rov-hull": {
+      "name": "Aeroentry · 2026 hull, pp. 2–4",
+      "url": "https://rov.aeroentry.jp/pdf/%E6%B0%B4%E4%B8%AD%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%E6%A9%9F%E4%BD%93%E4%BF%9D%E9%99%BA%E3%83%91%E3%83%B3%E3%83%95%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E9%87%8D%E8%A6%81%E4%BA%8B%E9%A0%85%E8%AA%AC%E6%98%8E%E6%9B%B8%EF%BC%882026%E5%B9%B46%E6%9C%8810%E6%97%A5%E4%BB%A5%E9%99%8D%E4%BF%9D%E9%99%BA%E5%A7%8B%E6%9C%9F%E7%94%A8%EF%BC%89.pdf#page=3",
+      "checked": "2027-01-01"
+    },
+    "jp-rov-rent": {
+      "name": "Aeroentry · annual hull rates including rental",
+      "url": "https://rov.aeroentry.jp/insurance/aircraft",
+      "checked": "2027-01-01"
+    },
+    "jp-rov-terms": {
+      "name": "Aeroentry · policy start dates",
+      "url": "https://rov.aeroentry.jp/faq",
+      "checked": "2027-01-01"
+    },
+    "jp-rov-models": {
+      "name": "Aeroentry · models and serial number FAQ",
+      "url": "https://rov.aeroentry.jp/insurance/free_faq",
+      "checked": "2027-01-01"
+    },
+    "jp-rov-attached": {
+      "name": "Aeroentry · registration and policy dates",
+      "url": "https://rov.aeroentry.jp/insurance/free",
+      "checked": "2027-01-01"
+    },
+    "jp-rov-caps": {
+      "name": "Aeroentry · included limits and excess",
+      "url": "https://rov.aeroentry.jp/insurance/free_detail",
+      "checked": "2027-01-01"
+    },
+    "jp-rov-chasing": {
+      "name": "CHASING Japan · purchase benefits",
+      "url": "https://chasing.jp/support/drone-insurance/",
+      "checked": "2027-01-01"
+    },
+    "jp-teach": {
+      "name": "TECHNO REACH · teaching collision",
+      "url": "https://robot-meister.com/faq/%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB%E6%9C%9F%E9%96%93%E4%B8%AD%E3%81%AB%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E3%81%8C%E6%90%8D%E5%82%B7%E3%81%97%E3%81%9F%E5%A0%B4%E5%90%88%E3%81%AF%E3%81%A9%E3%81%AE/",
+      "checked": "2027-01-01"
+    },
+    "jp-who": {
+      "name": "Robot Meister · company profile",
+      "url": "https://robot-meister.com/outline/",
+      "checked": "2027-01-01"
+    },
+    "jp-shortfall": {
+      "name": "ORIX Rentec · rental FAQ",
+      "url": "https://www.orixrentec.jp/roboren/faq/",
+      "checked": "2027-01-01"
+    },
+    "jp-trial": {
+      "name": "FUTURE · demonstration and rental FAQ",
+      "url": "https://futurewillcomesoon.com/faq/",
+      "checked": "2027-01-01"
+    },
+    "rov-operating": {
+      "name": "Griffiths et al. · Autosub, pp. 8–10",
+      "url": "https://nora.nerc.ac.uk/id/eprint/146325/1/GG_Insurance_UT27-2.pdf#page=9",
+      "checked": "2027-01-01"
+    },
+    "rov-underwriting": {
+      "name": "Griffiths et al. · ISE and Memorial, pp. 12–16",
+      "url": "https://nora.nerc.ac.uk/id/eprint/146325/1/GG_Insurance_UT27-2.pdf#page=14",
+      "checked": "2027-01-01"
+    },
+    "ise-deployment": {
+      "name": "ISE · Theseus cable-laying vehicle",
+      "url": "https://ise.bc.ca/wp-content/uploads/2017/12/Theseus-AUV.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    "autosub-inquiry": {
+      "name": "NOC · Autosub2 inquiry, pp. 7 and 10",
+      "url": "https://nora.nerc.ac.uk/id/eprint/141098/1/AUV_Loss_Report_NOCS_R&C_12.pdf#page=7",
+      "checked": "2027-01-01"
+    },
+    "rov-india": {
+      "name": "TropoGo · indicative rates for underwater drones",
+      "url": "https://tropogo.com/other-insurance/underwater-drone-insurance",
+      "checked": "2027-01-01"
+    },
+    "rov-no": {
+      "name": "RiskPoint · subsea product sheet",
+      "url": "https://www-static.rpgroup.com/wp-content/uploads/2024/01/Subsea-Equipment-ENG-2.pdf?media=1797416503#page=1",
+      "checked": "2027-01-01"
+    },
+    "rov-spain": {
+      "name": "SegurSub · oceanographic equipment",
+      "url": "https://segursub.com/es/seguro-buceo/buceo-profesional/equipo-oceanografia",
+      "checked": "2027-01-01"
+    },
+    "rov-uk": {
+      "name": "United Risk Partners · subsea robotics",
+      "url": "https://subsearisk.com/coverage/robotics/",
+      "checked": "2027-01-01"
+    },
+    "rov-us": {
+      "name": "Global Special Risks · subsea equipment",
+      "url": "https://gsrum.com/marine/",
+      "checked": "2027-01-01"
+    },
+    "rov-deploy": {
+      "name": "Bridge Specialty · deployment and storage",
+      "url": "https://bridgespecialtygroup.com/uk/products/marine/rov-and-subsea-equipment/",
+      "checked": "2027-01-01"
+    },
+    "rov-control": {
+      "name": "Insure24 · remotely operated vehicles",
+      "url": "https://www.insure24.co.uk/remotely-operated-vehicles-insurance/",
+      "checked": "2027-01-01"
+    },
+    "space-rules": {
+      "name": "Space One · rental terms, article 11",
+      "url": "https://rentals.spacexone.com/kiyaku/",
+      "checked": "2027-01-01"
+    },
+    "space-cost": {
+      "name": "Space One · loss and repairs FAQ",
+      "url": "https://rentals.spacexone.com/faq/",
+      "checked": "2027-01-01"
+    },
+    "space-model": {
+      "name": "Space One · CHASING M2 S for rent",
+      "url": "https://rentals.spacexone.com/product/m2s001/",
+      "checked": "2027-01-01"
     }
   },
   "events": [
@@ -1055,7 +1245,7 @@
       "retained": null,
       "downtime": null,
       "record": "intuitive-liability",
-      "checked": "2026-12-30",
+      "checked": "2027-01-01",
       "id": "intuitive",
       "kind": "Settlement",
       "robot": "Intuitive Surgical · da Vinci",
@@ -1157,7 +1347,7 @@
       ],
       "risk": "recovery",
       "record": "whoi-nereus",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     {
       "id": "hercules",
@@ -1331,7 +1521,7 @@
       ],
       "risk": "autonomy",
       "record": null,
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     {
       "id": "leicester",
@@ -1448,7 +1638,7 @@
       ],
       "risk": "power",
       "record": null,
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     {
       "id": "seagull",
@@ -1471,7 +1661,7 @@
       ],
       "risk": "power",
       "record": null,
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     {
       "id": "elite",
@@ -1517,7 +1707,7 @@
       ],
       "risk": "power",
       "record": null,
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     {
       "id": "husqvarna",
@@ -1540,7 +1730,7 @@
       ],
       "risk": "update",
       "record": null,
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     {
       "market": "United States",
@@ -1958,6 +2148,124 @@
       "risk": "site-property",
       "record": null,
       "checked": "2026-12-31"
+    },
+    {
+      "id": "jp-teaching-impact",
+      "kind": "Incident",
+      "market": "Japan",
+      "robot": "Rented industrial robot · model undisclosed",
+      "title": "A collision while teaching a robot",
+      "use": "Programming a rented robot at a customer site",
+      "occurred": null,
+      "reported": null,
+      "impact": "The supplier says an inexperienced customer struck nearby equipment while teaching the robot. The robot needed repairs. The supplier does not identify the model, date or extent of damage to other equipment.",
+      "evidence": "TECHNO REACH says it used its movable property insurance and the customer paid JPY 0 for the repair. This establishes the customer’s share for this event only. The invoice, insurer payment and policy excess are unknown.",
+      "settlement": null,
+      "repair": "Repaired, cost not disclosed",
+      "retained": "JPY 0 for the customer’s robot repair, per the supplier. The owner’s share is unknown.",
+      "downtime": null,
+      "question": "Who pays for damage during programming and who pays to repair the equipment the robot hit?",
+      "refs": [
+        "jp-teach",
+        "jp-who"
+      ],
+      "risk": "teach-mode",
+      "record": "jp-teaching",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "theseus-stop",
+      "kind": "Incident",
+      "market": "Canadian Arctic",
+      "robot": "ISE · Theseus",
+      "title": "A two-day search under Arctic ice",
+      "use": "Cable laying and return transit under ice",
+      "occurred": null,
+      "reported": null,
+      "impact": "On its return leg Theseus missed a rendezvous. ISE says a programming error in its fail-safe logic stopped the vehicle on the seabed. The search located it after two days. The team corrected the fault and the mission continued.",
+      "evidence": "The 2007 account reports agreed terms that depended on an unrecovered total loss. The team found Theseus. The account gives no evidence that the contingent premium became payable or that the insurer paid a claim.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": "Two days to locate the vehicle. Total interruption not disclosed.",
+      "question": "Who can authorise a search before the insurer declares a total loss?",
+      "refs": [
+        "rov-underwriting",
+        "ise-deployment"
+      ],
+      "risk": "recovery",
+      "record": "theseus-cable",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "autosub-sicily",
+      "kind": "Incident",
+      "market": "Strait of Sicily",
+      "robot": "Autosub · research programme",
+      "title": "A robot stranded under a cliff overhang",
+      "use": "Subsea research",
+      "occurred": null,
+      "reported": null,
+      "impact": "The team hired an offshore vessel with a remotely operated vehicle to recover Autosub from beneath an overhang.",
+      "evidence": "The operators described this as one of two claims handled promptly and without dispute in their 2007 paper. They give no exact date, invoice or amount paid. The second case occurred off the UK.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Can the operator charter a support vessel immediately, and how much of that cost is eligible?",
+      "refs": [
+        "rov-operating"
+      ],
+      "risk": "recovery",
+      "record": "autosub-operations",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "autosub-mud",
+      "kind": "Incident",
+      "market": "South-west approaches to the UK",
+      "robot": "Autosub · research programme",
+      "title": "A recovery from a muddy seabed",
+      "use": "Subsea research",
+      "occurred": null,
+      "reported": null,
+      "impact": "The operators described a temporary stranding in mud that required an offshore support vessel equipped with a remotely operated vehicle.",
+      "evidence": "The same 2007 paper reports a claim for this operation. It gives no amount, date or unit identifier. The team described the recovery near Sicily separately.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Are the costs of retrieving an undamaged vehicle covered when mud prevents it from surfacing?",
+      "refs": [
+        "rov-operating"
+      ],
+      "risk": "recovery",
+      "record": "autosub-operations",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "autosub-ice",
+      "kind": "Incident",
+      "market": "Antarctica",
+      "robot": "NOC · Autosub2",
+      "title": "Mission 383 ends under an ice shelf",
+      "use": "Under-ice research",
+      "occurred": "2005-02-16",
+      "reported": null,
+      "impact": "Autosub2 became stranded 15 km under the Fimbul Ice Shelf. The inquiry identified a technical failure. Without the vehicle to examine, it could not identify the precise cause. The team considered both a power loss and an abort command.",
+      "evidence": "The operator had declined the under-ice quote and secured funding in advance to build a second vehicle. It kept insurance for other phases. Replacement funding is separate from the two earlier stranding claims and gives no evidence of an insurer payment.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": "Vehicle lost. The time to field a replacement is a different measure.",
+      "question": "If building and testing a replacement takes a year, can a cash settlement alone preserve the next research season?",
+      "refs": [
+        "autosub-inquiry",
+        "rov-operating"
+      ],
+      "risk": "mission-window",
+      "record": "autosub-operations",
+      "checked": "2027-01-01"
     }
   ],
   "histories": [
@@ -2065,7 +2373,7 @@
       "events": [],
       "records": [],
       "risk": "service",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     {
       "id": "ocado",
@@ -2930,6 +3238,171 @@
       "records": [],
       "risk": "site-property",
       "checked": "2026-12-31"
+    },
+    {
+      "id": "theseus",
+      "robot": "Theseus · cable-laying AUV",
+      "scope": "Single unit",
+      "use": "Canada · under-ice operations",
+      "note": "ISE’s technical sheet identifies the deployment. The insurance account appeared in 2007. Neither a premium invoice nor a settlement is available.",
+      "events": [
+        "theseus-stop"
+      ],
+      "records": [
+        "theseus-cable"
+      ],
+      "risk": "mission-window",
+      "steps": [
+        {
+          "when": "1992",
+          "entry": "Development begins for the Canadian Department of National Defence. The vehicle is designed to lay long fibre-optic cables under ice.",
+          "ref": "ise-deployment"
+        },
+        {
+          "when": "Initial approach",
+          "entry": "ISE reports an initial proposal asking for the vehicle’s full value up front, with half returned after a claim-free mission. This was an opening proposal.",
+          "ref": "rov-underwriting"
+        },
+        {
+          "when": "1994–96",
+          "entry": "The team tests subsystems, runs two full missions in open water and plans a search, including positioning aids, ice access and a second vehicle for recovery.",
+          "ref": "rov-underwriting"
+        },
+        {
+          "when": "Before deployment",
+          "entry": "ISE reports new terms of 1% of capital cost, rising to 8% in total if the vehicle is lost and unrecovered. The account gives a $25,000 deductible without identifying the currency.",
+          "ref": "rov-underwriting"
+        },
+        {
+          "when": "1996",
+          "entry": "The manufacturer reports multiple 220 km cable runs in 600 m of water during its 1996 deployment.",
+          "ref": "ise-deployment"
+        },
+        {
+          "when": "Final Arctic operation",
+          "entry": "The vehicle fails to arrive at a rendezvous. It is found after two days, a fault is corrected and the vehicle heads back. Retrieval and permanent loss have different consequences for the premium.",
+          "ref": "rov-underwriting"
+        }
+      ],
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "autosub",
+      "robot": "Autosub · research programme",
+      "scope": "Fleet",
+      "use": "UK · open water and ice shelves",
+      "note": "A programme history. The operators describe two strandings without identifying the serial numbers or exact dates. Only the under-ice loss is tied here to Autosub2.",
+      "events": [
+        "autosub-sicily",
+        "autosub-mud",
+        "autosub-ice"
+      ],
+      "records": [
+        "autosub-operations"
+      ],
+      "risk": "mission-window",
+      "steps": [
+        {
+          "when": "1995",
+          "entry": "After a transfer to university management, the team keeps specialist arrangements for subsea equipment.",
+          "ref": "rov-operating"
+        },
+        {
+          "when": "From 1996, dates unspecified",
+          "entry": "The team reports two claims involving hired support vessels, one near Sicily and one off the UK. No amounts are given.",
+          "ref": "rov-operating"
+        },
+        {
+          "when": "Before the under-ice campaigns",
+          "entry": "The team retains transit and open-water trial cover. It declines the under-ice price and arranges funding for a second unit to limit disruption.",
+          "ref": "rov-operating"
+        },
+        {
+          "when": "16 Feb 2005",
+          "entry": "Autosub2 is lost on mission 383. The inquiry places the robot 15 km under the Fimbul Ice Shelf.",
+          "ref": "autosub-inquiry"
+        },
+        {
+          "when": "2006 inquiry",
+          "entry": "Investigators identify a technical failure. Because the vehicle was never available for inspection, the assessment of individual causes remains probabilistic.",
+          "ref": "autosub-inquiry"
+        }
+      ],
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "rented-arm",
+      "robot": "Industrial rental · teaching incident",
+      "scope": "Single unit",
+      "use": "Japan · programming a rented robot",
+      "note": "A supplier’s account of one repair. Dates, serial number, insurer and policy payment are unknown. The account does not identify a robot brand.",
+      "events": [
+        "jp-teaching-impact"
+      ],
+      "records": [
+        "jp-teaching"
+      ],
+      "risk": "teach-mode",
+      "steps": [
+        {
+          "when": "Before dispatch",
+          "entry": "The provider says it arranges movable property insurance before shipping rented industrial robots and cobots.",
+          "ref": "jp-teach"
+        },
+        {
+          "when": "During teaching",
+          "entry": "An inexperienced user collides with equipment while teaching the robot. The supplier reports damage to the robot.",
+          "ref": "jp-teach"
+        },
+        {
+          "when": "After the collision",
+          "entry": "The supplier reports an insurance-assisted repair and no charge to the customer. It does not disclose the repair cost or any payment to the owner.",
+          "ref": "jp-teach"
+        }
+      ],
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "rov-registration",
+      "robot": "CHASING M2S, M2 PRO and M2 PRO MAX",
+      "scope": "Model family",
+      "use": "Japan · product-linked insurance",
+      "note": "Policy milestones for eligible models. This is a description of the programme. It does not establish that a specific buyer enrolled, claimed or renewed.",
+      "events": [],
+      "records": [
+        "rov-japan-included",
+        "rov-japan-liability",
+        "rov-japan-hull"
+      ],
+      "risk": "serial-swap",
+      "steps": [
+        {
+          "when": "From 1 Aug 2024",
+          "entry": "New units of three listed CHASING models purchased through authorised Japanese distribution can qualify. Check the exact model and package.",
+          "ref": "jp-rov-models"
+        },
+        {
+          "when": "Registration",
+          "entry": "Register each eligible purchase. The included year starts after registration is complete. A query about missing details can postpone the start.",
+          "ref": "jp-rov-attached"
+        },
+        {
+          "when": "During the year",
+          "entry": "The included liability cover has separate injury and property limits and a JPY 50,000 excess per accident.",
+          "ref": "jp-rov-caps"
+        },
+        {
+          "when": "After a replacement",
+          "entry": "Notify the agent promptly if the product number changes. The original term continues. A change of owner cannot be handled by simply renaming the holder.",
+          "ref": "jp-rov-models"
+        },
+        {
+          "when": "Year two",
+          "entry": "Aeroentry directs the owner to paid liability insurance. Verify the borrower, planned use and policy in force at renewal.",
+          "ref": "jp-rov-models"
+        }
+      ],
+      "checked": "2027-01-01"
     }
   ],
   "scenarios": [
@@ -3024,7 +3497,7 @@
         "aaib-morlais",
         "one-forms"
       ],
-      "checked": "2026-12-30",
+      "checked": "2027-01-01",
       "consequence": "Injury or property damage"
     },
     {
@@ -3604,6 +4077,148 @@
       ],
       "checked": "2026-12-31",
       "consequence": "A blocked entrance can cost more than the repair"
+    },
+    {
+      "id": "demo-custody",
+      "title": "A humanoid breaks a hired screen",
+      "exposure": "Property in the operator’s care",
+      "example": "During rehearsal a humanoid topples into a display that the organiser rented. The operator controls the display. A visitor is also injured.",
+      "impact": "Damage to the robot, an injury and a broken screen can involve three different sections. Control of a hired item can put it outside liability cover even when the owner is a third party.",
+      "question": "Does the schedule cover rehearsal and setup? Who owns or controls the display? Ask for the clause that covers property held for others and for the remaining limit after an earlier loss.",
+      "control": "Keep the venue inventory, handover times, serial numbers, test authorisation, operating mode, maintenance history and event log. Separate the three costs on the claim.",
+      "contrast": "CPIC’s Ningbo liability extension excludes certain property held for others. Its nearby-property extension requires ownership by the insured or user. ZhongAn separately describes decisions made by the robot as a potential liability trigger, with exclusions for managed property.",
+      "events": [],
+      "records": [
+        "ningbo-base",
+        "ningbo-visitor",
+        "ningbo-property",
+        "ningbo-defect",
+        "zhongan-liability",
+        "zhongan-damage",
+        "suzhou-picc"
+      ],
+      "refs": [
+        "ningbo-main",
+        "ningbo-liability",
+        "ningbo-nearby",
+        "ningbo-products",
+        "zhongan-body",
+        "zhongan-tpl",
+        "zhongan-register-damage",
+        "zhongan-register-tpl",
+        "suzhou-tpl"
+      ],
+      "consequence": "A claim can leave the display owner unpaid",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "teach-mode",
+      "title": "A rented arm collides during programming",
+      "exposure": "Testing and handover",
+      "example": "Before production starts, a customer moves a rented robot to teach it a path. The arm hits a fixture.",
+      "impact": "The repair, damage to the fixture and lost production can fall to different parties. The owner may pass an uninsured balance to the renter.",
+      "question": "Does cover start at dispatch, installation, acceptance or first use? Who is authorised to teach the robot, and is the customer’s exposure capped if an insurer declines the loss?",
+      "control": "Record transfer of custody, approved users, training, the system configuration, mode, incident log and separate estimates for the arm and the fixture.",
+      "contrast": "One Japanese supplier reports a repair at no cost to the customer. ORIX warns renters of possible shortfalls. FUTURE distinguishes demonstrations from rentals. Separately, a Chinese damage form excludes commissioning. Check the stage in the actual contract.",
+      "events": [
+        "jp-teaching-impact"
+      ],
+      "records": [
+        "jp-teaching",
+        "jp-orix",
+        "jp-future",
+        "zhongan-damage",
+        "ningbo-base"
+      ],
+      "refs": [
+        "jp-teach",
+        "jp-who",
+        "jp-shortfall",
+        "jp-trial",
+        "zhongan-body",
+        "ningbo-main"
+      ],
+      "consequence": "Repair bills before the first production shift",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "mission-window",
+      "title": "The replacement misses the next mission",
+      "exposure": "Continuity after a missing robot",
+      "example": "An underwater robot fails to return days before a chartered vessel leaves. Building another could take a year.",
+      "impact": "Equipment value, the cost of a failed search, a substitute vehicle and the loss of a deployment window are different financial exposures.",
+      "question": "What allows a search to start, when can the owner declare a loss, and is replacement hire conditional on a successful damage claim? Could a reserve unit preserve the next mission?",
+      "control": "Agree search authority and spending limits in advance. Keep mission plans, tested recovery procedures, last position, proof of expenses, time to deploy a spare and alternative survey dates.",
+      "contrast": "Theseus was located after two days. The Autosub team arranged funding for a second unit before a later loss. In a separate Japanese product, recovery expenses have their own cap and inability to retrieve the vehicle can exclude its value. No link to those missions is implied.",
+      "events": [
+        "theseus-stop",
+        "autosub-ice",
+        "autosub-sicily",
+        "autosub-mud"
+      ],
+      "records": [
+        "theseus-cable",
+        "autosub-operations",
+        "mun-explorer",
+        "rov-japan-hull",
+        "riskpoint-offshore",
+        "subsea-risk",
+        "gsr-offshore",
+        "segursub-rov",
+        "bridge-rov",
+        "insure24-rov",
+        "tropogo-rov",
+        "jp-rov-rental"
+      ],
+      "refs": [
+        "rov-underwriting",
+        "rov-operating",
+        "autosub-inquiry",
+        "jp-rov-hull",
+        "rov-no",
+        "rov-india",
+        "rov-uk",
+        "rov-spain",
+        "rov-deploy",
+        "rov-us",
+        "rov-control",
+        "space-rules",
+        "space-cost",
+        "space-model"
+      ],
+      "consequence": "The next operating window can close before a spare arrives",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "serial-swap",
+      "title": "The service centre sends a different serial number",
+      "exposure": "Identity, ownership and renewal",
+      "example": "A repair centre swaps the unit during the first year. The owner later sells the replacement to another company.",
+      "impact": "A change in serial number, an ownership transfer and a new warranty can have different effects on insurance. An unreported swap can leave the insured register out of date.",
+      "question": "Who confirms the new serial number and the exact start and end dates? Do age, excess, liability cover or the replacement allowance reset? What passes to a buyer?",
+      "control": "Keep registration, repair authorisation, identifiers before and after the swap, dispatch and receipt dates and any written acceptance of the change.",
+      "contrast": "Aeroentry’s Japanese benefit requires notification and keeps the original term. The US iRobot service plan has its own confirmation and provider obligations. In the UK, HEA’s appliance cover has a waiting period and an age-based contribution. Each applies to a different contract.",
+      "events": [],
+      "records": [
+        "rov-japan-included",
+        "rov-japan-liability",
+        "hea",
+        "irobot"
+      ],
+      "refs": [
+        "jp-rov-models",
+        "jp-rov-attached",
+        "jp-rov-caps",
+        "jp-rov-chasing",
+        "jp-rov-rc",
+        "jp-rov-rent",
+        "jp-rov-terms",
+        "hea-book",
+        "hea-ipid",
+        "irobot-terms"
+      ],
+      "consequence": "The replacement unit may have no verified cover",
+      "checked": "2027-01-01"
     }
   ],
   "profiles": [
@@ -3626,7 +4241,11 @@
         "renewal",
         "substitution",
         "handover",
-        "missing-log"
+        "missing-log",
+        "demo-custody",
+        "teach-mode",
+        "mission-window",
+        "serial-swap"
       ]
     },
     {
@@ -3642,7 +4261,8 @@
         "shared-limit",
         "listed",
         "function",
-        "renewal"
+        "renewal",
+        "serial-swap"
       ]
     },
     {
@@ -3668,7 +4288,9 @@
         "surge",
         "handover",
         "missing-log",
-        "site-property"
+        "site-property",
+        "demo-custody",
+        "teach-mode"
       ]
     },
     {
@@ -3695,7 +4317,10 @@
         "surge",
         "handover",
         "missing-log",
-        "site-property"
+        "site-property",
+        "teach-mode",
+        "mission-window",
+        "serial-swap"
       ]
     },
     {
@@ -3712,7 +4337,8 @@
         "shared-limit",
         "substitution",
         "handover",
-        "missing-log"
+        "missing-log",
+        "demo-custody"
       ]
     },
     {
@@ -3733,7 +4359,9 @@
         "substitution",
         "surge",
         "handover",
-        "site-property"
+        "site-property",
+        "demo-custody",
+        "teach-mode"
       ]
     },
     {
@@ -3772,7 +4400,9 @@
         "power",
         "listed",
         "substitution",
-        "handover"
+        "handover",
+        "mission-window",
+        "serial-swap"
       ]
     },
     {
