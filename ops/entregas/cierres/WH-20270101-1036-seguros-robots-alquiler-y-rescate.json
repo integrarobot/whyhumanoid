@@ -1,0 +1,51 @@
+{
+  "id": "WH-20270101-1036-seguros-robots-alquiler-y-rescate",
+  "tarea": "Revisar el mercado mundial de seguros de robots, los incidentes y el coste de alquilar o recuperar un equipo",
+  "origen": "Investigación diaria de seguros de robots",
+  "fecha": "2027-01-01T10:36:53+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Se incorporan 24 referencias y se revisan siete. La oferta española para HIOBOT queda como antecedente. El panel reúne 150 fichas y 32 muestran importes de distinto tipo. Solo una recoge una prima anual comunicada por el comprador.",
+    "En Japón, el lector puede comparar cinco modalidades y tres límites de responsabilidad. Para un dron submarino de 300.000 yenes y el límite inferior, la suma ilustrativa de los importes de responsabilidad y daños del plan B pasa de 33.900 a 47.700 yenes anuales cuando el propietario lo alquila a terceros.",
+    "Se añaden cinco incidentes sin atribuirles indemnizaciones, cuatro historiales y cuatro escenarios de riesgo. Hay 44 sucesos, incluidas ocho retiradas, 29 historiales con 130 hitos y 26 escenarios. El modelo de primas conserva sus cinco segmentos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Panel de seguros",
+      "url": "https://whyhumanoid.com/insurance/"
+    },
+    {
+      "etiqueta": "Tamaño del mercado y referencia de automóvil",
+      "url": "https://whyhumanoid.com/insurance/#market-size"
+    },
+    {
+      "etiqueta": "Tarifas por alquiler y búsqueda",
+      "url": "https://whyhumanoid.com/insurance/#subsea-pricing"
+    },
+    {
+      "etiqueta": "Responsabilidad y bienes en custodia",
+      "url": "https://whyhumanoid.com/insurance/#risk-demo-custody"
+    },
+    {
+      "etiqueta": "Historial de Theseus",
+      "url": "https://whyhumanoid.com/insurance/#history-theseus"
+    },
+    {
+      "etiqueta": "Datos y método",
+      "url": "https://whyhumanoid.com/insurance/#market-data"
+    }
+  ],
+  "despliegue": [
+    "PR 1292, versión f1545c4ee0, CI 53116923971 y Pages 53119742657 correctos."
+  ],
+  "verificaciones": [
+    "Se superaron 108 pruebas del panel y de seguridad del navegador. Se contrastaron los importes de Japón y seis modelos de cortacésped en Alemania con las fuentes originales.",
+    "Se verificaron los enlaces, las descargas, el selector con teclado, la navegación móvil y la lectura sin JavaScript. El ZIP contiene 17 tablas con 1.799 filas de distintos tipos, el modelo y la guía. Se comprobaron diez ediciones disponibles."
+  ],
+  "pendientes": [
+    "Validar primas efectivamente pagadas por uso, exposición y coste retenido. Los términos de una misión y las tarifas de un país no acreditan el precio de otras flotas."
+  ],
+  "siguiente_accion": "Continuar la revisión diaria y comprobar las tarifas para inicios posteriores al 9 de junio de 2027, así como las condiciones de custodia y sustitución."
+}
