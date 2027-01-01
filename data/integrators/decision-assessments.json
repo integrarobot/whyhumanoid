@@ -9,17 +9,17 @@
  "corpus": {
   "catalogue": {
    "tab": "Integrators",
-   "providers": 98,
-   "snapshot": "2026-12-31T18:20:46.000Z"
+   "providers": 103,
+   "snapshot": "2026-12-31T21:24:20.000Z"
   },
   "linked_evidence": {
    "tabs": [
     "Integrator Capabilities",
     "Integrator Projects"
    ],
-   "exported_at": "2026-12-31T18:20:46.000Z",
-   "capabilities": 126,
-   "projects": 91
+   "exported_at": "2026-12-31T21:24:20.000Z",
+   "capabilities": 132,
+   "projects": 98
   }
  },
  "criteria": [
@@ -343,54 +343,54 @@
   "Whether any requirement is met"
  ],
  "counts": {
-  "providers": 98,
-  "records": 784,
+  "providers": 103,
+  "records": 824,
   "by_criterion": {
    "paid_repetition": {
     "limited": 35,
-    "stated_only": 56,
+    "stated_only": 61,
     "unknown": 7
    },
    "fleet_performance": {
     "limited": 31,
     "stated_only": 5,
-    "unknown": 62
+    "unknown": 67
    },
    "operations_integration": {
     "limited": 19,
     "stated_only": 56,
-    "unknown": 23
+    "unknown": 28
    },
    "repeatable_delivery": {
     "limited": 15,
     "stated_only": 21,
-    "unknown": 62
+    "unknown": 67
    },
    "economics_contract": {
     "limited": 4,
     "stated_only": 50,
-    "unknown": 44
+    "unknown": 49
    },
    "data_learning": {
     "limited": 10,
     "stated_only": 32,
-    "unknown": 56
+    "unknown": 61
    },
    "team_domain": {
-    "limited": 57,
+    "limited": 60,
     "stated_only": 31,
-    "unknown": 10
+    "unknown": 12
    },
    "continuity_exit": {
     "limited": 7,
-    "stated_only": 72,
-    "unknown": 19
+    "stated_only": 73,
+    "unknown": 23
    }
   },
   "by_coverage": {
-   "limited": 178,
-   "stated_only": 323,
-   "unknown": 283
+   "limited": 181,
+   "stated_only": 329,
+   "unknown": 314
   }
  },
  "providers": [
@@ -5041,6 +5041,271 @@
      "criterion": "continuity_exit",
      "coverage": "unknown",
      "summary": "AIMBO AG · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "int_aispiria",
+   "name": "AIspiria",
+   "status": "humanoid",
+   "group": "offering",
+   "group_label": "Commercial offering",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "e7f53b31869e96483615cc6aaa0ec73e34e57069cad123f22ee0488fa51251aa",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "AIspiria (Casa degli Umanoidi) · UBTECH distribution and site integration Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "UBTECH distribution and site integration",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which Italian operator signed the acceptance report, for which task, and where are the technicians based?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_aispiria",
+       "field": "roles",
+       "excerpt": "UBTECH distribution and site integration",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Service description reviewed in December 2026",
+       "sources": [
+        {
+         "url": "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+         "locator": null
+        },
+        {
+         "url": "https://www.casadegliumanoidi.com/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "AIspiria (Casa degli Umanoidi) · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "AIspiria (Casa degli Umanoidi) · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "AIspiria (Casa degli Umanoidi) · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "AIspiria (Casa degli Umanoidi) · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "AIspiria (Casa degli Umanoidi) · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "unknown",
+     "summary": "AIspiria (Casa degli Umanoidi) · Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": []
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "AIspiria (Casa degli Umanoidi) · Spares, supported versions and the handover process are not established for a specific site.",
      "addressed": [],
      "unresolved": [
       {
@@ -30451,6 +30716,350 @@
    ]
   },
   {
+   "id": "int_infinite_machines",
+   "name": "Infinite Machines",
+   "status": "humanoid",
+   "group": "technical",
+   "group_label": "Published technical or research work",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "1ede39a9b51c31befc3d6c975ff2a4a49ab5ebe345a1728ffaee24fbd645fdc4",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Infinite Machines (Infinite Five) · Site assessment and pilot engineering Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Site assessment and pilot engineering",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "What task has a customer outside the group accepted, and what results and interventions were logged?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_infinite_machines",
+       "field": "roles",
+       "excerpt": "Site assessment and pilot engineering",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Turin test footage labelled October 2026. Service options undated.",
+       "sources": [
+        {
+         "url": "https://www.infinite-machines.ai/",
+         "locator": null
+        },
+        {
+         "url": "https://www.infinite-machines.ai/come-lavoriamo/index.html",
+         "locator": null
+        },
+        {
+         "url": "https://www.infinite-machines.ai/real-work-torino/index.html",
+         "locator": null
+        },
+        {
+         "url": "https://www.infinite-machines.ai/chi-siamo/index.html",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Infinite Machines (Infinite Five) · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Infinite Machines (Infinite Five) · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Infinite Machines (Infinite Five) · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Infinite Machines (Infinite Five) · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Infinite Machines (Infinite Five) · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "Infinite Machines (Infinite Five) · Infinite Machines identifies the group facility as its own test site and shows locally filmed reception and guidance tests. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "Infinite Machines identifies the group facility as its own test site and shows locally filmed reception and guidance tests.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_infinite_stamperia_turin",
+       "field": "results",
+       "excerpt": "Infinite Machines identifies the group facility as its own test site and shows locally filmed reception and guidance tests.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Original footage labelled October 2026",
+       "project_stage": "trial",
+       "sources": [
+        {
+         "url": "https://www.infinite-machines.ai/",
+         "locator": "Infinite Machines, Turin footage and test site."
+        },
+        {
+         "url": "https://www.infinite-machines.ai/real-work-torino/index.html",
+         "locator": "Infinite Machines, Turin footage and test site."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "stated_only",
+     "summary": "Infinite Machines (Infinite Five) · Infinite Machines includes updates, maintenance and assistance in its service model. For purchased robots, the contract defines training and service. On-site response times are unknown. Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [
+      {
+       "sub": "service_capacity",
+       "label": "Service capacity",
+       "basis": "stated",
+       "note": "Infinite Machines includes updates, maintenance and assistance in its service model. For purchased robots, the contract defines training and service. On-site response times are unknown.",
+       "remaining": "Spares, supported versions and the handover process are not established for a specific site.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_infinite_machines",
+       "field": "support",
+       "excerpt": "Infinite Machines includes updates, maintenance and assistance in its service model. For purchased robots, the contract defines training and service. On-site response times are unknown.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Turin test footage labelled October 2026. Service options undated.",
+       "sources": [
+        {
+         "url": "https://www.infinite-machines.ai/",
+         "locator": null
+        },
+        {
+         "url": "https://www.infinite-machines.ai/come-lavoriamo/index.html",
+         "locator": null
+        },
+        {
+         "url": "https://www.infinite-machines.ai/real-work-torino/index.html",
+         "locator": null
+        },
+        {
+         "url": "https://www.infinite-machines.ai/chi-siamo/index.html",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "int_innov8",
    "name": "Innov8 Robotics",
    "status": "humanoid",
@@ -37137,6 +37746,327 @@
    ]
   },
   {
+   "id": "int_madlab_italy",
+   "name": "MadLab 2.0",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "group_label": "Named project, corroborated",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "ed96a395d49bec9c9ac54ef52ef6402e6f03d1d5a7e67f95b337e9831f1aa2c2",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "MadLab 2.0 · Social robot programming and visitor experiences Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Social robot programming and visitor experiences",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which installations continued after the first sessions, and who maintained the applications?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_madlab_italy",
+       "field": "roles",
+       "excerpt": "Social robot programming and visitor experiences",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Palazzo Reale event on 18 May 2019. MuBa report on 28 August 2019. Galliera project announced in 2019 and sessions described on 21 December 2021. Econocom installation date undisclosed.",
+       "sources": [
+        {
+         "url": "https://madlab2.it/umanoidi-progetti/",
+         "locator": null
+        },
+        {
+         "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+         "locator": null
+        },
+        {
+         "url": "https://digitallibrary.cultura.gov.it/progetti/pepper/",
+         "locator": null
+        },
+        {
+         "url": "https://madlab2.it/pepper-al-muba/",
+         "locator": null
+        },
+        {
+         "url": "https://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/",
+         "locator": null
+        },
+        {
+         "url": "https://www.visitgenoa.it/en/node/5974",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "MadLab 2.0 · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "MadLab 2.0 · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "MadLab 2.0 · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "MadLab 2.0 · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "MadLab 2.0 · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "MadLab 2.0 · The museum used Pepper to guide a treasure hunt. The national cultural institute later described a quiz about the palace. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "The museum used Pepper to guide a treasure hunt. The national cultural institute later described a quiz about the palace.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_palazzo_reale_genoa_pepper",
+       "field": "results",
+       "excerpt": "The museum used Pepper to guide a treasure hunt. The national cultural institute later described a quiz about the palace.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Treasure hunt on 18 May 2019. Later applications described by the cultural institute.",
+       "project_stage": "demonstration",
+       "sources": [
+        {
+         "url": "https://www.visitgenoa.it/en/node/5974",
+         "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+        },
+        {
+         "url": "https://digitallibrary.cultura.gov.it/progetti/pepper/",
+         "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+        },
+        {
+         "url": "https://madlab2.it/pepper-al-muba/",
+         "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+        },
+        {
+         "url": "https://madlab2.it/umanoidi-progetti/",
+         "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "MadLab 2.0 · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
+    }
+   ]
+  },
+  {
    "id": "int_manhattan_associates",
    "name": "Manhattan Associates",
    "status": "humanoid",
@@ -43277,6 +44207,275 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_omitech",
+   "name": "Omitech Robot",
+   "status": "humanoid",
+   "group": "technical",
+   "group_label": "Published technical or research work",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "0999f25e4d1bd4a5dd1b2d4c2618b23991b18b274fb171ee93530e71227de8a0",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Omitech Robot · Social robotics research and software development Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Social robotics research and software development",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Who configured Pepper, how long did staff use it and which team provided on-site support?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_omitech",
+       "field": "roles",
+       "excerpt": "Social robotics research and software development",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Donation listed under 2017 by Omitech",
+       "sources": [
+        {
+         "url": "https://omitech.it/robot/progetti-rd/",
+         "locator": null
+        },
+        {
+         "url": "https://www.sdb.unipd.it/sites/sdb.unipd.it/files/PresentazionePepper_Gazzettino.PDF",
+         "locator": null
+        },
+        {
+         "url": "https://omitech.it/robot/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Omitech Robot · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Omitech Robot · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Omitech Robot · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Omitech Robot · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Omitech Robot · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "unknown",
+     "summary": "Omitech Robot · Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": []
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Omitech Robot · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },
@@ -59200,6 +60399,335 @@
    ]
   },
   {
+   "id": "int_scuola_robotica",
+   "name": "Scuola di Robotica",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "group_label": "Named project, corroborated",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "1b93cd7111a55637679ad177be0ae557097961877b16f6da2c54d29d172c3152",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Scuola di Robotica · Research, programming and education Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Research, programming and education",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which facilities continued using the applications and how much staff time did sessions require?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_scuola_robotica",
+       "field": "roles",
+       "excerpt": "Research, programming and education",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Galliera programme report on 21 December 2021. La Meridiana reports staff use on 30 March 2021 and posts a follow-up on 5 May 2021. Milan Digital Week article on 11 May 2020.",
+       "sources": [
+        {
+         "url": "https://www.scuoladirobotica.it/contattaci/",
+         "locator": null
+        },
+        {
+         "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+         "locator": null
+        },
+        {
+         "url": "https://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/",
+         "locator": null
+        },
+        {
+         "url": "https://www.scuoladirobotica.it/un-piccolo-robot-nel-paese-ritrovato/",
+         "locator": null
+        },
+        {
+         "url": "https://www.scuoladirobotica.it/il-robot-nao-al-paese-ritrovato-un-nuovo-assistente-per-i-residenti-della-struttura-assistenziale/5/",
+         "locator": null
+        },
+        {
+         "url": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+         "locator": null
+        },
+        {
+         "url": "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+         "locator": null
+        },
+        {
+         "url": "https://madlab2.it/pepper-al-muba/",
+         "locator": null
+        },
+        {
+         "url": "https://www.scuoladirobotica.it/il-robot-pepper-al-muba-nella-digital-week-milano-2020/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Scuola di Robotica · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Scuola di Robotica · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Scuola di Robotica · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Scuola di Robotica · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Scuola di Robotica · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "Scuola di Robotica · La Meridiana reports that staff used NAO for games and learning activities with residents. Scuola di Robotica describes its role in programming NAO. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "La Meridiana reports that staff used NAO for games and learning activities with residents. Scuola di Robotica describes its role in programming NAO.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_meridiana_monza_nao",
+       "field": "results",
+       "excerpt": "La Meridiana reports that staff used NAO for games and learning activities with residents. Scuola di Robotica describes its role in programming NAO.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Programme announced in May 2020. On 30 March 2021 the operator reported staff use and announced the 15 April presentation. Follow-up on 5 May 2021.",
+       "project_stage": "pilot",
+       "sources": [
+        {
+         "url": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+         "locator": "Operator account of sessions, presentation and programming announcement"
+        },
+        {
+         "url": "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+         "locator": "Operator account of sessions, presentation and programming announcement"
+        },
+        {
+         "url": "https://www.scuoladirobotica.it/un-piccolo-robot-nel-paese-ritrovato/",
+         "locator": "Operator account of sessions, presentation and programming announcement"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Scuola di Robotica · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
+    }
+   ]
+  },
+  {
    "id": "int_sir_robotics",
    "name": "SIR S.p.A.",
    "status": "humanoid",
@@ -66650,7 +68178,7 @@
    "group_label": "Commercial offering",
    "catalogue_status": "Humanoid-specific provider",
    "catalogue_reviewed_at": "2026-12-30",
-   "source_sha256": "3b5288e5b55bfb07f09c34f740cd323ada050ed22fb45919991fa0d842e6fdf7",
+   "source_sha256": "21ec4ea889630d5735a8819be782273e975732f839cc84a8c92b4f984a9f9819",
    "criteria": [
     {
      "criterion": "paid_repetition",

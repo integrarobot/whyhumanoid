@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the whyhumanoid master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-31T18:20:46.000Z",
+ "snapshot": "2026-12-31T21:24:20.000Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 98
+  "rows": 103
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 93,
+   "count": 98,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -108,7 +108,12 @@
     "int_id_industrial_dynamics",
     "int_diligent_robotics",
     "int_hexagon_robotics",
-    "int_fill_gurten"
+    "int_fill_gurten",
+    "int_aispiria",
+    "int_infinite_machines",
+    "int_omitech",
+    "int_madlab_italy",
+    "int_scuola_robotica"
    ]
   },
   {
@@ -141,7 +146,7 @@
    "status": "humanoid",
    "label": "Named project, corroborated",
    "explanation": "A named customer or partner project confirmed by the customer, a partner or a joint announcement. Pilot or proof-of-concept scale unless the sources say more.",
-   "count": 21
+   "count": 23
   },
   {
    "id": "provider_project",
@@ -169,14 +174,14 @@
    "status": "humanoid",
    "label": "Published technical or research work",
    "explanation": "Published documentation, code, lab engineering or a university-confirmed collaboration. Not a customer deployment.",
-   "count": 11
+   "count": 13
   },
   {
    "id": "offering",
    "status": "humanoid",
    "label": "Commercial offering",
    "explanation": "A described humanoid product or service offering, sometimes with a demonstrator or a proposed protocol. No named completed humanoid project.",
-   "count": 27
+   "count": 28
   },
   {
    "id": "simulation",
@@ -201,11 +206,11 @@
   }
  ],
  "counts": {
-  "providers": 98,
-  "humanoid": 93,
+  "providers": 103,
+  "humanoid": 98,
   "projects": 8,
-  "linked_projects": 91,
-  "capabilities": 126,
+  "linked_projects": 98,
+  "capabilities": 132,
   "tasks": [
    {
     "id": "part_handling",
@@ -250,7 +255,7 @@
    {
     "id": "guidance_reception",
     "label": "Guidance and reception",
-    "count": 7
+    "count": 9
    },
    {
     "id": "data_collection",
@@ -260,7 +265,7 @@
    {
     "id": "research_education",
     "label": "Research and education",
-    "count": 3
+    "count": 4
    },
    {
     "id": "events",
@@ -272,7 +277,7 @@
    {
     "id": "lead",
     "label": "Lead or system integration",
-    "count": 27
+    "count": 28
    },
    {
     "id": "oem",
@@ -282,14 +287,14 @@
    {
     "id": "specialist",
     "label": "Specialist",
-    "count": 24
+    "count": 25
    }
   ],
   "regions": [
    {
     "id": "r-europe",
     "label": "Europe (a European country or Europe named)",
-    "count": 36
+    "count": 37
    },
    {
     "id": "r-usa",
@@ -331,7 +336,7 @@
   ],
   "priced": 4,
   "corroborated_projects": 4,
-  "named_projects": 94,
+  "named_projects": 101,
   "reviewed_projects": 9,
   "dossier_stages": [
    {
@@ -342,44 +347,44 @@
    {
     "id": "demonstration",
     "label": "Demonstration",
-    "count": 11
+    "count": 13
    },
    {
     "id": "trial",
     "label": "Trial",
-    "count": 29
+    "count": 32
    },
    {
     "id": "pilot",
     "label": "Pilot",
-    "count": 20
+    "count": 21
    },
    {
     "id": "deployment",
     "label": "Deployment",
-    "count": 19
+    "count": 20
    }
   ],
   "roles": [
    {
     "id": "distribution",
     "label": "Distribution and supply",
-    "count": 23
+    "count": 24
    },
    {
     "id": "integration",
     "label": "System integration",
-    "count": 65
+    "count": 66
    },
    {
     "id": "software",
     "label": "Software and AI",
-    "count": 46
+    "count": 47
    },
    {
     "id": "engineering",
     "label": "Engineering and R&D",
-    "count": 26
+    "count": 27
    },
    {
     "id": "training",
@@ -406,7 +411,7 @@
    {
     "id": "design",
     "label": "Solution and workflow design",
-    "count": 20
+    "count": 21
    },
    {
     "id": "integration",
@@ -441,7 +446,7 @@
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 50
+    "count": 53
    },
    {
     "id": "operations",
@@ -483,7 +488,7 @@
    {
     "id": "ubtech",
     "label": "UBTECH",
-    "count": 6
+    "count": 7
    },
    {
     "id": "pudu",
@@ -493,7 +498,7 @@
    {
     "id": "nao",
     "label": "NAO",
-    "count": 1
+    "count": 2
    },
    {
     "id": "atlas",
@@ -558,29 +563,29 @@
    {
     "id": "none",
     "label": "No humanoid platform named",
-    "count": 37
+    "count": 40
    }
   ],
   "sectors": [
    {
     "id": "manufacturing",
     "label": "Manufacturing and industry",
-    "count": 55
+    "count": 56
    },
    {
     "id": "logistics",
     "label": "Warehousing and logistics",
-    "count": 38
+    "count": 39
    },
    {
     "id": "research",
     "label": "Research and education",
-    "count": 41
+    "count": 44
    },
    {
     "id": "retail",
     "label": "Retail, hospitality and reception",
-    "count": 19
+    "count": 21
    },
    {
     "id": "healthcare",
@@ -652,7 +657,7 @@
    {
     "id": "italy",
     "label": "Italy",
-    "count": 1
+    "count": 2
    },
    {
     "id": "united-kingdom",
@@ -762,7 +767,7 @@
    {
     "id": "not-established",
     "label": "Not established",
-    "count": 37
+    "count": 41
    }
   ]
  },
@@ -770,61 +775,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 94,
+   "established": 99,
    "unknown": 4
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
-   "established": 63,
-   "unknown": 35
+   "established": 64,
+   "unknown": 39
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 93,
+   "established": 98,
    "unknown": 5
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 67,
-   "unknown": 31
+   "established": 71,
+   "unknown": 32
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 90,
+   "established": 95,
    "unknown": 8
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
    "established": 59,
-   "unknown": 39
+   "unknown": 44
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 71,
-   "unknown": 27
+   "established": 74,
+   "unknown": 29
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 97,
+   "established": 102,
    "unknown": 1
   },
   {
    "field": "pricing",
    "label": "Pricing",
-   "established": 29,
-   "unknown": 69
+   "established": 30,
+   "unknown": 73
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 88,
+   "established": 93,
    "unknown": 10
   }
  ],
@@ -1566,13 +1571,13 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-31T18:20:46.000Z",
+  "exported_at": "2026-12-31T21:24:20.000Z",
   "present": {
    "capabilities": true,
    "projects": true
   },
-  "capabilities": 126,
-  "projects": 91,
+  "capabilities": 132,
+  "projects": 98,
   "linked_to_reviewed": [
    {
     "evidence_id": "proj_mine_txistu_polo_iris",
@@ -13794,6 +13799,40 @@
       "training",
       "support"
      ]
+    },
+    {
+     "id": "cap_umotion_vipahelda_delivery",
+     "provider_id": "int_umotion",
+     "service": "Equipment supply",
+     "task": "Deliver equipment",
+     "tasks": [],
+     "platform": "Unitree G1 EDU",
+     "service_territory": "Netherlands, delivery location only",
+     "delivery": "Hardware delivery",
+     "delivery_kind": null,
+     "interfaces": "Not established in reviewed sources",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "provider_documented",
+     "statement": "Umotion reports handing over a Unitree G1 EDU to VipaHelda BV in Capelle aan den IJssel. The customer planned to train the robot itself.",
+     "source": {
+      "url": "https://umotion.ai/en/news/g1-edu-vipahelda",
+      "locator": "Umotion delivery note dated 8 October 2026, equipment handover and proposed customer training"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "A delivery alone does not establish a deployed task.",
+     "delivery_kind_basis": null,
+     "project_id": null,
+     "task_status": "documented",
+     "territories": [
+      "netherlands"
+     ],
+     "platforms": [
+      "unitree",
+      "unitree-g1"
+     ],
+     "services": [
+      "software"
+     ]
     }
    ],
    "links": {
@@ -16034,6 +16073,615 @@
     "software": null,
     "makers": []
    }
+  },
+  {
+   "id": "int_aispiria",
+   "sheet_row": 99,
+   "name": "AIspiria (Casa degli Umanoidi)",
+   "display_name": "AIspiria",
+   "url": "https://www.casadegliumanoidi.com/",
+   "status": "humanoid",
+   "group": "offering",
+   "basis": "Provider describes an integration offer. Customer acceptance remains unverified.",
+   "tags": {
+    "roles": [
+     "distribution",
+     "integration"
+    ],
+    "services": [
+     "design",
+     "support"
+    ],
+    "platforms": [
+     "ubtech"
+    ],
+    "sectors": [
+     "manufacturing",
+     "logistics"
+    ],
+    "territories": [
+     "italy"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "lead"
+    ],
+    "delivery_documented": [],
+    "capability_territories": [
+     "italy"
+    ],
+    "capability_platforms": [
+     "ubtech"
+    ],
+    "regions": [
+     "r-europe"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "AIspiria (Casa degli Umanoidi)",
+    "url": "https://www.casadegliumanoidi.com/",
+    "description": "AIspiria offers an on-site test against agreed targets before a customer signs off on a purchase or rental. Its published process includes maintenance and on-site support.",
+    "provider_id": "int_aispiria",
+    "canonical_name": "AIspiria (Casa degli Umanoidi)",
+    "roles": "UBTECH distribution and site integration",
+    "evidenced_location": "Italy. The profile mentions Brescia and the footer lists Arma di Taggia. The service base is unclear.",
+    "service_coverage": "Italy, according to AIspiria. Regional response times are unknown.",
+    "humanoid_platforms": "UBTECH Walker S2 and Walker C",
+    "services": "Map workflows and test an agreed task at the customer site",
+    "sectors": "Warehousing and manufacturing",
+    "humanoid_claim_status": "Explicit humanoid application: UBTECH Walker S2 and Walker C",
+    "evidence_stage": "Provider describes an integration offer. Customer acceptance remains unverified.",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "ERP and WMS review during assessment",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Maintenance, on-site assistance and updates offered",
+    "delivery_model": "Test followed by purchase or operating rental",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://www.casadegliumanoidi.com/chi-siamo-aispiria\nhttps://www.casadegliumanoidi.com/",
+    "source_dates": "Service description reviewed in December 2026",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Provider describes an integration offer. Customer acceptance remains unverified.",
+    "limitations": "Which Italian operator signed the acceptance report, for which task, and where are the technicians based?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "humanoid_project",
+    "teleoperation_and_data",
+    "pricing"
+   ],
+   "sources": [
+    "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+    "https://www.casadegliumanoidi.com/"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_aispiria_service_scope",
+     "provider_id": "int_aispiria",
+     "service": "UBTECH distribution and site integration",
+     "task": "Test an agreed task against customer targets",
+     "tasks": [],
+     "platform": "UBTECH Walker S2 and Walker C",
+     "service_territory": "Italy, according to AIspiria. Regional response times are unknown.",
+     "delivery": "Test followed by purchase or operating rental",
+     "delivery_kind": "lead",
+     "interfaces": "ERP and WMS review during assessment",
+     "support": "Maintenance, on-site assistance and updates offered",
+     "evidence_stage": "offered",
+     "statement": "AIspiria describes a joint definition of metrics, a live on-site test and a written acceptance step.",
+     "source": {
+      "url": "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+      "locator": "Come operiamo"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "No customer acceptance or regional response time verified.",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "offered",
+     "territories": [
+      "italy"
+     ],
+     "platforms": [
+      "ubtech"
+     ],
+     "services": [
+      "integration",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": [
+     "UBTECH"
+    ]
+   }
+  },
+  {
+   "id": "int_infinite_machines",
+   "sheet_row": 100,
+   "name": "Infinite Machines (Infinite Five)",
+   "display_name": "Infinite Machines",
+   "url": "https://www.infinite-machines.ai/",
+   "status": "humanoid",
+   "group": "technical",
+   "basis": "Provider reports an internal trial",
+   "tags": {
+    "roles": [
+     "engineering"
+    ],
+    "services": [
+     "support"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "retail"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Infinite Machines (Infinite Five)",
+    "url": "https://www.infinite-machines.ai/",
+    "description": "The Infinite Five group uses its Turin print facility to test humanoid applications. Its original footage concerns reception and guidance. The inspection video comes from a manufacturer.",
+    "provider_id": "int_infinite_machines",
+    "canonical_name": "Infinite Machines (Infinite Five)",
+    "roles": "Site assessment and pilot engineering",
+    "evidenced_location": "Turin, Italy, group test facility",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Humanoid, model undisclosed",
+    "services": "Test visitor reception and guidance",
+    "sectors": "Visitor services at a printing facility",
+    "humanoid_claim_status": "Explicit humanoid application: Humanoid, model undisclosed",
+    "evidence_stage": "Provider reports an internal trial",
+    "humanoid_project": "Stamperia Artistica Nazionale in Turin",
+    "software_stack": "Workflow integration proposed",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Infinite Machines includes updates, maintenance and assistance in its service model. For purchased robots, the contract defines training and service. On-site response times are unknown.",
+    "delivery_model": "Purchase, rental or payment for work performed under a service contract",
+    "pricing": "Pricing depends on the task, environment and integration requirements. No public amount in the reviewed offer.",
+    "source_urls": "https://www.infinite-machines.ai/\nhttps://www.infinite-machines.ai/come-lavoriamo/index.html\nhttps://www.infinite-machines.ai/real-work-torino/index.html\nhttps://www.infinite-machines.ai/chi-siamo/index.html",
+    "source_dates": "Turin test footage labelled October 2026. Service options undated.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Provider reports an internal trial",
+    "limitations": "What task has a customer outside the group accepted, and what results and interventions were logged?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data"
+   ],
+   "sources": [
+    "https://www.infinite-machines.ai/",
+    "https://www.infinite-machines.ai/come-lavoriamo/index.html",
+    "https://www.infinite-machines.ai/real-work-torino/index.html",
+    "https://www.infinite-machines.ai/chi-siamo/index.html"
+   ],
+   "projects": [
+    "proj_infinite_stamperia_turin"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_infinite_machines_service_scope",
+     "provider_id": "int_infinite_machines",
+     "service": "Site assessment and pilot engineering",
+     "task": "Define a pilot for one workplace task",
+     "tasks": [],
+     "platform": "Humanoid, model undisclosed",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Purchase, rental or payment for work performed under a service contract",
+     "delivery_kind": null,
+     "interfaces": "Workflow integration proposed",
+     "support": "The provider includes maintenance, updates and assistance under its service model. On-site repair coverage is unknown.",
+     "evidence_stage": "offered",
+     "statement": "Infinite Machines offers process assessment, pilot design, training and integration. Its service terms differ between purchase and managed operation.",
+     "source": {
+      "url": "https://www.infinite-machines.ai/come-lavoriamo/index.html",
+      "locator": "Service process and commercial options, including purchase terms and robotics as a service"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "The Turin tests are internal. No customer acceptance or field performance established.",
+     "delivery_kind_basis": null,
+     "project_id": null,
+     "task_status": "offered",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "assessment",
+      "design",
+      "integration",
+      "pilots",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_omitech",
+   "sheet_row": 101,
+   "name": "Omitech Robot",
+   "display_name": "Omitech Robot",
+   "url": "https://omitech.it/robot/",
+   "status": "humanoid",
+   "group": "technical",
+   "basis": "Provider account of a donation and demonstration",
+   "tags": {
+    "roles": [
+     "software"
+    ],
+    "services": [],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "research"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [
+     "specialist"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Omitech Robot",
+    "url": "https://omitech.it/robot/",
+    "description": "Omitech donated Pepper to a paediatric unit in Padua. Its current robotics work includes Vivaldi, a cloud orchestration platform. The hospital reference only establishes a donation and interaction.",
+    "provider_id": "int_omitech",
+    "canonical_name": "Omitech Robot",
+    "roles": "Social robotics research and software development",
+    "evidenced_location": "Padua, Italy",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Pepper",
+    "services": "Donated Pepper to a paediatric unit in Padua",
+    "sectors": "Social robotics and research",
+    "humanoid_claim_status": "Explicit humanoid application: Pepper",
+    "evidence_stage": "Provider account of a donation and demonstration",
+    "humanoid_project": "Padua paediatric unit",
+    "software_stack": "Vivaldi is a separate offering. Its use at the hospital is unconfirmed.",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Donation in the cited case. Commercial terms unknown.",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://omitech.it/robot/progetti-rd/\nhttps://www.sdb.unipd.it/sites/sdb.unipd.it/files/PresentazionePepper_Gazzettino.PDF\nhttps://omitech.it/robot/",
+    "source_dates": "Donation listed under 2017 by Omitech",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Provider account of a donation and demonstration",
+    "limitations": "Who configured Pepper, how long did staff use it and which team provided on-site support?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "support",
+    "pricing"
+   ],
+   "sources": [
+    "https://omitech.it/robot/progetti-rd/",
+    "https://www.sdb.unipd.it/sites/sdb.unipd.it/files/PresentazionePepper_Gazzettino.PDF",
+    "https://omitech.it/robot/"
+   ],
+   "projects": [
+    "proj_padua_paediatrics_pepper"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_omitech_service_scope",
+     "provider_id": "int_omitech",
+     "service": "Social robotics research and software development",
+     "task": "Donated Pepper to a paediatric unit in Padua",
+     "tasks": [],
+     "platform": "Pepper",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Donation in the cited case. Commercial terms unknown.",
+     "delivery_kind": "specialist",
+     "interfaces": "Vivaldi is a separate offering. Its use at the hospital is unconfirmed.",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "provider_documented",
+     "statement": "Omitech lists a Pepper donation to the paediatric unit of a hospital in Padua.",
+     "source": {
+      "url": "https://omitech.it/robot/progetti-rd/",
+      "locator": "2017, Pepper il Robot umanoide"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "Donation only. No integration contract or on-site service established.",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_padua_paediatrics_pepper",
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "software"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_madlab_italy",
+   "sheet_row": 102,
+   "name": "MadLab 2.0",
+   "display_name": "MadLab 2.0",
+   "url": "https://madlab2.it/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "Partner and cultural institution accounts",
+   "tags": {
+    "roles": [],
+    "services": [],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "research",
+     "retail"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "guidance_reception",
+     "research_education"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "MadLab 2.0",
+    "url": "https://madlab2.it/",
+    "description": "MadLab and Scuola di Robotica jointly programmed Pepper for a Genoa hospital. MadLab also worked on visitor interactions in museums and a corporate reception.",
+    "provider_id": "int_madlab_italy",
+    "canonical_name": "MadLab 2.0",
+    "roles": "Social robot programming and visitor experiences",
+    "evidenced_location": "Genoa, Italy",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Pepper",
+    "services": "Program interactive sessions and visitor activities",
+    "sectors": "Museums, research and corporate reception",
+    "humanoid_claim_status": "Explicit humanoid application: Pepper",
+    "evidence_stage": "Partner and cultural institution accounts",
+    "humanoid_project": "Galliera, Palazzo Reale, MuBa and Econocom",
+    "software_stack": "Social robot applications",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Application projects and facilitated events",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://madlab2.it/umanoidi-progetti/\nhttps://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/\nhttps://digitallibrary.cultura.gov.it/progetti/pepper/\nhttps://madlab2.it/pepper-al-muba/\nhttps://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/\nhttps://www.visitgenoa.it/en/node/5974",
+    "source_dates": "Palazzo Reale event on 18 May 2019. MuBa report on 28 August 2019. Galliera project announced in 2019 and sessions described on 21 December 2021. Econocom installation date undisclosed.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. Partner and cultural institution accounts",
+    "limitations": "Which installations continued after the first sessions, and who maintained the applications?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "support",
+    "pricing"
+   ],
+   "sources": [
+    "https://madlab2.it/umanoidi-progetti/",
+    "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+    "https://digitallibrary.cultura.gov.it/progetti/pepper/",
+    "https://madlab2.it/pepper-al-muba/",
+    "https://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/",
+    "https://www.visitgenoa.it/en/node/5974"
+   ],
+   "projects": [
+    "proj_econocom_pepper_reception",
+    "proj_galliera_genoa_rosa",
+    "proj_muba_milan_pepper",
+    "proj_palazzo_reale_genoa_pepper"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_madlab_italy_service_scope",
+     "provider_id": "int_madlab_italy",
+     "service": "Social robot programming and visitor experiences",
+     "task": "Provide and program Pepper with a research partner",
+     "tasks": [
+      "research_education"
+     ],
+     "platform": "Pepper",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Application projects and facilitated events",
+     "delivery_kind": null,
+     "interfaces": "Social robot applications",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "partner_documented",
+     "statement": "Scuola di Robotica attributes the supply and programming of Pepper to the two organisations jointly.",
+     "source": {
+      "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "locator": "Ro.sa project participants"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "The research partnership does not establish a maintenance arrangement or ongoing use.",
+     "delivery_kind_basis": null,
+     "project_id": "proj_galliera_genoa_rosa",
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "software"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_scuola_robotica",
+   "sheet_row": 103,
+   "name": "Scuola di Robotica",
+   "display_name": "Scuola di Robotica",
+   "url": "https://www.scuoladirobotica.it/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "Operator confirms staff-led sessions with NAO in Monza",
+   "tags": {
+    "roles": [],
+    "services": [
+     "support"
+    ],
+    "platforms": [
+     "nao"
+    ],
+    "sectors": [
+     "research"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "guidance_reception"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [
+     "nao"
+    ],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Scuola di Robotica",
+    "url": "https://www.scuoladirobotica.it/",
+    "description": "Scuola di Robotica helped program social robots for staff-supervised activities at Galliera Hospital in Genoa and at Il Paese Ritrovato in Monza.",
+    "provider_id": "int_scuola_robotica",
+    "canonical_name": "Scuola di Robotica",
+    "roles": "Research, programming and education",
+    "evidenced_location": "Genoa, Italy",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Pepper and NAO",
+    "services": "Program staff-led group activities",
+    "sectors": "Research, education and residential care",
+    "humanoid_claim_status": "Explicit humanoid application: Pepper and NAO",
+    "evidence_stage": "Operator confirms staff-led sessions with NAO in Monza",
+    "humanoid_project": "Galliera, Il Paese Ritrovato and MuBa",
+    "software_stack": "Activity programming for social robots",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Support availability by model and site is unknown.",
+    "delivery_model": "Collaborative research and training",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://www.scuoladirobotica.it/contattaci/\nhttps://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/\nhttps://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/\nhttps://www.scuoladirobotica.it/un-piccolo-robot-nel-paese-ritrovato/\nhttps://www.scuoladirobotica.it/il-robot-nao-al-paese-ritrovato-un-nuovo-assistente-per-i-residenti-della-struttura-assistenziale/5/\nhttps://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/\nhttps://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/\nhttps://madlab2.it/pepper-al-muba/\nhttps://www.scuoladirobotica.it/il-robot-pepper-al-muba-nella-digital-week-milano-2020/",
+    "source_dates": "Galliera programme report on 21 December 2021. La Meridiana reports staff use on 30 March 2021 and posts a follow-up on 5 May 2021. Milan Digital Week article on 11 May 2020.",
+    "reviewed_at": "2026-12-31",
+    "verification": "Public-source review. La Meridiana identifies Scuola di Robotica as a partner. Further work at Galliera is reported by the project team.",
+    "limitations": "Which facilities continued using the applications and how much staff time did sessions require?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "pricing"
+   ],
+   "sources": [
+    "https://www.scuoladirobotica.it/contattaci/",
+    "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+    "https://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/",
+    "https://www.scuoladirobotica.it/un-piccolo-robot-nel-paese-ritrovato/",
+    "https://www.scuoladirobotica.it/il-robot-nao-al-paese-ritrovato-un-nuovo-assistente-per-i-residenti-della-struttura-assistenziale/5/",
+    "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+    "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+    "https://madlab2.it/pepper-al-muba/",
+    "https://www.scuoladirobotica.it/il-robot-pepper-al-muba-nella-digital-week-milano-2020/"
+   ],
+   "projects": [
+    "proj_galliera_genoa_rosa",
+    "proj_meridiana_monza_nao",
+    "proj_muba_milan_pepper"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_scuola_robotica_service_scope",
+     "provider_id": "int_scuola_robotica",
+     "service": "Research, programming and education",
+     "task": "Program group activities for staff use",
+     "tasks": [],
+     "platform": "NAO",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Collaborative research and training",
+     "delivery_kind": null,
+     "interfaces": "Activity programming for social robots",
+     "support": "Support availability by model and site is unknown.",
+     "evidence_stage": "customer_documented",
+     "statement": "La Meridiana identifies Scuola di Robotica as a project partner and reports that staff used NAO in activities with residents in Monza.",
+     "source": {
+      "url": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+      "locator": "Operator account of staff use at Il Paese Ritrovato"
+     },
+     "checked_at": "2026-12-31",
+     "limitations": "The operator describes historical activities. Staff time and current use are unknown.",
+     "delivery_kind_basis": null,
+     "project_id": "proj_meridiana_monza_nao",
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [
+      "nao"
+     ],
+     "services": [
+      "software",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
   }
  ],
  "projects": [
@@ -17833,6 +18481,59 @@
    }
   },
   {
+   "id": "proj_econocom_pepper_reception",
+   "name": "Pepper in an Econocom reception area",
+   "type": "linked",
+   "type_label": "Deployment",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_madlab_italy",
+     "role": "Collaborator"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_econocom_pepper_reception",
+    "name": "Pepper in an Econocom reception area",
+    "customer": "Econocom",
+    "site": "Office not specified",
+    "country": "Not disclosed",
+    "platforms": "Pepper",
+    "task": "Welcome visitors and introduce the company",
+    "tasks": [
+     "guidance_reception"
+    ],
+    "stage": "deployment",
+    "participants": [
+     {
+      "provider_id": "int_madlab_italy",
+      "role": "Collaborator",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "Installation date not disclosed",
+    "results": "MadLab reports that Econocom installed Pepper with its help and used the robot to welcome visitors in reception.",
+    "conditions": "Deployment stage based solely on a provider report. The location, duration and continued use are unknown.",
+    "sources": [
+     {
+      "url": "https://madlab2.it/umanoidi-progetti/",
+      "locator": "Pepper a Econocom"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "Historical installation reported by the provider. Confirm the specific site, actual use and current status before recommending local support.",
+    "unknown": [
+     "site",
+     "country"
+    ],
+    "reported": []
+   }
+  },
+  {
    "id": "proj_extend_adrian_scripps",
    "name": "Adrian Scripps apple packing-line quality control",
    "type": "linked",
@@ -18106,6 +18807,78 @@
     "limitations": "Customer statement as reported by the press. Scaled use is a joint plan, and the customer also supplies the batteries.",
     "unknown": [],
     "reported": []
+   }
+  },
+  {
+   "id": "proj_galliera_genoa_rosa",
+   "name": "RO.SA exercise sessions at Galliera",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_madlab_italy",
+     "role": "Joint robot supply and programming"
+    },
+    {
+     "id": "int_scuola_robotica",
+     "role": "Joint robot supply and programming"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_galliera_genoa_rosa",
+    "name": "RO.SA exercise sessions at Galliera",
+    "customer": "Galliera Hospital",
+    "site": "Genoa, Liguria",
+    "country": "Italy",
+    "platforms": "Pepper",
+    "task": "Guide group exercise sessions",
+    "tasks": [],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_madlab_italy",
+      "role": "Joint robot supply and programming",
+      "kind": null,
+      "kind_basis": null
+     },
+     {
+      "provider_id": "int_scuola_robotica",
+      "role": "Joint robot supply and programming",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "Project described in 2019. Sessions reported in 2021.",
+    "results": "The programme partner describes initial group sessions with Pepper at Galliera.",
+    "conditions": "Staff supervised this experiment. The reports do not establish routine care.",
+    "sources": [
+     {
+      "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+      "locator": "RO.SA participant list and report of first sessions"
+     },
+     {
+      "url": "https://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/",
+      "locator": "RO.SA participant list and report of first sessions"
+     },
+     {
+      "url": "https://madlab2.it/umanoidi-progetti/",
+      "locator": "RO.SA participant list and report of first sessions"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "Historical experiment. No clinical conclusion, routine service or current use established.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_madlab_italy",
+      "capability_id": "cap_madlab_italy_service_scope",
+      "evidence_stage": "partner_documented"
+     }
+    ]
    }
   },
   {
@@ -18791,6 +19564,60 @@
    }
   },
   {
+   "id": "proj_infinite_stamperia_turin",
+   "name": "Turin reception and guidance tests",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_infinite_machines",
+     "role": "Group test team"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_infinite_stamperia_turin",
+    "name": "Turin reception and guidance tests",
+    "customer": "Stamperia Artistica Nazionale (same group)",
+    "site": "Turin, Piedmont",
+    "country": "Italy",
+    "platforms": "Humanoid, model undisclosed",
+    "task": "Test greeting and guidance at a group facility",
+    "tasks": [],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_infinite_machines",
+      "role": "Group test team",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "Original footage labelled October 2026",
+    "results": "Infinite Machines identifies the group facility as its own test site and shows locally filmed reception and guidance tests.",
+    "conditions": "Internal validation. The inspection demonstration uses manufacturer footage. No measured production output is reported.",
+    "sources": [
+     {
+      "url": "https://www.infinite-machines.ai/",
+      "locator": "Infinite Machines, Turin footage and test site."
+     },
+     {
+      "url": "https://www.infinite-machines.ai/real-work-torino/index.html",
+      "locator": "Infinite Machines, Turin footage and test site."
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "No external client, production task, measured output or operating contract established.",
+    "unknown": [
+     "platforms"
+    ],
+    "reported": []
+   }
+  },
+  {
    "id": "proj_intbot_otonomus",
    "name": "Oto at Otonomus Hotel",
    "type": "linked",
@@ -19066,6 +19893,68 @@
     "limitations": "The customer is also a development partner. Robot count, hours and error rate are not published.",
     "unknown": [],
     "reported": []
+   }
+  },
+  {
+   "id": "proj_meridiana_monza_nao",
+   "name": "NAO group activities at Il Paese Ritrovato",
+   "type": "linked",
+   "type_label": "Pilot",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_scuola_robotica",
+     "role": "Project partner named for robot programming"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_meridiana_monza_nao",
+    "name": "NAO group activities at Il Paese Ritrovato",
+    "customer": "Cooperativa La Meridiana",
+    "site": "Il Paese Ritrovato, Monza, Lombardy",
+    "country": "Italy",
+    "platforms": "NAO",
+    "task": "Support games and staff-led group activities",
+    "tasks": [],
+    "stage": "pilot",
+    "participants": [
+     {
+      "provider_id": "int_scuola_robotica",
+      "role": "Project partner named for robot programming",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "Programme announced in May 2020. On 30 March 2021 the operator reported staff use and announced the 15 April presentation. Follow-up on 5 May 2021.",
+    "results": "La Meridiana reports that staff used NAO for games and learning activities with residents. Scuola di Robotica describes its role in programming NAO.",
+    "conditions": "Staff and residents participated together. Session frequency was not established.",
+    "sources": [
+     {
+      "url": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+      "locator": "Operator account of sessions, presentation and programming announcement"
+     },
+     {
+      "url": "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+      "locator": "Operator account of sessions, presentation and programming announcement"
+     },
+     {
+      "url": "https://www.scuoladirobotica.it/un-piccolo-robot-nel-paese-ritrovato/",
+      "locator": "Operator account of sessions, presentation and programming announcement"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "The project period does not establish daily operation, clinical outcomes or continuation.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_scuola_robotica",
+      "capability_id": "cap_scuola_robotica_service_scope",
+      "evidence_stage": "customer_documented"
+     }
+    ]
    }
   },
   {
@@ -19373,6 +20262,70 @@
    }
   },
   {
+   "id": "proj_muba_milan_pepper",
+   "name": "Pepper museum research in Milan",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_madlab_italy",
+     "role": "Museum activity and research partner"
+    },
+    {
+     "id": "int_scuola_robotica",
+     "role": "Museum research partner"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_muba_milan_pepper",
+    "name": "Pepper museum research in Milan",
+    "customer": "MuBa, Museo dei Bambini",
+    "site": "Milan, Lombardy",
+    "country": "Italy",
+    "platforms": "Pepper",
+    "task": "Study visitor interaction with a museum robot",
+    "tasks": [
+     "guidance_reception"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_madlab_italy",
+      "role": "Museum activity and research partner",
+      "kind": null,
+      "kind_basis": null
+     },
+     {
+      "provider_id": "int_scuola_robotica",
+      "role": "Museum research partner",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "August 2019 study reported by MadLab. Related Digital Week programme in May 2020.",
+    "results": "MadLab reports an August study at MuBa, including observations of visitors taking photos with Pepper.",
+    "conditions": "The related Digital Week programme in 2020 took place online.",
+    "sources": [
+     {
+      "url": "https://madlab2.it/pepper-al-muba/",
+      "locator": "Pepper al MuBa and Milano Digital Week"
+     },
+     {
+      "url": "https://www.scuoladirobotica.it/il-robot-pepper-al-muba-nella-digital-week-milano-2020/",
+      "locator": "Pepper al MuBa and Milano Digital Week"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "No evidence of a separate rollout or routine daily operation.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
    "id": "proj_nucleus_factory_logistics",
    "name": "Nucleus supervised factory logistics trial",
    "type": "linked",
@@ -19422,6 +20375,126 @@
      "customer",
      "results"
     ],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_padua_paediatrics_pepper",
+   "name": "Pepper introduction in Padua",
+   "type": "linked",
+   "type_label": "Demonstration",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_omitech",
+     "role": "Robot donor"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_padua_paediatrics_pepper",
+    "name": "Pepper introduction in Padua",
+    "customer": "Padua hospital paediatric unit",
+    "site": "Padua, Veneto",
+    "country": "Italy",
+    "platforms": "Pepper",
+    "task": "Interact with children during the robot introduction",
+    "tasks": [],
+    "stage": "demonstration",
+    "participants": [
+     {
+      "provider_id": "int_omitech",
+      "role": "Robot donor",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "2017 according to Omitech",
+    "results": "Omitech reports donating Pepper to the paediatric unit. A local press report describes the introduction.",
+    "conditions": "Donation and introduction only. No hospital integration contract established.",
+    "sources": [
+     {
+      "url": "https://omitech.it/robot/progetti-rd/",
+      "locator": "Omitech 2017 entry and press clipping hosted by the university"
+     },
+     {
+      "url": "https://www.sdb.unipd.it/sites/sdb.unipd.it/files/PresentazionePepper_Gazzettino.PDF",
+      "locator": "Omitech 2017 entry and press clipping hosted by the university"
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "Integration scope, frequency and continued use unverified. No clinical assessment.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_omitech",
+      "capability_id": "cap_omitech_service_scope",
+      "evidence_stage": "provider_documented"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proj_palazzo_reale_genoa_pepper",
+   "name": "Pepper at Palazzo Reale",
+   "type": "linked",
+   "type_label": "Demonstration",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_madlab_italy",
+     "role": "Visitor activity collaborator"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_palazzo_reale_genoa_pepper",
+    "name": "Pepper at Palazzo Reale",
+    "customer": "Museo di Palazzo Reale",
+    "site": "Genoa, Liguria",
+    "country": "Italy",
+    "platforms": "Pepper",
+    "task": "Guide a treasure hunt and quiz museum visitors",
+    "tasks": [
+     "guidance_reception"
+    ],
+    "stage": "demonstration",
+    "participants": [
+     {
+      "provider_id": "int_madlab_italy",
+      "role": "Visitor activity collaborator",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "Treasure hunt on 18 May 2019. Later applications described by the cultural institute.",
+    "results": "The museum used Pepper to guide a treasure hunt. The national cultural institute later described a quiz about the palace.",
+    "conditions": "One museum with a 2019 activity and later applications. MadLab collaborated on visitor activities.",
+    "sources": [
+     {
+      "url": "https://www.visitgenoa.it/en/node/5974",
+      "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+     },
+     {
+      "url": "https://digitallibrary.cultura.gov.it/progetti/pepper/",
+      "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+     },
+     {
+      "url": "https://madlab2.it/pepper-al-muba/",
+      "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+     },
+     {
+      "url": "https://madlab2.it/umanoidi-progetti/",
+      "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+     }
+    ],
+    "checked_at": "2026-12-31",
+    "limitations": "Current availability and volume of visits unknown.",
+    "unknown": [],
     "reported": []
    }
   },

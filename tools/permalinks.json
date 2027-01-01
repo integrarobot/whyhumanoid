@@ -9482,6 +9482,41 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "int_casadegliumanoidi.com": {
+      "slugs": [
+        "aispiria-casa-degli-umanoidi"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_infinite-machines.ai": {
+      "slugs": [
+        "infinite-machines-infinite-five"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_madlab2.it": {
+      "slugs": [
+        "madlab-2-0"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_omitech.it": {
+      "slugs": [
+        "omitech-robot"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_scuoladirobotica.it": {
+      "slugs": [
+        "scuola-di-robotica"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
