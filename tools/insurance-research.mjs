@@ -159,6 +159,7 @@ export function buildResearch({date, records, esc, link, label}) {
     ...(['dji-liability','dji-hull','shimonoseki','kyoei-hull','kyoei-liability','haiyan','xag-pingan','mapfre-drone'].includes(id)?['<a href="#drone-pricing">Drone prices and claims history →</a>']:[]),
     ...(id==='serve-product'?['<a href="#motor-robots">Contract and fleet activity →</a>']:[]),
     ...(['if-sweden-mower','folksam-mower','automower','donau-garden-mower','hdi-garden-mower'].includes(id)?['<a href="#mower-cover">Home cover and repair costs →</a>']:[]),
+    ...(['rov-japan-included','rov-japan-liability','rov-japan-hull','jp-rov-rental','theseus-cable'].includes(id)?['<a href="#subsea-pricing">Underwater drones · rates and retrieval →</a>']:[]),
     ...(record[id].illustration?['<a href="#service-rates">See the rate calculation →</a>']:[]),
     ...(record[id].rental?['<a href="#rental-prices">G1 charges per booking →</a>']:[]),
     ...events.filter(e=>e.record===id).map(e=>caseLink(e.id)),
