@@ -159,6 +159,7 @@ export function buildResearch({date, records, esc, link, label}) {
   const family=records.filter(r=>/\bG1\b/.test(r.robot));
   const related = id => group('Explore further',[
     ...(['dji-liability','dji-hull','shimonoseki','kyoei-hull','kyoei-liability','haiyan','xag-pingan','mapfre-drone'].includes(id)?['<a href="#drone-pricing">Drone prices and claims history →</a>']:[]),
+    ...(['roboready','heliguy-hire','aerial-hire','jp-net-repair','jp-net-liability','dpa-licence-cover','julc-liability','julc-hull','dji-liability','dji-hull'].includes(id)?['<a href="#paid-hire">Business use and rental prices →</a>']:[]),
     ...(['pony-renewal','eve-auto','zmp-robot','uber-avip','us-av-tests','zego-av','beijing-av','waymo-europe'].includes(id)?['<a href="#motor-autonomy">Renewals, claims and billing →</a>']:[]),
     ...(id==='serve-product'?['<a href="#motor-robots">Contract and fleet activity →</a>']:[]),
     ...(id==='qingtianzu'?['<a href="#rental-claim-stages">Claim timing and return to service →</a>']:[]),
