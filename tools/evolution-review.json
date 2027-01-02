@@ -845,6 +845,55 @@
         "label": "MadLab reports a visitor study at MuBa",
         "excerpt": "28 August 2019",
         "evidence_excerpt": "Partner"
+      },
+      {
+        "id": "geo-calvin-renault-douai",
+        "project": "proj_calvin_renault_douai",
+        "date": "2026-06-26",
+        "providers": [
+          "int_wandercraft"
+        ],
+        "row": "corroborated",
+        "label": "Renault reports a tyre handling trial at Douai",
+        "excerpt": "26 June 2026",
+        "evidence_excerpt": "Renault reports a tyre handling trial. La Poste documents a separate prototype. The SAPA programme was announced."
+      },
+      {
+        "id": "geo-calvin-sapa-italy",
+        "project": "proj_calvin_sapa_italy",
+        "date": "2025-11-12",
+        "providers": [
+          "int_wandercraft"
+        ],
+        "row": "announcement",
+        "label": "SAPA and Wandercraft announce a handling programme",
+        "excerpt": "12 November 2025",
+        "evidence_excerpt": "Renault reports a tyre handling trial. La Poste documents a separate prototype. The SAPA programme was announced."
+      },
+      {
+        "id": "geo-comanoid-airbus-saint-nazaire",
+        "project": "proj_comanoid_airbus_saint_nazaire",
+        "date": "2019-02-21",
+        "providers": [
+          "int_lirmm_idh",
+          "int_dlr_rm"
+        ],
+        "row": "provider",
+        "label": "COMANOID team demonstrates two robots on an aircraft mock-up",
+        "excerpt": "21 February 2019",
+        "evidence_excerpt": "COMANOID research demonstration on an aircraft mock-up. No production service established."
+      },
+      {
+        "id": "geo-calvin-colissimo-vivatech",
+        "project": "proj_calvin_colissimo_vivatech",
+        "date": "2026-09-16",
+        "providers": [
+          "int_wandercraft"
+        ],
+        "row": "corroborated",
+        "label": "La Poste reports parcel handling tests without naming a depot",
+        "excerpt": "16 September 2026",
+        "evidence_excerpt": "Renault reports a tyre handling trial. La Poste documents a separate prototype. The SAPA programme was announced."
       }
     ],
     "not_counted": [

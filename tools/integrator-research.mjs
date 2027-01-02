@@ -4,6 +4,16 @@ const research = JSON.parse(readFileSync(new URL('./integrator-research.json', i
 const stages = { deployment:'Reported use', trial:'Test', pilot:'Pilot', demonstration:'Demonstration', announced:'Announcement' };
 const e = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+// Promoting a research card to a dossier keeps its existing directory link by evidence ID.
+const linkedCases = new Map(research.projects.flatMap(({ id, link }) => {
+  const match = /^\/deployments\/([a-z0-9-]+)\/$/.exec(link ?? '');
+  return match ? [[id, match[1]]] : [];
+}));
+export function priorResearchCase(evidenceId, casePath) {
+  const slug = linkedCases.get(evidenceId);
+  return slug ? casePath(slug) : null;
+}
+
 export function pendingResearch(atlas, data = research) {
   const listed = new Set([...atlas.providers.map(x => x.id), ...atlas.projects.map(x => x.dossier?.evidence_id)]);
   const ids = new Set();
