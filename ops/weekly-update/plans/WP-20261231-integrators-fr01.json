@@ -1,0 +1,1954 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261231-integrators-fr01",
+  "created_at": "2026-12-31T23:43:48Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-31T21:22:43.278Z",
+    "preconditions": [
+      "Exclusive writer. Recheck all headers, prior values, unique keys, blank rows and native bounds."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-06-26:integrators-fr01-row-1",
+      "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+      "title": "Wandercraft",
+      "published": "2026-06-26",
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2019-06-05:integrators-fr01-row-2",
+      "url": "https://scaron.info/talks/jpl-2019.html",
+      "title": "LIRMM (CNRS and University of Montpellier)",
+      "published": "2019-06-05",
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2019-02-26:integrators-fr01-row-3",
+      "url": "https://www.dlr.de/en/rm/latest/news/2019/toro-for-aircraft-production-of-the-future",
+      "title": "DLR Institute of Robotics and Mechatronics",
+      "published": "2019-02-26",
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-06-26:integrators-fr01-row-4",
+      "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+      "title": "Adapt a handling system to the wheel workshop",
+      "published": "2026-06-26",
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-fr01-row-5",
+      "url": "https://www.lirmm.fr/plateformes/plateforme-en-robotique/",
+      "title": "Study humanoid locomotion with HRP-4",
+      "published": null,
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:2019-08-22:integrators-fr01-row-6",
+      "url": "https://www.dlr.de/en/rm/media/videos/comanoid-multi-contact-collaborative-humanoids-in-aircraft-manufacturing",
+      "title": "Demonstrate part positioning inside a fuselage",
+      "published": "2019-08-22",
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-06-26:integrators-fr01-row-7",
+      "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+      "title": "Tyre handling trial at Renault",
+      "published": "2026-06-26",
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-11-12:integrators-fr01-row-8",
+      "url": "https://sapagroup.net/wp-content/uploads/2025/11/2025_11_11_CS-SAPA-Wandercraft-EN.pdf#page=1",
+      "title": "Heavy component handling agreement with SAPA",
+      "published": "2025-11-12",
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2019-06-05:integrators-fr01-row-9",
+      "url": "https://scaron.info/talks/jpl-2019.html",
+      "title": "Aircraft fuselage access and part placement",
+      "published": "2019-06-05",
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-09-16:integrators-fr01-row-10",
+      "url": "https://fr.linkedin.com/posts/la-poste-solutions-business_palettiser-et-d%C3%A9palettiser-des-colis-lourds-activity-7506044134206668803-VXh1",
+      "title": "Heavy parcel handling prototype for Colissimo",
+      "published": "2026-09-16",
+      "section": "Industrial trials and research in France and Italy",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "row-1",
+      "edition_id": "source:2026-06-26:integrators-fr01-row-1",
+      "order": 1,
+      "title": "Wandercraft",
+      "link": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing manufacturer or deployment reference. Reuse the company page. Directory addition only. No change to deployment rows."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "row-2",
+      "edition_id": "source:2019-06-05:integrators-fr01-row-2",
+      "order": 1,
+      "title": "LIRMM (CNRS and University of Montpellier)",
+      "link": "https://scaron.info/talks/jpl-2019.html",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "row-3",
+      "edition_id": "source:2019-02-26:integrators-fr01-row-3",
+      "order": 1,
+      "title": "DLR Institute of Robotics and Mechatronics",
+      "link": "https://www.dlr.de/en/rm/latest/news/2019/toro-for-aircraft-production-of-the-future",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "row-4",
+      "edition_id": "source:2026-06-26:integrators-fr01-row-4",
+      "order": 1,
+      "title": "Adapt a handling system to the wheel workshop",
+      "link": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "row-5",
+      "edition_id": "source:undated:integrators-fr01-row-5",
+      "order": 1,
+      "title": "Study humanoid locomotion with HRP-4",
+      "link": "https://www.lirmm.fr/plateformes/plateforme-en-robotique/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "row-6",
+      "edition_id": "source:2019-08-22:integrators-fr01-row-6",
+      "order": 1,
+      "title": "Demonstrate part positioning inside a fuselage",
+      "link": "https://www.dlr.de/en/rm/media/videos/comanoid-multi-contact-collaborative-humanoids-in-aircraft-manufacturing",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "row-7",
+      "edition_id": "source:2026-06-26:integrators-fr01-row-7",
+      "order": 1,
+      "title": "Tyre handling trial at Renault",
+      "link": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing manufacturer or deployment reference. Reuse the company page. Directory addition only. No change to deployment rows."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "row-8",
+      "edition_id": "source:2025-11-12:integrators-fr01-row-8",
+      "order": 1,
+      "title": "Heavy component handling agreement with SAPA",
+      "link": "https://sapagroup.net/wp-content/uploads/2025/11/2025_11_11_CS-SAPA-Wandercraft-EN.pdf#page=1",
+      "new_information": "Site and task evidence at stage announced.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing manufacturer or deployment reference. Reuse the company page. Directory addition only. No change to deployment rows."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "row-9",
+      "edition_id": "source:2019-06-05:integrators-fr01-row-9",
+      "order": 1,
+      "title": "Aircraft fuselage access and part placement",
+      "link": "https://scaron.info/talks/jpl-2019.html",
+      "new_information": "Site and task evidence at stage demonstration.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "row-10",
+      "edition_id": "source:2026-09-16:integrators-fr01-row-10",
+      "order": 1,
+      "title": "Heavy parcel handling prototype for Colissimo",
+      "link": "https://fr.linkedin.com/posts/la-poste-solutions-business_palettiser-et-d%C3%A9palettiser-des-colis-lourds-activity-7506044134206668803-VXh1",
+      "new_information": "Site and task evidence at stage demonstration.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New site dossier for a provider in this plan. No Deployment row or link."
+      },
+      "ops": [
+        "op-010"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "row-1",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 105,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_wandercraft"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Wandercraft"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.wandercraft.eu/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Wandercraft"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Wandercraft"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.wandercraft.eu/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Wandercraft works with Renault on tyre handling. The partners first recreated the Douai workstation at Flins, then moved the trial into the plant."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_wandercraft"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Wandercraft"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Manufacturer-led deployment engineering"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Paris, France"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Calvin and Calvin-40"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Adapt tyre handling at Douai and prototype parcel handling with La Poste"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Automotive manufacturing and logistics"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: Calvin and Calvin-40"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Renault reports a tyre handling trial. La Poste documents a separate prototype. The SAPA programme was announced."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Renault Douai, Colissimo at VivaTech and an agreement with SAPA"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Workstation replication and iterative testing with the plant team"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Renault reports weekly engineering adjustments during development. Maintenance response times and staffing for production are unknown."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Manufacturer engineering with customer-defined requirements"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.wandercraft.eu/mentions-legales\nhttps://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/\nhttps://www.wandercraft.eu/articles/wandercraft-secures-12-calvin-40-customers-as-it-accelerates-commercial-dominance-in-industrial-humanoids\nhttps://www.wandercraft.eu/articles/wandercraft-and-sapa-announce-deployment-partnership-in-industrial-manufacturing-cementing-europes-emerging-championship-in-the-humanoids-race\nhttps://sapagroup.net/wp-content/uploads/2025/11/2025_11_11_CS-SAPA-Wandercraft-EN.pdf#page=1\nhttps://www.lapostegroupe.com/assets/media/le-groupe-laposte/aiwe2qlQnVZVES8i_Dossier_de_presse_La_Poste_VivaTech_2026_vDEF.pdf#page=6\nhttps://fr.linkedin.com/posts/la-poste-solutions-business_palettiser-et-d%C3%A9palettiser-des-colis-lourds-activity-7506044134206668803-VXh1"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "SAPA announcement on 12 November 2025. Renault trial update on 26 June 2026. Manufacturer update on 4 September 2026. Postal operator update on 16 September 2026."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Renault reports a tyre handling trial. La Poste documents a separate prototype. The SAPA programme was announced."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Has Douai accepted any tasks for routine shifts? How often did staff intervene during the trial?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+          "publisher": "www.renaultgroup.com",
+          "published": "2026-06-26",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.wandercraft.eu/articles/wandercraft-secures-12-calvin-40-customers-as-it-accelerates-commercial-dominance-in-industrial-humanoids",
+          "publisher": "www.wandercraft.eu",
+          "published": "2026-09-04",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.wandercraft.eu/articles/wandercraft-and-sapa-announce-deployment-partnership-in-industrial-manufacturing-cementing-europes-emerging-championship-in-the-humanoids-race",
+          "publisher": "www.wandercraft.eu",
+          "published": "2025-11-12",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://sapagroup.net/wp-content/uploads/2025/11/2025_11_11_CS-SAPA-Wandercraft-EN.pdf#page=1",
+          "publisher": "sapagroup.net",
+          "published": "2025-11-12",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://fr.linkedin.com/posts/la-poste-solutions-business_palettiser-et-d%C3%A9palettiser-des-colis-lourds-activity-7506044134206668803-VXh1",
+          "publisher": "fr.linkedin.com",
+          "published": "2026-09-16",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.wandercraft.eu/mentions-legales",
+          "publisher": "www.wandercraft.eu",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.lapostegroupe.com/assets/media/le-groupe-laposte/aiwe2qlQnVZVES8i_Dossier_de_presse_La_Poste_VivaTech_2026_vDEF.pdf#page=6",
+          "publisher": "www.lapostegroupe.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "row-2",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 106,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_lirmm_idh"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "LIRMM (CNRS and University of Montpellier)"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.lirmm.fr/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "LIRMM (CNRS and University of Montpellier)"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "LIRMM (CNRS and University of Montpellier)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.lirmm.fr/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "LIRMM worked on HRP-4 locomotion and access for an aircraft assembly demonstrator at Airbus. The institute lists HRP-4 among its research platforms."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_lirmm_idh"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "LIRMM (CNRS and University of Montpellier)"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Research in humanoid locomotion and manipulation"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Montpellier, France"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "HRP-4"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Assess stair climbing and access to an aircraft assembly mock-up"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Aircraft assembly research"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: HRP-4"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "COMANOID research demonstration on an aircraft mock-up. No production service established."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "COMANOID at Airbus Saint-Nazaire"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Motion planning and whole-body control"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "The laboratory describes research facilities. Current field service and equipment availability are unknown."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Collaborative research demonstrator"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.lirmm.fr/plateformes/plateforme-en-robotique/\nhttps://www.lirmm.fr/equipes/idh/\nhttps://scaron.info/talks/jpl-2019.html\nhttps://elib.dlr.de/133648/\nhttps://cordis.europa.eu/project/id/645097/reporting\nhttps://iris.uniroma1.it/bitstream/11573/1334204/5/Kheddar_postprint_Humanoid-Robots_2019.pdf#page=2"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "COMANOID demonstration on 21 February 2019. Researcher account dated 5 June 2019. Laboratory pages checked in December 2026."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. COMANOID research demonstration on an aircraft mock-up. No production service established."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Which access and positioning tasks could be repeated today with a comparable aircraft layout?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://scaron.info/talks/jpl-2019.html",
+          "publisher": "scaron.info",
+          "published": "2019-06-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://cordis.europa.eu/project/id/645097/reporting",
+          "publisher": "cordis.europa.eu",
+          "published": "2022-08-16",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.lirmm.fr/plateformes/plateforme-en-robotique/",
+          "publisher": "www.lirmm.fr",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.lirmm.fr/equipes/idh/",
+          "publisher": "www.lirmm.fr",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://elib.dlr.de/133648/",
+          "publisher": "elib.dlr.de",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://iris.uniroma1.it/bitstream/11573/1334204/5/Kheddar_postprint_Humanoid-Robots_2019.pdf#page=2",
+          "publisher": "iris.uniroma1.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "row-3",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 107,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_dlr_rm"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "DLR Institute of Robotics and Mechatronics"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.dlr.de/en/rm"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "DLR Institute of Robotics and Mechatronics"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "DLR Institute of Robotics and Mechatronics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.dlr.de/en/rm"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "The German Aerospace Center developed TORO and reports a part-placement demonstration inside a fuselage for the COMANOID project."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_dlr_rm"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "DLR Institute of Robotics and Mechatronics"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Research in humanoid manipulation and control"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Oberpfaffenhofen-Weßling, Germany"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "TORO"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Locate, grasp and position a part in an aircraft fuselage"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Aircraft assembly research"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid application: TORO"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "COMANOID research demonstration on an aircraft mock-up. No production service established."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "COMANOID at Airbus Saint-Nazaire"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Vision-based object detection and contact-aware control"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "DLR participated in the research demonstration. Field service in France remains unconfirmed."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Research prototype and demonstration"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.dlr.de/en/rm/about-us/contact\nhttps://www.dlr.de/en/rm/latest/news/2019/toro-for-aircraft-production-of-the-future\nhttps://www.dlr.de/en/rm/media/videos/comanoid-multi-contact-collaborative-humanoids-in-aircraft-manufacturing\nhttps://cordis.europa.eu/project/id/645097/reporting\nhttps://elib.dlr.de/133648/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "COMANOID demonstration on 21 February 2019. DLR account dated 26 February 2019. Institute pages checked in December 2026."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. COMANOID research demonstration on an aircraft mock-up. No production service established."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Was part placement repeatability measured, and against which tolerance?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dlr.de/en/rm/latest/news/2019/toro-for-aircraft-production-of-the-future",
+          "publisher": "www.dlr.de",
+          "published": "2019-02-26",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.dlr.de/en/rm/media/videos/comanoid-multi-contact-collaborative-humanoids-in-aircraft-manufacturing",
+          "publisher": "www.dlr.de",
+          "published": "2019-08-22",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://cordis.europa.eu/project/id/645097/reporting",
+          "publisher": "cordis.europa.eu",
+          "published": "2022-08-16",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.dlr.de/en/rm/about-us/contact",
+          "publisher": "www.dlr.de",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://elib.dlr.de/133648/",
+          "publisher": "elib.dlr.de",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "row-4",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 134,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "633c50c6e3a5fcb23f54ad7a5be3d80684cca300cfb50dcb1e6415f0f22ab82c"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3283caf725a7659cdb907a6bf73b3a8ac9e96fb451abae0393e584a77bbe7c02"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d374906634aa21630af959f8977a8fd8314efcc5bbf5a7ddb3aa5b3ee645d1ae"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a03d0646d1dac10c2696139ff54bdfd3f10821675ff2b3aacfe6483ce0202eb"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d0eac3774b4235f54056b9f6121cc7315ecbcd111b4f25912f6c0ddf3be4aa6c"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c5b774d296da9b1d7a7739706770a3454cead0edb66f5ddcb6d7403072a5e25"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "600efc5afa6929f58ecc6de9c5f5c0f11a0605e63164a5293d09f59ed432be23"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "989063065b32286fa05ad6abdb7c08c6e73cf0636a96524e387ebfa7093624a4"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "87c811a2421be3dcbb33096c287f098cb0b3bb0612dd420138f684892bfa961e"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ef4027af8d8fc9571bacc0a098627b21ee799a0faccf3d9c8721c8939813fcf7"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "23f7640abd47d8d43f3018386bd098cc5175523548e94e73658bc61f0fc68ff3"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "761ddfbdb2079fe05ee5c35ab707a9a2d17c7325e868f65e354763d3befa22cf"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "37ccb36eeb3853bd22a28adaacdf1a29bc73126c2aac39f5cf0157722d154062"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "05f20ec0e957436b304972db19fb67bc20b84cf418d4a442cf155bf1256552fd"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "755d4f47cd892ecd1c9e7549f303de23a43788417caf41dae5cbf205cd1fb2c2"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4ed9b16bfb3ff8820c53f4efc80ca34ccd687c18aabedbe288d195accf88c13c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+          "publisher": "www.renaultgroup.com",
+          "published": "2026-06-26",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "row-5",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 135,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "32c87dcc04a94d2bee4fbb626c1a6b9380da78059ebb286463585de511c6bba0"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e9541544ccd539ee184d461c996c7d9e8e4fe3232cb72a0d0d8ae1aac6613d9"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "06f614ea30317b15ac79ea40e3d933486f882cca473202dbdbf2b85241186444"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b2cbff5a7c0b8c7d7db94bd0fe1741694a182b30c43ee32adabf7ea900a849fb"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "36fb5a82030c5579ba59a876ad12a923fdaa98d9b3052f484fe8fad03b9eecfd"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d27403f685af956e88dff7075a11a14252b2ce5755c1762cb8b755742c5470d0"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4df06a20d69134b48bb92ddd4e93f6f777c7686ba94f8b07e3c1e027721fc566"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b0767aa4084bbb0a252be1bea0226e4837e7c5256fd26bea7b024d1defc3c77d"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5a9c0a1c1b64dc00f87f9a5cb5272ca09e02e70784c7b896342f967acaa6fb5"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "42e1fef34d980bad1a17b1dff15e30f22fb87ac37a98b14a3709a0e7b2668b83"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6ce5eacd7f8f633a8a5c5b68c77d44524c6e12dd0878e4f1a7ee5904744bdc18"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "28a38c244c21c232d4f43a962578f893052f67759836d3a3ad13c167ab341282"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2fc5810e42e76aa45e4cee247dab3beff346a23cc5581fb629084918485e8e1b"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "48343d4bd64715239ae51874b8c96c17195e2df3934b893ae7d7f47fff15acb3"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b182f6fdc9b731c7d7493b78cc1b87f9c38511a8e545bdab20dde8d6335a64e"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb276fceefb5100387886acb9b8e41f187ae9028cd821727ccdd7789c7be2fa7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.lirmm.fr/plateformes/plateforme-en-robotique/",
+          "publisher": "www.lirmm.fr",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "row-6",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 136,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "1a92e62bde73825d3c3cdb7f2513acebc55bdefcbb32c92b85cf3fa36842de59"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a87f11a12b48e053b1c88c120ae03725583dd495754e971807a7e3e3b331a9a9"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f45e60aa7c7a4dfe155a889cc382fbbec3dc94abf6921be41783954ed6bfe17a"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "028d14960c18cc83b64b960d40b04b6f713c7645b909380a4eabb66cbfe0957d"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb211f0d308b7cfc2c16dcdcaca9af66be54900a3f740c50fd6e8cbf4c4fa8bb"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f17ae235bd5576d9e8d5ff5bda82c7201326b6cb0b092df7791b1b36eb1fe5f3"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4f79f861058d9e1172dd62113dcafd70eed10069342611ffe9891af92fb44c0e"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9f935f22e67ba56a01dd244d92920b6ca29871f1ac78b72b906e5a80039bd27b"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "93ee5036380962f5550a288fe90aa01a831f1197c3619c6182e4cc56688b56fa"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "052220954dae6547ad6fd9d1355bb589625718b4238e3b79ccbc0fc84fe50d37"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "49deee1c3e804e4a55baff7c36e338c97773e7b5915e596ca0538901bf1b2f76"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e846c6cf2838fc019be4a3c4b9c1619c7a943d37e31fcfa1e7fda8b344120a7d"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ed98166df55d0ea8808db85fda2fffb16bfba21be5eca3fcb4820df53d5c5a6f"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f8664053ee66c912fac908b891ea575352eb3bb30eeaab332f1674010bfb46aa"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "566a542b14ee3caaf546ba85b4a6ec3e70de5de77622f4c3481f805b3526970c"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "67d895ec1b11a1ac7437e082c4dd9b811e5f86b831e04aaf16ac4501403cf8cf"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dlr.de/en/rm/media/videos/comanoid-multi-contact-collaborative-humanoids-in-aircraft-manufacturing",
+          "publisher": "www.dlr.de",
+          "published": "2019-08-22",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "row-7",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 100,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "2a55bd5de6b31a01f8055831f67d0e00fd925f5f2cc0af3765160ecb1739f9f0"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4b344765bab344c772d321c8b0081d4e760de9ae77c4fc18888cc7184f55c075"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c2188e5683d47e9285006893eed1afbb384084e043dd2d21eeb091942d27b5e6"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc461ad68d4f57db68ee1dcbebf27f61bd4dcb8de80d30879d4921f3b65311df"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "edbab0f0ef573dbc8630492505c5e56a03bffdf0a4831c1f8d3fa987c00fdcaf"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61b06256a674b2c1c1d620a58d5198ae29fbb025e628707499a2c9e3a2ce40c9"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d5df41737924a88b7e3b92c00c4e1fbc3fb4470bca06ef92858fe3975a95fe17"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1fd2a7868ade4dd025c0563e39387b52eb40476f6d14efe989c03415244f216e"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ec7c6e641fd37bf112a3fbf701dfc620662d842c1bd866ef5f46ddd4463bfd3c"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "902ed3b7501e2728ff28f18e893173e3a61d98dd3b44ba9ee1fa6366c0b32b19"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e140b8092ae9a52eaa7be882f10a12cae048ccf26d4cd9666bc69d8bbbe0106"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "74c67a5fb41a73e6d786e6bcf2c22594e70e98e64d8e0c5b5359156115fee6d6"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e966c0a29cf74de2db3ac9c0294faccfa219371aa8315cf86e332be70e0286fe"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a89e82737254ca2fa0ce5104893d241238b56218e4e8d3e89b3e652951eb0be4"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c1a712618e4185f77ca51745921bd74f449826320ebd1e54f76311cc442b0b9"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f86956fae331732330918b4f38ecdba0c0c113f0d0d6b414d5e40fdbd0a0cef8"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c646a7f632cb630f662c412f9f8785544d84e6bbcc0ac4b4144ed34faddb5b0e"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+          "publisher": "www.renaultgroup.com",
+          "published": "2026-06-26",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.wandercraft.eu/articles/wandercraft-secures-12-calvin-40-customers-as-it-accelerates-commercial-dominance-in-industrial-humanoids",
+          "publisher": "www.wandercraft.eu",
+          "published": "2026-09-04",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "row-8",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 101,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "9fa2764a53cc59cb0ce8dd5a4b8b34bf3b3bb833a1e8823b32c36b32b80d2cc6"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "21067c42cc72fd5288c730ff26a0262eb1f27f7ef25dd28b90f4822644b19bc5"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bf80be7125ff85f7a027e07fde14033043cdaffa3840383ccc45679fa7b31063"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "962782359ca63f987c45588bb155a66ca108d5cbf296d3facbf71fdf2abccf87"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e759fd7c7a7626c8078574899a898c9c1867173bb4aec0f4b33cfac1eaf0b12"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "32af30115ee4003d4d5ed0c7a2a275d6f6702dfcc305324fa96be4f207a47169"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b8519484357a35d8d952ca1e5a882e45ddc632aa7576f40734c4734fb2875bd1"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f3d209888f8b270c3297591616e2d750845c0c13b4c713f4f3ec56539d1d9da5"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ebbadf2d932e1394543d4b7753c8e359419fb7ebccfd575ca231a02b5295cc3"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5f2534ad70d4ceec0dbdd5304b7a00ea5a7ff6698804361e60b0a8d0ef5c40a8"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a034e1eae96a8460fa61cec36be66cf616e66352dbb45125c2563208294be0ca"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b10a80f374e421e094f90fe78e456d911bb7fdf1719c7f16762edcb8b8b81f2a"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc0492aa614ef4c9f8386a83ea1a92f09c9b430dbbd6d437339e97b81b15abb6"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5759c36d6db1c94bbd9bb57f2b72f5745978ac5646c0d35c24c2e7521dd100d3"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2dc30efcd803ccdf3ff38262a49ebb82fec7caa1538b743f3501cbf18801817a"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d37134ada22754286be608d5b51df05a17c7e8e203d3006d6fb515fe4ef1cabf"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f6c59a57e39a3177fccb8fa3884b9ee4b5b5d5346e336750bababfe406541500"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sapagroup.net/wp-content/uploads/2025/11/2025_11_11_CS-SAPA-Wandercraft-EN.pdf#page=1",
+          "publisher": "sapagroup.net",
+          "published": "2025-11-12",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.wandercraft.eu/articles/wandercraft-and-sapa-announce-deployment-partnership-in-industrial-manufacturing-cementing-europes-emerging-championship-in-the-humanoids-race",
+          "publisher": "www.wandercraft.eu",
+          "published": "2025-11-12",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "row-9",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 102,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "ed4b01ffc403cbea1aeaa1acd3b9faaee5c9bcaaa22ea7505841371b0ae23e46"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9aa3cb6fd6d00e475cbd958cc079c406fc00e8e1611a5f108e95809e69e7480d"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "000eefc9f49805e5e40f2adca6997a787dc45326435116f409b3c3eaa396328b"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8ce13e833ae672aebe0bc796d6b4aaabe76e60a6319aeb95c993e911695e6213"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e3a717b2b4f802df717110cc60e1bfc940127874d4f2b842bee8f1a12afb5852"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cc6df3f550bac8ee6eca9b5b72829b50c1a07abad221726d3b822a0cdddaf17a"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8580eab88f548142d728835d802a93fa99931f915f723d1e35c7bb6a94660542"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e4a50c83ce83196e7857f92963b3c62a54a024a255ae8a04e0b3bad78b736b57"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "81ec936172ca3f5282f5d7199d009fd85a6a56fc8004286b0d0e85c94abe111d"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "26c03ab0a79c2b205d5c76f1beb10d31b6ef2c6183995ef56a0c7e8a9da00bdc"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5c212f70a57776d0fc9eb572ab9b82e1a9978bf3efd71cc6a022f4341023ea9c"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bbab871edbc57537ab984e5a74b9fffc7a2721d604f8c2f8b1d4d7c6a39c82db"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7540c9462bfc77491e43b01b6f57147c8816bf1cf70468dc63a4232953c7d061"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "505aca36502d1bab772098fb522c43fe67e73af21f693f36acbb9002c57289e2"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a3aafa980325576d5dc27e05287e11cc32d6aaa0e661eb6d5a1e1f36952109b8"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fd4ed9c955b382004dd26da8048513b030da90ef4de56ca16209bf7b3a2f505d"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5eadcffdaccb465dc6469cbdb205790cd98568a850d9175f2e5f15f3fcfcc72"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://scaron.info/talks/jpl-2019.html",
+          "publisher": "scaron.info",
+          "published": "2019-06-05",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.dlr.de/en/rm/media/videos/comanoid-multi-contact-collaborative-humanoids-in-aircraft-manufacturing",
+          "publisher": "www.dlr.de",
+          "published": "2019-08-22",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.dlr.de/en/rm/latest/news/2019/toro-for-aircraft-production-of-the-future",
+          "publisher": "www.dlr.de",
+          "published": "2019-02-26",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://cordis.europa.eu/project/id/645097/reporting",
+          "publisher": "cordis.europa.eu",
+          "published": "2022-08-16",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://elib.dlr.de/133648/",
+          "publisher": "elib.dlr.de",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://iris.uniroma1.it/bitstream/11573/1334204/5/Kheddar_postprint_Humanoid-Robots_2019.pdf#page=2",
+          "publisher": "iris.uniroma1.it",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "row-10",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 103,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "3e3c84b7590f8f3254506d1f6dad48e63577509b960342737cae62d3d684c362"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a4f4b5bcf71b413125d1fb0eeb557e3c1cc84bacb74072408e8107cef516fd3f"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1dd84fda95f5fc2442e8c5191ba632c127c88f88db7ea29095dec6dac706b07a"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffd57d3cc68e76405967139c3d076f15b80f3a184d5e139220c6c90c3456c8da"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6f1111e8b678b8011f85cd74e91d81b1979e5754a055bf06aa9c15bc9fc26c4b"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9e8088e0488bfbb0a3c921373a44e3a00f712f513f7f2d0321aa7eccb46456a0"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ae90c9ff0496397e5e0d22377f767bbaf3d6658aae517b768488518e24e47a1d"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b413315de191313400c01c56ef2c47f34cce6662fafe651be5491f9773802ba5"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e51d7a6f8a10bbe177adeeb31497a02c15ebb1153b33b18ab10a27810bf5131"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9590dd63c65b48c5434cc26384e1f8c5370b9026170bfe72857aeb9556ff9513"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "762564f3d11dbd841ea107d2e386748c6190d4a941f32c873dc9b7a03acf6fbf"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "15d0e4a79d824dcbb433613671744b2f9d3b279887377741034eeb22e845cc43"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "223feee654cef077688daf74f6b9a00feecde5eb02299bedb66f22b27fa0d30a"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d7d11d3f4543cab3fb5c5179f42d448c0dcb08e2ee3d219c20e157f787bdb828"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "40b8bdcb8c8728b25b13ab7c026564af44fa29f6613ea6f81681a274353eb18f"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fbb3173a2fe14335ebe0afd1d89b794cc8fb527a440d5a22356f2176582e63b9"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea65fbc7a27fcbe793c0fb4989691228036c5df202f52b3b9ba497aa6b64d123"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fr.linkedin.com/posts/la-poste-solutions-business_palettiser-et-d%C3%A9palettiser-des-colis-lourds-activity-7506044134206668803-VXh1",
+          "publisher": "fr.linkedin.com",
+          "published": "2026-09-16",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.lapostegroupe.com/assets/media/le-groupe-laposte/aiwe2qlQnVZVES8i_Dossier_de_presse_La_Poste_VivaTech_2026_vDEF.pdf#page=6",
+          "publisher": "www.lapostegroupe.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private native writer handoff outside Git.",
+    "cells": 109,
+    "sha256": "790e531c9bd25f4892bf603126e7b01c6d846f2d805e1848c68d63d30c8cb2df"
+  }
+}
