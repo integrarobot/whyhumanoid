@@ -1,0 +1,39 @@
+{
+  "id": "roundup-2026-12-25-humanoid-robots",
+  "title": "Humanoid robot news, 19–25 December 2026",
+  "publication": "Integrarobot",
+  "published_on": "2026-12-25",
+  "language": "en",
+  "review": {
+    "status": "reviewed",
+    "by": "Codex",
+    "evidence": "Compared each item with the Spanish radar and its public sources. Checked the order, event and reporting dates, evidence stages, attributions and links."
+  },
+  "items": [
+    {
+      "position": 1,
+      "headline": "Unitree reports a loading and unloading pilot at a car-parts factory",
+      "body_markdown": "**23 December.** Unitree said, as reported by Sina Tech, that its dual-arm G1-D handled different types of parts at workstations in a Chinese automotive-interior components plant. The sequence and checks are programmed, while the model adjusts grasping and placement. The manufacturer describes a pilot validation and says efficiency and long-term stability still need to improve. The plant operator, robot count, throughput and interventions remain to be confirmed.\n\n[Sina Tech, reporting Unitree’s announcement](https://finance.sina.com.cn/roll/2026-12-23/doc-inkfcpny7693396.shtml) · [South China Morning Post](https://www.scmp.com/tech/tech-trends/article/3379254/unitree-deploys-humanoid-robots-car-parts-factory-amid-pivot-industrial-applications)"
+    },
+    {
+      "position": 2,
+      "headline": "Renesas and Atom agree to explore chips and factory uses for humanoids",
+      "body_markdown": "**24 December.** The Japanese companies signed a memorandum to explore semiconductors for inference, motor control and power management, among other functions. Renesas will also study applications for Atom’s humanoids at its own semiconductor plants. The agreement sets out two areas of work. The first chips to reach prototype stage and the first factory task to be tested remain to be specified.\n\n[Renesas](https://www.renesas.com/ja/about/newsroom/atom-renesas-collaboration) · [Atom release](https://prtimes.com/main/html/rd/p/000000011.000172692.html)"
+    },
+    {
+      "position": 3,
+      "headline": "Germany clears Tesla to buy selected EMAG assets",
+      "body_markdown": "**23 December.** Germany’s competition authority cleared the planned purchase of selected EMAG manufacturing systems and machine tools, along with associated intellectual property rights and staff. According to the regulator, Tesla already uses EMAG equipment to make components, including parts for humanoid robots. This week’s milestone is the clearance. The closing and any change in manufacturing capacity remain to be verified.\n\n[Bundeskartellamt release, reproduced by Publicnow](https://www.publicnow.com/view/FFD51C3E2A08D2CA4A9BED61C2AEBC155A4D057E) · [SWR](https://www.swr.de/swraktuell/baden-wuerttemberg/stuttgart/salach-tesla-darf-maschinenbauer-emag-kaufen-robotik-100.html)"
+    },
+    {
+      "position": 4,
+      "headline": "Henggong rolls the first Lingxi X2 off its assembly line in Hebei",
+      "body_markdown": "**22 December.** People’s Daily Online reported that the first Lingxi X2 rolled off Henggong Precision’s assembly line in Cheng’an, Hebei province, on 20 December. The facility is part of a local manufacturing and demonstration project developed with AGIBOT. The evidence establishes the completion of one unit on this line. Sustained output and deliveries to buyers remain to be verified.\n\n[People’s Daily Online, local reporting](https://he.people.com.cn/n2/2026/1222/c192235-41786236.html) · [Xinhua, republished by The Paper](https://www.thepaper.cn/newsDetail_forward_34778723)"
+    },
+    {
+      "position": 5,
+      "headline": "AXIBO shows five prototypes and targets January for its Junior research robot",
+      "body_markdown": "**22 December.** The Canadian company showed five robots built on a shared platform of joints, electronics and software. Junior, a 1.4-metre biped for research, is first on its schedule. AXIBO plans to open orders and make its first shipments in January 2027. Its website takes expressions of interest without payment. Pricing, programme terms and the first delivery remain to be verified.\n\n[AXIBO launch film](https://www.youtube.com/watch?v=DOM6-ACNluw) · [AXIBO product page and interest list](https://www.axibo.com/)"
+    }
+  ]
+}
