@@ -318,3 +318,30 @@ test('Pepper trial keeps proposed functions and office outcomes separate from ho
     for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
   }
 });
+
+test('BMW separates the Figure 02 loading budget, shift targets and measured pilot totals',()=>{
+  const entry=series.find(s=>s.key==='bmw');
+  const csv=read(entry.file);
+  assert.equal(csv,entry.csv());
+  assert.ok(csv.includes('"operator","parts_moved",">","90000"'));
+  assert.ok(csv.includes('"target","correct_cycles",">","99"'));
+  assert.ok(csv.includes('"target","human_pauses_or_resets","=","0"'));
+  assert.ok(csv.includes('"requirement","cycle_time","=","84"'));
+  assert.ok(csv.includes('"requirement","loading_time","=","37"'));
+  assert.ok(csv.includes('"derived","other_time_budget","=","'+(84-37)+'"'));
+  for(const key of ['actual_interventions','actual_cycle_p90','shifts_meeting_all_targets','cost'])
+    assert.ok(csv.includes('"unknown","'+key+'","",""'));
+  for(const lang of ['en','es']){
+    const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
+    assert.ok(page.includes('href="/'+entry.file+'"'));
+    assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
+    assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
+    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    const dated=series.filter(s=>s.date<=entry.date);
+    const featured=seriesBlock(lang,()=>1,dated);
+    assert.equal(featured.jump[0],'#bmw');
+    for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
+  }
+});

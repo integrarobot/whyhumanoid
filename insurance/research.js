@@ -212,7 +212,7 @@
       currentHistory=target;
       focus=target;
     }
-    if(target===get('log')||target===get('method')||target===get('rental-prices')||target===get('service-rates')||target===get('mower-cover')||target===get('age-pricing')||target===get('usage-pricing')||target===get('rental-terms')||target===get('claim-file'))focus=target;
+    if(target===get('log')||target===get('method')||target===get('rental-prices')||target===get('service-rates')||target===get('mower-cover')||target===get('age-pricing')||target===get('subsea-pricing')||target===get('usage-pricing')||target===get('rental-terms')||target===get('claim-file'))focus=target;
     show(histories,currentHistory);
     for(const a of all('#history .side a'))current(a,a.hash==='#'+currentHistory.id);
     if(scenarios.includes(target)){

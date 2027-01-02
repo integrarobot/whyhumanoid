@@ -36,9 +36,18 @@ section .kicker,.badge,#risk-status,.timeline b{
 #mk-evidence-files a span:last-child{white-space:nowrap;font:500 14px/1.5 var(--mono)}
 @media(max-width:1040px){#mk-evidence-files{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){#mk-evidence-files{grid-template-columns:minmax(0,1fr)}}
-#mower-cover .two{margin:24px 0;gap:clamp(20px,4vw,60px)}
-#mower-cover h4{font-size:21px;margin:0}
-#mower-cover .refs{margin-top:14px}
+#mower-limits{scroll-margin-top:110px}
+#mower-limits .mower-bars li{grid-template-columns:3ch minmax(0,1fr) 7ch}
+#mower-limits .kicker{line-height:1.55}
+#mower-limits .two>div{min-width:0}
+#mower-limits .mower-split{width:100%;table-layout:fixed}
+@media(max-width:440px){
+  #mower-limits.unit-log{padding:16px}
+  #mower-limits .mower-split :is(td,th){font-size:13px;letter-spacing:normal}
+}
+#mower-cover .two,#mower-limits .two{margin:24px 0;gap:clamp(20px,4vw,60px)}
+#mower-cover h4,#mower-limits h4{font-size:21px;margin:0}
+#mower-cover .refs,#mower-limits .refs{margin-top:14px}
 #mower-cover summary{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--amber);padding-block:10px;border-block:1px solid var(--edge)}
 .mower-bars,.mower-split{margin:18px 0;min-width:0;font:500 15px/1.5 var(--mono);list-style:none;padding:0}
 .mower-bars li{display:grid;grid-template-columns:4ch 1fr 5ch;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--edge)}
@@ -279,3 +288,52 @@ body:not(.interactive) .check-pair label,body:not(.interactive) :is(.case-tools,
 @media(max-width:940px){.usage-grid{grid-template-columns:minmax(0,1fr)}.usage-out{border-top:1px solid var(--edge);padding-top:18px}}
 @media(max-width:700px){.usage-refs{grid-template-columns:minmax(0,1fr)}.usage-couplet li{grid-template-columns:minmax(0,1fr) 5ch;gap:6px 12px}.usage-couplet svg{grid-row:2;grid-column:1/-1}}
 @media(max-width:570px){.usage-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.usage-controls label:nth-child(n){grid-column:span 1}.usage-controls label:first-child{grid-column:1/-1}}
+/* Matched liability and hull comparisons. Native inputs keep the chart usable offline. */
+.rov-study{margin:38px 0 46px;padding:26px 0 22px;border-block:1px solid var(--edge)}
+.rov-study h3{margin:8px 0 12px;font-size:clamp(34px,4vw,47px)}
+.rov-study fieldset{margin:24px 0 8px;padding:0;min-width:0;border:0}
+.rov-study legend{margin-bottom:10px;padding:0;font:500 12px/1.45 var(--mono);color:var(--dim)}
+.rov-study input{position:absolute;height:1px;width:1px;clip-path:inset(50%);white-space:nowrap;margin:0}
+.rov-study label{display:inline-block;padding:11px 18px;font:500 14px/1.5 var(--mono);letter-spacing:0;text-transform:none;border:1px solid var(--edge);cursor:pointer;margin:0 6px 6px 0;border-radius:4px}
+.rov-study :checked + label{color:var(--bg);background:var(--amber);border-color:var(--amber)}
+.rov-study label:hover{border-color:var(--ink)}
+.rov-study :focus-visible + label{outline:2px solid var(--ink);outline-offset:3px}
+.rov-option{display:none}
+#rov-0:checked ~ .rov-panels #rov-0-data,#rov-1:checked ~ .rov-panels #rov-1-data,#rov-2:checked ~ .rov-panels #rov-2-data{display:block}
+.rov-columns,.rov-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(22px,4vw,72px)}
+.rov-key{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--dim);font-size:14px;margin:12px 0 21px}
+.rov-key span:before{content:"";display:inline-block;width:16px;height:8px;margin-right:8px;background:var(--ink)}
+.rov-key span+span:before{background:var(--amber)}
+.rov-study figure{min-width:0;margin:0}
+.rov-study figcaption,.rov-study h4{font:400 29px/1.13 var(--serif);margin:7px 0 16px}
+.rov-study small,.rov-study caption{display:block;color:var(--dim);font:400 14px/1.4 'Instrument Sans',Arial,sans-serif;margin:7px 0 12px;text-align:left}
+.rov-study caption{display:table-caption}
+.rov-row{display:grid;grid-template-columns:8ch minmax(0,1fr) 7ch;align-items:center;gap:12px;padding:6px 0;font:500 14px/1.45 var(--mono)}
+.rov-row b{text-align:right;font-weight:500}
+.rov-row svg{display:block;min-width:0}
+.rov-fill{fill:var(--ink)}
+.rov-track{fill:var(--edge)}
+.rov-hire{color:var(--amber)}
+.rov-hire .rov-fill{fill:var(--amber)}
+.rov-result{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;padding:20px clamp(10px,2vw,24px);background:var(--surf);border-left:2px solid var(--amber)}
+.rov-result b{display:block;margin-top:5px;font:400 clamp(27px,3vw,39px)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.rov-result>div:last-child b{color:var(--amber)}
+.rov-table{padding:0 12px;border-block:1px solid var(--edge);margin:22px 0 12px}
+.rov-table summary{display:flex;align-items:center;justify-content:space-between;font-weight:600;gap:14px;padding:11px 0}
+.rov-table td,.rov-table th{font-variant-numeric:tabular-nums;text-align:right}
+.rov-table tr>:first-child{text-align:left}
+.rov-table th[scope=row]{white-space:nowrap}
+.rov-loss{border-top:1px solid var(--edge);margin-top:32px;padding-top:24px}
+@media(max-width:850px){.rov-columns{grid-template-columns:minmax(0,1fr);row-gap:12px}.rov-result{gap:14px}.rov-result b{font-size:26px}}
+@media(max-width:680px){.rov-result{grid-template-columns:minmax(0,1fr)}.rov-result>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rov-result b{margin:0}.rov-study label{padding:11px 8px;font-size:12px;margin-right:5px}.rov-study .eyebrow{letter-spacing:.04em}.rov-row{font-size:13px;gap:6px}}
+@media(max-width:360px){.rov-result>div{display:block}.rov-study label{padding:11px 6px;font-size:11px}}
+@media print{.rov-option{display:block}.rov-study label,.rov-study legend{display:none}.rov-study figure,.rov-result{break-inside:avoid}}
+
+#rental-claim-stages{scroll-margin-top:96px}
+.rental-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:24px 0}
+.rental-stages li{border-top:2px solid #f0a23b;padding-top:12px}
+.rental-stages li:nth-child(2){border-top:2px dashed var(--edge)}
+.rental-stages strong{display:block;font:normal clamp(23px,2.1vw,30px)/1.13 "Instrument Serif",Georgia,serif;margin:7px 0 12px}
+#rental-claim-stages h4{font-size:18px;margin:12px 0 6px}
+#rental-claim-stages .refs a{overflow-wrap:anywhere}
+@media(max-width:850px){.rental-stages{grid-template-columns:1fr;gap:14px}.rental-stages strong{font-size:26px}#rental-claim-stages.unit-log{padding:16px}}
