@@ -34,7 +34,7 @@ export function latestInterview(version) {
   return `${sheet(version)}
 <section class="pi-home" aria-labelledby="pi-home-title">
   ${portrait(r, true)}
-  <div><p class="pi-meta"><a href="${sectionPath}">Protagonistas</a> <span aria-hidden="true">/</span> Robotics interviews</p>
+  <div><p class="pi-meta"><a href="${sectionPath}">Industry Voices</a> <span aria-hidden="true">/</span> Robotics interviews</p>
   <h2 id="pi-home-title"><a href="${interviewPath(r)}">${esc(r.title)} <span aria-hidden="true">→</span></a></h2>
   <p>${esc(r.name)}, ${esc(r.organisation)}</p></div>
 </section>`;
@@ -97,23 +97,23 @@ export function interviewPages({ page, crumbs, assetVersion }) {
   const rows = interviews();
   const head = sheet(assetVersion) + '\n';
   const files = new Map();
-  const index = `${crumbs([['/', 'whyhumanoid'], [null, 'Protagonistas']])}
+  const index = `${crumbs([['/', 'whyhumanoid'], [null, 'Industry Voices']])}
 <div class="pi">
-  <header class="pi-title"><div><p class="kicker">Robotics interviews</p><h1>Protagonistas</h1></div>
+  <header class="pi-title"><div><p class="kicker">Robotics interviews</p><h1>Industry Voices</h1></div>
     <p class="lede">${intro}</p>
   </header>
   ${rows.map((r, i) => cover(r, i > 0)).join('\n  ')}
   <aside class="pi-pitch"><h2>Who should we interview next?</h2>
-    <p>Use “Protagonistas” as the subject. Tell us about a robot, the job it was meant to do and who saw what happened. We interview people by email and publish in English. Please share only public information. We ask for permission before quoting a reply or using a photo.</p>
+    <p>Use “Industry Voices” as the subject. Tell us about a robot, the job it was meant to do and who saw what happened. We interview people by email and publish in English. Please share only public information. We ask for permission before quoting a reply or using a photo.</p>
     <a class="pi-go" href="/contact/">Suggest an interview <span aria-hidden="true">→</span></a>
   </aside>
 </div>`;
-  files.set('protagonistas/index.html', page({ title: 'Protagonistas · Robotics interviews · whyhumanoid', path: sectionPath, description: intro, head, body: index }));
+  files.set('protagonistas/index.html', page({ title: 'Industry Voices · Robotics interviews · whyhumanoid', path: sectionPath, description: intro, head, body: index }));
   for (const r of rows) {
     const path = interviewPath(r);
-    const trail = crumbs([['/', 'whyhumanoid'], [sectionPath, 'Protagonistas'], [null, r.name]]);
+    const trail = crumbs([['/', 'whyhumanoid'], [sectionPath, 'Industry Voices'], [null, r.name]]);
     files.set(path.slice(1) + 'index.html', page({
-      title: `${r.name} · ${r.topic} · Protagonistas · whyhumanoid`,
+      title: `${r.name} · ${r.topic} · Industry Voices · whyhumanoid`,
       description: r.summary, path, type: 'article', head: head + articleData(r) + '\n',
       body: trail + '\n' + interview(r),
     }));
