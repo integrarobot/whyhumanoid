@@ -261,3 +261,24 @@
  #market-size .mr-matrix tbody th{font-size:13px}
  #market-size .mr-matrix table{width:100%;font-size:13px}
 }
+
+/* The road examples have their own units and their own reset controls. */
+#motor-autonomy{border-block:1px solid var(--edge);margin-block:42px;padding-block:34px;scroll-margin-top:70px}
+#motor-autonomy .mr-halves{scroll-margin-top:70px}
+#motor-autonomy [hidden]{display:none!important}
+#motor-autonomy .mr-line{gap:4px 16px}
+#motor-autonomy .mr-result span{font-variant-numeric:tabular-nums}
+#motor-autonomy .mr-key{color:var(--cool);font-size:14px}
+#motor-autonomy .mr-pair{margin-block:18px}
+#motor-autonomy select{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#motor-autonomy .mr-fields small{font-size:12px}
+#motor-autonomy .mr-bar{height:12px}
+#av-human-bar .mr-fill{fill:var(--cool)}
+#motor-autonomy .mr-fields label{min-width:0}
+#motor-autonomy button.reset{min-height:44px}
+#motor-autonomy .mr-call{margin-bottom:0}
+@media (max-width:520px){
+  #motor-autonomy .mr-pair,#motor-autonomy .mr-fields{grid-template-columns:1fr}
+  #motor-autonomy .mr-pair>div{display:flex;align-items:center;gap:12px;justify-content:space-between}
+  #motor-autonomy .mr-pair strong{font-size:28px;flex-shrink:0;margin-block:0}
+}
