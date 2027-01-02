@@ -36,9 +36,18 @@ section .kicker,.badge,#risk-status,.timeline b{
 #mk-evidence-files a span:last-child{white-space:nowrap;font:500 14px/1.5 var(--mono)}
 @media(max-width:1040px){#mk-evidence-files{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){#mk-evidence-files{grid-template-columns:minmax(0,1fr)}}
-#mower-cover .two{margin:24px 0;gap:clamp(20px,4vw,60px)}
-#mower-cover h4{font-size:21px;margin:0}
-#mower-cover .refs{margin-top:14px}
+#mower-limits{scroll-margin-top:110px}
+#mower-limits .mower-bars li{grid-template-columns:3ch minmax(0,1fr) 7ch}
+#mower-limits .kicker{line-height:1.55}
+#mower-limits .two>div{min-width:0}
+#mower-limits .mower-split{width:100%;table-layout:fixed}
+@media(max-width:440px){
+  #mower-limits.unit-log{padding:16px}
+  #mower-limits .mower-split :is(td,th){font-size:13px;letter-spacing:normal}
+}
+#mower-cover .two,#mower-limits .two{margin:24px 0;gap:clamp(20px,4vw,60px)}
+#mower-cover h4,#mower-limits h4{font-size:21px;margin:0}
+#mower-cover .refs,#mower-limits .refs{margin-top:14px}
 #mower-cover summary{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--amber);padding-block:10px;border-block:1px solid var(--edge)}
 .mower-bars,.mower-split{margin:18px 0;min-width:0;font:500 15px/1.5 var(--mono);list-style:none;padding:0}
 .mower-bars li{display:grid;grid-template-columns:4ch 1fr 5ch;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--edge)}

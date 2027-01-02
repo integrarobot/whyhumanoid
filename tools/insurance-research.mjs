@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {mowerSection} from './insurance-mower-limits.mjs';
 import {householdExample} from './insurance-households.mjs';
 import {readFileSync} from 'node:fs';
 
@@ -159,6 +160,7 @@ export function buildResearch({date, records, esc, link, label}) {
     ...(['dji-liability','dji-hull','shimonoseki','kyoei-hull','kyoei-liability','haiyan','xag-pingan','mapfre-drone'].includes(id)?['<a href="#drone-pricing">Drone prices and claims history →</a>']:[]),
     ...(['pony-renewal','eve-auto','zmp-robot','uber-avip','us-av-tests','zego-av','beijing-av','waymo-europe'].includes(id)?['<a href="#motor-autonomy">Renewals, claims and billing →</a>']:[]),
     ...(id==='serve-product'?['<a href="#motor-robots">Contract and fleet activity →</a>']:[]),
+    ...(['ee-ergo','ee-seesam','ee-pzu'].includes(id)?['<a href="#mower-limits">Compare policy limits and loss costs →</a>']:[]),
     ...(['if-sweden-mower','folksam-mower','automower','donau-garden-mower','hdi-garden-mower'].includes(id)?['<a href="#mower-cover">Home cover and repair costs →</a>']:[]),
     ...(['rov-japan-included','rov-japan-liability','rov-japan-hull','jp-rov-rental','theseus-cable'].includes(id)?['<a href="#subsea-pricing">Underwater drones · rates and retrieval →</a>']:[]),
     ...(record[id].illustration?['<a href="#service-rates">See the rate calculation →</a>']:[]),
@@ -316,5 +318,6 @@ ${g1View}<div class="reader"><nav aria-label="Loss scenarios" id="risk-menu" cla
 <div class="participate"><span class="eyebrow">Voluntary operator study</span><h3>What happened after a real claim?</h3>
 <p>We are gathering comparable experience by model, use, country and period. The calculator stays in your browser. We have no comparable operator sample to publish yet.</p><p>To ask about participating, send only a short expression of interest. We will explain the research and use of data before requesting details. Do not send policies, claim files, serial numbers or personal information about anyone involved.</p><a href="https://whyhumanoid.com/contact/">Ask about the study →</a></div></section>`;
   const household=householdExample({record,sources,src,recordLink});
+  household.html+=mowerSection({src,recordLink});
   return {cases,history,riskView,benchmark,related,hireCosts,serviceRates,household,nClaims,nRecalls,nIncidents,nHistories:histories.length,amount:money(incident.shanghai.settlement)};
 }

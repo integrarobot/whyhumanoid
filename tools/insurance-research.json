@@ -1314,6 +1314,76 @@
       "name": "Ocean Exploration Trust · Voyager survey, p. 36",
       "url": "https://nautiluslive.org/sites/default/files/documents/2022-06/ocean-exploration-2021.pdf#page=40",
       "checked": "2027-01-02"
+    },
+    "ee-seesam": {
+      "name": "Seesam · Property insurance 1/2020 · §§23.2, 95",
+      "url": "https://pood.seesam.ee/en/download?title=Seesam_Kodukindlustuse+tingimused_Varakindlustus#page=4",
+      "checked": "2027-01-02"
+    },
+    "ee-seesam-case": {
+      "name": "Seesam · mower claims · 20 June 2022",
+      "url": "https://seesam.ee/en/info/news/keep-your-eyes-open-robot-lawn-mowers-may-end-up-in-very-strange-situations",
+      "checked": "2027-01-02"
+    },
+    "ee-ergo": {
+      "name": "ERGO · home insurance · §§2.8.6, 4.8",
+      "url": "https://ergo.ee/files/web-public/2025-11/Kodukindlustuse_tingimused.pdf#page=11",
+      "checked": "2027-01-02"
+    },
+    "ee-ergo-breakdown": {
+      "name": "ERGO · home appliance extension · §2.8.6",
+      "url": "https://ergo.ee/files/web-public/2025-11/Kodukindlustuse_tingimused.pdf#page=7",
+      "checked": "2027-01-02"
+    },
+    "ee-ergo-case": {
+      "name": "ERGO · reported mower payment · 30 July 2021",
+      "url": "https://ergo.ee/artiklid/kontrolli-alt-valjunud-mururobotid-tekitavad-tuhandetesse-eurodesse-ulatuvaid-kahjusid",
+      "checked": "2027-01-02"
+    },
+    "ee-pzu": {
+      "name": "PZU · K100/2026 · §3.10.3(c), (g)",
+      "url": "https://pzu.ee/wp-content/uploads/2026/03/Kodukindlustuse-tingimused-K100_2026.pdf#page=7",
+      "checked": "2027-01-02"
+    },
+    "ee-pzu-payments": {
+      "name": "PZU · ten mower claims and collision payments",
+      "url": "https://pzu.ee/mururobotid-satuvad-sekeldustesse-keskmine-kahjusumma-on-ligi-1000-eurot/",
+      "checked": "2027-01-02"
+    },
+    "ee-pzu-earlier": {
+      "name": "PZU · mower losses involving vehicles",
+      "url": "https://pzu.ee/robotniidukid-satuvad-autorataste-alla-ja-isegi-lokkeasemele/",
+      "checked": "2027-01-02"
+    },
+    "lely-notice": {
+      "name": "District of Minnesota · A4 class notice · pp. 1–4",
+      "url": "https://lelya4robotsettlement.com/wp-content/uploads/2023/01/KrugerLely_Notice2.pdf#page=4",
+      "checked": "2027-01-02"
+    },
+    "lely-order": {
+      "name": "US District Court · A4 settlement order · pp. 8, 13",
+      "url": "https://lelya4robotsettlement.com/wp-content/uploads/2023/09/5JV3917-2023-09-01-201-Order-granting-Motion-for-Final-Approval-of-Settlement-Attorney-Fees-and-Service-Awards.pdf#page=8",
+      "checked": "2027-01-02"
+    },
+    "lely-counsel": {
+      "name": "US class counsel · A4 cash and trade-in values",
+      "url": "https://www.stuevesiegel.com/how-results-Settlement-for-LelyA4-US-Dairy-Farmers",
+      "checked": "2027-01-02"
+    },
+    "arqis-route": {
+      "name": "Arqis · embedded insurance",
+      "url": "https://www.arqis.ai/insurance/embedded",
+      "checked": "2027-01-02"
+    },
+    "zunya-route": {
+      "name": "Zunya · introductions for robot fleets",
+      "url": "https://zunya.co/insurance",
+      "checked": "2027-01-02"
+    },
+    "arg-hire": {
+      "name": "Rent-A-Bot Argentina · robots and rental FAQ",
+      "url": "https://rentabot.com.ar/",
+      "checked": "2027-01-02"
     }
   },
   "events": [
@@ -2443,6 +2513,52 @@
       ],
       "risk": "remedy",
       "record": null,
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ee-lightning",
+      "kind": "Insurance proceeds",
+      "market": "Estonia",
+      "robot": "Domestic robot mower",
+      "title": "A lightning payment above EUR 4,700",
+      "use": "Household · garden",
+      "occurred": null,
+      "reported": "2021-07-30",
+      "impact": "ERGO says lightning damaged a robot mower. The report describes the largest mower payment of that summer up to publication.",
+      "evidence": "The insurer reports paying more than EUR 4,700. The exact amount, deductible, insured value and terms in force at the time are unknown. The linked 2025 policy serves as a separate comparison.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Do the mower, charger and other equipment draw on the same limit if one surge damages them all?",
+      "refs": [
+        "ee-ergo-case"
+      ],
+      "risk": "mower-limits",
+      "record": "ee-ergo",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ee-reversing",
+      "kind": "Incident",
+      "market": "Estonia",
+      "robot": "Domestic robot mower",
+      "title": "A reversing car hits a mower",
+      "use": "Household · vehicle manoeuvring",
+      "occurred": null,
+      "reported": "2022-06-20",
+      "impact": "A policyholder backed into a mower. The insurer describes a repair cost of EUR 2,700.",
+      "evidence": "Seesam gives no payment amount, finding of liability or allocation between home and motor insurance. The date is the publication date.",
+      "settlement": null,
+      "repair": "EUR 2,700 reported repair cost",
+      "retained": null,
+      "downtime": null,
+      "question": "Who owned the vehicle and mower, was the mower in use and which policy responded?",
+      "refs": [
+        "ee-seesam-case"
+      ],
+      "risk": "mower-limits",
+      "record": "ee-seesam",
       "checked": "2027-01-02"
     }
   ],
@@ -3719,6 +3835,89 @@
         }
       ],
       "checked": "2027-01-02"
+    },
+    {
+      "id": "lely-a4",
+      "robot": "Lely Astronaut A4 · United States",
+      "scope": "Model family",
+      "use": "Milking · eligible new purchases and leases",
+      "note": "A class settlement can include equipment replacement and warranty value. The sources identify neither an insurer contribution nor a loss per machine. They do not establish fault.",
+      "events": [],
+      "records": [],
+      "risk": "contract-performance",
+      "steps": [
+        {
+          "when": "2023 · class notice",
+          "entry": "Owners alleged problems with performance, milk quality and cost of ownership. Lely denied wrongdoing. The class relates to qualifying A4 units bought or leased new in the US. Used units and other models were excluded.",
+          "ref": "lely-notice"
+        },
+        {
+          "when": "Options in the notice",
+          "entry": "The notice described an adjustable USD 49.75 million cash fund with warranty or cash options, and a separate route to trade in an A4 and pay towards a new A5.",
+          "ref": "lely-notice"
+        },
+        {
+          "when": "1 Sep 2023 · approval",
+          "entry": "The District of Minnesota approved the settlement. Page 8 values the relief at approximately USD 121.956 million, including the trade-in option. Approval does not establish a cash payment by an insurer.",
+          "ref": "lely-order"
+        },
+        {
+          "when": "After elections",
+          "entry": "Class counsel estimated about USD 51 million in the cash fund and USD 71 million in trade-in value. These rounded figures describe the same settlement. The original fund should not be added again.",
+          "ref": "lely-counsel"
+        }
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "mower-terms",
+      "robot": "Robot mowers · Estonia",
+      "scope": "Model family",
+      "use": "Home insurance · different owners and policies",
+      "note": "The dated reports concern different machines and policy periods. The two PZU summaries appear separately because their article text gives no calendar year for the claims. Insured mower-years are unknown.",
+      "events": [
+        "ee-lightning",
+        "ee-reversing"
+      ],
+      "records": [
+        "ee-ergo",
+        "ee-seesam",
+        "ee-pzu"
+      ],
+      "risk": "mower-limits",
+      "steps": [
+        {
+          "when": "30 Jul 2021",
+          "entry": "ERGO reported a payment above EUR 4,700 after lightning damage. This is a lower bound for one loss.",
+          "ref": "ee-ergo-case"
+        },
+        {
+          "when": "20 Jun 2022",
+          "entry": "Seesam reported a single repair bill of EUR 2,700 after a driver reversed into a mower. It did not disclose the amount paid by any insurer.",
+          "ref": "ee-seesam-case"
+        },
+        {
+          "when": "2 Dec 2025 · terms",
+          "entry": "ERGO names robot mowers in the optional internal breakdown clause for home appliances up to four years old. Match the purchase date, add-on and cause of loss.",
+          "ref": "ee-ergo-breakdown"
+        },
+        {
+          "when": "31 Mar 2026 · terms",
+          "entry": "PZU’s all-risks section names theft of a robot mower as covered but excludes damage to it in use, transit or operation. Check separately named perils under the same policy.",
+          "ref": "ee-pzu"
+        },
+        {
+          "when": "PZU · loss example",
+          "entry": "PZU described ten registered mower losses with average compensation close to EUR 1,000. For impacts with cars it described average damage of about EUR 1,300. Damage and payment use different measures.",
+          "ref": "ee-pzu-earlier"
+        },
+        {
+          "when": "PZU · payment example",
+          "entry": "A second report also describes ten losses with average compensation close to EUR 1,000. In cases involving manoeuvring cars the average payment was EUR 900. Do not pool the reports or infer a change in rates.",
+          "ref": "ee-pzu-payments"
+        }
+      ],
+      "checked": "2027-01-02"
     }
   ],
   "scenarios": [
@@ -4615,6 +4814,83 @@
       ],
       "consequence": "A lower unit premium may conceal higher retained costs",
       "checked": "2027-01-02"
+    },
+    {
+      "id": "mower-limits",
+      "title": "The mower is insured but the loss may be excluded",
+      "exposure": "Home robot · use, storage and transport",
+      "example": "A mower leaves its dock and a reversing car hits it. A week later another mower goes missing from the same garden.",
+      "impact": "Collision, theft and an electrical fault can depend on different clauses. One limit may apply to several machines or vary with the contents sum.",
+      "question": "Which clause covers each cause while the mower is running, stored outdoors or moving between properties? Which items share the limit?",
+      "control": "Keep the schedule and model purchase date. Record the last operating mode, storage location and cause. Confirm any outdoor and overnight conditions before relying on an extension.",
+      "contrast": "PZU distinguishes theft from operating damage. Seesam gives a fixed category limit. ERGO ties a limit to the contents sum and sets an age test for internal breakdown. An earlier loss report does not determine the outcome today.",
+      "events": [
+        "ee-lightning",
+        "ee-reversing"
+      ],
+      "records": [
+        "ee-seesam",
+        "ee-ergo",
+        "ee-pzu"
+      ],
+      "refs": [
+        "ee-pzu",
+        "ee-ergo",
+        "ee-ergo-breakdown",
+        "ee-seesam",
+        "ee-ergo-case",
+        "ee-seesam-case",
+        "ee-pzu-earlier",
+        "ee-pzu-payments"
+      ],
+      "consequence": "The owner can face a repair bill despite having contents insurance",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "contract-performance",
+      "title": "Output falls short of a promised result",
+      "exposure": "Farm or factory · performance after handover",
+      "example": "A farmer buys a milking robot. Milk quality falls after installation, but nobody has documented physical damage to the equipment.",
+      "impact": "A repair warranty, an installation error, an output guarantee and a liability claim can lead to different remedies. A replacement credit has a different value from cash.",
+      "question": "Was a measurable outcome promised? Who bears loss of production, and what happens if the machine works but misses the target?",
+      "control": "Save the test agreed at sale, baseline output, commissioning changes and service visits. Separate any claim on the installer, manufacturer or insurer from trade-in value and lost output.",
+      "contrast": "In the US A4 settlement, class members could choose cash-related benefits or a trade-in. The Dutch farm case concerns an installer’s liability policy and separate facts. Neither establishes the price of a performance guarantee.",
+      "events": [
+        "drenthe"
+      ],
+      "records": [
+        "asr-dairy"
+      ],
+      "refs": [
+        "lely-order",
+        "lely-notice",
+        "lely-counsel"
+      ],
+      "consequence": "A performance dispute can affect several installations",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "policy-start",
+      "title": "The booking is accepted before cover starts",
+      "exposure": "Rental · sale or platform introduction",
+      "example": "A customer books a robot for an event. The supplier loads it into a van while the insurance partner is reviewing the application.",
+      "impact": "A referral, a submitted application and an issued policy may happen at different times. The rental invoice might include insurance without stating who can claim.",
+      "question": "Who confirms the insured parties, issuing insurer, territory, authorised activity and start time for each machine, including the first trip to the venue?",
+      "control": "Match the certificate and schedule to the booking and unit. Confirm who can operate the robot, who is covered for injury and who reports a loss during loading, use and return.",
+      "contrast": "Rent-A-Bot Argentina says insurance is included with its operator. Arqis describes an integration with licensed partners. Zunya describes paid introductions. These are independent examples with no documented relationship to one another.",
+      "events": [],
+      "records": [
+        "ar-rentabot",
+        "arqis-embedded",
+        "zunya-intro"
+      ],
+      "refs": [
+        "arg-hire",
+        "arqis-route",
+        "zunya-route"
+      ],
+      "consequence": "A damage or injury claim could fall between policies",
+      "checked": "2027-01-02"
     }
   ],
   "profiles": [
@@ -4641,7 +4917,8 @@
         "demo-custody",
         "teach-mode",
         "mission-window",
-        "serial-swap"
+        "serial-swap",
+        "policy-start"
       ]
     },
     {
@@ -4658,7 +4935,8 @@
         "listed",
         "function",
         "renewal",
-        "serial-swap"
+        "serial-swap",
+        "mower-limits"
       ]
     },
     {
@@ -4687,7 +4965,9 @@
         "site-property",
         "demo-custody",
         "teach-mode",
-        "mode-switch"
+        "mode-switch",
+        "contract-performance",
+        "policy-start"
       ]
     },
     {
@@ -4720,7 +5000,9 @@
         "serial-swap",
         "rating-base",
         "mode-switch",
-        "remedy"
+        "remedy",
+        "contract-performance",
+        "policy-start"
       ]
     },
     {
@@ -4738,7 +5020,8 @@
         "substitution",
         "handover",
         "missing-log",
-        "demo-custody"
+        "demo-custody",
+        "policy-start"
       ]
     },
     {
@@ -4762,7 +5045,8 @@
         "site-property",
         "demo-custody",
         "teach-mode",
-        "remedy"
+        "remedy",
+        "contract-performance"
       ]
     },
     {
@@ -4852,7 +5136,8 @@
       "robo-renta": "A protection fee is listed. The operator determines the terms for the chosen use at quotation.",
       "rocco": "An operator and public liability are included. Ask whether physical damage to the robot itself is insured.",
       "robozin": "A fall during a choreographed routine needs a specific answer on equipment damage and who bears the excess.",
-      "posevo": "Electronics cover is listed. Ask for the clause on a fall without external impact."
+      "posevo": "Electronics cover is listed. Ask for the clause on a fall without external impact.",
+      "ar-rentabot": "The G1 hire includes a technician. Ask if a fall without a collision is covered and who pays the excess."
     },
     "people": {
       "hiyu": "Operating liability is included. Check the venue and injury limit.",
@@ -4869,7 +5154,8 @@
       "rocco": "Public liability and venue paperwork are listed. Verify the insured parties, site, dates, exclusions and limit.",
       "robozin": "An insurance inclusion is listed, but the liability limit and scope for guests need confirmation.",
       "posevo": "The operator can provide proof before contracting. Check who is insured, residual client liability and any venue endorsement.",
-      "emplifai": "The company bears the premium for an unpowered display. The injury limit for a live demonstration is unknown."
+      "emplifai": "The company bears the premium for an unpowered display. The injury limit for a live demonstration is unknown.",
+      "ar-rentabot": "An operator is included. Request the scope of any liability cover for spectators and the venue."
     },
     "transit": {
       "abra": "Transport and insurance appear in the quote. Transit cover is unverified.",
@@ -4879,11 +5165,13 @@
       "robo-renta": "Packing and shipping have their own charge. Transit protection remains unverified.",
       "mcm-delivery": "Local delivery is described as insured. Confirm the point of handover during unloading and if cover continues to installation.",
       "robozin": "The package lists both transport and insurance. Check whether damage in transit is included.",
-      "emplifai": "Delivery is a separate charge. Ask which party is responsible between the carrier’s arrival and the display."
+      "emplifai": "Delivery is a separate charge. Ask which party is responsible between the carrier’s arrival and the display.",
+      "ar-rentabot": "Check when cover starts, including loading, travel between events and the return trip."
     },
     "interruption": {
       "lease": "Covered repairs are described. The deadline for a replacement is unclear.",
-      "botlease": "Event insurance is mentioned. There is no confirmed missed-booking payment."
+      "botlease": "Event insurance is mentioned. There is no confirmed missed-booking payment.",
+      "ar-rentabot": "Ask whether a substitute robot, lost event fee or extra transport would be reimbursed."
     },
     "autonomy": {
       "toneart": "Non-autonomous demonstrations are specified. Require written terms for a change of mode.",
@@ -4895,19 +5183,23 @@
       "rocco": "A trained operator controls Rocco throughout. Ask before changing the control mode.",
       "robozin": "The operator plans choreography and a perimeter. Confirm whether any autonomous mode is allowed.",
       "posevo": "A trained operator remains in control. Posevo rules out autonomous movement through crowds. Check any change in use.",
-      "emplifai": "The operator describes the insurance cost for a static display. Ask for written terms before powering up the G1."
+      "emplifai": "The operator describes the insurance cost for a static display. Ask for written terms before powering up the G1.",
+      "ar-rentabot": "The team operates the robot. Confirm the permitted modes and any supervision conditions."
     },
     "update": {
       "ping-an": "Reported data leakage protection leaves physical damage from a software update unresolved.",
       "g1edu": "Confirm which modifications and firmware changes are authorised for the EDU.",
       "clearai": "Check whether approved R&D changes still meet the normal-use condition.",
-      "robo-renta": "The tariff distinguishes Basic and R&D. Ask which changes require written approval."
+      "robo-renta": "The tariff distinguishes Basic and R&D. Ask which changes require written approval.",
+      "ar-rentabot": "Check whether the approved choreography and software version are listed in the operating conditions."
     },
     "power": {
-      "drimbot": "Equipment insurance is stated. Verify whether charging accessories and damage to the premises are included."
+      "drimbot": "Equipment insurance is stated. Verify whether charging accessories and damage to the premises are included.",
+      "ar-rentabot": "Ask whether the battery and charging equipment are included while charging at a venue."
     },
     "service": {
-      "lease": "The maintenance plan distinguishes normal wear and covered failures from accidents and misuse."
+      "lease": "The maintenance plan distinguishes normal wear and covered failures from accidents and misuse.",
+      "ar-rentabot": "Clarify which costs the operator retains and who handles a claim after an event."
     }
   }
 }
