@@ -1,0 +1,35 @@
+{
+  "id": "WH-20270102-0816-protagonistas-primera-entrevista",
+  "tarea": "Crear Protagonistas y publicar en inglés la entrevista con David Alonso y la fotografía de UDIT.",
+  "origen": "Javier",
+  "fecha": "2027-01-02T08:16:32+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Se prepararon la sección, la primera entrevista con su foto y el acceso desde portada, News y Blog.",
+    "El sistema admite más entrevistas por escrito y enlaza al formulario para recibir propuestas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR 1240",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1240"
+    },
+    {
+      "etiqueta": "Pruebas del PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53103911120"
+    }
+  ],
+  "despliegue": [
+    "A las 08:14 de Madrid del 2 de enero, la portada devolvía HTTP 200 y la sección, la entrevista y la foto devolvían HTTP 404. El PR seguía abierto."
+  ],
+  "verificaciones": [
+    "La revisión 8066cf5e57 superó las pruebas y la auditoría de dependencias de GitHub.",
+    "Se cotejaron cinco preguntas, 17 párrafos de respuesta y la fotografía sin metadatos de cámara. Pasaron 30 vistas del navegador y ocho pruebas sin conexión.",
+    "La integración simulada con f1545c4ee0 conserva el estudio de BMW y el panel de seguros. El mapa del sitio solo suma las dos direcciones de la serie."
+  ],
+  "pendientes": [
+    "Faltan la autorización de fusión, el despliegue y la comprobación en la web."
+  ],
+  "siguiente_accion": "Cuando Javier autorice la fusión, Codex ajustará la fecha de publicación, comprobará el PR y verificará las dos páginas y la foto tras el despliegue."
+}
