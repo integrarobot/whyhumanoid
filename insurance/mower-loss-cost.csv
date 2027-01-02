@@ -1,0 +1,5 @@
+"basis","assumed_claims","assumed_mower_years","assumed_mean_paid_eur","paid_per_mower_year_eur","assumed_target_loss_ratio_pct","implied_annual_premium_eur","severity_context_only","example_url"
+"Hypothetical · developed claims fully paid · rounded mean","5","1000","1000","5.00","70","7.14","https://pzu.ee/mururobotid-satuvad-sekeldustesse-keskmine-kahjusumma-on-ligi-1000-eurot/","https://whyhumanoid.com/insurance/#mower-limits"
+"Hypothetical · developed claims fully paid · rounded mean","10","1000","1000","10.00","70","14.29","https://pzu.ee/mururobotid-satuvad-sekeldustesse-keskmine-kahjusumma-on-ligi-1000-eurot/","https://whyhumanoid.com/insurance/#mower-limits"
+"Hypothetical · developed claims fully paid · rounded mean","15","1000","1000","15.00","70","21.43","https://pzu.ee/mururobotid-satuvad-sekeldustesse-keskmine-kahjusumma-on-ligi-1000-eurot/","https://whyhumanoid.com/insurance/#mower-limits"
+"Hypothetical · developed claims fully paid · rounded mean","20","1000","1000","20.00","70","28.57","https://pzu.ee/mururobotid-satuvad-sekeldustesse-keskmine-kahjusumma-on-ligi-1000-eurot/","https://whyhumanoid.com/insurance/#mower-limits"

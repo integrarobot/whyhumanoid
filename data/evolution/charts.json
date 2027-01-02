@@ -24,7 +24,7 @@
    "precision": "year",
    "domain": {
     "start": "2004-01-01",
-    "end": "2026-12-23"
+    "end": "2026-12-31"
    },
    "columns": [
     {
@@ -368,7 +368,7 @@
     {
      "key": "2026",
      "label": "2026",
-     "t": "2026-12-23",
+     "t": "2026-12-31",
      "value": 89,
      "partial": true,
      "items": [
@@ -533,7 +533,7 @@
      "2026": 89
     }
    },
-   "summary": "239 dated introductions from 2004 to 2026; 2026 has the most (89). 239 dated + 33 date unknown = 272 catalogue entries. 2026 counts to 2026-12-23.",
+   "summary": "239 dated introductions from 2004 to 2026; 2026 has the most (89). 239 dated + 33 date unknown = 272 catalogue entries. 2026 counts to 2026-12-31.",
    "coverage": {
     "included": 239,
     "total": 272,
@@ -590,7 +590,7 @@
    "status_note": "239 of 272 entries have a documented introduction date (88%). 33 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
-     "label": "Free Humanoids catalogue, snapshot 2026-12-23",
+     "label": "Free Humanoids catalogue, snapshot 2026-12-31",
      "url": "/data/humanoids-catalogue.json"
     }
    ],
@@ -1966,13 +1966,13 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "27 dated projects, partnerships and test results from 20 of 76 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "53 dated projects, partnerships and test results from 35 of 103 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Dates refer to published sources. Each selected site appears once. One report can cover several sites. A demonstration or trial does not establish routine use.",
    "unit": "events",
    "precision": "day",
    "domain": {
-    "start": "2022-01-01",
-    "end": "2026-12-29"
+    "start": "2016-01-01",
+    "end": "2026-12-31"
    },
    "rows": [
     {
@@ -1998,6 +1998,123 @@
    ],
    "points": [
     {
+     "id": "geo-pepper-liege",
+     "label": "CHR Citadelle · trial",
+     "row": "external",
+     "date": "2016-06-13",
+     "precision": "day",
+     "x": "2016-06-13",
+     "reveal": "2016-06-13",
+     "note": "Zora Bots",
+     "href": "/integrators/#project-proj_pepper_liege",
+     "hollow": false,
+     "t": "2016-06-13"
+    },
+    {
+     "id": "geo-pepper-az-damiaan",
+     "label": "AZ Damiaan · trial",
+     "row": "external",
+     "date": "2016-06-19",
+     "precision": "day",
+     "x": "2016-06-19",
+     "reveal": "2016-06-19",
+     "note": "Zora Bots",
+     "href": "/integrators/#project-proj_pepper_az_damiaan",
+     "hollow": false,
+     "t": "2016-06-19"
+    },
+    {
+     "id": "geo-furhat-db-frankfurt",
+     "label": "Fraport AG (airport operator) · pilot",
+     "row": "corroborated",
+     "date": "2019-04-08",
+     "precision": "day",
+     "x": "2019-04-08",
+     "reveal": "2019-04-08",
+     "note": "Furhat Robotics",
+     "href": "/integrators/#project-proj_furhat_db_frankfurt",
+     "hollow": false,
+     "t": "2019-04-08"
+    },
+    {
+     "id": "geo-palazzo-reale-genoa-pepper",
+     "label": "Pepper treasure hunt at Palazzo Reale",
+     "row": "corroborated",
+     "date": "2019-05-18",
+     "precision": "day",
+     "x": "2019-05-18",
+     "reveal": "2019-05-18",
+     "note": "MadLab 2.0",
+     "href": "/integrators/#project-proj_palazzo_reale_genoa_pepper",
+     "hollow": false,
+     "t": "2019-05-18"
+    },
+    {
+     "id": "geo-muba-milan-pepper",
+     "label": "MadLab reports a visitor study at MuBa",
+     "row": "provider",
+     "date": "2019-08-28",
+     "precision": "day",
+     "x": "2019-08-28",
+     "reveal": "2019-08-28",
+     "note": "MadLab 2.0 and Scuola di Robotica",
+     "href": "/integrators/#project-proj_muba_milan_pepper",
+     "hollow": false,
+     "t": "2019-08-28"
+    },
+    {
+     "id": "geo-pepper-hoeilaart",
+     "label": "Hof ten Doenberghe · trial reported by BruBotics",
+     "row": "provider",
+     "date": "2020-04-15",
+     "precision": "day",
+     "x": "2020-04-15",
+     "reveal": "2020-04-15",
+     "note": "BruBotics",
+     "href": "/integrators/#project-proj_pepper_hoeilaart",
+     "hollow": false,
+     "t": "2020-04-15"
+    },
+    {
+     "id": "geo-pepper-uz-brussel",
+     "label": "UZ Brussel · pilot",
+     "row": "corroborated",
+     "date": "2020-05-26",
+     "precision": "day",
+     "x": "2020-05-26",
+     "reveal": "2020-05-26",
+     "note": "BruBotics",
+     "href": "/integrators/#project-proj_pepper_uz_brussel",
+     "hollow": false,
+     "t": "2020-05-26"
+    },
+    {
+     "id": "geo-meridiana-monza-nao",
+     "label": "La Meridiana reports staff use of NAO in Monza",
+     "row": "corroborated",
+     "date": "2021-03-30",
+     "precision": "day",
+     "x": "2021-03-30",
+     "reveal": "2021-03-30",
+     "note": "Scuola di Robotica",
+     "href": "/integrators/#project-proj_meridiana_monza_nao",
+     "hollow": false,
+     "t": "2021-03-30"
+    },
+    {
+     "id": "geo-galliera-genoa-rosa",
+     "label": "Project partners report supervised sessions at Galliera",
+     "row": "provider",
+     "date": "2021-12-21",
+     "precision": "day",
+     "x": "2021-12-21",
+     "reveal": "2021-12-21",
+     "note": "MadLab 2.0 and Scuola di Robotica",
+     "href": "/integrators/#project-proj_galliera_genoa_rosa",
+     "hollow": false,
+     "t": "2021-12-21"
+    },
+    {
      "id": "geo-qt-bridge",
      "label": "Bridge College · deployment",
      "row": "provider",
@@ -2009,6 +2126,58 @@
      "href": "/integrators/#project-proj_qt_bridge",
      "hollow": false,
      "t": "2022-01-26"
+    },
+    {
+     "id": "geo-moxi-northwestern-chicago",
+     "label": "Northwestern Medicine reports Moxi errands",
+     "row": "corroborated",
+     "date": "2023-02-14",
+     "precision": "day",
+     "x": "2023-02-14",
+     "reveal": "2023-02-14",
+     "note": "Diligent Robotics",
+     "href": "/integrators/#project-proj_moxi_northwestern_chicago",
+     "hollow": false,
+     "t": "2023-02-14"
+    },
+    {
+     "id": "geo-moxi-saint-lukes-kc",
+     "label": "Saint Luke’s Moxi pilot in Kansas City",
+     "row": "corroborated",
+     "date": "2023-09-15",
+     "precision": "day",
+     "x": "2023-09-15",
+     "reveal": "2023-09-15",
+     "note": "Diligent Robotics",
+     "href": "/integrators/#project-proj_moxi_saint_lukes_kc",
+     "hollow": false,
+     "t": "2023-09-15"
+    },
+    {
+     "id": "geo-digit-manhattan",
+     "label": "Manhattan Associates and Agility Robotics · announced",
+     "row": "announcement",
+     "date": "2024-04-04",
+     "precision": "day",
+     "x": "2024-04-04",
+     "reveal": "2024-04-04",
+     "note": "Manhattan Associates",
+     "href": "/integrators/#project-proj_digit_manhattan",
+     "hollow": false,
+     "t": "2024-04-04"
+    },
+    {
+     "id": "geo-moxi-thedacare-neenah",
+     "label": "ThedaCare reports Moxi deliveries at Neenah",
+     "row": "corroborated",
+     "date": "2024-04-05",
+     "precision": "day",
+     "x": "2024-04-05",
+     "reveal": "2024-04-05",
+     "note": "Diligent Robotics",
+     "href": "/integrators/#project-proj_moxi_thedacare_neenah",
+     "hollow": false,
+     "t": "2024-04-05"
     },
     {
      "id": "geo-qt-maple-grove",
@@ -2076,6 +2245,19 @@
      "t": "2024-10-16"
     },
     {
+     "id": "geo-hive-grundfos",
+     "label": "Grundfos · announced by HIVE",
+     "row": "announcement",
+     "date": "2024-12-25",
+     "precision": "day",
+     "x": "2024-12-25",
+     "reveal": "2024-12-25",
+     "note": "HIVE Robots",
+     "href": "/integrators/#project-proj_hive_grundfos",
+     "hollow": false,
+     "t": "2024-12-25"
+    },
+    {
      "id": "upv-demonstration",
      "label": "UPV HumanTech humanoid demonstration",
      "row": "corroborated",
@@ -2141,6 +2323,58 @@
      "t": "2025-11-04"
     },
     {
+     "id": "geo-bosch-aimbo-anigon",
+     "label": "Bosch warehouse test with AIMBO and SAP",
+     "row": "corroborated",
+     "date": "2025-11-05",
+     "precision": "day",
+     "x": "2025-11-05",
+     "reveal": "2025-11-05",
+     "note": "AIMBO AG and SAP SE",
+     "href": "/integrators/#project-proj_bosch_aimbo_anigon",
+     "hollow": false,
+     "t": "2025-11-05"
+    },
+    {
+     "id": "geo-sap-bitzer-rottenburg",
+     "label": "BITZER picking trial with SAP and NEURA",
+     "row": "corroborated",
+     "date": "2025-11-05",
+     "precision": "day",
+     "x": "2025-11-05",
+     "reveal": "2025-11-05",
+     "note": "SAP SE",
+     "href": "/integrators/#project-proj_sap_bitzer_rottenburg",
+     "hollow": false,
+     "t": "2025-11-05"
+    },
+    {
+     "id": "geo-sir-agibot-italy",
+     "label": "No named end customer · announced",
+     "row": "announcement",
+     "date": "2026-01-30",
+     "precision": "day",
+     "x": "2026-01-30",
+     "reveal": "2026-01-30",
+     "note": "SIR S.p.A. and AGIBOT",
+     "href": "/integrators/#project-proj_sir_agibot_italy",
+     "hollow": false,
+     "t": "2026-01-30"
+    },
+    {
+     "id": "geo-sap-martur-klt",
+     "label": "Martur Fompak logistics trial",
+     "row": "corroborated",
+     "date": "2026-03-30",
+     "precision": "day",
+     "x": "2026-03-30",
+     "reveal": "2026-03-30",
+     "note": "SAP SE",
+     "href": "/integrators/#project-proj_sap_martur_klt",
+     "hollow": false,
+     "t": "2026-03-30"
+    },
+    {
      "id": "vodafone-duisburg",
      "label": "Accenture: Vodafone warehouse pilot, Duisburg",
      "row": "corroborated",
@@ -2176,6 +2410,19 @@
      "reveal": "2026-04-30",
      "note": "Synergy Tech",
      "href": "/integrators/#project-upv-humantech",
+     "hollow": false,
+     "t": "2026-04-30"
+    },
+    {
+     "id": "geo-aeon-fill-gurten",
+     "label": "Fill and Hexagon announce collaboration",
+     "row": "announcement",
+     "date": "2026-04-30",
+     "precision": "day",
+     "x": "2026-04-30",
+     "reveal": "2026-04-30",
+     "note": "Fill Maschinenbau and Hexagon Robotics",
+     "href": "/integrators/#project-proj_aeon_fill_gurten",
      "hollow": false,
      "t": "2026-04-30"
     },
@@ -2232,6 +2479,19 @@
      "t": "2026-07-01"
     },
     {
+     "id": "geo-nucleus-factory-logistics",
+     "label": "Nucleus I factory trial reported by the provider",
+     "row": "provider",
+     "date": "2026-08-05",
+     "precision": "day",
+     "x": "2026-08-05",
+     "reveal": "2026-08-05",
+     "note": "Nucleus Robotics",
+     "href": "/integrators/#project-proj_nucleus_factory_logistics",
+     "hollow": false,
+     "t": "2026-08-05"
+    },
+    {
      "id": "rovimatica-agreement",
      "label": "Rovimática humanoid integration agreement",
      "row": "provider",
@@ -2258,6 +2518,19 @@
      "t": "2026-08-17"
     },
     {
+     "id": "geo-hive-danfoss",
+     "label": "Danfoss Power Solutions · announced by HIVE",
+     "row": "announcement",
+     "date": "2026-09-01",
+     "precision": "day",
+     "x": "2026-09-01",
+     "reveal": "2026-09-01",
+     "note": "HIVE Robots",
+     "href": "/integrators/#project-proj_hive_danfoss",
+     "hollow": false,
+     "t": "2026-09-01"
+    },
+    {
      "id": "gmo-techshare",
      "label": "GMO AI & Robotics and TechShare cooperation (one event, two providers)",
      "row": "announcement",
@@ -2269,6 +2542,45 @@
      "href": "/integrators/#project-gmo-techshare",
      "hollow": false,
      "t": "2026-09-14"
+    },
+    {
+     "id": "geo-aeon-bmw-leipzig",
+     "label": "BMW logistics pilot in Leipzig",
+     "row": "corroborated",
+     "date": "2026-09-21",
+     "precision": "day",
+     "x": "2026-09-21",
+     "reveal": "2026-09-21",
+     "note": "Hexagon Robotics",
+     "href": "/integrators/#project-proj_aeon_bmw_leipzig",
+     "hollow": false,
+     "t": "2026-09-21"
+    },
+    {
+     "id": "geo-aeon-pilatus-stans",
+     "label": "Pilatus tests AEON in Stans",
+     "row": "corroborated",
+     "date": "2026-10-01",
+     "precision": "day",
+     "x": "2026-10-01",
+     "reveal": "2026-10-01",
+     "note": "Hexagon Robotics",
+     "href": "/integrators/#project-proj_aeon_pilatus_stans",
+     "hollow": false,
+     "t": "2026-10-01"
+    },
+    {
+     "id": "geo-fotex-lyngby",
+     "label": "føtex (Salling Group) · pilot",
+     "row": "corroborated",
+     "date": "2026-10-14",
+     "precision": "day",
+     "x": "2026-10-14",
+     "reveal": "2026-10-14",
+     "note": "HIVE Robots",
+     "href": "/integrators/#project-proj_fotex_lyngby",
+     "hollow": false,
+     "t": "2026-10-14"
     },
     {
      "id": "geo-indpuls-g1",
@@ -2347,27 +2659,53 @@
      "href": "/integrators/#project-proj_humatrix_web_summit_2026",
      "hollow": false,
      "t": "2026-11-18"
+    },
+    {
+     "id": "geo-aeon-volvo-ghent",
+     "label": "Volvo staff train AEON in Ghent",
+     "row": "corroborated",
+     "date": "2026-11-26",
+     "precision": "day",
+     "x": "2026-11-26",
+     "reveal": "2026-11-26",
+     "note": "Hexagon Robotics",
+     "href": "/integrators/#project-proj_aeon_volvo_ghent",
+     "hollow": false,
+     "t": "2026-11-26"
+    },
+    {
+     "id": "geo-aeon-schaeffler-erlangen",
+     "label": "Hexagon reports training at Schaeffler",
+     "row": "provider",
+     "date": "2026-12-18",
+     "precision": "day",
+     "x": "2026-12-18",
+     "reveal": "2026-12-18",
+     "note": "Hexagon Robotics",
+     "href": "/integrators/#project-proj_aeon_schaeffler_erlangen",
+     "hollow": false,
+     "t": "2026-12-18"
     }
    ],
    "final": {
-    "events": 27,
+    "events": 53,
     "by_row": {
-     "corroborated": 9,
-     "announcement": 5,
-     "provider": 10,
+     "corroborated": 23,
+     "announcement": 10,
+     "provider": 15,
      "simulation": 2,
-     "external": 1
+     "external": 3
     }
    },
-   "summary": "27 dated events from 2022 to 2026-11-18: 9 corroborated by a customer, partner or university; 5 partnership or programme announced; 10 reported by the provider only; 2 simulation only; 1 reported by a third party. An announcement is not delivered work.",
+   "summary": "53 dated events from 2016 to 2026-12-18: 23 corroborated by a customer, partner or university; 10 partnership or programme announced; 15 reported by the provider only; 2 simulation only; 3 reported by a third party. An announcement is not delivered work.",
    "coverage": {
-    "included": 20,
-    "total": 76,
+    "included": 35,
+    "total": 103,
     "unit": "providers",
     "excluded": [
      {
       "reason": "Providers whose reviewed pages state no dates",
-      "count": 56
+      "count": 68
      },
      {
       "reason": "Named project without a dated source: TXISTU visitor-guidance humanoid (NASERTIC, Polo IRIS Navarra)",
@@ -2442,6 +2780,10 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: Pepper in an Econocom reception area",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Adrian Scripps apple packing-line quality control",
       "count": 1
      },
@@ -2482,6 +2824,10 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: Turin reception and guidance tests",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Oto at Otonomus Hotel",
       "count": 1
      },
@@ -2507,6 +2853,10 @@
      },
      {
       "reason": "Named project without a dated source: deSter fork-line AGIBOT G2 training pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Pepper introduction in Padua",
       "count": 1
      },
      {
@@ -2592,15 +2942,27 @@
      {
       "reason": "The same follow-up note on the Novares proof of concept.",
       "count": 1
+     },
+     {
+      "reason": "The Padua donation has a year only.",
+      "count": 1
+     },
+     {
+      "reason": "The internal Turin footage has a month only.",
+      "count": 1
+     },
+     {
+      "reason": "The provider reports an installation without a date.",
+      "count": 1
      }
     ],
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "20 of 76 providers have dated evidence; 56 have none on their reviewed pages.",
+   "status_note": "35 of 103 providers have dated evidence; 68 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-29",
+     "label": "Integrators atlas, snapshot 2026-12-31",
      "url": "/data/integrators/atlas.json"
     }
    ],
@@ -2613,10 +2975,88 @@
     ],
     "rows": [
      [
+      "2016-06-13",
+      "CHR Citadelle · trial",
+      "Zora Bots",
+      "Reported by a third party"
+     ],
+     [
+      "2016-06-19",
+      "AZ Damiaan · trial",
+      "Zora Bots",
+      "Reported by a third party"
+     ],
+     [
+      "2019-04-08",
+      "Fraport AG (airport operator) · pilot",
+      "Furhat Robotics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2019-05-18",
+      "Pepper treasure hunt at Palazzo Reale",
+      "MadLab 2.0",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2019-08-28",
+      "MadLab reports a visitor study at MuBa",
+      "MadLab 2.0 and Scuola di Robotica",
+      "Reported by the provider only"
+     ],
+     [
+      "2020-04-15",
+      "Hof ten Doenberghe · trial reported by BruBotics",
+      "BruBotics",
+      "Reported by the provider only"
+     ],
+     [
+      "2020-05-26",
+      "UZ Brussel · pilot",
+      "BruBotics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2021-03-30",
+      "La Meridiana reports staff use of NAO in Monza",
+      "Scuola di Robotica",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2021-12-21",
+      "Project partners report supervised sessions at Galliera",
+      "MadLab 2.0 and Scuola di Robotica",
+      "Reported by the provider only"
+     ],
+     [
       "2022-01-26",
       "Bridge College · deployment",
       "LuxAI",
       "Reported by the provider only"
+     ],
+     [
+      "2023-02-14",
+      "Northwestern Medicine reports Moxi errands",
+      "Diligent Robotics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2023-09-15",
+      "Saint Luke’s Moxi pilot in Kansas City",
+      "Diligent Robotics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2024-04-04",
+      "Manhattan Associates and Agility Robotics · announced",
+      "Manhattan Associates",
+      "Partnership or programme announced"
+     ],
+     [
+      "2024-04-05",
+      "ThedaCare reports Moxi deliveries at Neenah",
+      "Diligent Robotics",
+      "Corroborated by a customer, partner or university"
      ],
      [
       "2024-04-09",
@@ -2646,6 +3086,12 @@
       "2024-10-16",
       "Tompkins Solutions and Agility Robotics integration partnership",
       "Tompkins Solutions",
+      "Partnership or programme announced"
+     ],
+     [
+      "2024-12-25",
+      "Grundfos · announced by HIVE",
+      "HIVE Robots",
       "Partnership or programme announced"
      ],
      [
@@ -2679,6 +3125,30 @@
       "Corroborated by a customer, partner or university"
      ],
      [
+      "2025-11-05",
+      "Bosch warehouse test with AIMBO and SAP",
+      "AIMBO AG and SAP SE",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2025-11-05",
+      "BITZER picking trial with SAP and NEURA",
+      "SAP SE",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2026-01-30",
+      "No named end customer · announced",
+      "SIR S.p.A. and AGIBOT",
+      "Partnership or programme announced"
+     ],
+     [
+      "2026-03-30",
+      "Martur Fompak logistics trial",
+      "SAP SE",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
       "2026-04-22",
       "Accenture: Vodafone warehouse pilot, Duisburg",
       "Accenture",
@@ -2695,6 +3165,12 @@
       "Synergy Tech chair at UPV announced",
       "Synergy Tech",
       "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2026-04-30",
+      "Fill and Hexagon announce collaboration",
+      "Fill Maschinenbau and Hexagon Robotics",
+      "Partnership or programme announced"
      ],
      [
       "2026-05-25",
@@ -2721,6 +3197,12 @@
       "Reported by the provider only"
      ],
      [
+      "2026-08-05",
+      "Nucleus I factory trial reported by the provider",
+      "Nucleus Robotics",
+      "Reported by the provider only"
+     ],
+     [
       "2026-08",
       "Rovimática humanoid integration agreement",
       "Rovimática",
@@ -2733,10 +3215,34 @@
       "Corroborated by a customer, partner or university"
      ],
      [
+      "2026-09-01",
+      "Danfoss Power Solutions · announced by HIVE",
+      "HIVE Robots",
+      "Partnership or programme announced"
+     ],
+     [
       "2026-09-14",
       "GMO AI & Robotics and TechShare cooperation (one event, two providers)",
       "GMO AI & Robotics Corporation and TechShare",
       "Partnership or programme announced"
+     ],
+     [
+      "2026-09-21",
+      "BMW logistics pilot in Leipzig",
+      "Hexagon Robotics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2026-10-01",
+      "Pilatus tests AEON in Stans",
+      "Hexagon Robotics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2026-10-14",
+      "føtex (Salling Group) · pilot",
+      "HIVE Robots",
+      "Corroborated by a customer, partner or university"
      ],
      [
       "2026-10-19",
@@ -2772,6 +3278,18 @@
       "2026-11-18",
       "HUMATRIX reports its UBTECH Web Summit demonstration (not production operation)",
       "HUMATRIX",
+      "Reported by the provider only"
+     ],
+     [
+      "2026-11-26",
+      "Volvo staff train AEON in Ghent",
+      "Hexagon Robotics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2026-12-18",
+      "Hexagon reports training at Schaeffler",
+      "Hexagon Robotics",
       "Reported by the provider only"
      ]
     ]

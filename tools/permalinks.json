@@ -9363,6 +9363,160 @@
       "organization_ids": [
         "org_tungs_taichung_metroharbor_hospital"
       ]
+    },
+    "int_brubotics.eu": {
+      "slugs": [
+        "brubotics-vub"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_formic.co": {
+      "slugs": [
+        "formic"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_furhatrobotics.com": {
+      "slugs": [
+        "furhat-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_hiverobots.dk": {
+      "slugs": [
+        "hive-robots"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_manh.com": {
+      "slugs": [
+        "manhattan-associates"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_roboticscenter.ai": {
+      "slugs": [
+        "robotics-center"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_sir-mo.it": {
+      "slugs": [
+        "sir-s-p-a"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_umotion.ai": {
+      "slugs": [
+        "umotion"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_verveautomation.com": {
+      "slugs": [
+        "verve-automation-usa"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_docs.zorabots.be": {
+      "slugs": [
+        "zora-bots"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_alisysrobotics.com": {
+      "slugs": [
+        "alisys-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_deusens.com": {
+      "slugs": [
+        "deusens"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_homorobotis.com": {
+      "slugs": [
+        "homo-robotis-labs"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_integratecnologia.es": {
+      "slugs": [
+        "integra-tecnologia"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_tecnalia.com": {
+      "slugs": [
+        "tecnalia"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_aimbo.ch": {
+      "slugs": [
+        "aimbo-ag"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_industrialdynamics.de": {
+      "slugs": [
+        "id-industrial-dynamics-gmbh"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_casadegliumanoidi.com": {
+      "slugs": [
+        "aispiria-casa-degli-umanoidi"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_infinite-machines.ai": {
+      "slugs": [
+        "infinite-machines-infinite-five"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_madlab2.it": {
+      "slugs": [
+        "madlab-2-0"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_omitech.it": {
+      "slugs": [
+        "omitech-robot"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_scuoladirobotica.it": {
+      "slugs": [
+        "scuola-di-robotica"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -13970,7 +14124,12 @@
     "/news/roundup-2026-12-30-why-humanoid-daily/04/",
     "/news/roundup-2026-12-30-why-humanoid-daily/05/",
     "/news/roundup-2026-12-30-why-humanoid-daily/06/",
-    "/news/roundup-2026-12-30-why-humanoid-daily/07/"
+    "/news/roundup-2026-12-30-why-humanoid-daily/07/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/01/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/02/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/03/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/04/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/05/"
   ],
   "other_robot_atlas": {
     "OR-M-LOCUS-ORIGIN": [

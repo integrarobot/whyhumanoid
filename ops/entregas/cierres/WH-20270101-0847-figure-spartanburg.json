@@ -1,0 +1,35 @@
+{
+  "id": "WH-20270101-0847-figure-spartanburg",
+  "tarea": "Cómo medir si un humanoide sigue el ritmo de la línea",
+  "origen": "Javier Martín",
+  "fecha": "2027-01-01T08:47:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Estudio del piloto de Figure 02 en BMW Spartanburg destacado en ambas portadas. Distingue los resultados acumulados, los objetivos por turno y la demostración posterior de Figure 03. Incluye dos PDF, dos infografías y una tabla descargable. Se conservan los siete informes anteriores.",
+    "Hilos privados de siete mensajes para @liderarmente y seis para @whyhumanoid con sus respectivas infografías."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/figure-spartanburg/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/figure-spartanburg/"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/assets/figure-spartanburg/bmw.csv"
+    }
+  ],
+  "despliegue": [
+    "Revisión 1290 con pruebas y auditoría superadas en 9fe31e3f. Integración e6610c13. Publicación comprobada en Pages 53108410557."
+  ],
+  "verificaciones": [
+    "94 pruebas locales, 14 páginas PDF, 93 direcciones públicas y 16 descargas en navegador. Las dos infografías se descargan desde cada idioma, también sin JavaScript. Los archivos coinciden con los originales."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier decide si publica los borradores en X."
+}

@@ -11364,6 +11364,586 @@
           "removed": 0
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261230-integrators-b01a",
+      "plan": "ops/weekly-update/plans/WP-20261230-integrators-b01a.json",
+      "editions": [
+        "source:2019-04-08:integrators-b01a-row-1",
+        "source:2020-04-15:integrators-b01a-row-2",
+        "source:2016-06-20:integrators-b01a-row-3",
+        "source:2026-10-08:integrators-b01a-row-4",
+        "source:2026-10-14:integrators-b01a-row-5",
+        "source:2026-01-30:integrators-b01a-row-6",
+        "source:undated:integrators-b01a-row-7",
+        "source:undated:integrators-b01a-row-8",
+        "source:2026-06-17:integrators-b01a-row-9",
+        "source:2024-04-04:integrators-b01a-row-10",
+        "source:undated:integrators-b01a-row-11",
+        "source:2020-05-26:integrators-b01a-row-12",
+        "source:2016-06-13:integrators-b01a-row-13",
+        "source:undated:integrators-b01a-row-14",
+        "source:undated:integrators-b01a-row-15",
+        "source:undated:integrators-b01a-row-16",
+        "source:undated:integrators-b01a-row-17",
+        "source:undated:integrators-b01a-row-18",
+        "source:undated:integrators-b01a-row-19",
+        "source:2024-04-04:integrators-b01a-row-20",
+        "source:2019-04-08:integrators-b01a-row-21",
+        "source:2020-04-15:integrators-b01a-row-22",
+        "source:2016-06-13:integrators-b01a-row-23",
+        "source:2020-05-26:integrators-b01a-row-24",
+        "source:2016-06-19:integrators-b01a-row-25",
+        "source:2026-10-14:integrators-b01a-row-26",
+        "source:2026-09-01:integrators-b01a-row-27",
+        "source:2024-12-25:integrators-b01a-row-28",
+        "source:2026-01-30:integrators-b01a-row-29",
+        "source:2024-04-04:integrators-b01a-row-30"
+      ],
+      "status": "written",
+      "operations": 30,
+      "cells": 570,
+      "private_cells": 310,
+      "public_plan_sha256": "bd02054a24058e9cf3034794afcd4e2ac1a74437deb35ddcc9ee3be44edaf553",
+      "private_payload": {
+        "sha256": "58132a1663eb8b139559fbd96223d4d26be9f9da7cca743ca408f4ddc782dceb",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-30T12:05:18.779Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 570,
+        "native_grid_bounds_verified": true
+      },
+      "local_simulation": {
+        "providers": 86,
+        "capabilities": 115,
+        "projects": 79,
+        "pending": [
+          80,
+          102
+        ],
+        "changes": {
+          "integrators": {
+            "added": 10,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 76
+          }
+        },
+        "previousPreserved": true,
+        "deploymentsUnchanged": 917,
+        "uniqueDeploymentCases": 449,
+        "hypotheticalCells": 570,
+        "remainingOriginal": [
+          64,
+          85
+        ],
+        "relativeTo": "Reuters closeout and three fresh native reads, 30 December.",
+        "production": false
+      },
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261230-integrators-b01a",
+        "main": "c5f49b1ef7b0c19c524a327911049367c9ecab0e",
+        "plan_sha256": "bd02054a24058e9cf3034794afcd4e2ac1a74437deb35ddcc9ee3be44edaf553",
+        "payload_sha256": "58132a1663eb8b139559fbd96223d4d26be9f9da7cca743ca408f4ddc782dceb",
+        "cells_written": 570,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Integrators": 76,
+          "Integrator Capabilities": 105,
+          "Integrator Projects": 69
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-30T15:38:10.749Z",
+        "formats_verified": 570,
+        "neighbors_unchanged": 114,
+        "tables_verified": true,
+        "links_verified": 26
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261230-integrators-b01a",
+        "public_plan_sha256": "bd02054a24058e9cf3034794afcd4e2ac1a74437deb35ddcc9ee3be44edaf553",
+        "private_payload_sha256": "58132a1663eb8b139559fbd96223d4d26be9f9da7cca743ca408f4ddc782dceb",
+        "cells_checked": 570,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1257,
+        "ci": 52777247924,
+        "commit": "c5f49b1ef7b0c19c524a327911049367c9ecab0e"
+      },
+      "imports": [
+        {
+          "scope": "integrators",
+          "simulation": 52782756786,
+          "run": 52782965341,
+          "snapshot": "2026-12-30T15:40:19.000Z",
+          "added": 10,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
+    },
+    {
+      "plan_id": "WP-20261230-neo-home-03",
+      "plan": "ops/weekly-update/plans/WP-20261230-neo-home-03.json",
+      "editions": [
+        "source:2026-12-29:1x-neo-2026-update"
+      ],
+      "status": "published",
+      "operations": 1,
+      "cells": 7,
+      "private_cells": 0,
+      "public_plan_sha256": "11ad3369c226ae403c8dbcf30da9758be70cbf69bd77f52c1a868072a4df460d",
+      "source_basis": "2026-12-30T15:38:10.749Z",
+      "preparation_required": false,
+      "scope": "Humanoids only. Existing 1X NEO Home Robot at U2, X2, Z2, AC2, AD2, AE2 and AF2. Keep the seven notes, source history, row identity, evidence grades, all other records and access rules unchanged.",
+      "local_simulation": {
+        "production": false,
+        "cells_changed": 7,
+        "other_cells_in_row_preserved": 25,
+        "public_records": 273,
+        "public_records_changed": 1,
+        "other_public_records_preserved": 272,
+        "added": 0,
+        "removed": 0
+      },
+      "next": "Closed. Retain the source history and evidence grade. Review future delivery or task evidence separately.",
+      "write_receipt": {
+        "plan_id": "WP-20261230-neo-home-03",
+        "main": "4a12e5ba1082886b49df98c5fb75510dbba7d986",
+        "plan_sha256": "11ad3369c226ae403c8dbcf30da9758be70cbf69bd77f52c1a868072a4df460d",
+        "payload_sha256": null,
+        "cells_written": 7,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "source_modified": "2026-12-31T13:39:46.635Z",
+        "formats_verified": 7,
+        "notes_preserved": 7,
+        "neighbors_unchanged": 25,
+        "native_table_ranges": [],
+        "source_history_preserved": true,
+        "credentials_sharing_or_identity_changes": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261230-neo-home-03",
+        "public_plan_sha256": "11ad3369c226ae403c8dbcf30da9758be70cbf69bd77f52c1a868072a4df460d",
+        "private_payload_sha256": null,
+        "cells_checked": 7,
+        "differences": 0,
+        "neighbour_cells_checked": 25,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "readback_scope": "Fresh native reads of all 279 rows and 32 columns of Humanoids through separate range and multi-range calls, compared with the immediate pre-write copy. Unrelated tabs were excluded.",
+      "plan_review": {
+        "pr": 1263,
+        "ci": 52965192204,
+        "commit": "4a12e5ba1082886b49df98c5fb75510dbba7d986"
+      },
+      "imports": [
+        {
+          "scope": "humanoids-ids",
+          "ids": [
+            "hum_jUNp5jzYUfI8jgCn"
+          ],
+          "simulation": 52975001829,
+          "run": 52975301419,
+          "snapshot": "2026-12-31T13:44:03.000Z",
+          "added": 0,
+          "changed": 1,
+          "removed": 0,
+          "unchanged": 274,
+          "confirmation": 52975511597,
+          "residual_changes": 0
+        }
+      ],
+      "publication": {
+        "pr": 1277,
+        "commit": "869ce8bc20b68645975448c49942767120aa1e24",
+        "pages": 52980653277,
+        "pages_source": "4cf59e4ae5957a6ace5a6ce01d9bb29635cc2d5c",
+        "superseded_pages": 52980460253,
+        "ci": 52975819149,
+        "main_ci": 52980462340,
+        "import_run": 52975301419,
+        "scope": "humanoids-ids",
+        "id": "hum_jUNp5jzYUfI8jgCn",
+        "snapshot": "2026-12-31T13:44:03.000Z",
+        "release_id": "8d755286e4e2f74e7d3643428397d791762494e426f6f3d0ad5c519654e00e47",
+        "checked_at": "2026-12-31T14:52:25.465318+00:00",
+        "rest_and_mcp_verified": true,
+        "site_and_markdown_verified": true,
+        "changed_fields": [
+          "Software",
+          "Model checked",
+          "DoF / grippers",
+          "Price / availability",
+          "Autonomy / supervision",
+          "Buyer checks",
+          "Sources / checked"
+        ],
+        "other_public_records_preserved": 272,
+        "verification_tier": "Pending_Audit",
+        "added": 0,
+        "removed": 0,
+        "deployments_changed": 0
+      }
+    },
+    {
+      "plan_id": "WP-20261231-integrators-es31",
+      "plan": "ops/weekly-update/plans/WP-20261231-integrators-es31.json",
+      "editions": [
+        "source:undated:integrators-es31-row-1",
+        "source:undated:integrators-es31-row-2",
+        "source:undated:integrators-es31-row-3",
+        "source:2025-12-17:integrators-es31-row-4",
+        "source:undated:integrators-es31-row-5",
+        "source:undated:integrators-es31-row-6",
+        "source:undated:integrators-es31-row-7",
+        "source:undated:integrators-es31-row-8",
+        "source:2025-12-17:integrators-es31-row-9"
+      ],
+      "status": "written",
+      "operations": 9,
+      "cells": 190,
+      "private_cells": 60,
+      "public_plan_sha256": "d1d4f0d7b3ca796acc9a15de6e7a476ee06e8a59ba18ac6fa249016d9db79c9a",
+      "private_payload": {
+        "sha256": "466cc5bd730b625a01c2b96aa4d78480bcf0c0b0e9f01d1b262958d27914847e",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-31T13:39:46.635Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 190,
+        "native_grid_bounds_verified": true
+      },
+      "local_simulation": {
+        "providers": 91,
+        "capabilities": 119,
+        "projects": 79,
+        "pending": [
+          75,
+          102
+        ],
+        "changes": {
+          "integrators": {
+            "added": 5,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 86
+          }
+        },
+        "previousPreserved": true,
+        "deploymentsUnchanged": 917,
+        "uniqueDeploymentCases": 449,
+        "hypotheticalCells": 190,
+        "remainingOriginal": [
+          59,
+          85
+        ],
+        "relativeTo": "NEO closeout and three fresh native reads, 31 December.",
+        "production": false
+      },
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261231-integrators-es31",
+        "main": "2b61e30d1e69d718190a2424ac1c8c489b3e261e",
+        "plan_sha256": "d1d4f0d7b3ca796acc9a15de6e7a476ee06e8a59ba18ac6fa249016d9db79c9a",
+        "payload_sha256": "466cc5bd730b625a01c2b96aa4d78480bcf0c0b0e9f01d1b262958d27914847e",
+        "cells_written": 190,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Integrators": 86,
+          "Integrator Capabilities": 115,
+          "Integrator Projects": 79
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-31T16:39:19.514Z",
+        "formats_verified": 190,
+        "neighbors_unchanged": 82,
+        "tables_verified": true,
+        "links_verified": 9
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261231-integrators-es31",
+        "public_plan_sha256": "d1d4f0d7b3ca796acc9a15de6e7a476ee06e8a59ba18ac6fa249016d9db79c9a",
+        "private_payload_sha256": "466cc5bd730b625a01c2b96aa4d78480bcf0c0b0e9f01d1b262958d27914847e",
+        "cells_checked": 190,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1280,
+        "ci": 52997458261,
+        "commit": "2b61e30d1e69d718190a2424ac1c8c489b3e261e"
+      },
+      "imports": [
+        {
+          "scope": "integrators",
+          "simulation": 53001320676,
+          "run": 53001454374,
+          "snapshot": "2026-12-31T16:40:59.000Z",
+          "added": 5,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
+    },
+    {
+      "plan_id": "WP-20261231-integrators-ind31",
+      "plan": "ops/weekly-update/plans/WP-20261231-integrators-ind31.json",
+      "editions": [
+        "source:2026-06-20:integrators-ind31-row-1",
+        "source:2026-04-22:integrators-ind31-row-2",
+        "source:2026-12-20:integrators-ind31-row-3",
+        "source:2026-06-02:integrators-ind31-row-4",
+        "source:2026-08-17:integrators-ind31-row-5",
+        "source:2026-11-26:integrators-ind31-row-6",
+        "source:2026-04-30:integrators-ind31-row-7",
+        "source:2025-11-05:integrators-ind31-row-8",
+        "source:2026-04-22:integrators-ind31-row-9",
+        "source:2026-11-25:integrators-ind31-row-10",
+        "source:2026-06-02:integrators-ind31-row-11",
+        "source:2024-04-05:integrators-ind31-row-12",
+        "source:2026-11-26:integrators-ind31-row-13",
+        "source:2026-04-28:integrators-ind31-row-14",
+        "source:2026-06-20:integrators-ind31-row-15",
+        "source:2025-11-05:integrators-ind31-row-16",
+        "source:2026-03-30:integrators-ind31-row-17",
+        "source:2026-08-05:integrators-ind31-row-18",
+        "source:2024-04-05:integrators-ind31-row-19",
+        "source:2023-02-14:integrators-ind31-row-20",
+        "source:2023-09-15:integrators-ind31-row-21",
+        "source:2026-11-26:integrators-ind31-row-22",
+        "source:2026-09-21:integrators-ind31-row-23",
+        "source:2026-10-01:integrators-ind31-row-24",
+        "source:2026-04-30:integrators-ind31-row-25",
+        "source:2026-12-18:integrators-ind31-row-26"
+      ],
+      "status": "written",
+      "operations": 26,
+      "cells": 479,
+      "private_cells": 297,
+      "public_plan_sha256": "8e022b7dfd29e0dea8e9e6277d38b4d5c61f763db67582dd9efe7916642860c4",
+      "private_payload": {
+        "sha256": "016ee78e9dc6781a9e2946d9119c586fc39bb1fcdbd80d42784f387d26c88269",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-31T16:39:19.514Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 479,
+        "native_grid_bounds_verified": true
+      },
+      "local_simulation": {
+        "providers": 98,
+        "capabilities": 126,
+        "projects": 91,
+        "pending": [
+          68,
+          90
+        ],
+        "changes": {
+          "integrators": {
+            "added": 7,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 91
+          }
+        },
+        "previousPreserved": true,
+        "deploymentsUnchanged": 917,
+        "uniqueDeploymentCases": 449,
+        "hypotheticalCells": 479,
+        "remainingOriginal": {
+          "providers": 52,
+          "capabilities": 55,
+          "projects": 73,
+          "heldWithinProjects": 2
+        },
+        "pendingMeaning": "Providers and projects in public research, including 16 and 17 outside the approved scope",
+        "relativeTo": "ES31 verified readback and current native bounds, 31 December.",
+        "production": false
+      },
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261231-integrators-ind31",
+        "main": "aec84c93809cf89e250ac7387589a447cee1ecff",
+        "plan_sha256": "8e022b7dfd29e0dea8e9e6277d38b4d5c61f763db67582dd9efe7916642860c4",
+        "payload_sha256": "016ee78e9dc6781a9e2946d9119c586fc39bb1fcdbd80d42784f387d26c88269",
+        "cells_written": 479,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Integrators": 91,
+          "Integrator Capabilities": 119,
+          "Integrator Projects": 79
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-31T18:18:53.692Z",
+        "formats_verified": 479,
+        "neighbors_unchanged": 114,
+        "tables_verified": true,
+        "links_verified": 16
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261231-integrators-ind31",
+        "public_plan_sha256": "8e022b7dfd29e0dea8e9e6277d38b4d5c61f763db67582dd9efe7916642860c4",
+        "private_payload_sha256": "016ee78e9dc6781a9e2946d9119c586fc39bb1fcdbd80d42784f387d26c88269",
+        "cells_checked": 479,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1283,
+        "ci": 53011755777,
+        "commit": "aec84c93809cf89e250ac7387589a447cee1ecff"
+      },
+      "imports": [
+        {
+          "scope": "integrators",
+          "simulation": 53015773900,
+          "run": 53015913942,
+          "snapshot": "2026-12-31T18:20:46.000Z",
+          "added": 7,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
+    },
+    {
+      "plan_id": "WP-20261231-integrators-it31",
+      "plan": "ops/weekly-update/plans/WP-20261231-integrators-it31.json",
+      "editions": [
+        "source:undated:integrators-it31-row-1",
+        "source:undated:integrators-it31-row-2",
+        "source:undated:integrators-it31-row-3",
+        "source:2019-12-10:integrators-it31-row-4",
+        "source:2019-12-10:integrators-it31-row-5",
+        "source:undated:integrators-it31-row-6",
+        "source:undated:integrators-it31-row-7",
+        "source:undated:integrators-it31-row-8",
+        "source:2019-12-10:integrators-it31-row-9",
+        "source:2021-03-30:integrators-it31-row-10",
+        "source:2026-10-08:integrators-it31-row-11",
+        "source:2019-12-10:integrators-it31-row-12",
+        "source:2021-03-30:integrators-it31-row-13",
+        "source:2019-08-28:integrators-it31-row-14",
+        "source:2019-08-28:integrators-it31-row-15",
+        "source:undated:integrators-it31-row-16",
+        "source:undated:integrators-it31-row-17",
+        "source:undated:integrators-it31-row-18"
+      ],
+      "status": "written",
+      "operations": 18,
+      "cells": 332,
+      "private_cells": 202,
+      "public_plan_sha256": "92688361c81850e00ede030c6163ff437a7e40442317bbe9115cfdc6cb5e2e02",
+      "private_payload": {
+        "sha256": "b239e80e8b0e9fb1436787b753385e8c8168501deba6dc870ab2b55c36e82286",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-31T18:18:53.692Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 332,
+        "native_grid_bounds_verified": true
+      },
+      "local_simulation": {
+        "providers": 103,
+        "capabilities": 132,
+        "projects": 98,
+        "pending": [
+          63,
+          83
+        ],
+        "changes": {
+          "integrators": {
+            "added": 5,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 98
+          }
+        },
+        "previousPreserved": true,
+        "deploymentsUnchanged": 917,
+        "uniqueDeploymentCases": 449,
+        "hypotheticalCells": 332,
+        "remainingOriginal": {
+          "providers": 47,
+          "capabilities": 49,
+          "projects": 66,
+          "heldWithinProjects": 2
+        },
+        "pendingMeaning": "Public research adds 16 providers and 17 projects outside the approved scope to the 47 and 66 remaining in scope",
+        "relativeTo": "IND31 verified readback and native bounds, 31 December.",
+        "production": false
+      },
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261231-integrators-it31",
+        "main": "cf9a616c8e639714ddc13fb45af78c941e7fb9ee",
+        "plan_sha256": "92688361c81850e00ede030c6163ff437a7e40442317bbe9115cfdc6cb5e2e02",
+        "payload_sha256": "b239e80e8b0e9fb1436787b753385e8c8168501deba6dc870ab2b55c36e82286",
+        "cells_written": 332,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Integrators": 98,
+          "Integrator Capabilities": 126,
+          "Integrator Projects": 91
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-31T21:22:43.278Z",
+        "formats_verified": 332,
+        "neighbors_unchanged": 114,
+        "tables_verified": true,
+        "links_verified": 12
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261231-integrators-it31",
+        "public_plan_sha256": "92688361c81850e00ede030c6163ff437a7e40442317bbe9115cfdc6cb5e2e02",
+        "private_payload_sha256": "b239e80e8b0e9fb1436787b753385e8c8168501deba6dc870ab2b55c36e82286",
+        "cells_checked": 332,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1286,
+        "ci": 53036030143,
+        "commit": "cf9a616c8e639714ddc13fb45af78c941e7fb9ee"
+      },
+      "imports": [
+        {
+          "scope": "integrators",
+          "simulation": 53040479370,
+          "run": 53040602770,
+          "snapshot": "2026-12-31T21:24:20.000Z",
+          "added": 5,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }
