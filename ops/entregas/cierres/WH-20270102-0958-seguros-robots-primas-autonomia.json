@@ -1,0 +1,55 @@
+{
+  "id": "WH-20270102-0958-seguros-robots-primas-autonomia",
+  "tarea": "Comparar seguros de automóviles y robots por exposición, prima y coste de daños",
+  "origen": "Investigación diaria de seguros de robots",
+  "fecha": "2027-01-02T09:58:52+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El panel reúne 164 referencias, 32 con importes. Se incorporan 14 referencias y se revisan nueve. La comparación de autonomía separa reclamaciones por milla, descuento y prima por vehículo.",
+    "El análisis añade límites de hogar, un pago por rayo y una reparación. Hay 47 sucesos, 35 historiales y 32 escenarios de riesgo. El modelo central supera los 1.000 millones de dólares anualizados en 2034 bajo sus supuestos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Panel",
+      "url": "https://whyhumanoid.com/insurance/"
+    },
+    {
+      "etiqueta": "Mercado",
+      "url": "https://whyhumanoid.com/insurance/#market-size"
+    },
+    {
+      "etiqueta": "Autonomía",
+      "url": "https://whyhumanoid.com/insurance/#motor-autonomy"
+    },
+    {
+      "etiqueta": "Límites",
+      "url": "https://whyhumanoid.com/insurance/#mower-limits"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/insurance/robot-insurance-data-2027-01-02-v7-r2.zip"
+    },
+    {
+      "etiqueta": "Primera revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1295"
+    },
+    {
+      "etiqueta": "Segunda revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1296"
+    }
+  ],
+  "despliegue": [
+    "PR 1295, d611c320ef, CI 53268130810 y Pages 53271210144 correctos.",
+    "PR 1296, 55fe800109, CI 53272257408 y Pages 53274821604 correctos."
+  ],
+  "verificaciones": [
+    "118 pruebas superadas en la segunda revisión. Se comprobaron 42 recursos públicos, vista móvil, gráficos, lectura sin JavaScript y doce ediciones descargables.",
+    "El archivo reúne 21 tablas con 1.875 filas de distinto tipo. Un cálculo independiente reprodujo los 486 cruces del modelo."
+  ],
+  "pendientes": [
+    "Confirmar exposición por máquina y coste incremental frente a pólizas existentes. Los escenarios no son primas observadas."
+  ],
+  "siguiente_accion": "Revisar cada día primas de renovación, reclamaciones, historiales y riesgos, conservando el periodo y la unidad de exposición."
+}
