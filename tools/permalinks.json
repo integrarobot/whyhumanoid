@@ -9433,6 +9433,90 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "int_alisysrobotics.com": {
+      "slugs": [
+        "alisys-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_deusens.com": {
+      "slugs": [
+        "deusens"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_homorobotis.com": {
+      "slugs": [
+        "homo-robotis-labs"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_integratecnologia.es": {
+      "slugs": [
+        "integra-tecnologia"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_tecnalia.com": {
+      "slugs": [
+        "tecnalia"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_aimbo.ch": {
+      "slugs": [
+        "aimbo-ag"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_industrialdynamics.de": {
+      "slugs": [
+        "id-industrial-dynamics-gmbh"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_casadegliumanoidi.com": {
+      "slugs": [
+        "aispiria-casa-degli-umanoidi"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_infinite-machines.ai": {
+      "slugs": [
+        "infinite-machines-infinite-five"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_madlab2.it": {
+      "slugs": [
+        "madlab-2-0"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_omitech.it": {
+      "slugs": [
+        "omitech-robot"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_scuoladirobotica.it": {
+      "slugs": [
+        "scuola-di-robotica"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

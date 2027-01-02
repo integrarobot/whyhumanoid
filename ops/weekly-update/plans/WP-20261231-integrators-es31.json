@@ -1,0 +1,1828 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261231-integrators-es31",
+  "created_at": "2026-12-31T16:13:25Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-31T13:39:46.635Z",
+    "preconditions": [
+      "Exclusive writer. Recheck all headers, prior values, unique keys, blank rows and native bounds."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:integrators-es31-row-1",
+      "url": "https://alisysrobotics.com/en-robots/",
+      "title": "Alisys Robotics",
+      "published": null,
+      "section": "Integrator capability evidence",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-es31-row-2",
+      "url": "https://deusens.com/en/technologies/humanoid-robotics",
+      "title": "DeuSens",
+      "published": null,
+      "section": "Integrator capability evidence",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-es31-row-3",
+      "url": "https://homorobotis.com/",
+      "title": "Homo Robotis Labs",
+      "published": null,
+      "section": "Integrator capability evidence",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:2025-12-17:integrators-es31-row-4",
+      "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+      "title": "Integra Tecnología",
+      "published": "2025-12-17",
+      "section": "Integrator capability evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-es31-row-5",
+      "url": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
+      "title": "TECNALIA",
+      "published": null,
+      "section": "Integrator capability evidence",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-es31-row-6",
+      "url": "https://alisysrobotics.com/en-robots/",
+      "title": "Map an operator's movement to a humanoid",
+      "published": null,
+      "section": "Integrator capability evidence",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-es31-row-7",
+      "url": "https://deusens.com/en/technologies/humanoid-robotics",
+      "title": "Connect dialogue, content and sensors to visitor interactions",
+      "published": null,
+      "section": "Integrator capability evidence",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:undated:integrators-es31-row-8",
+      "url": "https://homorobotis.com/",
+      "title": "Assess a process and select a platform before a pilot",
+      "published": null,
+      "section": "Integrator capability evidence",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-31"
+    },
+    {
+      "edition_id": "source:2025-12-17:integrators-es31-row-9",
+      "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+      "title": "Train AI for interaction with a humanoid at outreach events",
+      "published": "2025-12-17",
+      "section": "Integrator capability evidence",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "row-1",
+      "edition_id": "source:undated:integrators-es31-row-1",
+      "order": 1,
+      "title": "Alisys Robotics",
+      "link": "https://alisysrobotics.com/en-robots/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "row-2",
+      "edition_id": "source:undated:integrators-es31-row-2",
+      "order": 1,
+      "title": "DeuSens",
+      "link": "https://deusens.com/en/technologies/humanoid-robotics",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "row-3",
+      "edition_id": "source:undated:integrators-es31-row-3",
+      "order": 1,
+      "title": "Homo Robotis Labs",
+      "link": "https://homorobotis.com/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "row-4",
+      "edition_id": "source:2025-12-17:integrators-es31-row-4",
+      "order": 1,
+      "title": "Integra Tecnología",
+      "link": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "row-5",
+      "edition_id": "source:undated:integrators-es31-row-5",
+      "order": 1,
+      "title": "TECNALIA",
+      "link": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Organisation absent from Integrators."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "row-6",
+      "edition_id": "source:undated:integrators-es31-row-6",
+      "order": 1,
+      "title": "Map an operator's movement to a humanoid",
+      "link": "https://alisysrobotics.com/en-robots/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "row-7",
+      "edition_id": "source:undated:integrators-es31-row-7",
+      "order": 1,
+      "title": "Connect dialogue, content and sensors to visitor interactions",
+      "link": "https://deusens.com/en/technologies/humanoid-robotics",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "row-8",
+      "edition_id": "source:undated:integrators-es31-row-8",
+      "order": 1,
+      "title": "Assess a process and select a platform before a pilot",
+      "link": "https://homorobotis.com/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "row-9",
+      "edition_id": "source:2025-12-17:integrators-es31-row-9",
+      "order": 1,
+      "title": "Train AI for interaction with a humanoid at outreach events",
+      "link": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New capability for a provider in this plan."
+      },
+      "ops": [
+        "op-009"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "row-1",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 88,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_alisys_robotics"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Alisys Robotics"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://alisysrobotics.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Alisys Robotics"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Alisys Robotics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://alisysrobotics.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Alisys reports demonstrating motion mirroring on a Unitree G1 using a suit and gloves. Assembly is a proposed test."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_alisys_robotics"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Alisys Robotics"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Teleoperation software integrator"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Spain"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Unitree G1"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Map an operator's movement to a humanoid"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Industrial robotics and research"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Alisys reports that an operator wearing an Xsens suit and MANUS gloves controlled the G1. The demonstration does not establish autonomous assembly."
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Technical work or research, customer delivery unconfirmed"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Xsens suit and MANUS gloves"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Operator motion captured and mirrored"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Teleoperation software integrator"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://alisysrobotics.com/en-robots/\nhttps://alisysrobotics.com/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Sources reviewed 2026-12-31"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Technical work or research, customer delivery unconfirmed."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for Alisys Robotics: Has any plant tested the G1, and how would the system handle tracking loss?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://alisysrobotics.com/en-robots/",
+          "publisher": "alisysrobotics.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://alisysrobotics.com/",
+          "publisher": "alisysrobotics.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "row-2",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 89,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_deusens"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "DeuSens"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://deusens.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "DeuSens"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "DeuSens"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://deusens.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "DeuSens offers humanoid experience design, conversational AI and operation for events and installations. Illustrative models are not client references."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_deusens"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "DeuSens"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Interaction software integration and event operation"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Spain"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Model-specific delivery not established"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Connect dialogue, content and sensors to visitor interactions"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Events and retail"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "DeuSens offers on-site event operation and interaction design. Its Zaragoza base does not establish field support at a specific site."
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Declared offering, no named customer delivery established"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Conversational AI, XR and sensor integration"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Interaction software integration and event operation"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://deusens.com/en/technologies/humanoid-robotics\nhttps://anima-humanoides.es/asociados/deusens"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Sources reviewed 2026-12-31"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Declared offering, no named customer delivery established."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for DeuSens: Which client has used an installed system and who handled interruptions?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://deusens.com/en/technologies/humanoid-robotics",
+          "publisher": "deusens.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://anima-humanoides.es/asociados/deusens",
+          "publisher": "anima-humanoides.es",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "row-3",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 90,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_homo_robotis"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Homo Robotis Labs"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://homorobotis.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Homo Robotis Labs"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Homo Robotis Labs"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://homorobotis.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Homo Robotis Labs offers process analysis, selection, integration planning and training. The reviewed material leaves site commissioning unverified."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_homo_robotis"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Homo Robotis Labs"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Integration adviser and training provider"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Spain"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Model not disclosed"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Assess a process and select a platform before a pilot"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Industrial automation"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Homo Robotis Labs is based in Borriol, Castellón. The company offers process assessment and training."
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Declared offering, no named customer delivery established"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Process assessment and training"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Process assessment and training"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Integration adviser and training provider"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://homorobotis.com/\nhttps://anima-humanoides.es/asociados/homo-robotis-labs"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Sources reviewed 2026-12-31"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Declared offering, no named customer delivery established."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for Homo Robotis Labs: Which pilot did your team commission directly and who owned integration acceptance?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://homorobotis.com/",
+          "publisher": "homorobotis.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://anima-humanoides.es/asociados/homo-robotis-labs",
+          "publisher": "anima-humanoides.es",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "row-4",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 91,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_integra_tecnologia"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Integra Tecnología"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.integratecnologia.es/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Integra Tecnología"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Integra Tecnología"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.integratecnologia.es/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "COGITIAR assigned AI training for Pepe, its Unitree G1, to Integra. Integra reports that the robot appeared at a public event in Zaragoza. The sources establish an outreach role."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_integra_tecnologia"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Integra Tecnología"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Physical AI software development"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Spain"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Unitree G1"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Train AI for interaction with a humanoid at outreach events"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Engineering education and outreach"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "COGITIAR assigns AI training for its Unitree G1 to Integra. This agreement does not establish field support or industrial use."
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Partner confirms the AI training role. Industrial operation and repeat delivery remain unverified."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Pepe, the Unitree G1 owned by COGITIAR"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "AI training for human interaction"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Physical AI software development"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/\nhttps://www.integratecnologia.es/noticias/integra-reune-mas-de-400-profesionales-en-la-segunda-edicion-de-liderando-la-ia\nhttps://www.integratecnologia.es/noticias/integra-y-cogitiar-se-alian-para-impulsar-la-robotica-humanoide-en-aragon\nhttps://anima-humanoides.es/asociados/integra-tecnologia\nhttps://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "COGITIAR, 17 December 2025. Integra, 19 November and 1 December 2025. Sources reviewed 2026-12-31."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "COGITIAR confirms the agreed role. Integra describes the event appearance."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for Integra Tecnología: What interaction tasks did Pepe perform and how much operator assistance was needed?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+          "publisher": "www.cogitiar.es",
+          "published": "2025-12-17",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.integratecnologia.es/noticias/integra-reune-mas-de-400-profesionales-en-la-segunda-edicion-de-liderando-la-ia",
+          "publisher": "www.integratecnologia.es",
+          "published": "2025-11-19",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://www.integratecnologia.es/noticias/integra-y-cogitiar-se-alian-para-impulsar-la-robotica-humanoide-en-aragon",
+          "publisher": "www.integratecnologia.es",
+          "published": "2025-12-01",
+          "reviewed": "2026-12-31"
+        },
+        {
+          "url": "https://anima-humanoides.es/asociados/integra-tecnologia",
+          "publisher": "anima-humanoides.es",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://talento.integratecnologia.es/jobs/ingeniero-a-junior-de-robotica-humanoide",
+          "publisher": "talento.integratecnologia.es",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "row-5",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 92,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_tecnalia"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "TECNALIA"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "TECNALIA"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "TECNALIA"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "TECNALIA leads ZUTIK, a project targeting laboratory demonstrators for industrial humanoid adaptation. A TRL 4 target is not a plant deployment."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_tecnalia"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "TECNALIA"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Research and industrial systems integration"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Spain"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Existing humanoid platforms, models not disclosed"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Develop robot interfaces to plant OT and IT systems"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Manufacturing research"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "ZUTIK targets TRL 4 laboratory validation in the Basque Country. Factory acceptance would require separate evidence."
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Technical work or research, customer delivery unconfirmed"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Modular OT and IT integration under development"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Research and industrial systems integration"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides\nhttps://anima-humanoides.es/asociados/tecnalia"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Sources reviewed 2026-12-31"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-31"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Technical work or research, customer delivery unconfirmed."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for TECNALIA: Which interfaces, if any, have been tested in the laboratory or at an industrial site?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.tecnalia.com/proyectos/zutik-preparando-al-tejido-industrial-vasco-ante-la-llegada-de-robots-humanoides",
+          "publisher": "www.tecnalia.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://anima-humanoides.es/asociados/tecnalia",
+          "publisher": "anima-humanoides.es",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "row-6",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 117,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "d334fa143ec8e5bbbc101e4ab9d29b9822dedf7ed25a86891df3f40e03e65284"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5dd786af35dbd3c5144146afe6e3ade18ef229a2ad260bd0788ab19cbffa1ce6"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25a3f386c04b341fc4e95a2c756b25d466a26f23eeb6c8887581e55d4eafb04a"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "be0a3aa1224c15e5993e46d9b40a22c7a4172f3b5618ba524467eeb4c6dd4bfb"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ea2e138e7ea16374518d14c22694b577fa261846a800d27e59698b38b844ac4"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e6164b958b99ad006920161553fe0c35781cb0b62ecb6fc7f0a471bc267252e7"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1d2a095f47d4d2673f5594c4de4d0e8479c15d31246977025d4ea2f9483c74db"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2365eb7d2b17c0b787de0664c1640839fd446c14c99b8850224b2d25db7c8333"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2585a5de108d6833fcdd8be0066e527f86d47dbd9806e8d3d9d1081af0a27cea"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "97acd196abed9084eb88cd26faccef01e5091159045e9fbda4263ff1a101e6c6"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a5caec4899acb8afadb6aa242c382de8d56ed0f801b65fd16ac24f749217c593"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3e431d419ca9c604ba7133987082e7e30c55966e6fc2b0412438dc9422630a2a"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "705987aa0a106210e9c8ebcfa6f16c7e95336d2ff9566d27ce43de6d66cd142d"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2da21f627438dc7bf63741c8356cd6ead366c3f135ae09d15923b6fe8053bb01"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1bfb4edf2a4ace6dd12c25e36f15cebb33edf693f79bc0406ddd5fc722e7e523"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "389441e1894274c1b8f2cc07dcd4aeb489a7b6ada952dfed98719f92a9bba45d"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://alisysrobotics.com/en-robots/",
+          "publisher": "alisysrobotics.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "row-7",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 118,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "df1a9a699ee87b32bfed33cef5a0ab6d01ef2f3d8bf4d09f60d66cceb9207a9a"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5959b1a4910a9bf1b910d7381fadc53f8a7fa3dc1e05a68728c17929e205767f"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "54c1d3bf8e0b73f514f9ab1edb6e0bb910fab33f0b8aa55c2aa6c1c72ca60cba"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a3a0f7b16cf40183394c4fe1d20b0a158744de111b3fe97ae5dc56f2e18d779a"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4a072c83b15a2f43ac7c2821e1546e0d1333859fd165c9c80658a3623661761d"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "26270bd38ab549d3975439e22bc0858084e10abfa1ab770c74e8e477a1bbde8a"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f7cab82853c557db6ad21b7be914c3daf64eb7dd62743caa48ace883587cf121"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b64f417709baefe76f07b283fbf4982026aa7106566f0c468454e7b6652a2f09"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9acd86311f13510fd0490333f7331a90e70ef1db25b1d11fdd3bcdbecf1c85b5"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e577a4b2412482745b45f0d9a355b0b39c4630dedda00151c87f7c440e753071"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2c3e0d2846bf6fcb5e7cc4c94e39bf3f5b38c6ee671d1a00597ceb047846a1a3"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e834e8aba7c2dbbfd8501c0776535f48be95810c5e716824d71e0879b0b7d143"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "81ce5f06f175a08f6f3c915df5210ad871a4e65c5387363ef3bc465c7ba672e0"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a2f17646a72d23e8f2df7c0ca5767c001588ad7d06764da78211d7c017238b1b"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e0c61a03da627fece809ff2e123de008f9bba895403e313070aa13a2b5770f81"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a49c28f74a850e5a4dcecb8399570d5e2d643eddb92e6a71dda2d7773e98cef7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://deusens.com/en/technologies/humanoid-robotics",
+          "publisher": "deusens.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "row-8",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 119,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "7c74b1d96d352d588f6d248ac8d3a7b29c4c407395b91a1e42f28ac04a47584b"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cfe67d53b9bdc058ffb780a85f0dad77ff3f701d11219b83ea7464e4bef0dd2f"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "939825b541aaabfc5c8f021b3342295754381df66db8ae2931a725442bdd0d96"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a7e37517a5c7ab0804070e1f821f6bee1eda3fdb45af182f94e1217087d93dea"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6833ce8ad3b5c34d5f8696501372cc4f66639a9960bd58c6396c4a3b6eb7d8b1"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a5e9371ced527b2cfb45906bef4d870703124ed42ca629f55c8c880357b3a60a"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e2ba8ce439eeea4874551abe5a1072589f72abe34c81d7fa1999a6a3e48e934d"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4f663b9f7611faa5ea6c276a5a2252122b9358afece151771ce3200d5f61a86b"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b211383b75f601a25e8d27da211e656aeefd30e7d396a2af4c4fbb6042f78a79"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "87582372b2eb0846d1fc30325410506f34fc0c76e8ce28591830ddd6c3703671"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3c4f1d024337453289ea82429b97bb6a9bc09fbbe6c55f4162e802d642bb6d23"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ee8006bd894c9c5549593895e155e810dd8430d2bc2437408248e54f4c2b3d3c"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "efd58cbf7a7f31f81f83591b090054b386a256ebdab22e4cb68ec92d58ad5a05"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "361dbe5618219e505c9d3f5ffd6ab8ad4155b902a8e60cdbc2ec55019ad312cf"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a8482c0bf58b3051d8279888a369cdf5cb7fd38a65404b9e218c762775c77ab"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e701290c5f4f13efe4c423c8630f848c694b150182701806a005e9b4c7052e4a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://homorobotis.com/",
+          "publisher": "homorobotis.com",
+          "published": null,
+          "reviewed": "2026-12-31",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "row-9",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 120,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "28051878987eda09c1fd511425b1b2e5a85f3d97013a71dcfd22fc4b5d6d94df"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "167126d2fa91f72e9d66c36db173f1adc25b8963453492ac9d0e44183f4c9278"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "82649ca371d4b599096a30647fd2b7313300ecd1c9a527c6590eca5307a34157"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b084368e81aadad154574be5fe2fea21805920c213d1b7e4cc8c8a1b7a947b99"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "07a29c1fb68197fc29ccf4b01f1dbe368b1a8c7134f1417ed5b16b8cf0295296"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8b2e9fe4a7a2560085bce3e0373a390f21ca10535eb246397a02ae562418a1e7"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "77a9c6083e63bdf128dde5438f3eb990e302773fe2d79c339df8caf204ee1abb"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0c567a3341612b5bce87e468df009d9a0c0e0bd6b61c0c57314210a73f091faf"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5612be4a75b591de6c2539ce4145955c6dae0d4530b60cef1a9e85bdce56a591"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb8ce66f7268dcf5b60b8055aa78e019dd1dae2bf9d20ed7f12adfb408953640"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "912d83264b3ba6954f944bbc15724066d4b39cde75e22b062c54be386ea6955a"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "12711d34e084c1bccd10cfe0808edb7a541dbf01f40a79e4e8a801a82a38bcfb"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a786266cc8c03fae53d55e00649de707a4650904ac9530bf8c6c29cf91d8738"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f3eb63e2df9480c2732146394b9fb90796315518d0ea2507446a39d364816241"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "404e73e908f53e9d47c58913656f00c3c5782585c267963e8183b97c3aab0c18"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3883a4fc91ebdb16f32d7ef75530ed1bdb994bb827d884434fe58947f1e9cc59"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+          "publisher": "www.cogitiar.es",
+          "published": "2025-12-17",
+          "reviewed": "2026-12-31"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private native writer handoff outside Git.",
+    "cells": 60,
+    "sha256": "466cc5bd730b625a01c2b96aa4d78480bcf0c0b0e9f01d1b262958d27914847e"
+  }
+}

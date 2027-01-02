@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-30T15:40:19.000Z",
+ "exported_at": "2026-12-31T21:24:20.000Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -14,10 +14,10 @@
   }
  },
  "counts": {
-  "capabilities": 115,
-  "projects": 79,
-  "providers_with_capabilities": 84,
-  "providers_in_projects": 48
+  "capabilities": 132,
+  "projects": 98,
+  "providers_with_capabilities": 100,
+  "providers_in_projects": 58
  },
  "vocab": {
   "evidence_stages": [
@@ -358,6 +358,69 @@
    },
    "checked_at": "2026-12-15",
    "limitations": "OEM-led delivery on Digit, not platform-independent integration. 2027 expansion and capacity targets are not current deployed fleet."
+  },
+  {
+   "id": "cap_aimbo_industrial_scope",
+   "provider_id": "int_aimbo",
+   "service": "Robot deployment middleware and on-site integration",
+   "task": "Integrate a humanoid with warehouse management",
+   "tasks": [],
+   "platform": "Anigon with Bosch dual grippers",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Pilot preparation and integration in dedicated test systems",
+   "delivery_kind": "lead",
+   "interfaces": "SAP EWM and SAP S/4HANA via SAP embodied AI",
+   "support": "On-site response times and maintenance coverage are undisclosed.",
+   "evidence_stage": "partner_documented",
+   "statement": "SAP reports that AIMBO trained and integrated one Anigon in a dedicated test environment covering three bin configurations and three workstation layouts.",
+   "source": {
+    "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+    "locator": "Bosch and AIMBO section, dedicated test environment"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Has any facility accepted the workflow, and how would failed missions be reconciled with inventory without double booking?"
+  },
+  {
+   "id": "cap_aispiria_service_scope",
+   "provider_id": "int_aispiria",
+   "service": "UBTECH distribution and site integration",
+   "task": "Test an agreed task against customer targets",
+   "tasks": [],
+   "platform": "UBTECH Walker S2 and Walker C",
+   "service_territory": "Italy, according to AIspiria. Regional response times are unknown.",
+   "delivery": "Test followed by purchase or operating rental",
+   "delivery_kind": "lead",
+   "interfaces": "ERP and WMS review during assessment",
+   "support": "Maintenance, on-site assistance and updates offered",
+   "evidence_stage": "offered",
+   "statement": "AIspiria describes a joint definition of metrics, a live on-site test and a written acceptance step.",
+   "source": {
+    "url": "https://www.casadegliumanoidi.com/chi-siamo-aispiria",
+    "locator": "Come operiamo"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "No customer acceptance or regional response time verified."
+  },
+  {
+   "id": "cap_alisys_robotics_scope",
+   "provider_id": "int_alisys_robotics",
+   "service": "Teleoperation software integrator",
+   "task": "Map an operator's movement to a humanoid",
+   "tasks": [],
+   "platform": "Unitree G1",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Teleoperation software integrator",
+   "delivery_kind": "specialist",
+   "interfaces": "Xsens suit and MANUS gloves",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Alisys reports demonstrating motion mirroring on a Unitree G1 using a suit and gloves. Assembly is a proposed test.",
+   "source": {
+    "url": "https://alisysrobotics.com/en-robots/",
+    "locator": "Alisys Robotics · Map an operator's movement to a humanoid"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Alisys reports that an operator wearing an Xsens suit and MANUS gloves controlled the G1. The demonstration does not establish autonomous assembly."
   },
   {
    "id": "cap_amerevo_services",
@@ -719,6 +782,50 @@
    "limitations": "Official integrator status is company-declared in reviewed sources. B2/A2 rescue and inspection examples are quadruped examples, not evidence of G1/H2 task deployments. Insurance and availability require contract confirmation."
   },
   {
+   "id": "cap_deusens_scope",
+   "provider_id": "int_deusens",
+   "service": "Interaction software integration and event operation",
+   "task": "Connect dialogue, content and sensors to visitor interactions",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "platform": "Model-specific delivery not established",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Interaction software integration and event operation",
+   "delivery_kind": "specialist",
+   "interfaces": "Conversational AI, XR and sensor integration",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "DeuSens offers humanoid experience design, conversational AI and operation for events and installations. Illustrative models are not client references.",
+   "source": {
+    "url": "https://deusens.com/en/technologies/humanoid-robotics",
+    "locator": "DeuSens · Connect dialogue, content and sensors to visitor interactions"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Check the scope of event operation and support for interruptions before booking."
+  },
+  {
+   "id": "cap_diligent_robotics_service_scope",
+   "provider_id": "int_diligent_robotics",
+   "service": "Manufacturer-led hospital integration",
+   "task": "Integrate staff requests and secure deliveries into existing hospital routes",
+   "tasks": [],
+   "platform": "Moxi hospital delivery robot",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Hospital delivery workflow",
+   "delivery_kind": "lead",
+   "interfaces": "Staff requests from iPad kiosks",
+   "support": "Confirm local response separately. ThedaCare describes the workflow but gives no service guarantee.",
+   "evidence_stage": "customer_documented",
+   "statement": "ThedaCare describes two robots and requests from tablet stations at Neenah.",
+   "source": {
+    "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+    "locator": "ThedaCare, 5 April 2024, first six weeks"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "If a trip stops, who would take over, how long might recovery take and which shifts, if any, have local support?"
+  },
+  {
    "id": "cap_dobot_dobot_rtj",
    "provider_id": "int_dobot",
    "service": "OEM-led application demonstration",
@@ -883,6 +990,30 @@
    "limitations": "Provider-reported engineering lessons, not a measured Figure 03 reliability improvement, full-fleet MTBF or current service commitment."
   },
   {
+   "id": "cap_fill_gurten_service_scope",
+   "provider_id": "int_fill_gurten",
+   "service": "Production system engineering and humanoid evaluation",
+   "task": "Evaluate AEON for machine loading and inspection",
+   "tasks": [
+    "part_handling",
+    "inspection"
+   ],
+   "platform": "Hexagon AEON",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Machine builder working with the robot manufacturer",
+   "delivery_kind": null,
+   "interfaces": "Machine and production system interfaces under evaluation",
+   "support": "Confirm AEON-specific support, on-site response and parts coverage before commissioning.",
+   "evidence_stage": "partner_documented",
+   "statement": "Hexagon names Fill as its manufacturing partner for a proposed AEON pilot. The announcement describes machine tending and inspection. Delivery remains unconfirmed.",
+   "source": {
+    "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+    "locator": "Hexagon, 28 April 2026, planned pilot in Gurten"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Has AEON performed a physical task in Gurten or at a customer site? If so, what work, if any, did Fill commission?"
+  },
+  {
    "id": "cap_formic_scope",
    "provider_id": "int_formic",
    "service": "Robotics as a service and application engineering",
@@ -1021,6 +1152,29 @@
    "limitations": "Open question for Group Saltó: Which parts of the cut required operator commands and what remains before field testing?"
   },
   {
+   "id": "cap_hexagon_robotics_service_scope",
+   "provider_id": "int_hexagon_robotics",
+   "service": "OEM-led application engineering and validation",
+   "task": "Train component placement in fixtures",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "AEON",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Manufacturer and site team share application development",
+   "delivery_kind": "oem",
+   "interfaces": "Imitation learning and integration with existing workstations",
+   "support": "Engineering collaboration at named sites. Confirm service teams, spares and response times separately.",
+   "evidence_stage": "customer_documented",
+   "statement": "Volvo Car Gent names Hexagon Robotics as the partner supporting its own staff in training AEON to place components in two fixtures.",
+   "source": {
+    "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+    "locator": "Volvo Cars traint humanoïde robots voor productie, 26 November 2026"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Has any task passed site acceptance? Who would recover a failed cycle and what response times, if any, are contracted?"
+  },
+  {
    "id": "cap_hive_robots_scope",
    "provider_id": "int_hive_robots",
    "service": "Retail and industrial application integration",
@@ -1042,6 +1196,27 @@
    },
    "checked_at": "2026-12-30",
    "limitations": "How many items per shift were accepted without help, and which local team handled exceptions?"
+  },
+  {
+   "id": "cap_homo_robotis_scope",
+   "provider_id": "int_homo_robotis",
+   "service": "Integration adviser and training provider",
+   "task": "Assess a process and select a platform before a pilot",
+   "tasks": [],
+   "platform": "Model not disclosed",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Integration adviser and training provider",
+   "delivery_kind": "lead",
+   "interfaces": "Process assessment and training",
+   "support": "Process assessment and training",
+   "evidence_stage": "offered",
+   "statement": "Homo Robotis Labs offers process analysis, selection, integration planning and training. The reviewed material leaves site commissioning unverified.",
+   "source": {
+    "url": "https://homorobotis.com/",
+    "locator": "Homo Robotis Labs · Assess a process and select a platform before a pilot"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Confirm responsibility for commissioning and maintenance after handover."
   },
   {
    "id": "cap_hrs_services",
@@ -1192,6 +1367,48 @@
    "limitations": "Demonstration only; not production deployment, industrial task validation or autonomous service reliability."
   },
   {
+   "id": "cap_id_industrial_dynamics_industrial_scope",
+   "provider_id": "int_id_industrial_dynamics",
+   "service": "Internal humanoid robot integration",
+   "task": "Start internal humanoid commissioning",
+   "tasks": [],
+   "platform": "Unitree humanoid, exact model not stated",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Internal walking test only",
+   "delivery_kind": "lead",
+   "interfaces": "Training for a first walk",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Andreas Elsäßer described the first walking test of a Unitree humanoid at ID: Industrial Dynamics. The report does not name a customer task.",
+   "source": {
+    "url": "https://de.linkedin.com/posts/andreas-elsaesser_physicalai-humanoidrobotics-automation-activity-7467609015766835201-kJse",
+    "locator": "First walking test and start of training"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Has a customer tested a task since the internal walking trial? If so, did the customer accept the result?"
+  },
+  {
+   "id": "cap_infinite_machines_service_scope",
+   "provider_id": "int_infinite_machines",
+   "service": "Site assessment and pilot engineering",
+   "task": "Define a pilot for one workplace task",
+   "tasks": [],
+   "platform": "Humanoid, model undisclosed",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Purchase, rental or payment for work performed under a service contract",
+   "delivery_kind": null,
+   "interfaces": "Workflow integration proposed",
+   "support": "The provider includes maintenance, updates and assistance under its service model. On-site repair coverage is unknown.",
+   "evidence_stage": "offered",
+   "statement": "Infinite Machines offers process assessment, pilot design, training and integration. Its service terms differ between purchase and managed operation.",
+   "source": {
+    "url": "https://www.infinite-machines.ai/come-lavoriamo/index.html",
+    "locator": "Service process and commercial options, including purchase terms and robotics as a service"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "The Turin tests are internal. No customer acceptance or field performance established."
+  },
+  {
    "id": "cap_innov8_services",
    "provider_id": "int_innov8",
    "service": "Service scope",
@@ -1302,6 +1519,29 @@
    },
    "checked_at": "2026-11-24",
    "limitations": "General installed-base and Intecbot clinic references are not humanoid deployment counts. Availability, autonomy, project price and humanoid-specific SLAs require confirmation."
+  },
+  {
+   "id": "cap_integra_tecnologia_scope",
+   "provider_id": "int_integra_tecnologia",
+   "service": "Physical AI software development",
+   "task": "Train AI for interaction with a humanoid at outreach events",
+   "tasks": [
+    "events"
+   ],
+   "platform": "Unitree G1",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Physical AI software development",
+   "delivery_kind": "specialist",
+   "interfaces": "AI training for human interaction",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "partner_documented",
+   "statement": "COGITIAR assigns Integra responsibility for training the AI of its Unitree G1, Pepe, to improve interaction for education and outreach.",
+   "source": {
+    "url": "https://www.cogitiar.es/cogitiar-e-integra-firman-un-acuerdo-estrategico-en-inteligencia-artificial-y-robotica-humanoide/",
+    "locator": "COGITIAR and Integra agreement, paragraph on training responsibility"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "The agreement assigns responsibility. It does not report performance, independent operation or industrial acceptance."
   },
   {
    "id": "cap_invelon_scope",
@@ -1461,6 +1701,29 @@
    },
    "checked_at": "2026-12-29",
    "limitations": "Open question for LuxAI: Which sites still use the robot, how often and with how much staff preparation?"
+  },
+  {
+   "id": "cap_madlab_italy_service_scope",
+   "provider_id": "int_madlab_italy",
+   "service": "Social robot programming and visitor experiences",
+   "task": "Provide and program Pepper with a research partner",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Pepper",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Application projects and facilitated events",
+   "delivery_kind": null,
+   "interfaces": "Social robot applications",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "partner_documented",
+   "statement": "Scuola di Robotica attributes the supply and programming of Pepper to the two organisations jointly.",
+   "source": {
+    "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+    "locator": "Ro.sa project participants"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "The research partnership does not establish a maintenance arrangement or ongoing use."
   },
   {
    "id": "cap_manhattan_associates_scope",
@@ -1638,6 +1901,50 @@
    },
    "checked_at": "2026-12-07",
    "limitations": "Planned R&D contributions; no finished humanoid component, published specification or measured deployment result established."
+  },
+  {
+   "id": "cap_nucleus_robotics_industrial_scope",
+   "provider_id": "int_nucleus_robotics",
+   "service": "Intralogistics system integration, commissioning and operating support",
+   "task": "Simulate and commission material handling tasks",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "Humanoid platforms, specific model not established by igus",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Simulation and on-site commissioning",
+   "delivery_kind": "lead",
+   "interfaces": "Factory modelling and simulation",
+   "support": "Confirm local support and response times separately.",
+   "evidence_stage": "partner_documented",
+   "statement": "igus describes factory modelling, simulation and on-site commissioning by Nucleus. The procurement target is prospective.",
+   "source": {
+    "url": "https://press.igus.eu/nucleus-robotics-and-rbtx-are-spurring-on-the-scalable-use-of-humanoid-robots-in-material-handling/",
+    "locator": "Getting a humanoid fleet with RBTX"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Can the operator confirm the task, completed units, scheduled hours, human interventions and whether service continued?"
+  },
+  {
+   "id": "cap_omitech_service_scope",
+   "provider_id": "int_omitech",
+   "service": "Social robotics research and software development",
+   "task": "Donated Pepper to a paediatric unit in Padua",
+   "tasks": [],
+   "platform": "Pepper",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Donation in the cited case. Commercial terms unknown.",
+   "delivery_kind": "specialist",
+   "interfaces": "Vivaldi is a separate offering. Its use at the hospital is unconfirmed.",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Omitech lists a Pepper donation to the paediatric unit of a hospital in Padua.",
+   "source": {
+    "url": "https://omitech.it/robot/progetti-rd/",
+    "locator": "2017, Pepper il Robot umanoide"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Donation only. No integration contract or on-site service established."
   },
   {
    "id": "cap_pia_automation_pia_joyson_safety",
@@ -2133,6 +2440,29 @@
    "limitations": "Manufacturer footage is labelled as such. Quadruped security/remote-operation claims are not attributed to humanoids; legal claims not independently evaluated."
   },
   {
+   "id": "cap_sap_se_industrial_scope",
+   "provider_id": "int_sap_se",
+   "service": "Enterprise software and warehouse management integration",
+   "task": "Connect a warehouse inspection to the warehouse management system",
+   "tasks": [
+    "inspection"
+   ],
+   "platform": "Humanoid robot in the Vodafone Duisburg pilot, model not named by Accenture",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Enterprise software layer delivered with integration partners",
+   "delivery_kind": "specialist",
+   "interfaces": "Warehouse management system and SAP Joule",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "partner_documented",
+   "statement": "Accenture credits SAP with leading the warehouse management integration at Vodafone in Duisburg.",
+   "source": {
+    "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+    "locator": "Partner roles in the Duisburg pilot"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Who would reconcile differences between warehouse records and physical robot movements?"
+  },
+  {
    "id": "cap_saphai_services",
    "provider_id": "int_saphai",
    "service": "Service scope",
@@ -2200,6 +2530,27 @@
    },
    "checked_at": "2026-12-15",
    "limitations": "Assessment price is not project cost. Application illustrations are labelled AI-generated, not customer projects."
+  },
+  {
+   "id": "cap_scuola_robotica_service_scope",
+   "provider_id": "int_scuola_robotica",
+   "service": "Research, programming and education",
+   "task": "Program group activities for staff use",
+   "tasks": [],
+   "platform": "NAO",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Collaborative research and training",
+   "delivery_kind": null,
+   "interfaces": "Activity programming for social robots",
+   "support": "Support availability by model and site is unknown.",
+   "evidence_stage": "customer_documented",
+   "statement": "La Meridiana identifies Scuola di Robotica as a project partner and reports that staff used NAO in activities with residents in Monza.",
+   "source": {
+    "url": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+    "locator": "Operator account of staff use at Il Paese Ritrovato"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "The operator describes historical activities. Staff time and current use are unknown."
   },
   {
    "id": "cap_sir_robotics_scope",
@@ -2582,6 +2933,27 @@
    "limitations": "Who would sign off the integrated system and cover on-site maintenance for the selected task?"
   },
   {
+   "id": "cap_umotion_vipahelda_delivery",
+   "provider_id": "int_umotion",
+   "service": "Equipment supply",
+   "task": "Deliver equipment",
+   "tasks": [],
+   "platform": "Unitree G1 EDU",
+   "service_territory": "Netherlands, delivery location only",
+   "delivery": "Hardware delivery",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Umotion reports handing over a Unitree G1 EDU to VipaHelda BV in Capelle aan den IJssel. The customer planned to train the robot itself.",
+   "source": {
+    "url": "https://umotion.ai/en/news/g1-edu-vipahelda",
+    "locator": "Umotion delivery note dated 8 October 2026, equipment handover and proposed customer training"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "A delivery alone does not establish a deployed task."
+  },
+  {
    "id": "cap_vandri_services",
    "provider_id": "int_vandri",
    "service": "Service scope",
@@ -2841,6 +3213,205 @@
    ],
    "checked_at": "2026-12-15",
    "limitations": "Joint release with the customer. Robot maker, fleet size, hours, error rate and later use are not published.",
+   "unknown": []
+  },
+  {
+   "id": "proj_aeon_bmw_leipzig",
+   "name": "AEON at BMW Group Plant Leipzig",
+   "customer": "BMW Group",
+   "site": "Leipzig, Saxony",
+   "country": "Germany",
+   "platforms": "Hexagon AEON",
+   "task": "Deliver materials to the line and evaluate production tasks",
+   "tasks": [
+    "part_handling"
+   ],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_hexagon_robotics",
+     "role": "Robot manufacturer and application engineering partner",
+     "kind": null
+    }
+   ],
+   "dates": "Hexagon update in June 2026. BMW account dated 21 September 2026.",
+   "results": "BMW describes line-side material delivery at Leipzig. Hexagon reports production tasks alongside training. BMW describes gradual integration and evaluation at workstations.",
+   "conditions": "Battery assembly in the factory was a future pilot objective in June. The September account gives no acceptance date or shift metrics for that task.",
+   "sources": [
+    {
+     "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+     "locator": "BMW on practical testing at Leipzig, 21 September. Hexagon on milestones and next steps, June."
+    },
+    {
+     "url": "https://robotics.hexagon.com/new-milestone-with-bmw-group-industrial-humanoid-deployment/",
+     "locator": "BMW on practical testing at Leipzig, 21 September. Hexagon on milestones and next steps, June."
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "No sustained shift performance, battery production acceptance or intervention rate established.",
+   "unknown": []
+  },
+  {
+   "id": "proj_aeon_fill_gurten",
+   "name": "Fill and Hexagon production engineering programme",
+   "customer": "Fill Maschinenbau (prospective host), end client undisclosed",
+   "site": "Gurten, Upper Austria, intended production setting",
+   "country": "Austria",
+   "platforms": "Hexagon AEON",
+   "task": "Evaluate machine loading and inspection",
+   "tasks": [
+    "part_handling",
+    "inspection"
+   ],
+   "stage": "announced",
+   "participants": [
+    {
+     "provider_id": "int_fill_gurten",
+     "role": "Machine builder and prospective test host",
+     "kind": null
+    },
+    {
+     "provider_id": "int_hexagon_robotics",
+     "role": "Robot manufacturer and application partner",
+     "kind": null
+    }
+   ],
+   "dates": "Hexagon announcement on 28 April 2026. Fill announcement on 30 April. Trade account on 21 May.",
+   "results": "Hexagon identifies a planned pilot in Gurten based on a client use case. Fill confirms the collaboration. The client is unnamed.",
+   "conditions": "Industriemagazin describes preparing the application at the robot maker before further training in a real environment. The sources give no commissioning date in Gurten.",
+   "sources": [
+    {
+     "url": "https://www.fill.co.at/en/news-and-events/media/fill-and-hexagon-robotics-enter-into-a-strategic-partnership",
+     "locator": "Fill partnership release, Industriemagazin on training sequence and Hexagon on intended location and tasks"
+    },
+    {
+     "url": "https://industriemagazin.at/maschinenbau/humanoide-roboter-warum-fill-den-naechsten-automatisierungsschritt-prueft/",
+     "locator": "Fill partnership release, Industriemagazin on training sequence and Hexagon on intended location and tasks"
+    },
+    {
+     "url": "https://robotics.hexagon.com/hexagon-robotics-and-fill-advance-manufacturing-autonomy-humanoids/",
+     "locator": "Fill partnership release, Industriemagazin on training sequence and Hexagon on intended location and tasks"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "A physical test at the Gurten plant remains unconfirmed. No external customer acceptance established.",
+   "unknown": [
+    "customer"
+   ]
+  },
+  {
+   "id": "proj_aeon_pilatus_stans",
+   "name": "AEON inspection in Pilatus production hangars",
+   "customer": "Pilatus Aircraft",
+   "site": "Stans, Nidwalden, as reported by Defence Industry Europe",
+   "country": "Switzerland",
+   "platforms": "Hexagon AEON",
+   "task": "Navigate to a component assembly for inspection",
+   "tasks": [
+    "assembly",
+    "inspection"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_hexagon_robotics",
+     "role": "Manufacturer participating in a joint inspection test",
+     "kind": null
+    }
+   ],
+   "dates": "Pilatus account dated 1 October 2026",
+   "results": "Pilatus reports testing AEON in production hangars and identifies component group inspection as the first use case.",
+   "conditions": "The operator describes testing. Secondary coverage supplies the locality.",
+   "sources": [
+    {
+     "url": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+     "locator": "Testing in a Real Environment and trade report on the final assembly line"
+    },
+    {
+     "url": "https://defence-industry.eu/pilatus-aircraft-tests-aeon-humanoid-robot-to-inspect-aircraft-parts-on-its-final-assembly-line/",
+     "locator": "Testing in a Real Environment and trade report on the final assembly line"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "No evidence of replacement of manual quality checks or accepted defect detection rates.",
+   "unknown": []
+  },
+  {
+   "id": "proj_aeon_schaeffler_erlangen",
+   "name": "AEON application training at Schaeffler",
+   "customer": "Schaeffler",
+   "site": "Humanoid Gym, Erlangen, Bavaria",
+   "country": "Germany",
+   "platforms": "Hexagon AEON",
+   "task": "Train and validate manufacturing tasks at test workstations",
+   "tasks": [],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_hexagon_robotics",
+     "role": "Robot manufacturer and training partner",
+     "kind": null
+    }
+   ],
+   "dates": "Hexagon updates on 19 August and 18 December 2026",
+   "results": "Hexagon reports joint training with Schaeffler at the Humanoid Gym. Its December account identifies Andreas Zeug as Schaeffler project manager and Enno de Lange as Hexagon director of Physical AI.",
+   "conditions": "Training environment. Serial operation is unconfirmed.",
+   "sources": [
+    {
+     "url": "https://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/",
+     "locator": "Training programme and conversation with the Schaeffler project manager"
+    },
+    {
+     "url": "https://robotics.hexagon.com/aeon-trains-at-schaeffler-humanoid-gym/",
+     "locator": "Training programme and conversation with the Schaeffler project manager"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "No serial production or specific role for the Special Machinery division confirmed at this site.",
+   "unknown": []
+  },
+  {
+   "id": "proj_aeon_volvo_ghent",
+   "name": "AEON fixture placement training in Ghent",
+   "customer": "Volvo Cars",
+   "site": "Ghent (Gent), East Flanders",
+   "country": "Belgium",
+   "platforms": "Hexagon AEON",
+   "task": "Place components into two fixtures",
+   "tasks": [
+    "part_handling"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_hexagon_robotics",
+     "role": "Robot manufacturer supporting training by the Volvo plant team",
+     "kind": null
+    }
+   ],
+   "dates": "26 November 2026",
+   "results": "Volvo reports that its staff are teaching AEON to place parts in two fixtures with help from Hexagon Robotics.",
+   "conditions": "Training and validation precede a proposed 2027 pilot.",
+   "sources": [
+    {
+     "url": "https://www.volvocargent.be/nieuws/volvo-cars-traint-humanoide-robots-voor-productie",
+     "locator": "Plant announcement, manufacturer statement, social post and local coverage"
+    },
+    {
+     "url": "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+     "locator": "Plant announcement, manufacturer statement, social post and local coverage"
+    },
+    {
+     "url": "https://nl.linkedin.com/posts/vandestar_volvo-cars-trains-hexagon-robotics-humanoids-activity-7533051188104212480-T3pT",
+     "locator": "Plant announcement, manufacturer statement, social post and local coverage"
+    },
+    {
+     "url": "https://www.vrt.be/vrtnws/en/2026/11/26/volvo-car-testing-humanoid-robots-in-ghent/",
+     "locator": "Plant announcement, manufacturer statement, social post and local coverage"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "Production use is a target. No confirmed acceptance, autonomous cycle count or independent integrator.",
    "unknown": []
   },
   {
@@ -3309,6 +3880,50 @@
    "unknown": []
   },
   {
+   "id": "proj_bosch_aimbo_anigon",
+   "name": "Bosch warehouse workflow with AIMBO and SAP",
+   "customer": "Bosch",
+   "site": "European Bosch facility, site undisclosed",
+   "country": "Not disclosed",
+   "platforms": "Anigon with Bosch dual grippers",
+   "task": "Handle bins from warehouse instructions",
+   "tasks": [
+    "tote_handling"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_aimbo",
+     "role": "Robot training and deployment middleware",
+     "kind": null
+    },
+    {
+     "provider_id": "int_sap_se",
+     "role": "Enterprise software integration and warehouse task context",
+     "kind": "specialist"
+    }
+   ],
+   "dates": "SAP report dated 2025-11-05. AIMBO account dated 2026-06-20. Test dates not stated.",
+   "results": "SAP reports that AIMBO trained and integrated one Anigon in ten working days for three bin configurations and three workstation layouts.",
+   "conditions": "Dedicated test systems with a two-way link to SAP EWM. Ten days describes preparation and integration, not operating time.",
+   "sources": [
+    {
+     "url": "https://www.linkedin.com/posts/aimborobotics_sap-bosch-aimbo-activity-7474134492891394048-PvmE",
+     "locator": "AIMBO proof of concept post and SAP Bosch section"
+    },
+    {
+     "url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
+     "locator": "AIMBO proof of concept post and SAP Bosch section"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "No production acceptance, site country, failure rate, autonomy ratio or sustained hours established.",
+   "unknown": [
+    "site",
+    "country"
+   ]
+  },
+  {
    "id": "proj_bravo_aker_openarm",
    "name": "AKER OpenArm semi-humanoid teleoperation study",
    "customer": "AKER",
@@ -3510,6 +4125,41 @@
    "unknown": []
   },
   {
+   "id": "proj_econocom_pepper_reception",
+   "name": "Pepper in an Econocom reception area",
+   "customer": "Econocom",
+   "site": "Office not specified",
+   "country": "Not disclosed",
+   "platforms": "Pepper",
+   "task": "Welcome visitors and introduce the company",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "stage": "deployment",
+   "participants": [
+    {
+     "provider_id": "int_madlab_italy",
+     "role": "Collaborator",
+     "kind": null
+    }
+   ],
+   "dates": "Installation date not disclosed",
+   "results": "MadLab reports that Econocom installed Pepper with its help and used the robot to welcome visitors in reception.",
+   "conditions": "Deployment stage based solely on a provider report. The location, duration and continued use are unknown.",
+   "sources": [
+    {
+     "url": "https://madlab2.it/umanoidi-progetti/",
+     "locator": "Pepper a Econocom"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "Historical installation reported by the provider. Confirm the specific site, actual use and current status before recommending local support.",
+   "unknown": [
+    "site",
+    "country"
+   ]
+  },
+  {
    "id": "proj_extend_adrian_scripps",
    "name": "Adrian Scripps apple packing-line quality control",
    "customer": "Adrian Scripps",
@@ -3681,6 +4331,49 @@
    ],
    "checked_at": "2026-12-15",
    "limitations": "Customer statement as reported by the press. Scaled use is a joint plan, and the customer also supplies the batteries.",
+   "unknown": []
+  },
+  {
+   "id": "proj_galliera_genoa_rosa",
+   "name": "RO.SA exercise sessions at Galliera",
+   "customer": "Galliera Hospital",
+   "site": "Genoa, Liguria",
+   "country": "Italy",
+   "platforms": "Pepper",
+   "task": "Guide group exercise sessions",
+   "tasks": [],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_madlab_italy",
+     "role": "Joint robot supply and programming",
+     "kind": null
+    },
+    {
+     "provider_id": "int_scuola_robotica",
+     "role": "Joint robot supply and programming",
+     "kind": null
+    }
+   ],
+   "dates": "Project described in 2019. Sessions reported in 2021.",
+   "results": "The programme partner describes initial group sessions with Pepper at Galliera.",
+   "conditions": "Staff supervised this experiment. The reports do not establish routine care.",
+   "sources": [
+    {
+     "url": "https://www.scuoladirobotica.it/genova-ospedale-galliera-parte-il-progetto-ro-sa-per-contrastare-la-sarcopenia-grazie-a-un-robot/2/",
+     "locator": "RO.SA participant list and report of first sessions"
+    },
+    {
+     "url": "https://www.scuoladirobotica.it/en/humanoid-robots-to-support-the-frail-and-elderly-population-2/",
+     "locator": "RO.SA participant list and report of first sessions"
+    },
+    {
+     "url": "https://madlab2.it/umanoidi-progetti/",
+     "locator": "RO.SA participant list and report of first sessions"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "Historical experiment. No clinical conclusion, routine service or current use established.",
    "unknown": []
   },
   {
@@ -4153,6 +4846,42 @@
    "unknown": []
   },
   {
+   "id": "proj_infinite_stamperia_turin",
+   "name": "Turin reception and guidance tests",
+   "customer": "Stamperia Artistica Nazionale (same group)",
+   "site": "Turin, Piedmont",
+   "country": "Italy",
+   "platforms": "Humanoid, model undisclosed",
+   "task": "Test greeting and guidance at a group facility",
+   "tasks": [],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_infinite_machines",
+     "role": "Group test team",
+     "kind": null
+    }
+   ],
+   "dates": "Original footage labelled October 2026",
+   "results": "Infinite Machines identifies the group facility as its own test site and shows locally filmed reception and guidance tests.",
+   "conditions": "Internal validation. The inspection demonstration uses manufacturer footage. No measured production output is reported.",
+   "sources": [
+    {
+     "url": "https://www.infinite-machines.ai/",
+     "locator": "Infinite Machines, Turin footage and test site."
+    },
+    {
+     "url": "https://www.infinite-machines.ai/real-work-torino/index.html",
+     "locator": "Infinite Machines, Turin footage and test site."
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "No external client, production task, measured output or operating contract established.",
+   "unknown": [
+    "platforms"
+   ]
+  },
+  {
    "id": "proj_innov8_novares_sesena",
    "name": "Novares Seseña humanoid proof of concept",
    "customer": "Novares",
@@ -4364,6 +5093,44 @@
    "unknown": []
   },
   {
+   "id": "proj_meridiana_monza_nao",
+   "name": "NAO group activities at Il Paese Ritrovato",
+   "customer": "Cooperativa La Meridiana",
+   "site": "Il Paese Ritrovato, Monza, Lombardy",
+   "country": "Italy",
+   "platforms": "NAO",
+   "task": "Support games and staff-led group activities",
+   "tasks": [],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_scuola_robotica",
+     "role": "Project partner named for robot programming",
+     "kind": null
+    }
+   ],
+   "dates": "Programme announced in May 2020. On 30 March 2021 the operator reported staff use and announced the 15 April presentation. Follow-up on 5 May 2021.",
+   "results": "La Meridiana reports that staff used NAO for games and learning activities with residents. Scuola di Robotica describes its role in programming NAO.",
+   "conditions": "Staff and residents participated together. Session frequency was not established.",
+   "sources": [
+    {
+     "url": "https://cooplameridiana.it/dal-carbone-al-robot-ti-presentiamo-nao-un-amico-molto-speciale/",
+     "locator": "Operator account of sessions, presentation and programming announcement"
+    },
+    {
+     "url": "https://cooplameridiana.it/nao-il-robot-amico-speciale-dei-residenti-del-paese-ritrovato/",
+     "locator": "Operator account of sessions, presentation and programming announcement"
+    },
+    {
+     "url": "https://www.scuoladirobotica.it/un-piccolo-robot-nel-paese-ritrovato/",
+     "locator": "Operator account of sessions, presentation and programming announcement"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "The project period does not establish daily operation, clinical outcomes or continuation.",
+   "unknown": []
+  },
+  {
    "id": "proj_mine_txistu_polo_iris",
    "name": "TXISTU visitor-guidance development and tests",
    "customer": "Polo IRIS Navarra; NASERTIC is the named project partner",
@@ -4481,6 +5248,276 @@
     "dates",
     "conditions"
    ]
+  },
+  {
+   "id": "proj_moxi_northwestern_chicago",
+   "name": "Pharmacy and laboratory errands in Chicago",
+   "customer": "Northwestern Medicine",
+   "site": "Northwestern Memorial Hospital, Chicago, Illinois",
+   "country": "United States",
+   "platforms": "Diligent Robotics Moxi",
+   "task": "Deliver laboratory samples and fetch medicines from the pharmacy",
+   "tasks": [
+    "research_education"
+   ],
+   "stage": "deployment",
+   "participants": [
+    {
+     "provider_id": "int_diligent_robotics",
+     "role": "Moxi manufacturer and hospital workflow provider",
+     "kind": null
+    }
+   ],
+   "dates": "December 2022 introduction reported in February 2023",
+   "results": "Northwestern Medicine reported more than 800 errands and a fleet of four robots in February 2023.",
+   "conditions": "Staff loaded secure compartments. The report covers early use after the December introduction.",
+   "sources": [
+    {
+     "url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+     "locator": "Hospital pharmacy account and supplier release"
+    },
+    {
+     "url": "https://www.diligentrobots.com/blog/diligent-robotics-closes-25-million-to-advance-systemwide-expansions-of-socially-intelligent-service-robots-empower-healthcare-professionals",
+     "locator": "Hospital pharmacy account and supplier release"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "This is a historical reference. Confirm current routes and equipment before comparing suppliers.",
+   "unknown": []
+  },
+  {
+   "id": "proj_moxi_saint_lukes_kc",
+   "name": "Hospital supply pilot in Kansas City",
+   "customer": "Saint Luke’s Health System",
+   "site": "Saint Luke’s Hospital of Kansas City, Kansas City, Missouri",
+   "country": "United States",
+   "platforms": "Diligent Robotics Moxi",
+   "task": "Dispatch medicines and supplies to hospital units",
+   "tasks": [],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_diligent_robotics",
+     "role": "Manufactures the Moxi platform. Local commissioning responsibility remains open.",
+     "kind": null
+    }
+   ],
+   "dates": "KCTV report on 14 September 2023 and hospital confirmation on 15 September 2023",
+   "results": "Saint Luke’s confirms the Moxi pilot. KCTV reports more than 500 items delivered or retrieved during the first 20 days.",
+   "conditions": "A central supply specialist describes staff filling each request before calling the robot.",
+   "sources": [
+    {
+     "url": "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
+     "locator": "Saint Luke’s summary of KCTV coverage and the original KCTV interview with supply staff. Diligent Robotics FAQ."
+    },
+    {
+     "url": "https://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/",
+     "locator": "Saint Luke’s summary of KCTV coverage and the original KCTV interview with supply staff. Diligent Robotics FAQ."
+    },
+    {
+     "url": "https://www.diligentrobots.com/faq",
+     "locator": "Saint Luke’s summary of KCTV coverage and the original KCTV interview with supply staff. Diligent Robotics FAQ."
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "The hospital and KCTV describe the same pilot. Items are not trips. No measured time-saving method, permanent rollout or independent installer is established.",
+   "unknown": []
+  },
+  {
+   "id": "proj_moxi_thedacare_neenah",
+   "name": "Deliveries across nursing units at Neenah",
+   "customer": "ThedaCare",
+   "site": "ThedaCare Regional Medical Center-Neenah, Neenah, Wisconsin",
+   "country": "United States",
+   "platforms": "Diligent Robotics Moxi",
+   "task": "Deliver medicines, samples and supplies between departments",
+   "tasks": [],
+   "stage": "deployment",
+   "participants": [
+    {
+     "provider_id": "int_diligent_robotics",
+     "role": "Moxi manufacturer and hospital workflow provider",
+     "kind": null
+    }
+   ],
+   "dates": "5 April 2024 report covering the first six weeks",
+   "results": "ThedaCare reports two robots, more than 1,200 deliveries and a 20-minute average including pickup, travel and drop-off.",
+   "conditions": "Staff requested deliveries at iPad kiosks. ThedaCare reports nearly 630 active hours across the fleet during the six weeks.",
+   "sources": [
+    {
+     "url": "https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/",
+     "locator": "Hospital results after six weeks and statements from both parties"
+    },
+    {
+     "url": "https://thedacare.org/from-socials/meet-moxi/",
+     "locator": "Hospital results after six weeks and statements from both parties"
+    },
+    {
+     "url": "https://www.linkedin.com/posts/thedacare_healthcareinnovation-patientcare-moxi-activity-7266768848291262466-XoFA",
+     "locator": "Hospital results after six weeks and statements from both parties"
+    },
+    {
+     "url": "https://www.linkedin.com/posts/diligent-robotics_thedacare-deploys-robots-to-enhance-patient-activity-7182193902089641984-oaNJ",
+     "locator": "Hospital results after six weeks and statements from both parties"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "Active hours are not staff hours saved. No intervention rate or current fleet size is given.",
+   "unknown": []
+  },
+  {
+   "id": "proj_muba_milan_pepper",
+   "name": "Pepper museum research in Milan",
+   "customer": "MuBa, Museo dei Bambini",
+   "site": "Milan, Lombardy",
+   "country": "Italy",
+   "platforms": "Pepper",
+   "task": "Study visitor interaction with a museum robot",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_madlab_italy",
+     "role": "Museum activity and research partner",
+     "kind": null
+    },
+    {
+     "provider_id": "int_scuola_robotica",
+     "role": "Museum research partner",
+     "kind": null
+    }
+   ],
+   "dates": "August 2019 study reported by MadLab. Related Digital Week programme in May 2020.",
+   "results": "MadLab reports an August study at MuBa, including observations of visitors taking photos with Pepper.",
+   "conditions": "The related Digital Week programme in 2020 took place online.",
+   "sources": [
+    {
+     "url": "https://madlab2.it/pepper-al-muba/",
+     "locator": "Pepper al MuBa and Milano Digital Week"
+    },
+    {
+     "url": "https://www.scuoladirobotica.it/il-robot-pepper-al-muba-nella-digital-week-milano-2020/",
+     "locator": "Pepper al MuBa and Milano Digital Week"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "No evidence of a separate rollout or routine daily operation.",
+   "unknown": []
+  },
+  {
+   "id": "proj_nucleus_factory_logistics",
+   "name": "Nucleus supervised factory logistics trial",
+   "customer": "Undisclosed industrial customer",
+   "site": "Factory logistics department, city not disclosed",
+   "country": "Germany",
+   "platforms": "Nucleus I, according to the provider",
+   "task": "Support material flow in a factory logistics department",
+   "tasks": [
+    "part_handling"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_nucleus_robotics",
+     "role": "Factory scan, simulation and supervised robot integration",
+     "kind": "lead"
+    }
+   ],
+   "dates": "Nucleus I account published 2026-08-05. Trial dates unknown.",
+   "results": "Melvin Schwarz describes a Nucleus I robot in a customer logistics department in Germany. The operator, accepted output and trial duration are undisclosed.",
+   "conditions": "Provider describes initial supervision and human control. Exact task sequence and operating time unknown.",
+   "sources": [
+    {
+     "url": "https://www.linkedin.com/posts/melvin-schwarz-9a5a5a164_we-deployed-humanoid-robots-into-a-real-factory-activity-7490647865887907840-46A3",
+     "locator": "First Nucleus I factory report by Melvin Schwarz. Operator undisclosed."
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "No customer confirmation, uptime figures or second site established. The robot manufacturer is unconfirmed. Neither Nucleus II nor the igus plan confirms this installation.",
+   "unknown": [
+    "customer",
+    "results"
+   ]
+  },
+  {
+   "id": "proj_padua_paediatrics_pepper",
+   "name": "Pepper introduction in Padua",
+   "customer": "Padua hospital paediatric unit",
+   "site": "Padua, Veneto",
+   "country": "Italy",
+   "platforms": "Pepper",
+   "task": "Interact with children during the robot introduction",
+   "tasks": [],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_omitech",
+     "role": "Robot donor",
+     "kind": null
+    }
+   ],
+   "dates": "2017 according to Omitech",
+   "results": "Omitech reports donating Pepper to the paediatric unit. A local press report describes the introduction.",
+   "conditions": "Donation and introduction only. No hospital integration contract established.",
+   "sources": [
+    {
+     "url": "https://omitech.it/robot/progetti-rd/",
+     "locator": "Omitech 2017 entry and press clipping hosted by the university"
+    },
+    {
+     "url": "https://www.sdb.unipd.it/sites/sdb.unipd.it/files/PresentazionePepper_Gazzettino.PDF",
+     "locator": "Omitech 2017 entry and press clipping hosted by the university"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "Integration scope, frequency and continued use unverified. No clinical assessment.",
+   "unknown": []
+  },
+  {
+   "id": "proj_palazzo_reale_genoa_pepper",
+   "name": "Pepper at Palazzo Reale",
+   "customer": "Museo di Palazzo Reale",
+   "site": "Genoa, Liguria",
+   "country": "Italy",
+   "platforms": "Pepper",
+   "task": "Guide a treasure hunt and quiz museum visitors",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_madlab_italy",
+     "role": "Visitor activity collaborator",
+     "kind": null
+    }
+   ],
+   "dates": "Treasure hunt on 18 May 2019. Later applications described by the cultural institute.",
+   "results": "The museum used Pepper to guide a treasure hunt. The national cultural institute later described a quiz about the palace.",
+   "conditions": "One museum with a 2019 activity and later applications. MadLab collaborated on visitor activities.",
+   "sources": [
+    {
+     "url": "https://www.visitgenoa.it/en/node/5974",
+     "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+    },
+    {
+     "url": "https://digitallibrary.cultura.gov.it/progetti/pepper/",
+     "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+    },
+    {
+     "url": "https://madlab2.it/pepper-al-muba/",
+     "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+    },
+    {
+     "url": "https://madlab2.it/umanoidi-progetti/",
+     "locator": "VisitGenoa event listing. National cultural institute project description. MadLab describes the Genoa treasure hunt in its MuBa article and museum activities in its project list."
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "Current availability and volume of visits unknown.",
+   "unknown": []
   },
   {
    "id": "proj_pepper_az_damiaan",
@@ -5065,6 +6102,79 @@
    "checked_at": "2026-12-15",
    "limitations": "Provider-issued release. Whether the hourly rate is per robot or per line, and how often people step in, is not stated.",
    "unknown": []
+  },
+  {
+   "id": "proj_sap_bitzer_rottenburg",
+   "name": "BITZER warehouse picking with 4NE1",
+   "customer": "BITZER",
+   "site": "Rottenburg warehouse, Baden-Württemberg",
+   "country": "Germany",
+   "platforms": "NEURA Robotics 4NE1",
+   "task": "Pick items in sync with warehouse instructions",
+   "tasks": [
+    "picking"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_sap_se",
+     "role": "Warehouse management and business logic interface",
+     "kind": null
+    }
+   ],
+   "dates": "NEURA report of 2025-11-05",
+   "results": "NEURA Robotics reports that 4NE1 performed picking tasks in the BITZER warehouse during a proof of concept with SAP warehouse software.",
+   "conditions": "NEURA describes training in NVIDIA Isaac Sim before the physical warehouse test.",
+   "sources": [
+    {
+     "url": "https://neura-robotics.com/neura-sap-bitzer-redefining-logistics/",
+     "locator": "Opening paragraphs and Project Embodied AI Meets Enterprise"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "Continuous operation was described as a possibility. No measured shift results or acceptance were published in the account.",
+   "unknown": []
+  },
+  {
+   "id": "proj_sap_martur_klt",
+   "name": "Martur Fompak automotive logistics test",
+   "customer": "Martur Fompak International",
+   "site": "Automotive manufacturing facility, site undisclosed",
+   "country": "Not disclosed",
+   "platforms": "HMND 01 Alpha Wheeled",
+   "task": "Move a KLT box from a pallet to a trolley",
+   "tasks": [],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_sap_se",
+     "role": "Task instructions and warehouse context through SAP software",
+     "kind": "specialist"
+    }
+   ],
+   "dates": "January and February 2026. Humanoid report of 2026-03-30.",
+   "results": "Humanoid reports a January and February 2026 trial in which HMND 01 Alpha Wheeled moved a KLT box from a pallet to a trolley on instructions from SAP software. Martur Fompak confirms the collaboration.",
+   "conditions": "Working logistics area during a proof of concept.",
+   "sources": [
+    {
+     "url": "https://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/",
+     "locator": "Humanoid picking workflow and rollout dates, operator award notice, SAP programme summary"
+    },
+    {
+     "url": "https://marturfompak.com/newsroom/sap-innovation-awards-2026",
+     "locator": "Humanoid picking workflow and rollout dates, operator award notice, SAP programme summary"
+    },
+    {
+     "url": "https://news.sap.com/2026/05/martur-fompak-international-throughput-efficiency-intelligent-robotics-joule-embodied-ai/",
+     "locator": "Humanoid picking workflow and rollout dates, operator award notice, SAP programme summary"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "The operator does not identify a plant here. SAP reports 400 daily line feeds across a wider operation that includes mobile robots. It does not isolate a per-humanoid rate. Its May 2026 account describes a future target of up to five times the work efficiency in mass production.",
+   "unknown": [
+    "site",
+    "country"
+   ]
   },
   {
    "id": "proj_saphai_ambea_nynashamn",

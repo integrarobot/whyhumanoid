@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-ac9f04e3f5fd",
+ "snapshot_id": "answers-16b5fb8ef665",
  "inputs": [
   {
    "id": "humanoids",
@@ -32,7 +32,7 @@
   {
    "id": "integrators",
    "label": "Integrators",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "meaning": "snapshot date"
   },
   {
@@ -550,7 +550,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-30",
+     "date": "2026-12-31",
      "meaning": "snapshot date"
     }
    ],
@@ -13867,7 +13867,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-30",
+     "date": "2026-12-31",
      "meaning": "snapshot date"
     },
     {
@@ -15506,6 +15506,27 @@
       "support"
      ],
      "platforms_text": "Unitree G1 EDU and G1"
+    },
+    {
+     "id": "int_alisys_robotics",
+     "name": "Alisys Robotics",
+     "status": "humanoid",
+     "path": "/companies/alisys-robotics/",
+     "roles": [
+      "integration",
+      "software"
+     ],
+     "platforms_text": "Unitree G1"
+    },
+    {
+     "id": "int_integra_tecnologia",
+     "name": "Integra Tecnología",
+     "status": "humanoid",
+     "path": "/companies/integra-tecnologia/",
+     "roles": [
+      "software"
+     ],
+     "platforms_text": "Unitree G1"
     }
    ],
    "counts": {
@@ -15521,7 +15542,7 @@
     "quote_routes": 1,
     "software_relations": 4,
     "software_profiles": 3,
-    "integrators_humanoid": 25,
+    "integrators_humanoid": 27,
     "verification_current": 2,
     "verification_history": 0,
     "hardware_facts": 4,

@@ -6,6 +6,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import '../insurance/market.js';
 import {airExample,ukPrices,validateComparisons} from './insurance-air.mjs';
+import {autonomyExample} from './insurance-autonomy.mjs';
 import {deliveryExample} from './insurance-delivery.mjs';
 
 const {periodRows,periodShare,periodChange,mixCases,sensitivity,twoFactor,growth,number:n,compact,usd,pct,diff,pure,motor,inputs,estimate,years,series,driver,
@@ -143,6 +144,9 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
   const work=inputs(d,1), p0=scenarios[1][0], p1=scenarios[1].at(-1);
   const bridge=growth(work);
   const impact=driver(work,2035), h=p1.rows[1], ix=p1.rows[0];
+  const shareGoal=T/1000, missingUsd=shareGoal-impact.withoutHumanoids;
+  const atGoal=missingUsd/h.price, growthShare=(h.premium-p0.rows[1].premium)/(p1.premium-p0.premium);
+  assert(missingUsd>0 && atGoal<h.counted && h.price>0 && h.id==='humanoid','Review scale comparison');
   const crossover=scenarios[1].find(p=>p.rows[1].premium>p.rows[0].premium)?.year;
   assert(crossover===2033,'Revisit editorial crossover after changing the reference assumptions');
   const total=n=>n.liability.premium+n.collision.premium+n.comprehensive.premium;
@@ -211,7 +215,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div><span class="eyebrow">Global market outlook &nbsp; / &nbsp; ${label(d.date)}</span><h2>How big could robot insurance get?</h2>
     <p class="mr-deck">In our working case, a full year of cover for the year-end fleet would cost <b>${usd(p0.premium)} in 2030</b> and <b>${usd(p1.premium)} in 2035</b> across five segments. With steady growth, premiums for the <a href="#market-timing">time covered in 2035</a> would total <b>${usd(mid.total)}</b>.</p>
     <p>These are scenarios for cover with a distinct price. We found no audited worldwide total for this category. The most important unknown is how many owners will pay separately when a broader policy already covers their equipment.</p>
-    <div class="mr-links"><a class="primary" href="#market-model">Change the assumptions →</a><a href="#motor">Study motor insurance ↓</a><a href="#market-data">Data &amp; sources ↓</a></div></div>
+    <div class="mr-links"><a class="primary" href="#market-model">Change the assumptions →</a><a href="#motor">Study motor insurance ↓</a><a href="#motor-autonomy">Compare robotaxi renewals ↓</a><a href="#market-data">Data &amp; sources ↓</a></div></div>
     <div>${trend()}${details('See all six years of estimates',presets)}</div>
   </div>
   <div class="mr-kpis">
@@ -220,7 +224,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     ${kpi('2035 · without humanoids',usd(impact.withoutHumanoids),'Same assumptions for the other four groups')}
   </div>
   <p class="mr-note">The slow and expansion cases reach ${usd(scenarios[0].at(-1).premium)} and ${usd(scenarios[2].at(-1).premium)} in 2035. They combine different adoption, price and equipment lives. They carry no probability weights and set no statistical bounds.</p>
-  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-timing">Time on cover</a><a href="#market-renewal">Older robots</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-mix">Fleet &amp; take-up</a><a href="#market-evidence">02 Evidence</a><a href="#korea-drones">Drone premiums</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-robots">Delivery fleets</a><a href="#motor-quotes">Quote ranges</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#motor-reserves">Reserves</a><a href="#korea-motor">Underwriting cycle</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
+  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-timing">Time on cover</a><a href="#market-renewal">Older robots</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-mix">Fleet &amp; take-up</a><a href="#market-evidence">02 Evidence</a><a href="#korea-drones">Drone premiums</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-robots">Delivery fleets</a><a href="#motor-autonomy">Robotaxi renewals</a><a href="#motor-quotes">Quote ranges</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#motor-reserves">Reserves</a><a href="#korea-motor">Underwriting cycle</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
   const sourceTable=table('Year-end stock or annual sales · 2025 inputs',['Segment','Starting point','Measure','Source'],
     d.segments.map(g=>[E(g.label),n(g.base),g.metric==='stock'?'Active / installed':g.metric==='sales'?'Reported sales ≈':'Estimated shipments ≈',link(d.sources.find(r=>r.id===g.source).url,({industrial:'IFR',humanoid:'Omdia',consumer:'IFR',logistics:'IFR',surgery:'Intuitive'})[g.id])]));
   const assumptionsTables=d.segments.map((g,i)=>details(E(g.long)+' · assumptions by case',`<p>${E(g.cover)}</p><p>${E(g.reason)}</p>
@@ -334,7 +338,11 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     ${assumptionsTables}
     ${sensitivityView}${joint}${mixed}
     <div class="mr-call">
-    <h4>What would it take to reach 1% of motor?</h4>
+    <h4>How many buyers would put robots at 0.1% of motor?</h4>
+    <p>Hold the 2025 motor benchmark fixed. A tenth of one per cent comes to ${usd(shareGoal)} in annual premiums. In the 2035 working case the four other segments contribute ${usd(impact.withoutHumanoids)}. That leaves ${usd(missingUsd)} for humanoids.</p>
+    <p>At the assumed $${n(h.price)} a year, reaching that target would take at least <b>${n(Math.ceil(atGoal))} paying humanoids</b>, or about ${pct(100*atGoal/h.counted,2)} of the ${compact(h.counted)} humanoids counted after removing possible overlap. The working case assumes ${pct(h.take)}. Humanoids account for ${pct(100*growthShare)} of its premium growth from 2030 to 2035.</p>
+    <p>These fixed comparisons use the original working case. <a href="#market-model">Test a different price and paid share above</a>.</p>
+    <h4 class="mr-sub">What would it take to reach 1% of motor?</h4>
     <p>One per cent of the 2025 motor benchmark is ${usd(T/100)} a year. At $650 per machine it takes ${compact(T/100/650)} paying machines. Even at 100% uptake across the working 2035 counted stock, keeping its segment prices, the model yields ${usd(impact.fullTake)}. Reaching the threshold would require more deployments, higher premiums or additional lines of cover.</p>
     <p>In the working case, humanoid premiums overtake industrial premiums in ${crossover}. That timing depends on the sales path and uptake. It is a useful milestone to test against actual renewals.</p></div>${more}`;
   const evidence=`${chapter('market-evidence','02','Evidence','Where the estimates come from')}
@@ -358,7 +366,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
       ['Consumer','$15',`${record('automower','German mower cover')} From €19.90 (about $${n(prices.mowerEurFrom*prices.usdPerEuro)}) per year for a specific model.`,'The assumption is below this outdoor example. Indoor device values may be lower. Their paid share is unknown.'],
       ['Surgery','$4,800',`Intuitive reports an average sales price near $1.60m for qualifying 2025 sales. The assumption is 0.30% of that reference. Annual service contracts of $95k–225k are excluded.`,'Equipment only. The selling price excludes operating leases and other items. Annual servicing is a separate expense.']
     ],'mr-prose')}
-    <p class="mr-note"><b>What if nobody buys separate cover for home robots?</b> With all consumer protection bundled into other policies, the 2035 working total falls by ${usd(p1.rows[3].premium)} to ${usd(p1.premium-p1.rows[3].premium)}, with all other segments unchanged. <a href="#mower-cover">Compare two Swedish home policies and a repair bill →</a></p>
+    <p class="mr-note"><b>What if nobody buys separate cover for home robots?</b> With all consumer protection bundled into other policies, the 2035 working total falls by ${usd(p1.rows[3].premium)} to ${usd(p1.premium-p1.rows[3].premium)}, with all other segments unchanged. <a href="#mower-cover">Compare two Swedish home policies and a repair bill →</a> <a href="#mower-limits">Test the cost of claims in Estonia →</a></p>
     <p class="mr-note"><b>Is an annual price the right basis?</b> <a href="#usage-pricing">Compare a flat price with charges per day</a>, then <a href="#rental-terms">check how a hired mower differs from an owned one</a>. A unit active for only part of the year can still need protection every day.</p>
     <p class="mr-note"><b>What changes at renewal?</b> The same number of machines can generate less premium as a fleet ages. In one <a href="#age-pricing">Japanese mower schedule</a>, a mix of four age bands costs less than insuring an equal number of new units. The example separates price, insured value and the amount payable after a loss.</p>
     <p class="mr-note">Why use fractions of equipment value? Tokio Marine &amp; Nichido illustrates annual machinery cover at about ${pct(100*prices.building.premiumYen/prices.building.sumYen,2)} of insured value for bundled building equipment and ${pct(100*prices.boiler.premiumYen/prices.boiler.sumYen,2)} for a boiler with accessories in Japan. The Wuhan premium is near 1% of its limit. The comparison gives scale only. The assets, cover and deductibles differ, and a liability limit is not a machine value.</p>
@@ -421,8 +429,10 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-call"><h4>What transfers to robots?</h4>
     <p>Spain generally requires owners of qualifying motor vehicles normally based there to maintain liability insurance, subject to statutory definitions and exceptions. We do not assume that rule applies to a robot. A venue, lessor or factory may instead require proof of cover before access. Check each jurisdiction, intended use and contract.</p>
     <p>A vehicle identification number links use and claims to a vehicle. For robots, record the serial number alongside the controller, attachments, software release, operator and environment. Count both insured time and actual hours worked. A machine stored for ten months has a different exposure from one moving near visitors every day.</p>
+    <p>Separate the owner’s use from paid hire, just as motor separates personal and commercial business. In a Japanese underwater drone tariff, liability on Plan B rises from JPY 8,400 to JPY 12,000 a year for paid hire at the same JPY 100m limit. This illustrates a rating factor outside the five modelled segments. <a href="#subsea-pricing">Change the limit and compare both premiums →</a></p>
     ${refs('motores')}<div class="mr-links"><a href="#history-g1">Inspect the G1 history →</a><a href="#risk-fall">Test a rental fall →</a></div></div>
     ${deliveryExample({sources:publicSources,records,table,details,lineBar,link,n,pct})}
+    ${autonomyExample({sources:publicSources,table,details,lineBar,link})}
     ${extra.quotes}
     <div class="mr-halves"><div>
     <h4>US premium growth came mostly from spending per car-year</h4>
@@ -539,9 +549,16 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-31-v7-r4.zip" download>Download all data · ZIP ↓</a><small>31 Dec 2026 · Model 7 · Revision 4 · 155 KB · 16 CSV files, the model in JSON and a reading guide</small></div>
+   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2027-01-02-v7-r3.zip" download>Download all data · ZIP ↓</a><small>2 Jan 2027 · Model 7 · Revision 3 · 189 KB · 22 CSV files, the model in JSON and a reading guide</small></div>
+   <p>Revision 3 follows <a href="#rental-claim-stages">the time from a hotline report to payment</a>. It distinguishes the reported service targets from repair time and shows why the fleet disclosures cannot tell us the share insured.</p>
+   <div class="mr-links"><b>Second edition · 2 Jan 2027</b><a href="./robot-insurance-data-2027-01-02-v7-r2.zip" download>Home robots and rental cover · 186 KB · 21 CSV files · ZIP ↓</a></div>
+   <p>Revision 2 adds <a href="#mower-limits">garden equipment limits and annual costs</a>, <a href="#history-lely-a4">the difference between a class settlement and an insurance payment</a> and <a href="#risk-policy-start">a check before a robot rental begins</a>.</p>
+   <div class="mr-links"><b>First edition · 2 Jan 2027</b><a href="./robot-insurance-data-2027-01-02-v7.zip" download>Fleet renewals · 179 KB · 19 CSV files · ZIP ↓</a></div>
+   <p>The first 2 January edition adds <a href="#motor-autonomy">renewal prices relative to a taxi, mileage discounts and liability comparisons</a>. Two tables keep the different units separate.</p>
+   <div class="mr-links"><b>Previous edition · 1 Jan 2027</b><a href="./robot-insurance-data-2027-01-01-v7.zip" download>Robot rental and recovery · 170 KB<br>17 CSV files · ZIP ↓</a></div>
+   <p>The 1 January evidence edition adds <a href="#subsea-pricing">20 annual prices and calculations</a>, rental terms and histories. The five-segment market model and its original inputs retain their 31 December 2026 date.</p>
    <p>The ZIP includes the original inputs and <a href="#uk-claims">five UK claims decisions</a>. In the model JSON, <b>timeOnCover</b> gives the <a href="#market-timing">calendar estimates</a> by segment and year. <b>ageSensitivity</b> gives the <a href="#market-renewal">older-unit price tests</a> and <b>distributionFloor</b> gives the fee needed to cover the stated costs. <span class="js">To keep your changes, download the scenario CSV or the full model before you reload the page.</span></p>
-   <div class="mr-links" id="dec-31-editions"><b>Earlier editions · 31 Dec 2026</b><a href="./robot-insurance-data-2026-12-31-v7-r2.zip" title="Model 7 · Revision 2 · 151 KB · 14 CSV files" download>Revision 2 · 151 KB<br>14 CSV files · ZIP ↓</a><a href="./robot-insurance-data-2026-12-31-v7-r3.zip" title="Model 7 · Revision 3 · 153 KB · 15 CSV files" download>Revision 3 · 153 KB<br>15 CSV files · ZIP ↓</a></div>
+   <div class="mr-links" id="dec-31-editions"><b>Earlier editions · 31 Dec 2026</b><a href="./robot-insurance-data-2026-12-31-v7-r4.zip" title="Model 7 · Revision 4 · 155 KB · 16 CSV files" download>Revision 4 · 155 KB<br>16 CSV files · ZIP ↓</a><a href="./robot-insurance-data-2026-12-31-v7-r2.zip" title="Model 7 · Revision 2 · 151 KB · 14 CSV files" download>Revision 2 · 151 KB<br>14 CSV files · ZIP ↓</a><a href="./robot-insurance-data-2026-12-31-v7-r3.zip" title="Model 7 · Revision 3 · 153 KB · 15 CSV files" download>Revision 3 · 153 KB<br>15 CSV files · ZIP ↓</a></div>
    <p>Revision 2 covers motor and drone insurance in South Korea. Revision 3 adds rental fleet sizes. Revision 4 adds a table of paid claims per insured robot-year. All three include the same market model and a guide to that edition.</p>
    <h4 class="mr-sub">Individual downloads</h4>
    <p>Use the motor and robot CSVs to check observations by market, period and unit. Match each source ID to its link in the JSON. The <a href="#loss-exposure">robot-year examples</a> use hypothetical claims. For annual drone premiums, subsidies and charges per hire, see the drone price file. The use and price file compares billing periods, rental groups and missing readings. Its examples are separate from the five market assumptions. For South Korea the robot CSV includes drone contracts and amounts paid. The motor CSV contains ten years of underwriting results and twelve company rows for each of the last three years.</p>

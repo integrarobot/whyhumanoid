@@ -1,0 +1,68 @@
+{
+  "id": "WH-20261231-1812-integradores-es31",
+  "tarea": "Publicar y comprobar cinco fichas españolas de integradores y cuatro capacidades documentadas.",
+  "origen": "Javier Martín, ampliación de integradores por lotes revisados.",
+  "fecha": "2026-12-31T18:12:17+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Se incorporan Alisys Robotics, DeuSens, Homo Robotis Labs, Integra Tecnología y TECNALIA. El directorio reúne 91 proveedores, 119 capacidades y 79 expedientes de proyecto.",
+    "COGITIAR confirma el cometido de Integra en el entrenamiento de la IA de su Unitree G1. ZUTIK mantiene el carácter de investigación. Sin nuevos despliegues ni reseñas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integradores",
+      "url": "https://whyhumanoid.com/integrators/"
+    },
+    {
+      "etiqueta": "Plan",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1280"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1281"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53005606329"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/integrators?limit=100"
+    },
+    {
+      "etiqueta": "alisys-robotics",
+      "url": "https://whyhumanoid.com/companies/alisys-robotics/"
+    },
+    {
+      "etiqueta": "deusens",
+      "url": "https://whyhumanoid.com/companies/deusens/"
+    },
+    {
+      "etiqueta": "homo-robotis-labs",
+      "url": "https://whyhumanoid.com/companies/homo-robotis-labs/"
+    },
+    {
+      "etiqueta": "integra-tecnologia",
+      "url": "https://whyhumanoid.com/companies/integra-tecnologia/"
+    },
+    {
+      "etiqueta": "tecnalia",
+      "url": "https://whyhumanoid.com/companies/tecnalia/"
+    }
+  ],
+  "despliegue": [
+    "Plan 2b61e30d1e69d718190a2424ac1c8c489b3e261e, CI 52997458261. Publicación 2d0df382c32e9516aab60bcea9061e564795920a, CI 53001731133. Pages 53005606329.",
+    "Simulación 53001320676, importación de integradores 53001454374 y comprobación posterior 53001586429 sin diferencias."
+  ],
+  "verificaciones": [
+    "El maestro coincide en las 190 celdas escritas. Se verificaron aparte los formatos y 82 celdas vecinas.",
+    "La web, API y MCP coinciden en los 91 registros. Se conservan las 86 fichas anteriores, los 449 casos y las 917 evidencias de despliegue.",
+    "Pasaron 201 pruebas locales y 327 comprobaciones de navegador en producción. Las referencias a otros modelos de Unitree indican que falta confirmar el soporte."
+  ],
+  "pendientes": [
+    "Comprobar por separado la oferta o entrega de TECNALIA antes de registrar una capacidad."
+  ],
+  "siguiente_accion": "Revalidar el siguiente lote industrial y hospitalario con las fuentes de operador y el turno exclusivo."
+}

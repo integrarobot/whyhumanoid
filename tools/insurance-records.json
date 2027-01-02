@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-02",
   "records": [
     {
       "id": "wuhan",
@@ -18,7 +18,7 @@
       "scope": "In November 2025 the buyer reported separate policies for two humanoids being adapted for research. Physical damage cover cost nearly CNY 5,000 per unit for one year.",
       "gap": "Neither the model nor any renewal price is disclosed. A different company in the same report received a payment involving a factory tug. No rental or G1 rate is established.",
       "source": "https://news.hubeidaily.net/pc/c_4826533.html",
-      "checked": "2026-12-31"
+      "checked": "2027-01-02"
     },
     {
       "id": "automower",
@@ -38,7 +38,7 @@
       "scope": "Theft, vandalism, storm, hail, fire and lightning including power surges. The starting price is for a privately used Aspire R4. See selected models under Prices.",
       "gap": "Registered machines in Germany, normally purchased within two years. No general breakdown promise. Smaller losses generally have no deductible.",
       "source": "https://www.hansemerkur.de/angebot/husqvarna/",
-      "checked": "2026-12-30"
+      "checked": "2027-01-01"
     },
     {
       "id": "ping-an",
@@ -116,10 +116,10 @@
       "cost": "Several thousand CNY / year",
       "limit": "CNY 100k, 300k or 500k liability options",
       "excess": null,
-      "scope": "The platform reports buying annual cover for more than 1,000 robots. PICC described a paid claim for camera and component damage when a robot collided and tipped over.",
-      "gap": "Per robot, varying with value and use. The April 2026 report describes transit and use risks across this class of policies. A spontaneous fall remains untested.",
+      "scope": "The platform reported buying annual cover for more than 1,000 robots. PICC confirmed payment for camera and component damage after a collision. A hotline starts the process. The reported seven working days for payment begin only with complete documentation and an agreed amount.",
+      "gap": "Approximate premium per robot. Value, task and risk affect the rate. Check eligibility at each new venue, during transport and after a fall without a collision. Time to assess, repair and resume work remains unknown.",
       "source": "https://www.jjckb.cn/20260425/329e8e5520314963bda11fc6598dcdec/c.html",
-      "checked": "2026-12-30"
+      "checked": "2027-01-02"
     },
     {
       "id": "coverdrone",
@@ -206,7 +206,7 @@
       "category": "Hospitality",
       "market": "Spain",
       "robot": "HIOBOT assistant",
-      "company": "FIATC · Rent and Tech",
+      "company": "FIATC · Rent and Tech · past offer",
       "type": "Lease bundle",
       "risks": [
         "Damage"
@@ -215,11 +215,10 @@
       "cost": null,
       "limit": null,
       "excess": null,
-      "scope": "The Spanish offer identifies FIATC as the group damage insurer. Rent and Tech handles claims as part of the arrangement.",
-      "gap": "The offer is dated through 31 December 2026 for eligible BBVA customers in mainland Spain and the Balearics. No later terms were verified. The monthly rental combines services. Liability for a collision with a diner remains unconfirmed.",
+      "scope": "Historical offer for eligible BBVA customers in mainland Spain and the Balearics. The 36 monthly payments of EUR 258.29 before tax included FIATC group damage insurance and claims handling by Rent and Tech.",
+      "gap": "The advertised offer ended on 31 December 2026. No extension verified as of 1 January 2027. Check the end date on each existing contract separately. The rental price does not identify a premium or establish liability cover for injury to a diner.",
       "source": "https://rentandtech.com/producto/hiobot-robot-asistente/",
-      "checked": "2026-12-31",
-      "validUntil": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "zurich",
@@ -348,7 +347,7 @@
       "market": "United Kingdom",
       "robot": "Robotic production equipment",
       "company": "Insure24 · Machinery breakdown broker",
-      "type": "Insurance",
+      "type": "Broker offering",
       "risks": [
         "Breakdown"
       ],
@@ -356,17 +355,17 @@
       "cost": null,
       "limit": null,
       "excess": null,
-      "scope": "Broker markets breakdown insurance for machinery and robotic production equipment used in manufacturing.",
-      "gap": "A named industrial arm, collision after reprogramming and production downtime all require written confirmation. No specific carrier is inferred from logos.",
+      "scope": "Insure24 markets machinery breakdown insurance for manufacturers using robotic production equipment. It describes unexpected electrical or mechanical failure.",
+      "gap": "Confirm the named arm and production line, who can reprogram it, and whether a collision or lost production is covered. The broker’s insurer logos do not identify the carrier for a particular risk.",
       "source": "https://www.insure24.co.uk/robotics-manufacturing-insurance/machinery-breakdown/",
-      "checked": "2026-12-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "hea",
       "category": "Home cleaning",
       "market": "United Kingdom",
       "robot": "Robot vacuums",
-      "company": "Home Emergency Assist",
+      "company": "Home Emergency Assist · Novus · Collinson Insurance",
       "type": "Insurance",
       "risks": [
         "Breakdown",
@@ -374,12 +373,12 @@
       ],
       "pricing": "Unknown",
       "cost": null,
-      "limit": null,
-      "excess": "£0 or £50 options, extra charges may apply",
-      "scope": "The floorcare range lists robot vacuums and describes accidental damage and breakdown protection.",
-      "gap": "A category marketing price is not a rate for a specific vacuum. Check the appliance value, age, waiting period and extra excess conditions.",
+      "limit": "Schedule and purchase price caps. For an uneconomic repair, replacement support falls with age.",
+      "excess": "Choice of GBP 0 or 50, plus compulsory charges. GBP 50 in the first 90 days and GBP 50 for items over six years old.",
+      "scope": "The booklet lists robot vacuums. After the manufacturer’s warranty, mechanical or electrical failure and accidental damage can qualify. No claims in the first 28 days. Novus underwrites on behalf of Collinson Insurance, a trading name of Astrenska Insurance.",
+      "gap": "For a nine-year-old vacuum the booklet lists a contribution of up to 10% towards replacement. Check the age band, excesses and value on the schedule. The floorcare starting price does not price this model.",
       "source": "https://www.homeemergencyassist.com/appliance/floorcare/robot-vacuum-cleaner",
-      "checked": "2026-12-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "irobot",
@@ -395,11 +394,11 @@
       "pricing": "Unknown",
       "cost": null,
       "limit": null,
-      "excess": "No deductible advertised",
-      "scope": "The manufacturer’s extended plan includes accidental drops and spills. Eligible failures may lead to replacement.",
-      "gap": "Separate manufacturer plan. Check serial-number eligibility. No evidence of liability cover or automatic enrolment with every Roomba.",
+      "excess": "No deductible advertised. Check the purchase confirmation.",
+      "scope": "Protect+ includes sudden accidental damage from handling such as drops, spills and pet damage that causes a failure. The terms describe a service contract. They name Continental Casualty and The Continental Insurance Company as backing the provider’s obligations.",
+      "gap": "Check which plan and state terms apply. Protect and Protect+ differ. Insuring a service provider’s obligation does not give the owner liability cover. The contract excludes theft and unexplained disappearance.",
       "source": "https://www.irobot.com/en_US/protect-plus.html",
-      "checked": "2026-12-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "urcare",
@@ -415,10 +414,10 @@
       "cost": null,
       "limit": null,
       "excess": null,
-      "scope": "Service plan offers repairs and spare parts for collaborative robots.",
+      "scope": "Universal Robots offers spare parts and repairs for cobots under a service plan. Check the service tier and local response time before assuming the machine can return to work on a particular date.",
       "gap": "A repair commitment is different from liability or loss insurance. Confirm plan tier, market and accidental damage terms.",
       "source": "https://www.universal-robots.com/services/service-plan/",
-      "checked": "2026-12-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "toneart",
@@ -453,10 +452,10 @@
       "cost": null,
       "limit": "$2m general liability",
       "excess": null,
-      "scope": "The operator supplies the robot and adds the customer as an additional insured without a separate charge.",
-      "gap": "No customer surcharge does not mean the operator pays zero. Damage to the G1 itself is unconfirmed.",
+      "scope": "Eyegentic says it owns and operates the G1, provides the remote operator and adds the customer as an additional insured at no extra charge on its general liability cover.",
+      "gap": "The hire fee does not reveal the operator’s premium. Confirm cover for damage to the G1 and to property in the operator’s care. Ask whether the limit is shared across bookings.",
       "source": "https://eyegentic.ai/faq",
-      "checked": "2026-12-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "drimbot",
@@ -2686,6 +2685,793 @@
       "gap": "Gyeongju lists 70% premium support. This is a local subsidy. Confirm the current budget, applicant, use, liability options and policy limits before estimating the farmer’s share. Neither the gross premium nor an individual payment is disclosed.",
       "source": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=3459",
       "checked": "2026-12-31"
+    },
+    {
+      "id": "zhongan-damage",
+      "category": "Mixed fleet",
+      "alsoCategories": [
+        "Industrial",
+        "Home cleaning"
+      ],
+      "market": "China",
+      "robot": "Scheduled service, industrial and rescue robots",
+      "company": "ZhongAn Online P&C · physical damage · 2026",
+      "type": "Policy wording",
+      "risks": [
+        "Damage",
+        "Electrical damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Agreed valuation basis and sum insured",
+      "excess": "Higher of the cash and percentage amounts if both apply",
+      "scope": "For a listed robot parked or in use, named causes include accidental collision, overturning, falls and operator error. The form covers specified robots and equipment. A claim requires evidence including use, operating and maintenance records.",
+      "gap": "Check the named model and users, qualifications, inspections and security module. Exclusions include transport, installation, commissioning, cyber incidents and design defects. Transport vehicles are outside scope.",
+      "source": "https://static.zhongan.com/upload/online/material/1786435524761.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "zhongan-liability",
+      "category": "Mixed fleet",
+      "alsoCategories": [
+        "Industrial",
+        "Home cleaning"
+      ],
+      "market": "China",
+      "robot": "Scheduled service, industrial and rescue robots",
+      "company": "ZhongAn Online P&C · third-party liability · 2026",
+      "type": "Policy wording",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Aggregate per robot × insured count. Event, person, medical, property and legal expense limits also apply.",
+      "excess": "Higher of the cash and percentage amounts if both apply",
+      "scope": "An autonomous decision, malfunction or poor management can trigger cover when a listed robot is parked or used. The insured must be legally liable under mainland Chinese law for injury or third-party property damage. Certain legal costs qualify.",
+      "gap": "Check the limits for one accident. The wording excludes the robot itself, injury to authorised users and employees, and property they or the insured own or manage. Check cyber, privacy and contractual exclusions separately.",
+      "source": "https://static.zhongan.com/upload/online/material/1787545230247.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "ningbo-base",
+      "category": "Humanoid",
+      "market": "China",
+      "robot": "Humanoids in use · Ningbo",
+      "company": "CPIC P&C · Ningbo · comprehensive form, 2025",
+      "type": "Policy wording",
+      "risks": [
+        "Damage",
+        "Electrical damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Owners, managers and users can select property damage, damage during operation or both. The first section covers specified accidental damage and natural hazards. The second includes certain sudden damage from technician error. A paid partial loss reduces the available sum. Restoring it costs an additional pro rata premium.",
+      "gap": "Check the scheduled area. The property section excludes theft and software restoration. Third-party liability needs a separate extension. Confirm the selected wording on the policy before linking this form to a marketed package.",
+      "source": "https://www.cpic.com.cn/upload/resources/file/2026/03/25/93731.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "ningbo-visitor",
+      "category": "Humanoid",
+      "market": "China",
+      "robot": "Humanoids in use · Ningbo",
+      "company": "CPIC P&C · Ningbo · third-party extension",
+      "type": "Policy wording",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "Higher amount if both a fixed and percentage excess apply",
+      "scope": "This rider to the 2025 form covers legal liability for accidental injury or direct damage to third-party property during use by the insured or a permitted user. Some defence costs qualify.",
+      "gap": "It excludes property owned or held for others by the insured or operator, consequential loss, testing, competitions and instruction. Check the transition from rehearsal to a public show. This extension depends on the base policy.",
+      "source": "https://www.cpic.com.cn/upload/resources/file/2026/03/25/93729.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "ningbo-property",
+      "category": "Humanoid",
+      "market": "China",
+      "robot": "Humanoids in use · Ningbo",
+      "company": "CPIC P&C · Ningbo · surrounding property extension",
+      "type": "Policy wording",
+      "risks": [
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "Higher amount if both a fixed and percentage excess apply",
+      "scope": "A separate rider to the 2025 form addresses accidental damage during use to nearby property belonging to the insured or user and directly related to the robot’s operation.",
+      "gap": "An item hired from the venue may fail the ownership test. Check who owns it and its role in the operation. Allow for joint inspection before repairs, subject to emergency provisions.",
+      "source": "https://www.cpic.com.cn/upload/resources/file/2026/04/17/95139.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "ningbo-defect",
+      "category": "Humanoid",
+      "alsoCategories": [
+        "Components"
+      ],
+      "market": "China",
+      "robot": "Scheduled humanoids and components · Ningbo",
+      "company": "CPIC P&C · Ningbo · manufacturer or seller liability",
+      "type": "Policy wording",
+      "risks": [
+        "Liability",
+        "Defects",
+        "Product"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "A separate wording addresses defects in named robots or components leading to injury or property loss in use. The user organisation must first bring its claim against the insured during the policy period. The form defines qualifying robots broadly, including some wheeled designs.",
+      "gap": "Check manufacturing and sale dates against the retroactive period. User modifications, operating errors and recall are among the exclusions. A user’s liability for a demonstration is a separate question.",
+      "source": "https://www.cpic.com.cn/upload/resources/file/2026/03/25/93733.pdf#page=1",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "suzhou-picc",
+      "category": "Mixed fleet",
+      "market": "China",
+      "robot": "Embodied robots · Suzhou",
+      "company": "PICC P&C · Suzhou",
+      "type": "Reported policy",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "CNY 1m reported for one robotics company",
+      "excess": null,
+      "scope": "On 12 November 2025 Suzhou reported cover for accidental third-party injury and property damage while robots are parked or in use, plus certain litigation and arbitration costs. It also reported separate physical damage cover issued in September.",
+      "gap": "The reported amount is a coverage limit. The number of robots, per-event share, insurer payment and premium are unknown. The two announcements do not establish that one company bought both forms.",
+      "source": "https://jrjgj.suzhou.gov.cn/szdfjr/jrsx/202511/d410ff735a2949d9be33bbb73cae3595.shtml",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "rov-japan-liability",
+      "category": "Subsea",
+      "market": "Japan",
+      "robot": "Commercial underwater drones · liability",
+      "company": "Mitsui Sumitomo Insurance · Aeroentry",
+      "type": "Insurance",
+      "risks": [
+        "Liability",
+        "Rental"
+      ],
+      "pricing": "Published rate",
+      "cost": "JPY 7,200–28,800 / unit / year before discounts",
+      "limit": "JPY 100m, 500m or 1bn combined injury and property per accident",
+      "excess": "None in the 2026 table",
+      "scope": "The June 2026 brochure prices five options per drone at three limits. B and C extend cover to eligible business borrowers in Japan. Paid hire requires Rental B or C. C includes temporary overseas use for eligible Japanese corporations.",
+      "gap": "Check repair costs and separate loss-of-use limits on property temporarily under the operator’s control. Completed work and cyber exclusions matter. The training discount excludes paid rental. Confirm start dates after 9 June 2027.",
+      "source": "https://rov.aeroentry.jp/pdf/%E6%B0%B4%E4%B8%AD%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%E8%B3%A0%E5%84%9F%E8%B2%AC%E4%BB%BB%E4%BF%9D%E9%99%BA%E3%83%91%E3%83%B3%E3%83%95%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E9%87%8D%E8%A6%81%E4%BA%8B%E9%A0%85%E8%AA%AC%E6%98%8E%E6%9B%B8%EF%BC%882026%E5%B9%B46%E6%9C%8810%E6%97%A5%E4%BB%A5%E9%99%8D%E4%BF%9D%E9%99%BA%E5%A7%8B%E6%9C%9F%E7%94%A8%EF%BC%89.pdf#page=5",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "rov-japan-hull",
+      "category": "Subsea",
+      "market": "Japan",
+      "robot": "Commercial underwater drones · equipment",
+      "company": "Mitsui Sumitomo Insurance · Aeroentry",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Recovery",
+        "Rental"
+      ],
+      "pricing": "Published rate",
+      "cost": "6.1–10.8% of sum insured / year · rental 11.9% or 15.12%",
+      "limit": "Replacement value basis. Eligible search and recovery expenses capped at 10% of the sum insured.",
+      "excess": "None for current starts. Older examples use 2%.",
+      "scope": "The standard plans cover specified physical damage and recovery expenses. B and C can also meet qualifying substitute hire costs after covered damage. The website lists separate rates for paid hire.",
+      "gap": "Loss from inability to recover a drone while operating is excluded, with a specific exception for search and recovery expenses. Confirm the rental schedule and start date. The 2026 booklet covers starts through 9 June 2027.",
+      "source": "https://rov.aeroentry.jp/pdf/%E6%B0%B4%E4%B8%AD%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%E6%A9%9F%E4%BD%93%E4%BF%9D%E9%99%BA%E3%83%91%E3%83%B3%E3%83%95%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E9%87%8D%E8%A6%81%E4%BA%8B%E9%A0%85%E8%AA%AC%E6%98%8E%E6%9B%B8%EF%BC%882026%E5%B9%B46%E6%9C%8810%E6%97%A5%E4%BB%A5%E9%99%8D%E4%BF%9D%E9%99%BA%E5%A7%8B%E6%9C%9F%E7%94%A8%EF%BC%89.pdf#page=3",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "rov-japan-included",
+      "category": "Subsea",
+      "market": "Japan",
+      "robot": "Selected QYSEA FIFISH and CHASING M2 variants",
+      "company": "Mitsui Sumitomo Insurance · Aeroentry",
+      "type": "Purchase bundle",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "JPY 100m bodily injury and JPY 50m property damage per accident",
+      "excess": "JPY 50,000 per accident",
+      "scope": "One year of liability protection at no extra charge to the buyer after registration. Each eligible new Japanese-market unit must be registered. No repair benefit for the drone itself.",
+      "gap": "Check model, purchase date and authorised distribution. Used, transferred, bare-unit and overseas versions are excluded. Report replacement serial numbers. Renewal requires paid cover. The carrier’s premium is undisclosed.",
+      "source": "https://rov.aeroentry.jp/insurance/free",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "jp-teaching",
+      "category": "Industrial",
+      "market": "Japan",
+      "robot": "Rented industrial robots and cobots",
+      "company": "TECHNO REACH · Robot Meister",
+      "type": "Operator statement",
+      "risks": [
+        "Damage",
+        "Rental",
+        "Breakdown"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The supplier says it arranges movable property insurance before dispatch. It describes using it after an inexperienced customer hit equipment while teaching the robot. The customer paid nothing for that repair.",
+      "gap": "Intentional damage and loss of the robot are excluded. The zero balance for one renter does not establish a zero policy excess, an insurer payment amount or cover for the other equipment.",
+      "source": "https://robot-meister.com/faq/%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB%E6%9C%9F%E9%96%93%E4%B8%AD%E3%81%AB%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E3%81%8C%E6%90%8D%E5%82%B7%E3%81%97%E3%81%9F%E5%A0%B4%E5%90%88%E3%81%AF%E3%81%A9%E3%81%AE/",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "jp-orix",
+      "category": "Mixed fleet",
+      "market": "Japan",
+      "robot": "RoboRen rental robots",
+      "company": "ORIX Rentec · RoboRen",
+      "type": "Operator statement",
+      "risks": [
+        "Damage",
+        "Rental"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "ORIX says the renter must submit documents so it can apply under the movable property insurance on the robot. The customer can owe compensation if a claim fails or the proceeds fall short of the loss.",
+      "gap": "Ask how shortfalls are calculated, what happens when the robot cannot be returned and whether any replacement service continues. No fixed customer cap or standalone premium is given.",
+      "source": "https://www.orixrentec.jp/roboren/faq/",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "jp-future",
+      "category": "Hospitality",
+      "alsoCategories": [
+        "Floor cleaning"
+      ],
+      "market": "Japan",
+      "robot": "Serving and floor cleaning robots",
+      "company": "FUTURE · trial and rental FAQ",
+      "type": "Operator statement",
+      "risks": [
+        "Liability",
+        "Rental"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In its demonstration FAQ the distributor says it uses its own insurance for an accident involving a robot and a guest. For rental it asks the facility to arrange insurance.",
+      "gap": "Establish the exact handover time and which risks the facility must cover. The FAQ identifies neither a carrier nor liability limits and does not establish continuous cover for every incident.",
+      "source": "https://futurewillcomesoon.com/faq/",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "segursub-rov",
+      "category": "Subsea",
+      "market": "Spain",
+      "robot": "ROVs, autonomous underwater vehicles and instruments",
+      "company": "Consultores SegurSub · oceanographic equipment",
+      "type": "Broker offering",
+      "risks": [
+        "Equipment",
+        "Transit"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The Spanish broker lists transport, storage and use for underwater vehicles and associated survey equipment. Pricing is on request.",
+      "gap": "Check operating depth, water ingress, theft, tether loss, liability and the cost of a failed search. Ask which carrier would issue cover and how a hired vehicle would be scheduled.",
+      "source": "https://segursub.com/es/seguro-buceo/buceo-profesional/equipo-oceanografia",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "riskpoint-offshore",
+      "category": "Subsea",
+      "market": "Norway",
+      "robot": "Offshore ROVs and autonomous underwater vehicles",
+      "company": "RiskPoint · subsea equipment",
+      "type": "Underwriting programme",
+      "risks": [
+        "Damage",
+        "Transit",
+        "Liability",
+        "Recovery",
+        "Continuing hire",
+        "Business interruption"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "RiskPoint describes physical damage in storage, in transit and at work for eligible European clients. It lists options for collision liability, search and rescue, revenue loss, debris removal and ongoing hire charges. Worldwide equipment cover can be arranged.",
+      "gap": "USD 9m is stated underwriting capacity. Verify the actual limit, carrier, territory and extensions on a quotation. A worldwide operating area does not establish local issuance worldwide.",
+      "source": "https://rpgroup.com/re/products/subsea-equipment/norway/",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "subsea-risk",
+      "category": "Subsea",
+      "market": "United Kingdom",
+      "robot": "Tethered, autonomous and seabed equipment",
+      "company": "Subsea Risk · United Risk Partners",
+      "type": "Broker offering",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Recovery"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The broker distinguishes a snagged cable, planned periods out of communication and an instrument that fails to surface. It describes negotiating search and recovery expenses for autonomous vehicles.",
+      "gap": "Define the loss trigger and notification deadline. Obtain a written search budget and check whether it erodes the vehicle limit. Loss of signal alone need not mean physical loss.",
+      "source": "https://subsearisk.com/coverage/robotics/",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "bridge-rov",
+      "category": "Subsea",
+      "market": "United Kingdom",
+      "robot": "Work and survey ROVs, AUVs and hybrids",
+      "company": "Bridge Specialty Group · London market",
+      "type": "Broker offering",
+      "risks": [
+        "Equipment",
+        "Transit"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The broker describes equipment cover through deployment and recovery, use, carriage, storage, maintenance and time on a support vessel. It also names development vehicles and autonomous surface survey craft.",
+      "gap": "Being covered during launch or retrieval does not specify a salvage allowance. Check the ship operator’s responsibility, mission depth, prototype terms and ownership of the payload.",
+      "source": "https://bridgespecialtygroup.com/uk/products/marine/rov-and-subsea-equipment/",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "insure24-rov",
+      "category": "Subsea",
+      "market": "United Kingdom",
+      "robot": "ROVs, sensors, tether cables and support systems",
+      "company": "Insure24 · remotely operated vehicles",
+      "type": "Broker offering",
+      "risks": [
+        "Damage",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The broker lists vehicle damage, cameras, manipulator arms, tethers and public liability. Its examples include collision with structures, environmental liability and operator error.",
+      "gap": "Ask the carrier to list accessories and distinguish damage to a tether from loss of the robot. A description of a hazard does not establish that a specific quotation covers it.",
+      "source": "https://www.insure24.co.uk/remotely-operated-vehicles-insurance/",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "gsr-offshore",
+      "category": "Subsea",
+      "market": "United States",
+      "robot": "Subsea robots for cable and pipeline work",
+      "company": "Global Special Risks · Ryan Specialty",
+      "type": "Underwriting programme",
+      "risks": [
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Up to USD 35m per occurrence, as advertised",
+      "excess": null,
+      "scope": "The subsea equipment programme lists remotely operated and autonomous underwater vehicles and survey and repair work on offshore cables. It advertises worldwide cover and works through insurance intermediaries.",
+      "gap": "The advertised maximum is not an individual policy schedule. Verify the actual underwriter, local availability, depth, scope of physical loss, search costs and deductible.",
+      "source": "https://gsrum.com/marine/",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "tropogo-rov",
+      "category": "Subsea",
+      "market": "India",
+      "robot": "CHASING M2 and professional inspection ROVs",
+      "company": "TropoGo · indicative hull guide",
+      "type": "Platform estimate",
+      "risks": [
+        "Damage",
+        "Equipment"
+      ],
+      "pricing": "Reported estimate",
+      "cost": "INR 6,000–12,000 / year at INR 150,000 value",
+      "limit": null,
+      "excess": null,
+      "scope": "The platform estimates an annual hull and machinery price for an M2 valued at INR 150,000, and INR 60,000–120,000 a year for an inspection ROV valued at INR 2m. Those ranges equal 4–8% and 3–6% of the respective values.",
+      "gap": "No invoice or policy corroborates these estimates. Obtain a carrier quote with depth, deductible, tether, sensors and non-recovery specified. Do not assume third-party liability or total loss is included in the example.",
+      "source": "https://tropogo.com/other-insurance/underwater-drone-insurance",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "theseus-cable",
+      "category": "Subsea",
+      "market": "Canada",
+      "robot": "Theseus · Arctic cable-laying AUV",
+      "company": "International Submarine Engineering · mission terms",
+      "type": "Quote terms",
+      "risks": [
+        "Loss"
+      ],
+      "pricing": "Historical mission terms",
+      "cost": "1% of capital cost · 8% total if lost and unrecovered",
+      "limit": null,
+      "excess": "$25,000 in the historical account. Currency unspecified.",
+      "scope": "ISE reported these terms for Arctic operations after systems testing, open-water trials and planning for recovery. The team found the vehicle after a two-day search. The 2007 paper describes the underwriter’s terms for that mission.",
+      "gap": "A total loss would have raised the full premium to 8%. The account gives neither a payment receipt nor a claim amount. A mission rate cannot be annualised without the term and exposure.",
+      "source": "https://nora.nerc.ac.uk/id/eprint/146325/1/GG_Insurance_UT27-2.pdf#page=14",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "mun-explorer",
+      "category": "Subsea",
+      "market": "Canada",
+      "robot": "Memorial University · MUN Explorer AUV",
+      "company": "Memorial University · inshore trial quotation",
+      "type": "Quote terms",
+      "risks": [
+        "Equipment"
+      ],
+      "pricing": "Historical quotation",
+      "cost": "6% of capital cost / year · tentative, unfunded",
+      "limit": null,
+      "excess": null,
+      "scope": "The 2007 paper describes a broker indication for inshore operations within 5 km of launch, in line of sight with a tracking boat and trained staff. Funding for full commercial insurance was unavailable.",
+      "gap": "The university discussed existing general cover and building a reserve. Do not treat the quoted rate as a payment or attach the general policy’s deductible to the commercial quote.",
+      "source": "https://nora.nerc.ac.uk/id/eprint/146325/1/GG_Insurance_UT27-2.pdf#page=15",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "autosub-operations",
+      "category": "Subsea",
+      "market": "United Kingdom",
+      "robot": "Autosub · research fleet",
+      "company": "National Oceanography Centre · operations account",
+      "type": "Operator statement",
+      "risks": [
+        "Damage",
+        "Transit",
+        "Liability",
+        "Recovery"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The operator reported vehicle and liability insurance and two claims after temporary strandings. For a separate ice-shelf programme, it retained cover for transit and open-water trials, including trial liability, but declined the under-ice quote.",
+      "gap": "Up-front replacement funding from the research council was a way to retain risk. The operator’s account gives no evidence of an insurance payout for the under-ice loss. Keep that loss separate from earlier recovery claims.",
+      "source": "https://nora.nerc.ac.uk/id/eprint/146325/1/GG_Insurance_UT27-2.pdf#page=9",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "jp-rov-rental",
+      "category": "Subsea",
+      "market": "Japan",
+      "robot": "Underwater drone hire · CHASING M2 S in the catalogue",
+      "company": "Space One · rental terms",
+      "type": "Rental contract",
+      "risks": [
+        "Rental",
+        "Loss",
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Article 11 puts loss, theft and damage costs on the renter from receipt to return. It excepts ordinary wear. With prior notice, the owner pays for repairs needed despite proper use, maintenance and storage.",
+      "gap": "The supplier’s FAQ says the renter owes the purchase price for a lost unit. Confirm the individual contract and any waiver. There is no stated carrier, premium or claim payment.",
+      "source": "https://rentals.spacexone.com/kiyaku/",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "eve-auto",
+      "category": "Mobile robot",
+      "market": "Japan",
+      "robot": "eve auto · factory transport on private sites",
+      "company": "eve autonomy · subscription",
+      "type": "Subscription bundle",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Injury"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The supplier includes insurance alongside the vehicle, fleet management and maintenance. It describes injury to employees and other people, and damage to property including the company’s own plant, in accidents during autonomous operation. Exclusions can apply.",
+      "gap": "Ask who is insured when a worker takes control, and who pays for damage to the vehicle, cargo or lost production. The subscription price would include several services. The insurance component is undisclosed.",
+      "source": "https://eveautonomy.com/en/faq",
+      "checked": "2027-01-02",
+      "alsoCategories": [
+        "Industrial"
+      ]
+    },
+    {
+      "id": "zmp-robot",
+      "category": "Mobile robot",
+      "market": "Japan",
+      "robot": "Autonomous service robots · ROBO-HI",
+      "company": "Aioi Nissay Dowa · ZMP",
+      "type": "Insurance package",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Theft",
+        "Injury",
+        "Recovery",
+        "Cyber"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Post-accident recovery and transport up to 10% of the sum insured",
+      "excess": null,
+      "scope": "The May 2023 plan pairs remote fleet management with third-party liability, physical damage, theft and injury while riding a ride-on model. An automatic extension covers recovery and transport to repair and back after an accident. Cargo damage and cyber losses are optional.",
+      "gap": "Under a separate extension, a defect or unauthorised access can trigger reimbursement of certain victim expenses the insured paid even when it is cleared of legal liability. Check the trigger, proof, limits and current availability.",
+      "source": "https://www.aioinissaydowa.co.jp/corporate/about/news/pdf/2023/news_2023051501158.pdf#page=1",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "pony-renewal",
+      "category": "Autonomous vehicle",
+      "market": "Multiple markets",
+      "robot": "Gen-7 Robotaxi · renewal",
+      "company": "Pony.ai · Q3 2026",
+      "type": "Company filing",
+      "risks": [
+        "Fleet"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Pony.ai reported a 19% annual fall in premium per Gen-7 robotaxi at renewal. It put the new premium at about 40% of the human-driven taxi benchmark, against about 50% in 2025. The filing does not identify a country-specific price.",
+      "gap": "No currency amount, carrier, limits, mileage adjustment or mix of covers is given. Treat this as a relative change reported by the operator. The two rounded ratios cannot recover the price or the exact annual change.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926129308/tm2629888d1_ex99-1.htm",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "uber-avip",
+      "category": "Autonomous vehicle",
+      "market": "Multiple markets",
+      "robot": "Autonomous ride-hailing and delivery · Uber partners",
+      "company": "Marsh Risk · Apollo ibott",
+      "type": "Underwriting programme",
+      "risks": [
+        "Liability",
+        "Fleet"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In March 2026 Marsh announced a master programme for the Uber network. Apollo’s ibott division underwrites primary and excess liability. Eligible participants can include developers, operators, owners and manufacturers.",
+      "gap": "The capacity is exclusive to Uber. Check the named insureds, permitted routes, local carrier, deductibles, aggregate limits and whether physical damage is separate. The announcement gives no price or country list.",
+      "source": "https://www.marsh.com/en/about/media/marsh-and-apollo.html",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "us-av-tests",
+      "category": "Autonomous vehicle",
+      "market": "United States",
+      "robot": "Road testing up to Level 5 · historical facility",
+      "company": "Marsh · 2018 testing facility",
+      "type": "Broker offering",
+      "risks": [
+        "Liability",
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Up to USD 1m primary and USD 4m excess capacity as described in 2018",
+      "excess": null,
+      "scope": "A 2018 US testing brochure describes first-dollar primary protection for liability and physical damage, plus an excess layer. It describes an online application and placements for tests at different levels of automation.",
+      "gap": "Check whether this facility is still available and what sits under the excess layer. The brochure does not establish a combined physical damage limit or a commercial robotaxi policy. Uber AVIP is a separate programme.",
+      "source": "https://www.marsh.com/content/dam/marsh/Documents/PDF/US-en/autonomous-mobility-facility-fact-sheet.pdf#page=2",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "zego-av",
+      "category": "Autonomous vehicle",
+      "market": "United Kingdom",
+      "robot": "Autonomous road trials and passenger fleets",
+      "company": "Zego · fleet partnerships",
+      "type": "Underwriting programme",
+      "risks": [
+        "Fleet"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Zego describes insuring initial trials, using telematics and claims to assess the roads and conditions a system can handle, and preparing for passenger fleet roll-outs in the UK.",
+      "gap": "Confirm the issuing entity, liability wording, safety driver, remote assistance and the point when testing becomes a paid service. The page sets out an offer to partners without policy limits or a quoted premium.",
+      "source": "https://www.zego.com/car-insurance/autonomous-vehicles/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "waymo-europe",
+      "category": "Autonomous vehicle",
+      "market": "Europe",
+      "robot": "Waymo fleet · plans for London and Munich",
+      "company": "Waymo · Allianz Partners",
+      "type": "Reported programme",
+      "risks": [
+        "Fleet",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In September 2026 the partners outlined European fleet insurance, liability protection, digital claims handling and joint safety research. Vehicle recovery was an area to explore.",
+      "gap": "This is a plan. The announcement does not verify a bound policy, a start date for each country or cover on any US vehicle. Ask which entity issues the insurance locally.",
+      "source": "https://waymo.com/blog/2026/09/allianzpartnership/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "beijing-av",
+      "category": "Autonomous vehicle",
+      "market": "China",
+      "robot": "Connected electric vehicles · Beijing pilot",
+      "company": "Beijing pilot · PICC, Ping An, CPIC and others",
+      "type": "Reported programme",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Software"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Beijing reported 15 participating insurers. The initial list includes 371 Level 2 models from eight manufacturers. Eligible Level 3 and 4 test and demonstration vehicles have separate conditions. Options include paid software upgrades and extra protection while automation is active.",
+      "gap": "The Level 2 list counts models with driver assistance. It gives no count of driverless cars or policies sold. Check eligibility, the selected options and who can authorise access to the operating mode for a claim.",
+      "source": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4983343.html",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ee-ergo",
+      "category": "Lawn care",
+      "market": "Estonia",
+      "robot": "Robot mower · domestic use",
+      "company": "ERGO Insurance SE · Home insurance",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment",
+        "Damage",
+        "Breakdown"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "Up to 25% of the contents sum for the listed category",
+      "excess": null,
+      "scope": "Section 4.8 groups home garden equipment with certain small vehicles. The internal breakdown add-on in §2.8.6 names robot mowers up to four years old and includes specified electrical supply problems.",
+      "gap": "Check whether the add-on is on the schedule. The age test normally starts at purchase as new. First establish which peril applies. The 2025 terms cannot explain an earlier payment.",
+      "source": "https://ergo.ee/files/web-public/2025-11/Kodukindlustuse_tingimused.pdf#page=11",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ee-seesam",
+      "category": "Lawn care",
+      "market": "Estonia",
+      "robot": "Robot mower and parts",
+      "company": "Compensa Vienna Insurance Group · Seesam",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "EUR 4,000 category limit unless the policy says otherwise",
+      "excess": null,
+      "scope": "Section 23.2 of the 1/2020 property wording lists robot mowers and parts with other unregistered vehicles and watercraft.",
+      "gap": "Check the individual schedule. Section 95 calls for locked storage after use for items unsuitable for permanent outdoor storage. Ask how it applies to a mower on its dock. The Estonian wording prevails.",
+      "source": "https://pood.seesam.ee/en/download?title=Seesam_Kodukindlustuse+tingimused_Varakindlustus#page=4",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ee-pzu",
+      "category": "Lawn care",
+      "market": "Estonia",
+      "robot": "Robot mower · theft and use",
+      "company": "AB Lietuvos draudimas · PZU Estonia",
+      "type": "Policy wording",
+      "risks": [
+        "Theft",
+        "Equipment"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "K100/2026, effective 31 March 2026, expressly allows robot mower theft under §3.10.3(g). The same all-risks section excludes damage during use, transport or operation under §3.10.3(c).",
+      "gap": "This section supplements specified perils. Check those sections and the schedule separately before deciding whether a particular loss qualifies. Older payment examples do not override the wording.",
+      "source": "https://pzu.ee/wp-content/uploads/2026/03/Kodukindlustuse-tingimused-K100_2026.pdf#page=7",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ar-rentabot",
+      "category": "Humanoid",
+      "market": "Argentina",
+      "robot": "Unitree G1, R1 and Go1 · events",
+      "company": "Rent-A-Bot Argentina",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Unspecified"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The rental FAQ says insurance and a technician from the supplier are included with every hire. The catalogue lists two humanoids and a quadruped.",
+      "gap": "Ask who holds the policy and whether it covers damage while operating, travel between venues and injury to guests. The operator gives no insurance price or policy limits.",
+      "source": "https://rentabot.com.ar/",
+      "checked": "2027-01-02",
+      "alsoCategories": [
+        "Quadruped"
+      ]
+    },
+    {
+      "id": "arqis-embedded",
+      "category": "Mixed fleet",
+      "market": "Multiple markets",
+      "robot": "Robot sales and rental workflows",
+      "company": "Arqis · Embedded insurance",
+      "type": "Integration platform",
+      "risks": [
+        "Rental",
+        "Unspecified"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Arqis describes a route for offering cover during rental, onboarding or checkout. It supplies risk data and integration. Licensed partners arrange and issue the policy.",
+      "gap": "No particular carrier, local policy or price is identified for a given rental. Verify the approved activities, local intermediary and start of cover before relying on an integration.",
+      "source": "https://www.arqis.ai/insurance/embedded",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "zunya-intro",
+      "category": "Mixed fleet",
+      "market": "Multiple markets",
+      "robot": "Robot fleets · insurance enquiries",
+      "company": "Zunya · Insurance introductions",
+      "type": "Referral platform",
+      "risks": [
+        "Unspecified"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Zunya describes paid introductions to insurance partners. It welcomes enquiries in the US and Singapore and checks European partner availability case by case.",
+      "gap": "The list of possible risks is for discussion. The site gives no terms for an individual fleet. Ask who receives a fee, who issues the policy and where the risk can be insured.",
+      "source": "https://zunya.co/insurance",
+      "checked": "2027-01-02"
     }
   ],
   "rates": [
