@@ -1,0 +1,46 @@
+{
+  "id": "WH-20270102-1056-seguros-robots-alquiler-recuperacion",
+  "tarea": "Distinguir la tramitación de un siniestro y la vuelta al trabajo de un robot de alquiler",
+  "origen": "Investigación diaria de seguros de robots",
+  "fecha": "2027-01-02T10:56:27+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Se revisan dos referencias de primas en China y se separan los plazos desde el aviso y desde la valoración acordada de la reparación efectiva.",
+    "La tabla de alquiler tiene doce observaciones. Se incorpora el historial de la red de alquiler, un incidente independiente ante público y un escenario de cambio de localización."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Panel",
+      "url": "https://whyhumanoid.com/insurance/"
+    },
+    {
+      "etiqueta": "Siniestro y recambio",
+      "url": "https://whyhumanoid.com/insurance/#rental-claim-stages"
+    },
+    {
+      "etiqueta": "Mercado",
+      "url": "https://whyhumanoid.com/insurance/#market-size"
+    },
+    {
+      "etiqueta": "Tablas",
+      "url": "https://whyhumanoid.com/insurance/robot-insurance-data-2027-01-02-v7-r3.zip"
+    },
+    {
+      "etiqueta": "Revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1298"
+    }
+  ],
+  "despliegue": [
+    "PR 1298, 0ed766fe3d, CI 53277540645 y Pages 53280903543 correctos."
+  ],
+  "verificaciones": [
+    "El cotejo independiente y las pruebas de navegador confirman 164 referencias, 48 sucesos, 36 historiales y 33 escenarios de riesgo. 122 pruebas locales superadas.",
+    "Se verificaron los gráficos a seis anchos, la alternativa sin JavaScript y la descarga de 22 tablas con 1.895 filas de varios tipos. Las trece ediciones siguen disponibles."
+  ],
+  "pendientes": [
+    "Faltan tiempos observados hasta la sustitución, pedidos no atendidos y costes netos de reparación sobre el mismo parque expuesto."
+  ],
+  "siguiente_accion": "Contrastar siniestros, periodos de uso y plazos reales de recuperación de las flotas en el siguiente pase internacional."
+}
