@@ -1,0 +1,48 @@
+{
+  "id": "WH-20270102-1325-protagonistas-udit",
+  "tarea": "Publicar la entrevista a David Alonso en Protagonistas con fotografía y crédito de UDIT",
+  "origen": "Javier, autorización expresa del 2 de enero de 2027",
+  "fecha": "2027-01-02T13:25:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Se incorporaron la serie y la entrevista inglesa con enlaces desde portada, Blog y News."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Serie",
+      "url": "https://whyhumanoid.com/protagonistas/"
+    },
+    {
+      "etiqueta": "Entrevista",
+      "url": "https://whyhumanoid.com/protagonistas/david-alonso-udit/"
+    },
+    {
+      "etiqueta": "PR 1240",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1240"
+    },
+    {
+      "etiqueta": "Commit",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/5a26f13d9033ae8d015c1f98cc2aa64d052fc1cf"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53292485418"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53294768336"
+    }
+  ],
+  "despliegue": [
+    "PR 1240 fusionado en 5a26f13d9033ae8d015c1f98cc2aa64d052fc1cf. CI 53292485418 y Pages 53294768336 completados.",
+    "Comprobación de 9 recursos públicos y 14 vistas de navegación. Se conservaron los cambios de Integradores y Seguros."
+  ],
+  "verificaciones": [
+    "El contenido coincide con la entrevista autorizada. Se comprobó el crédito de UDIT y la fotografía de 2048 por 1365 píxeles.",
+    "La fecha, las cinco preguntas y sus respuestas se leen desde las entradas públicas en móvil y escritorio."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar las rutas en el archivo y comprobarlas en la siguiente revisión ordinaria."
+}

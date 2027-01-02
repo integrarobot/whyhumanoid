@@ -1,0 +1,84 @@
+[
+  {
+    "slug": "david-alonso-udit",
+    "published": "2027-01-02",
+    "name": "David Alonso",
+    "role": "Director of the Department of Technology",
+    "organisation": "UDIT",
+    "topic": "Human-centred robotics",
+    "title": "What it takes to bring robots out of the lab",
+    "summary": "A robot can perform a task in a lab. Can it repeat it in a busy hospital? David Alonso explains how designing for people changes the work of robotics teams and what students need to learn.",
+    "origin": "UDIT sponsored Integrarobot’s robotics guide, for which David Alonso gave this written interview in Spanish. We have translated it in full. His job title is the one UDIT supplied with the interview.",
+    "photo": {
+      "file": "david-alonso-udit.jpg",
+      "width": 2048,
+      "height": 1365,
+      "alt": "David Alonso standing beside a robotic arm in a workshop.",
+      "credit": "Photograph supplied by UDIT."
+    },
+    "questions": [
+      {
+        "id": "people",
+        "label": "Designing for people",
+        "question": "Why is it important for robotics to focus on people?",
+        "answer": [
+          "For a long time, when we thought of a robot, we pictured a machine working in a factory. That is still a fundamental part of the industry, but we are seeing more and more robots in hospitals, educational settings, shops and public spaces.",
+          "When a machine is going to share a space with people and, in many cases, interact with them, the way we design it has to change too.",
+          "Making sure a robot can perform a task efficiently is no longer enough. It also has to be safe, easy to use and able to adapt to the people who will interact with it.",
+          "Even its appearance matters. It can help reduce or dispel the instinctive unease or aversion people may feel towards a robot, especially when it looks too much like us. We can develop very advanced technology, but if it fails to meet a specific need or prove useful to people, there is little reason to make it part of our everyday lives."
+        ]
+      },
+      {
+        "id": "careers",
+        "label": "Jobs in robotics",
+        "question": "What opportunities do you see for people who want to work in robotics today?",
+        "answer": [
+          "Robotics is growing rapidly, driven in large part by advances in artificial intelligence. Industry remains one of its main areas of application, but opportunities are emerging in logistics, agriculture, healthcare, mobility, personal assistance and services.",
+          "This is opening the door to people with a wide range of skills. We need specialists who can develop mobile robots to transport goods in warehouses or monitor crop health, integrate collaborative robots into production lines or design assistive systems for hospitals and care homes.",
+          "We also need people who can install these technologies, adapt them to the particular needs of each company and make sure they work properly. The opportunities extend well beyond building robots. They cover everything it takes to put robots to work and keep improving them as the needs of each sector change."
+        ]
+      },
+      {
+        "id": "skills",
+        "label": "Skills and training",
+        "question": "What does someone who wants to work in robotics need to know?",
+        "answer": [
+          "Robotics brings together several fields of knowledge. Programming, mathematics, electronics, automation and artificial intelligence are fundamental. So is an understanding of how we use technology and interact with it.",
+          "Beyond technical training, certain qualities are particularly important. They include curiosity, creativity, analytical thinking and the ability to solve problems. In robotics, you have to experiment all the time. You try out solutions, make mistakes, work out what went wrong and try again until the design evolves.",
+          "It is a field where you have to keep learning and where the ability to work with people from other disciplines is especially valuable."
+        ]
+      },
+      {
+        "id": "reliability",
+        "label": "Reliability outside the lab",
+        "question": "What are the main challenges facing robotics today?",
+        "answer": [
+          "One of the biggest challenges is still getting robots to work reliably outside controlled environments. It is one thing for a robot to perform a task in a laboratory. It is quite another for it to repeat that task successfully in a hospital, a warehouse or even a home, where situations can arise that the designers never anticipated. Artificial intelligence is helping us overcome some of these limitations, with models that can learn and adapt to changes in their surroundings, but we still have a long way to go.",
+          "We also have to address the costs of development and deployment, system autonomy, cybersecurity, interaction with users and data protection. When robots share spaces with people, other equally important factors come into play, including trust and social acceptance.",
+          "The big challenge is to turn the advances we are seeing into solutions that are robust, safe and adaptable in everyday use, and that deliver enough value to justify the cost of deploying them."
+        ]
+      },
+      {
+        "id": "udit",
+        "label": "The role of UDIT",
+        "question": "How does UDIT want to contribute to the sector?",
+        "answer": [
+          "At UDIT, we want to train people to tackle these challenges by combining technical knowledge with a human-centred approach that goes beyond traditional industrial robotics. That is the thinking behind our Bachelor’s Degree in Human-Centred Robotics. It combines subjects such as programming, electronics and artificial intelligence with others that set the degree apart, including design and human-robot interaction.",
+          "It is particularly important to us that students learn by doing. The programme has a strong practical focus, with projects that let students experiment, develop prototypes and put their knowledge to use in specialist facilities such as UDIT ProtoSpace.",
+          "We also want to bring the realities of industry into the classroom so students can understand the problems that companies face when developing and deploying robotic solutions. That is why we work on challenges set by companies in the sector. Since January 2026, we have also been a member of AER Automation, the Spanish Association of Robotics and Automation, which brings together companies, start-ups, universities and technology centres.",
+          "Our aim is for students to graduate ready to tackle those challenges. Alongside knowing how to design and develop a robot, they should be able to understand where it can be useful, how to integrate it and what the person who will use it needs."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "UDIT’s Bachelor’s Degree in Human-Centred Robotics",
+        "url": "https://www.udit.es/en/programmes/bachelor-degree/human-centred-robotics/"
+      },
+      {
+        "label": "UDIT’s announcement of its AER Automation membership, 8 January 2026",
+        "url": "https://www.udit.es/en/udit-se-asocia-a-aer-automation-para-reforzar-su-conexion-con-el-ecosistema-de-la-robotica-en-espana/"
+      }
+    ]
+  }
+]

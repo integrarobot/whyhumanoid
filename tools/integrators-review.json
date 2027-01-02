@@ -474,6 +474,18 @@
     "int_scuola_robotica": {
       "group": "corroborated_project",
       "basis": "Operator confirms staff-led sessions with NAO in Monza"
+    },
+    "int_wandercraft": {
+      "group": "corroborated_project",
+      "basis": "Renault reports a tyre handling trial. La Poste documents a separate prototype. The SAPA programme was announced."
+    },
+    "int_lirmm_idh": {
+      "group": "technical",
+      "basis": "COMANOID research demonstration on an aircraft mock-up. No production service established."
+    },
+    "int_dlr_rm": {
+      "group": "technical",
+      "basis": "COMANOID research demonstration on an aircraft mock-up. No production service established."
     }
   },
   "project_types": {

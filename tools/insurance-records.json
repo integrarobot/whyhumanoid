@@ -3472,6 +3472,369 @@
       "gap": "The list of possible risks is for discussion. The site gives no terms for an individual fleet. Ask who receives a fee, who issues the policy and where the risk can be insured.",
       "source": "https://zunya.co/insurance",
       "checked": "2027-01-02"
+    },
+    {
+      "id": "dpa-licence-cover",
+      "category": "Drone",
+      "market": "Japan",
+      "robot": "DPA drone pilot licence · business or hobby",
+      "company": "DPA · Tokio Marine & Nichido",
+      "type": "Insurance",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "Business JPY 10m or hobby JPY 20m per person and per accident, injury and property combined",
+      "excess": "JPY 0 under either option",
+      "scope": "An eligible pilot selects one use. The business option protects the affiliated company or sole trader on work flights in Japan. The hobby option protects the pilot in Japan and abroad. Cover starts after registration and the required online course.",
+      "gap": "The options are alternatives. A change must wait for the two-year licence renewal. Neither includes damage to the drone. The separate optional policy has different terms.",
+      "source": "https://d-pa.or.jp/insurance/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "julc-liability",
+      "category": "Drone",
+      "market": "Japan",
+      "robot": "Eligible drones from multiple manufacturers · business use",
+      "company": "JULC · Aeroentry · Mitsui Sumitomo Insurance, Tokio Marine & Nichido and Sompo Japan",
+      "type": "Insurance",
+      "risks": [
+        "Liability",
+        "Rental"
+      ],
+      "pricing": "Published rate",
+      "cost": "JPY 10,800 or 13,000 / year · B or Rental B",
+      "limit": "JPY 100m combined injury and property per accident in these examples. Also JPY 500m or 1bn.",
+      "excess": "JPY 0 on the main liability schedule. Check individual extensions.",
+      "scope": "For a JPY 100m limit, Plan B costs JPY 10,800 and Rental B costs JPY 13,000 a year. B extends cover to qualifying business borrowers in Japan. Paid hire requires the rental plan. The C extension covers certain temporary trips abroad by a Japanese corporate policyholder.",
+      "gap": "Check the eligible model, distribution channel and named insured. Hobby-only users do not qualify. A transfer of ownership requires cancellation and a new application. The prices exclude options and discounts.",
+      "source": "https://insurance.julc.co.jp/insurance/liability",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "julc-hull",
+      "category": "Drone",
+      "market": "Japan",
+      "robot": "Eligible drones · aircraft, controller and specified equipment",
+      "company": "JULC · Aeroentry · Mitsui Sumitomo Insurance, Tokio Marine & Nichido and Sompo Japan",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Rental"
+      ],
+      "pricing": "Published rate",
+      "cost": "JPY 45,000 / year · Plan A example",
+      "limit": "JPY 500,000 replacement value in this example",
+      "excess": "1% of the insured value. The example lists JPY 4,000 for the aircraft and JPY 1,000 for the controller.",
+      "scope": "The Plan A example splits JPY 500,000 between the aircraft and controller. The annual rates are 9% for A, 12% for B and 18% for Rental B. Paid hire requires a rental plan. Check the waiver of recovery rights against the borrower.",
+      "gap": "The plan excludes an entire aircraft that disappears or cannot be recovered during flight. Spare batteries and some accessories fall outside the schedule. The full quote must include the controller.",
+      "source": "https://insurance.julc.co.jp/insurance/aircraft",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ata-commercial",
+      "category": "Mixed fleet",
+      "market": "United Kingdom",
+      "robot": "Industrial and service robots · autonomous fleets",
+      "company": "Advanced Technology Assurance · delegated underwriting",
+      "type": "Underwriting programme",
+      "risks": [
+        "Liability",
+        "Product",
+        "Fleet"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "ATA names fleet operators, robot manufacturers, control software developers and repair businesses as potential insureds. It describes third-party and product liability and assesses submissions from licensed producers.",
+      "gap": "Convex supplied founding investment and capacity. Confirm the issuing carrier, country, policyholder and wording for each placement. This overview gives no fleet premium or promise to insure a rented humanoid.",
+      "source": "https://www.ata-insurance.com/industries/commercial-robotics",
+      "checked": "2027-01-02",
+      "alsoCategories": [
+        "Industrial"
+      ]
+    },
+    {
+      "id": "moonrock-uas",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Commercial drones · inspection, survey and events",
+      "company": "Moonrock Insurance · specialist underwriting agency",
+      "type": "Underwriting programme",
+      "risks": [
+        "Damage",
+        "Loss",
+        "Liability",
+        "Equipment",
+        "Fleet"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Advertised capacity up to USD 100m for third-party liability and USD 22.5m for hull and payload",
+      "excess": null,
+      "scope": "The agency advertises commercial operations including night flights and flying over water. Its examples distinguish physical loss, flyaway, damage to the aircraft and liability to other people.",
+      "gap": "The published figures describe capacity. Ask which carrier issues the policy, which payloads appear on the schedule, who may fly and where the insured can buy the cover.",
+      "source": "https://www.moonrockinsurance.com/commercial-policies",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "forge-drone",
+      "category": "Drone",
+      "market": "Australia",
+      "robot": "Commercial survey drones · fleet equipment and sensors",
+      "company": "Drone Forge Underwriting · Balanced Underwriting Group",
+      "type": "Underwriting programme",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Equipment",
+        "Electrical damage",
+        "Fleet"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The agency describes fleet cover, public liability and options for controllers, thermal cameras, LiDAR and multispectral sensors. It lists water damage and electrical failure among equipment examples.",
+      "gap": "Check ownership and scheduled values for hired sensors, the policy deductible and common fleet limits. The overview does not identify an issuing insurer for a particular customer.",
+      "source": "https://www.dfunderwriting.com.au/insurance-solutions",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "up-drones",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Commercial drones · single aircraft or fleets",
+      "company": "UP Digital Risk · UP Drones",
+      "type": "Integration platform",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Fleet",
+        "Cyber",
+        "Continuity costs"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "UP describes hull and liability cover for drones up to 200 kg with flights beyond visual line of sight. It names Tokio Marine Kiln as capacity provider. Options include digital asset losses and alternative hire after a loss.",
+      "gap": "The platform offers branding for licensed intermediaries. Confirm the local issuing entity, flight permissions, extension triggers and approved users. An alternative hire benefit does not establish cover for renting the aircraft to someone else.",
+      "source": "https://updigitalrisks.com/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "roboready",
+      "category": "Humanoid",
+      "market": "United Kingdom",
+      "robot": "Unitree G1 and Go2 · managed events",
+      "company": "RoboReady",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Liability",
+        "Events"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "RoboReady says every hire includes a trained operator and public liability insurance. Day rates before VAT start at GBP 1,750 for the G1 and GBP 650 for the Go2, including delivery and setup.",
+      "gap": "These are hire prices. The insurance component, liability limit and deductible are unknown. Ask who pays for a fall or damage to property in the operator’s care.",
+      "source": "https://roboready.co.uk/about",
+      "checked": "2027-01-02",
+      "alsoCategories": [
+        "Mobile robot"
+      ]
+    },
+    {
+      "id": "ras-robotics",
+      "category": "Humanoid",
+      "market": "Ireland",
+      "robot": "AGIBOT humanoids · managed event and business use",
+      "company": "Ras Robotics · Rasbot",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Events"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The operator describes staffed humanoid rentals in Ireland and the UK. Its service page says robots come insured. Its FAQ says it can arrange cover for the deployment.",
+      "gap": "Confirm what comes as standard for this booking, whether the customer has cover and how cross-border work affects it. No policy, insured amount or premium is shown.",
+      "source": "https://rasbot.ie/faqs/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "heliguy-hire",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Hired commercial drones and equipment",
+      "company": "heliguy · rental requirements",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Equipment",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The renter must provide a policy schedule for the full cost of non-owned equipment throughout the hire. Coverdrone is a suggested provider and the renter may choose another. The operator also specifies separate public liability requirements for commercial flights.",
+      "gap": "The hire price excludes insurance. A document covering the aircraft does not show which parties have liability cover. Match values to the full equipment list.",
+      "source": "https://www.heliguy.com/drone-hire/rental-training-and-insurance/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "aerial-hire",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Short drone hire · one-week illustration",
+      "company": "Aerialworx Hire",
+      "type": "Quote terms",
+      "risks": [
+        "Rental",
+        "Damage",
+        "Theft",
+        "Liability"
+      ],
+      "pricing": "Illustrative premium",
+      "cost": "GBP 10 to 20 / week · provider illustration",
+      "limit": "Example only · up to GBP 2,000 equipment and GBP 1m third-party liability",
+      "excess": "Zero in the illustration. The renter bears applicable deductibles under the hire terms.",
+      "scope": "Aerialworx gives a typical one-week quotation and names Moonrock as one route. It gives separate instructions using a Mini 4 Pro Combo valued at GBP 1,150. The hire terms require consent before another person operates the equipment.",
+      "gap": "The sample stops at GBP 1m of liability. Clause 9.1 requires more than GBP 1m and equipment cover for at least its full value. Check the actual schedule before relying on the example. No purchase is documented.",
+      "source": "https://aerialworxhire.co.uk/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "cloud-hire",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Commercial filming drones · hired equipment",
+      "company": "CloudVisual",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Equipment",
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The operator requires drone-specific insurance for the full value of the hired equipment, including damage related to the hire.",
+      "gap": "Check the schedule against the kit list and confirm the excess, theft terms and public liability. Day rates for filming are a different cost.",
+      "source": "https://cloudvisual.co.uk/drone-equipment-hire",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "jp-net-liability",
+      "category": "Drone",
+      "market": "Japan",
+      "robot": "Hire · DJI Mini, Inspire and selected Matrice drones",
+      "company": "Drone Rental Net · third-party liability",
+      "type": "Rental contract",
+      "risks": [
+        "Rental",
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "JPY 100m per accident for standard models or JPY 500m for selected industrial units",
+      "excess": "JPY 50,000 per accident",
+      "scope": "The operator says the rental price includes third-party liability. The combined injury and property limit depends on the equipment. People directly involved in filming, such as performers and crew, fall outside its stated third-party definition.",
+      "gap": "Check flight location and exclusions. Transport is outside the stated scope. Ask about indoor filming and any overseas endorsement. The separate damage benefit addresses a different risk.",
+      "source": "https://drone-rental.net/insurance/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "jp-net-repair",
+      "category": "Drone",
+      "market": "Japan",
+      "robot": "Hire · repairable damage to the aircraft and fitted camera",
+      "company": "Drone Rental Net · operator benefit",
+      "type": "Rental contract",
+      "risks": [
+        "Damage",
+        "Rental",
+        "Repairs"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "Renter’s repair cap including tax · Mini 4 Pro JPY 12,000, Inspire 2 JPY 60,000, Matrice 4E 30% of repair cost",
+      "scope": "Article 14 describes an operator benefit that caps the renter’s share of eligible repairs. The operator reviews returned parts and may request flight logs. The attached liability policy sits in Article 15.",
+      "gap": "Lost or unrecoverable aircraft and some irreparable damage fall outside the cap. A controller has separate terms. The renter can owe the full selling price for consumables. These caps provide no evidence of an insurance premium.",
+      "source": "https://drone-rental.net/kiyaku/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "drosatsu-hire",
+      "category": "Drone",
+      "market": "Japan",
+      "robot": "Listed DJI rental drones · business or hobby",
+      "company": "Drosatsu · Drone Supply & Control",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "JPY 100m for injury and property damage",
+      "excess": "JPY 50,000 per accident",
+      "scope": "Domestic liability comes with the listed aircraft at no extra charge. For business use the page lists employees and sole traders. For hobby use it names the applicant. Contact the operator before a different person flies.",
+      "gap": "The page names Mitsui Sumitomo or Sompo Japan Nipponkoa depending on use. Check the current insurer and certificate for the booking. Overseas use needs a separate arrangement.",
+      "source": "https://drosatsu.jp/pages/insurance",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "flyuav-nz",
+      "category": "Drone",
+      "market": "New Zealand",
+      "robot": "Filming aircraft · DJI Inspire 2 and Matrice 600 Pro listed",
+      "company": "FlyUAV",
+      "type": "Operator statement",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "FlyUAV lists filming equipment and says it carries liability insurance. Its FAQ gives a figure of five million without specifying a currency or basis.",
+      "gap": "Verify the currency, limit per event or term and which aircraft appear on the policy. The equipment list cannot establish that the policy covers each unit or a separate hire.",
+      "source": "https://flyuav.co.nz/our-gear/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "keu-drone",
+      "category": "Drone",
+      "market": "South Africa",
+      "robot": "Commercial aircraft up to 20 kg including payload",
+      "company": "KEU Underwriting Managers · Centriq Insurance Company",
+      "type": "Underwriting programme",
+      "risks": [
+        "Damage",
+        "Loss",
+        "Liability",
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "KEU describes physical damage, loss of control and third-party liability. Its guide requires a licensed pilot and aircraft, counts payload towards the weight limit and names Centriq as insurer. Access is through brokers.",
+      "gap": "The guide excludes hobby use, theft from unattended vehicles and sites including ports, wind turbines and power lines. Check the actual route and any written extensions before an inspection.",
+      "source": "https://keu.co.za/our-solutions/drone-all-risk/",
+      "checked": "2027-01-02"
     }
   ],
   "rates": [
