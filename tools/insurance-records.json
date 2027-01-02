@@ -3350,6 +3350,128 @@
       "gap": "The Level 2 list counts models with driver assistance. It gives no count of driverless cars or policies sold. Check eligibility, the selected options and who can authorise access to the operating mode for a claim.",
       "source": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4983343.html",
       "checked": "2027-01-02"
+    },
+    {
+      "id": "ee-ergo",
+      "category": "Lawn care",
+      "market": "Estonia",
+      "robot": "Robot mower · domestic use",
+      "company": "ERGO Insurance SE · Home insurance",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment",
+        "Damage",
+        "Breakdown"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "Up to 25% of the contents sum for the listed category",
+      "excess": null,
+      "scope": "Section 4.8 groups home garden equipment with certain small vehicles. The internal breakdown add-on in §2.8.6 names robot mowers up to four years old and includes specified electrical supply problems.",
+      "gap": "Check whether the add-on is on the schedule. The age test normally starts at purchase as new. First establish which peril applies. The 2025 terms cannot explain an earlier payment.",
+      "source": "https://ergo.ee/files/web-public/2025-11/Kodukindlustuse_tingimused.pdf#page=11",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ee-seesam",
+      "category": "Lawn care",
+      "market": "Estonia",
+      "robot": "Robot mower and parts",
+      "company": "Compensa Vienna Insurance Group · Seesam",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "EUR 4,000 category limit unless the policy says otherwise",
+      "excess": null,
+      "scope": "Section 23.2 of the 1/2020 property wording lists robot mowers and parts with other unregistered vehicles and watercraft.",
+      "gap": "Check the individual schedule. Section 95 calls for locked storage after use for items unsuitable for permanent outdoor storage. Ask how it applies to a mower on its dock. The Estonian wording prevails.",
+      "source": "https://pood.seesam.ee/en/download?title=Seesam_Kodukindlustuse+tingimused_Varakindlustus#page=4",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ee-pzu",
+      "category": "Lawn care",
+      "market": "Estonia",
+      "robot": "Robot mower · theft and use",
+      "company": "AB Lietuvos draudimas · PZU Estonia",
+      "type": "Policy wording",
+      "risks": [
+        "Theft",
+        "Equipment"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "K100/2026, effective 31 March 2026, expressly allows robot mower theft under §3.10.3(g). The same all-risks section excludes damage during use, transport or operation under §3.10.3(c).",
+      "gap": "This section supplements specified perils. Check those sections and the schedule separately before deciding whether a particular loss qualifies. Older payment examples do not override the wording.",
+      "source": "https://pzu.ee/wp-content/uploads/2026/03/Kodukindlustuse-tingimused-K100_2026.pdf#page=7",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "ar-rentabot",
+      "category": "Humanoid",
+      "market": "Argentina",
+      "robot": "Unitree G1, R1 and Go1 · events",
+      "company": "Rent-A-Bot Argentina",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Unspecified"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The rental FAQ says insurance and a technician from the supplier are included with every hire. The catalogue lists two humanoids and a quadruped.",
+      "gap": "Ask who holds the policy and whether it covers damage while operating, travel between venues and injury to guests. The operator gives no insurance price or policy limits.",
+      "source": "https://rentabot.com.ar/",
+      "checked": "2027-01-02",
+      "alsoCategories": [
+        "Quadruped"
+      ]
+    },
+    {
+      "id": "arqis-embedded",
+      "category": "Mixed fleet",
+      "market": "Multiple markets",
+      "robot": "Robot sales and rental workflows",
+      "company": "Arqis · Embedded insurance",
+      "type": "Integration platform",
+      "risks": [
+        "Rental",
+        "Unspecified"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Arqis describes a route for offering cover during rental, onboarding or checkout. It supplies risk data and integration. Licensed partners arrange and issue the policy.",
+      "gap": "No particular carrier, local policy or price is identified for a given rental. Verify the approved activities, local intermediary and start of cover before relying on an integration.",
+      "source": "https://www.arqis.ai/insurance/embedded",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "zunya-intro",
+      "category": "Mixed fleet",
+      "market": "Multiple markets",
+      "robot": "Robot fleets · insurance enquiries",
+      "company": "Zunya · Insurance introductions",
+      "type": "Referral platform",
+      "risks": [
+        "Unspecified"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Zunya describes paid introductions to insurance partners. It welcomes enquiries in the US and Singapore and checks European partner availability case by case.",
+      "gap": "The list of possible risks is for discussion. The site gives no terms for an individual fleet. Ask who receives a fee, who issues the policy and where the risk can be insured.",
+      "source": "https://zunya.co/insurance",
+      "checked": "2027-01-02"
     }
   ],
   "rates": [
