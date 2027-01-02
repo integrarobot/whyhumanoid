@@ -6,7 +6,7 @@
 // offered is not a project delivered; a headquarters is not a service territory; CA3 and the records whose humanoid
 // scope is unconfirmed are listed and labelled, never counted as humanoid providers; a shared project is one project.
 
-import { renderResearch } from './integrator-research.mjs';
+import { priorResearchCase, renderResearch } from './integrator-research.mjs';
 import { intelligenceBoard, intelligenceProfile, searchTerms, signals, teamSummary, accountsSummary, validateIntelligence } from './integrator-intelligence.mjs';
 import { readFileSync } from 'node:fs';
 import { renderIntegratorDecision } from './integrator-decision-view.mjs';
@@ -464,6 +464,12 @@ function compare(atlas, companyPath) {
 
 // ---- named projects: one row per project, a shared project once
 function projects(atlas, companyPath, casePath) {
+  function caseLink(pr) {
+    const url = pr.deployment_case ? casePath(pr.deployment_case) : priorResearchCase(pr.dossier?.evidence_id, casePath);
+    if (!url) return '';
+    const label = pr.deployment_case ? 'The same pilot in Deployments' : 'Existing deployment record';
+    return `<dt>Deployment case</dt><dd><a href="${esc(url)}">${label}</a></dd>`;
+  }
   const name = (id) => atlas.providers.find((p) => p.id === id)?.display_name ?? id;
   const link = (id) => (companyPath(id) ? `<a href="${esc(companyPath(id))}">${esc(name(id))}</a>` : esc(name(id)));
   const items = atlas.projects.map((pr) => `<li class="pj" id="project-${esc(pr.id)}">
@@ -472,7 +478,7 @@ function projects(atlas, companyPath, casePath) {
 ${pr.summary ? `<p>${esc(pr.summary)}</p>` : ''}
 <dl class="ip-kv"><dt>${pr.providers.length > 1 ? 'Providers and roles' : 'Provider and role'}</dt><dd>${pr.providers.map((x) => `${link(x.id)}: ${esc(x.role)}`).join('<br>')}</dd>
 ${pr.results.length ? `<dt>Figures as each source reports them</dt><dd>${pr.results.map((r) => `${esc(r.text)} <span class="dim">(${esc(name(r.id))} record)</span>`).join('<br>')}${pr.results_note ? `<br><span class="dim">${esc(pr.results_note)}</span>` : ''}</dd>` : ''}
-${pr.deployment_case && casePath(pr.deployment_case) ? `<dt>Deployment case</dt><dd><a href="${esc(casePath(pr.deployment_case))}">The same pilot in Deployments</a></dd>` : ''}</dl>
+${caseLink(pr)}</dl>
 ${pr.dossier ? `<details class="pj-d"><summary>Project dossier: participants, site, stage, results and sources</summary>${dossierHtml(pr.dossier, atlas, link)}</details>` : ''}
 </li>`).join('');
   const n = atlas.counts;

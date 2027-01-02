@@ -12,6 +12,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { INTEGRATOR_FIELDS } from '../server/src/integrators/catalogue.js';
 
+import { priorResearchCase } from './integrator-research.mjs';
+
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const atlas = JSON.parse(read('data/integrators/atlas.json'));
@@ -113,4 +115,20 @@ test('the category page is free, complete without JavaScript and offers every fi
   assert.match(category, /id="if-empty" hidden/);
   assert.match(category, /<span class="badge">Free<\/span>/);
   assert.doesNotMatch(category, /docs\.google\.com|drive\.google\.com/);
+});
+
+test('promoted dossiers keep their public research links by exact evidence ID and valid case path', () => {
+  const links = new Map(JSON.parse(read('tools/integrator-research.json')).projects.map(p => [p.id, p.link]));
+  let checked = 0;
+  for (const project of atlas.projects) {
+    const id = project.dossier?.evidence_id;
+    const link = links.get(id);
+    if (!link || project.deployment_case) continue;
+    const item = category.split(`id="project-${project.id}">`)[1]?.split('</li>')[0];
+    assert.ok(item?.includes(`href="${link}">Existing deployment record</a>`), id);
+    assert.equal(priorResearchCase(id, () => null), null);
+    assert.equal(priorResearchCase(id + '_unrelated', () => assert.fail()), null);
+    checked++;
+  }
+  assert.ok(checked > 0);
 });
