@@ -112,13 +112,13 @@ export function renderLabQuick(ed, id) {
   return `<p class="sim-quick" data-sim-quick="${escape(id)}"><strong>Quick start:</strong> ${escape(lab.quick.text)} <a href="#guide-${escape(id)}">Full guide</a></p>`;
 }
 
-export function renderLabGuide(ed, id, { heading = 'h2' } = {}) {
+export function renderLabGuide(ed, id, { heading = 'h2', challenge = null } = {}) {
   const lab = ed.labs[id];
   const sub = heading === 'h2' ? 'h3' : 'h4';
   return `<section class="sim-guide" id="guide-${escape(id)}" data-sim-guide="${escape(id)}" aria-labelledby="guide-${escape(id)}-title">
 <${heading} id="guide-${escape(id)}-title">How to use: ${escape(lab.title)}</${heading}>
 <p class="sim-guide-purpose">${escape(lab.purpose)} <span class="sim-guide-outcome">You end with: ${escape(lab.outcome)}</span></p>
-<div class="sim-guide-grid">
+${challenge ? `<p class="sim-guide-challenge"><a href="#challenge" data-chl-link>Try the challenge</a>: ${escape(challenge.title)} (${escape(challenge.minutes.toLowerCase())})</p>\n` : ''}<div class="sim-guide-grid">
 <div><${sub}>Steps</${sub}><ol>${lab.steps.map((s) => `<li>${escape(s.text)}</li>`).join('')}</ol>
 <p><strong>A first change to compare:</strong> ${escape(lab.firstChange)}</p></div>
 <dl>

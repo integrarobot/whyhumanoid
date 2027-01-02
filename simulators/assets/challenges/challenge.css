@@ -1,0 +1,81 @@
+/* Robotics challenges: one panel inside the existing workbench, in the site's own tokens. No fixed overlays. */
+.chl-section { margin:28px 0; padding-top:20px; border-top:1px solid var(--line-2); max-width:120ch; }
+.chl-section h2 { margin:6px 0 12px; }
+.chl-section h3 { margin:18px 0 8px; font-size:var(--fs-body); }
+.chl-eyebrow { margin:0; font:500 var(--fs-label)/1.4 var(--f-mono); color:var(--amber-hi); }
+.chl-noscript { color:var(--bone-2); }
+.chl-table { border-collapse:collapse; margin:10px 0; font-size:var(--fs-table); }
+.chl-table caption { text-align:left; color:var(--bone-2); padding-bottom:4px; font-size:var(--fs-meta); }
+.chl-table :is(th,td) { padding:4px 10px 4px 0; border-bottom:1px solid var(--line); text-align:left; font-weight:400; }
+.chl-table thead th { color:var(--bone-2); font:500 var(--fs-th)/1.3 var(--f-mono); text-transform:uppercase; letter-spacing:.04em; }
+.chl-rows summary { cursor:pointer; color:var(--amber-hi); }
+.chl-rows { max-width:100%; overflow-x:auto; }
+
+/* Inside the workbench panel. */
+.chl > * + * { margin-top:8px; }
+.chl-title { margin:2px 0 6px!important; font:600 15px/1.25 var(--f-sans,sans-serif)!important; }
+.chl-title:focus { outline:2px solid var(--amber); outline-offset:3px; }
+.chl-stages { display:flex; flex-wrap:wrap; gap:4px; margin:0!important; padding:0; list-style:none; }
+.chl-stages li { margin:0; }
+[data-sim-workbench] .chl-stages button { min-height:26px!important; padding:3px 7px!important; font-size:11px!important; }
+.chl-stages button[aria-current=step] { border-color:var(--amber)!important; color:var(--amber-hi)!important; }
+.chl-n { font-family:var(--f-mono); }
+.chl-mark { color:var(--bone-2); }
+.chl-stage h3 { margin:6px 0!important; font:600 13px/1.3 var(--f-sans,sans-serif)!important; }
+.chl-stage h3:focus { outline:2px solid var(--amber); outline-offset:2px; }
+.chl-stage h4 { margin:10px 0 4px; font:600 12px/1.3 var(--f-sans,sans-serif); color:var(--bone); }
+.chl-stage p, .chl-stage li, .chl-stage legend { font-size:12px; line-height:1.45; }
+.chl-rule { color:var(--bone-2); }
+.chl-choices { border:0!important; margin:6px 0!important; padding:0!important; min-width:0; }
+.chl-choices legend { padding:0; margin-bottom:4px; font-weight:600; color:var(--bone); }
+[data-sim-workbench] .swb-panel .chl-choices label { display:flex!important; gap:6px; align-items:flex-start; margin:3px 0!important; }
+.chl-choices input { margin:2px 0 0; flex:none; }
+.chl-stage[data-chl-stage=predict] .chl-choices { display:grid; grid-template-columns:1fr 1fr; column-gap:8px; }
+.chl-stage[data-chl-stage=predict] .chl-choices legend { grid-column:1 / -1; }
+[data-sim-workbench] .chl > .chl-eyebrow { display:none; }
+.chl-primary { border-color:var(--amber)!important; }
+[data-sim-workbench] .swb-panel .chl-actions { display:flex; flex-wrap:wrap; gap:5px; }
+.chl-note, .chl-busy { color:var(--bone-2); font-size:11px!important; }
+.chl-busy:empty { display:none; }
+.chl-you { color:var(--bone-2); }
+.chl-remaining { color:var(--bone-2); font-size:11px!important; }
+.chl-feedback:empty { display:none; }
+.chl-feedback, .chl-error { border-left:2px solid var(--line-2); padding:2px 0 2px 8px; }
+.chl-feedback[data-result=pass], .chl-feedback[data-result=correct] { border-left-color:var(--amber); }
+.chl-feedback p { margin:3px 0!important; }
+.chl-hint { border-left:2px dashed var(--amber); padding-left:8px; }
+.chl-sr, .chl-live { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.chl-toggle { display:flex; gap:4px; }
+.chl-toggle button[aria-pressed=true] { border-color:var(--amber)!important; color:var(--amber-hi)!important; }
+.chl-marks { display:block; width:100%; height:auto!important; max-width:300px; margin:6px 0 2px; }
+.chl-mark-cell rect { fill:none; stroke:var(--bone-2,#b1aea7); stroke-width:1; }
+.chl-mark-cell[data-pass=true] rect { fill:var(--amber,#f0a23b); stroke:var(--amber,#f0a23b); }
+.chl-mark-cell path { stroke:var(--bone-2,#b1aea7); stroke-width:1.2; }
+.chl-count { margin:2px 0!important; }
+.chl-legend { color:var(--bone-2); font-size:11px!important; }
+.chl-key { display:inline-block; width:12px; height:8px; vertical-align:middle; border:1px solid var(--bone-2); border-radius:2px; }
+.chl-key[data-pass=true] { background:var(--amber); border-color:var(--amber); }
+.chl-key[data-pass=false] { background:linear-gradient(to bottom right,transparent 45%,var(--bone-2) 45% 55%,transparent 55%); }
+.chl-pair { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+[data-sim-workbench] .swb-panel .chl-pair label { margin:2px 0!important; }
+.chl-slot { border-top:1px solid var(--line); padding-top:4px; }
+.chl-slot p { margin:2px 0!important; font-size:11px!important; }
+.chl-tag { font:500 10px/1.2 var(--f-mono); color:var(--amber-hi); border:1px solid var(--line-2); padding:0 4px; }
+.chl-link { min-height:0!important; padding:0!important; border:0!important; background:none!important; color:var(--amber-hi)!important; text-decoration:underline; font-size:inherit!important; }
+.chl-threshold input { width:6em; display:block; margin-top:3px; }
+.chl-summary { padding-left:1.2em; margin:4px 0; }
+.chl-next { font-size:11px!important; }
+.chl .chl-evidence .chl-table { font-size:10px; }
+.chl-evidence { margin-top:8px; }
+.sim-guide-challenge { font-weight:500; }
+@media (prefers-reduced-motion: reduce) { .chl * { transition:none!important; animation:none!important; } }
+.chl-def { margin:4px 0; font-size:12px; }
+.chl-def summary { cursor:pointer; color:var(--amber,#f0a23b); }
+.chl-def p { margin:4px 0 0; color:var(--bone-2); }
+.chl-blocked, [data-chl-gap][data-result="invalid"] { color:#ffb4a8; font-weight:600; }
+.chl-blocked::before, [data-chl-gap][data-result="invalid"]::before { content:"⚠ "; }
+.chl-friction { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; margin:6px 0; }
+.chl-friction input[type="range"] { flex:1 1 120px; min-width:120px; accent-color:var(--amber,#f0a23b); }
+.chl-friction output { min-width:3ch; font-variant-numeric:tabular-nums; }
+.chl-compact th, .chl-compact td { padding:3px 5px; }
+.chl-evidence, [data-chl-table] { overflow-x:auto; max-width:100%; }

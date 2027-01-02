@@ -33,8 +33,10 @@
 <script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
 <link rel="stylesheet" href="/simulators/assets/browser-labs.css?v=f1e54ac3b0">
-<script type="module" src="/simulators/assets/rapier/lab.js?v=55f3bd3bcb"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=455d237a0b">
-<script type="module" src="/simulators/assets/simulator-workbench.js?v=f5b650073b"></script>
+<script type="module" src="/simulators/assets/rapier/lab.js?v=55f3bd3bcb"></script>
+<link rel="stylesheet" href="/simulators/assets/challenges/challenge.css?v=df613dc2b5">
+<script type="module" src="/simulators/assets/challenges/gripper.js?v=c8bacbe072"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=0bfc6c5418">
+<script type="module" src="/simulators/assets/simulator-workbench.js?v=b34a3a7841"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Rapier grip test"}]}</script>
 </head>
 <body>
@@ -75,10 +77,23 @@
   <p><a href="/simulators/rapier/">Project profile and sources</a> · <a href="/simulators/rerun/#viewer">Replay two reference grips in Rerun</a> · <a href="/simulators/lerobot/#episodes">Inspect the LeRobot episodes</a></p></div>
   <span data-status role="status">Loading the local engine…</span><span data-time></span>
   <input data-timeline type="range" min="0" max="1" value="0" disabled aria-label="Experiment timeline">
+<section class="chl-section" id="challenge" data-challenge="gripper" aria-labelledby="challenge-static-title"><div class="chl-static" data-chl-static>
+<p class="chl-eyebrow">Robotics challenge · About 3 to 5 minutes · Live physics in your browser (Rapier 3D)</p>
+<h2 id="challenge-static-title">Can the gripper move without the box?</h2>
+<p><strong>Question:</strong> If both fingers rise 180 mm, how far does the cube rise on a slippery surface?</p>
+<p>Run Firm grip and Slippery with the same load, force and offset, compare finger rise with cube lift, then restore the hold while friction stays at or below 0.35.</p>
+<p><strong>Acceptance rule:</strong> A hold counts only if the cube rises at least 160 mm and both fingers keep contact force above 0.01 N for the final 0.5 s.</p>
+<p><strong>What is finger rise, and what is cube lift?</strong> Finger rise is how far each finger moved up from its starting height. Cube lift is how far the cube itself ended above its starting height. A hold needs the cube, not the fingers, to travel.</p>
+<h3>Do it by hand</h3><ol><li>In the Task tab choose Firm grip, then Slippery, and read the result after each calculation.</li><li>Compare how far the fingers rise with how far the cube rises.</li><li>From Slippery, move only Friction (at most 0.35) until the result reports a hold.</li><li>Check that the hold comes with cube lift and contact on both fingers, not finger travel alone.</li></ol>
+<p class="chl-noscript">The guided version, with checks and downloads, runs in the Challenge tab of the lab when JavaScript is on. Without it, follow the steps above.</p>
+<h3>Evidence limits</h3><p>One rigid cube, two parallel fingers and a constant squeeze force in a Rapier 3D simulation, calculated in your browser. Friction is a single model coefficient, not a measured surface, and there is no deformation, wear or damage model. It is not a gripper rating and not a supplier result.</p>
+<h3>Next physical test</h3><ul><li>Test the real gripper on representative surfaces, including oily, dusty, wet or coated parts.</li><li>Use the real range of part masses and the grasp positions your process allows.</li><li>Agree damage limits for parts and finishes before the test.</li><li>Record slips, drops and accepted transfers out of all attempts.</li></ul></div>
+<div class="chl-evidence" data-chl-evidence><table class="chl-table"><caption>Reference: the two conditions calculated with the lab's own Rapier 0.21.0 code when this page was built (mass 0.5 kg, 10 N per finger, offset 0 mm). The challenge counts only trials calculated in your browser.</caption><thead><tr><th scope="col">Condition</th><th scope="col">Friction</th><th scope="col">Finger rise</th><th scope="col">Cube lift at end</th><th scope="col">Both contacts &gt; 0.01 N, last 0.5 s</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Firm grip</th><td>0.65</td><td>179.7 mm</td><td>179.5 mm</td><td>Yes</td><td>Held</td></tr><tr><th scope="row">Slippery</th><td>0.08</td><td>180.0 mm</td><td>≈0 mm, slight settling</td><td>No</td><td>Not held</td></tr></tbody></table></div></section>
 </section>
 <section class="sim-guide" id="guide-rapier" data-sim-guide="rapier" aria-labelledby="guide-rapier-title">
 <h2 id="guide-rapier-title">How to use: Rapier grip test</h2>
 <p class="sim-guide-purpose">Will the gripper hold the cube during a 180 mm lift? <span class="sim-guide-outcome">You end with: Centre height gained and number of loaded contacts during a three-second trial.</span></p>
+<p class="sim-guide-challenge"><a href="#challenge" data-chl-link>Try the challenge</a>: Can the gripper move without the box? (about 3 to 5 minutes)</p>
 <div class="sim-guide-grid">
 <div><h3>Steps</h3><ol><li>Press Firm grip, then Slippery to compare two surfaces.</li><li>Try Heavy load and watch what changes.</li><li>Open Results to compare trials. Press Reset to restore the starting values.</li></ol>
 <p><strong>A first change to compare:</strong> Lower the friction and repeat with the same force and cube mass.</p></div>

@@ -1,4 +1,4 @@
-import { workbenchProfiles as profiles } from './simulator-workbench-profiles.js?v=3.1.0';
+import { workbenchProfiles as profiles } from './simulator-workbench-profiles.js?v=3.2.0';
 
 const seen = new WeakSet();
 const button = (text, name, title = text) => { const b=document.createElement('button'); b.type='button'; b.textContent=text; b.dataset.swbAction=name; b.title=title; return b; };

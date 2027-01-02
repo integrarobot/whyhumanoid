@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261228-2152-robotics-challenges-pendiente-revision",
+  "tarea": "WH-CHALLENGES-20261228: tres retos guiados en los laboratorios públicos de Simulators (PR borrador, pendiente de revisión de Codex)",
+  "origen": "Javier: encargo WH-CHALLENGES-20261228 del 28/12/2026; revisiones de Codex de 673d88a5 y 0181bc2c en el mismo borrador",
+  "fecha": "2026-12-28T21:52:36+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Índice «Robotics challenges» en /simulators/#challenges, después de G1 workcell y Asimov, con enlace de texto «Challenges» en la barra de saltos de Simulators sin fila nueva; sin cambios en la navegación global ni en la portada.",
+    "Reto 1 en /simulators/labs/humanoid-skills/#challenge: entrega frente a recogida con la regla real de recogida (más de 30 cm durante más de 2 s con contacto), pares que solo difieren en X con las cinco grabaciones o ejecuciones locales sin empuje, y umbral que bloquea el informe mientras no sea válido.",
+    "Reto 2 en /simulators/labs/rapier/#challenge: recorrido de dedos frente a elevación de la pieza (179,53 mm frente a ≈0 mm) y tarea de recuperar el agarre con fricción ≤ 0,35; solo se acepta el ensayo completo de 721 muestras coherente con su propio veredicto.",
+    "Reto 3 en /simulators/labs/palletizing-flow/#challenge: apilar más rápido frente a acortar el ciclo del AMR (3/2/36, 4/2/72, 5/4/0) y tarea de ciclo del AMR con al menos 4 palés despachados y 0 s bloqueados; solo cuenta la elección del visitante.",
+    "Módulo común y un adaptador por laboratorio, informe de prueba en texto UTF-8 y CSV generados en local, progreso solo en la memoria de la pestaña; sin motores nuevos, cuentas, telemetría, escrituras en Planner ni afirmaciones de seguridad, rendimiento, fiabilidad o ROI."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1169"
+    },
+    {
+      "etiqueta": "Índice (tras publicar)",
+      "url": "https://whyhumanoid.com/simulators/#challenges"
+    },
+    {
+      "etiqueta": "Reto G1 (tras publicar)",
+      "url": "https://whyhumanoid.com/simulators/labs/humanoid-skills/#challenge"
+    },
+    {
+      "etiqueta": "Reto Rapier (tras publicar)",
+      "url": "https://whyhumanoid.com/simulators/labs/rapier/#challenge"
+    },
+    {
+      "etiqueta": "Reto paletizado (tras publicar)",
+      "url": "https://whyhumanoid.com/simulators/labs/palletizing-flow/#challenge"
+    }
+  ],
+  "despliegue": [
+    "Sin despliegue: PR 1169 en borrador sobre la rama claude/wh-challenges-20261228 desde main 814c16e6; commits 673d88a5 (reto 1), e34835ed (revisión de Codex), 0181bc2c (reto 2) y 6375b025 (reto 3 y revisión de 0181bc2c).",
+    "Sin fusión, publicación, cambios de datos de producción, servicios de pago ni permisos."
+  ],
+  "verificaciones": [
+    "build-pages --check al día; test-csp 7/7 y check-csp sin problemas; 86 pruebas unitarias de Simulators y retos correctas (24 de test-challenges).",
+    "verify-challenges --full 221/221; verify-humanoid-skills --full 60/60; verify-palletizing 50/50; verify-simulator-workbench, verify-browser-labs, verify-simulators-ecosystem y verify-simulator-builder correctos (salida 0) sobre el código final.",
+    "Capturas antes y después a 1280 y 390 px: sin el fragmento, el único cambio visible en cada laboratorio es la pestaña Challenge; con #challenge se abre la pestaña y el foco va al título a 390, 1280 y 1440 px."
+  ],
+  "pendientes": [
+    "Revisión independiente de Codex del PR 1169 (pendiente de revisión).",
+    "Fusión, publicación en Pages y comprobación en producción solo tras la revisión y la decisión de Javier."
+  ],
+  "siguiente_accion": "Codex revisa el PR 1169 en el head indicado en el comentario final; Claude corrige en el mismo borrador lo que señale."
+}

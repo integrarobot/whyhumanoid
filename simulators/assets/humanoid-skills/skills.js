@@ -47,6 +47,7 @@ async function init(root) {
   const readRanges = () => { const flat = read('range'), out = {}; for (const [k, v] of Object.entries(flat)) { const [name, side] = k.split('.'); (out[name] ??= {})[side] = v; } return out; };
   $('[data-hsl-defaults]').addEventListener('click', () => { for (const [k, r] of Object.entries(core.INPUT_RANGES)) $(`[data-hsl-in="input.${k}"]`).value = r.default; });
 
+  const deepFreeze = (o) => { if (o && typeof o === 'object') { Object.values(o).forEach(deepFreeze); Object.freeze(o); } return o; };
   // --- viewer -----------------------------------------------------------------
   const viewer = await createViewer({ canvas, stage, onRender: () => {} }).catch((error) => ({ failed: error.message }));
   if (viewer.failed) { message.hidden = false; message.dataset.kind = 'warning'; message.innerHTML = `<p>3D view unavailable: ${esc(viewer.failed)} Numbers, criteria, batches and files still work, and the recorded results are listed below the lab.</p>`; stage.dataset.swbUnavailable = '3D view unavailable in this browser · numbers and results still work'; }
@@ -64,6 +65,7 @@ async function init(root) {
     if (!viewer.failed && geometry) viewer.setRun(key, slot);
     $(`[data-hsl-release="${key}"]`).disabled = slot.outcome?.transport?.releaseAtS == null;
     renderResults(); present();
+    root.dispatchEvent(new CustomEvent('hsl:slot', { detail: { key } }));
   };
   function frameOf(slot) { return Math.max(0, Math.min(core.TRACE_SAMPLES - 1, Math.round(t / FRAME_S))); }
   function present() {
@@ -112,7 +114,9 @@ async function init(root) {
   });
   for (const box of $$('[data-hsl-overlay]')) box.addEventListener('change', () => { viewer.overlays?.(Object.fromEntries($$('[data-hsl-overlay]').map((b) => [b.dataset.hslOverlay, b.checked]))); present(); });
   reducedBox.addEventListener('change', () => { if (reducedBox.checked) pausePlayback(); });
-  root.simulatorController = { get ready() { return Boolean(slots.a || slots.b); }, get running() { return playing; }, play, pause: pausePlayback, step: () => { pausePlayback(); seek(t + FRAME_S); }, reset: () => { pausePlayback(); seek(0); }, setSpeed: (v) => { speed = Number(v) || 1; }, getRecord: () => slots.a?.record ?? null };
+  root.simulatorController = { get ready() { return Boolean(slots.a || slots.b); }, get running() { return playing; }, play, pause: pausePlayback, step: () => { pausePlayback(); seek(t + FRAME_S); }, reset: () => { pausePlayback(); seek(0); }, setSpeed: (v) => { speed = Number(v) || 1; }, getRecord: () => slots.a?.record ?? null,
+    // Read-only view of either comparison slot, for guided exercises: a frozen copy, never the live slot.
+    getSlot: (key) => { const s = slots[key]; if (!s || !['a', 'b'].includes(key)) return null; return deepFreeze(structuredClone({ key, id: pickers[key].value, kind: s.kind, label: s.label, inputs: s.inputs ?? null, target: s.target ?? null, push: s.record?.run?.push ?? null, outcome: s.outcome ?? null })); } };
   if (!viewer.failed) { stage.simulatorCamera = viewer.camera; canvas.simulatorCamera = viewer.camera; }
 
   // --- results ----------------------------------------------------------------
