@@ -9,17 +9,17 @@
  "corpus": {
   "catalogue": {
    "tab": "Integrators",
-   "providers": 103,
-   "snapshot": "2026-12-31T21:24:20.000Z"
+   "providers": 106,
+   "snapshot": "2027-01-02T10:39:35.000Z"
   },
   "linked_evidence": {
    "tabs": [
     "Integrator Capabilities",
     "Integrator Projects"
    ],
-   "exported_at": "2026-12-31T21:24:20.000Z",
-   "capabilities": 132,
-   "projects": 98
+   "exported_at": "2027-01-02T10:39:35.000Z",
+   "capabilities": 135,
+   "projects": 102
   }
  },
  "criteria": [
@@ -343,54 +343,54 @@
   "Whether any requirement is met"
  ],
  "counts": {
-  "providers": 103,
-  "records": 824,
+  "providers": 106,
+  "records": 848,
   "by_criterion": {
    "paid_repetition": {
     "limited": 35,
-    "stated_only": 61,
+    "stated_only": 64,
     "unknown": 7
    },
    "fleet_performance": {
     "limited": 31,
     "stated_only": 5,
-    "unknown": 67
+    "unknown": 70
    },
    "operations_integration": {
     "limited": 19,
     "stated_only": 56,
-    "unknown": 28
+    "unknown": 31
    },
    "repeatable_delivery": {
     "limited": 15,
     "stated_only": 21,
-    "unknown": 67
+    "unknown": 70
    },
    "economics_contract": {
     "limited": 4,
     "stated_only": 50,
-    "unknown": 49
+    "unknown": 52
    },
    "data_learning": {
     "limited": 10,
     "stated_only": 32,
-    "unknown": 61
+    "unknown": 64
    },
    "team_domain": {
-    "limited": 60,
+    "limited": 61,
     "stated_only": 31,
-    "unknown": 12
+    "unknown": 14
    },
    "continuity_exit": {
     "limited": 7,
     "stated_only": 73,
-    "unknown": 23
+    "unknown": 26
    }
   },
   "by_coverage": {
-   "limited": 181,
-   "stated_only": 329,
-   "unknown": 314
+   "limited": 182,
+   "stated_only": 332,
+   "unknown": 334
   }
  },
  "providers": [
@@ -17402,6 +17402,283 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_dlr_rm",
+   "name": "DLR Institute of Robotics and Mechatronics",
+   "status": "humanoid",
+   "group": "technical",
+   "group_label": "Published technical or research work",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "2621aa8ec619ffd0fab97fa963cd1bd163275b0aedf22adf907db747845e818b",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "DLR Institute of Robotics and Mechatronics · Research in humanoid manipulation and control Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Research in humanoid manipulation and control",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Was part placement repeatability measured, and against which tolerance?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_dlr_rm",
+       "field": "roles",
+       "excerpt": "Research in humanoid manipulation and control",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "COMANOID demonstration on 21 February 2019. DLR account dated 26 February 2019. Institute pages checked in December 2026.",
+       "sources": [
+        {
+         "url": "https://www.dlr.de/en/rm/about-us/contact",
+         "locator": null
+        },
+        {
+         "url": "https://www.dlr.de/en/rm/latest/news/2019/toro-for-aircraft-production-of-the-future",
+         "locator": null
+        },
+        {
+         "url": "https://www.dlr.de/en/rm/media/videos/comanoid-multi-contact-collaborative-humanoids-in-aircraft-manufacturing",
+         "locator": null
+        },
+        {
+         "url": "https://cordis.europa.eu/project/id/645097/reporting",
+         "locator": null
+        },
+        {
+         "url": "https://elib.dlr.de/133648/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "DLR Institute of Robotics and Mechatronics · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "DLR Institute of Robotics and Mechatronics · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "DLR Institute of Robotics and Mechatronics · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "DLR Institute of Robotics and Mechatronics · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "DLR Institute of Robotics and Mechatronics · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "unknown",
+     "summary": "DLR Institute of Robotics and Mechatronics · Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": []
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "DLR Institute of Robotics and Mechatronics · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },
@@ -37374,6 +37651,287 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_lirmm_idh",
+   "name": "LIRMM",
+   "status": "humanoid",
+   "group": "technical",
+   "group_label": "Published technical or research work",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "6599f79f7c67fe444851e807a3b6491a6d4fd7f630f19960b4ede0f32e8edcfe",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "LIRMM (CNRS and University of Montpellier) · Research in humanoid locomotion and manipulation Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Research in humanoid locomotion and manipulation",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which access and positioning tasks could be repeated today with a comparable aircraft layout?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_lirmm_idh",
+       "field": "roles",
+       "excerpt": "Research in humanoid locomotion and manipulation",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "COMANOID demonstration on 21 February 2019. Researcher account dated 5 June 2019. Laboratory pages checked in December 2026.",
+       "sources": [
+        {
+         "url": "https://www.lirmm.fr/plateformes/plateforme-en-robotique/",
+         "locator": null
+        },
+        {
+         "url": "https://www.lirmm.fr/equipes/idh/",
+         "locator": null
+        },
+        {
+         "url": "https://scaron.info/talks/jpl-2019.html",
+         "locator": null
+        },
+        {
+         "url": "https://elib.dlr.de/133648/",
+         "locator": null
+        },
+        {
+         "url": "https://cordis.europa.eu/project/id/645097/reporting",
+         "locator": null
+        },
+        {
+         "url": "https://iris.uniroma1.it/bitstream/11573/1334204/5/Kheddar_postprint_Humanoid-Robots_2019.pdf#page=2",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "LIRMM (CNRS and University of Montpellier) · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "LIRMM (CNRS and University of Montpellier) · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "LIRMM (CNRS and University of Montpellier) · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "LIRMM (CNRS and University of Montpellier) · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "LIRMM (CNRS and University of Montpellier) · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "unknown",
+     "summary": "LIRMM (CNRS and University of Montpellier) · Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": []
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "LIRMM (CNRS and University of Montpellier) · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },
@@ -70505,6 +71063,323 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_wandercraft",
+   "name": "Wandercraft",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "group_label": "Named project, corroborated",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-31",
+   "source_sha256": "4f30d3c7390682a9f3088059110e4bfa1bc3ee8ac51f05e0292f69ef14742888",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Wandercraft · Manufacturer-led deployment engineering Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Manufacturer-led deployment engineering",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Has Douai accepted any tasks for routine shifts? How often did staff intervene during the trial?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_wandercraft",
+       "field": "roles",
+       "excerpt": "Manufacturer-led deployment engineering",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "SAPA announcement on 12 November 2025. Renault trial update on 26 June 2026. Manufacturer update on 4 September 2026. Postal operator update on 16 September 2026.",
+       "sources": [
+        {
+         "url": "https://www.wandercraft.eu/mentions-legales",
+         "locator": null
+        },
+        {
+         "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+         "locator": null
+        },
+        {
+         "url": "https://www.wandercraft.eu/articles/wandercraft-secures-12-calvin-40-customers-as-it-accelerates-commercial-dominance-in-industrial-humanoids",
+         "locator": null
+        },
+        {
+         "url": "https://www.wandercraft.eu/articles/wandercraft-and-sapa-announce-deployment-partnership-in-industrial-manufacturing-cementing-europes-emerging-championship-in-the-humanoids-race",
+         "locator": null
+        },
+        {
+         "url": "https://sapagroup.net/wp-content/uploads/2025/11/2025_11_11_CS-SAPA-Wandercraft-EN.pdf#page=1",
+         "locator": null
+        },
+        {
+         "url": "https://www.lapostegroupe.com/assets/media/le-groupe-laposte/aiwe2qlQnVZVES8i_Dossier_de_presse_La_Poste_VivaTech_2026_vDEF.pdf#page=6",
+         "locator": null
+        },
+        {
+         "url": "https://fr.linkedin.com/posts/la-poste-solutions-business_palettiser-et-d%C3%A9palettiser-des-colis-lourds-activity-7506044134206668803-VXh1",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Wandercraft · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Wandercraft · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Wandercraft · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Wandercraft · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Wandercraft · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "Wandercraft · Renault reports testing Calvin at Douai with two tyres weighing about 30 kg together. The partners adjusted the camera position, leg length and software during development. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "Renault reports testing Calvin at Douai with two tyres weighing about 30 kg together. The partners adjusted the camera position, leg length and software during development.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_calvin_renault_douai",
+       "field": "results",
+       "excerpt": "Renault reports testing Calvin at Douai with two tyres weighing about 30 kg together. The partners adjusted the camera position, leg length and software during development.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-31",
+       "record_dates": "Renault account dated 26 June 2026",
+       "project_stage": "trial",
+       "sources": [
+        {
+         "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+         "locator": "Renault development account and later manufacturer update"
+        },
+        {
+         "url": "https://www.wandercraft.eu/articles/wandercraft-secures-12-calvin-40-customers-as-it-accelerates-commercial-dominance-in-industrial-humanoids",
+         "locator": "Renault development account and later manufacturer update"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Wandercraft · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },

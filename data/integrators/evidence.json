@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-31T21:24:20.000Z",
+ "exported_at": "2027-01-02T10:39:35.000Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -14,10 +14,10 @@
   }
  },
  "counts": {
-  "capabilities": 132,
-  "projects": 98,
-  "providers_with_capabilities": 100,
-  "providers_in_projects": 58
+  "capabilities": 135,
+  "projects": 102,
+  "providers_with_capabilities": 103,
+  "providers_in_projects": 61
  },
  "vocab": {
   "evidence_stages": [
@@ -824,6 +824,29 @@
    },
    "checked_at": "2026-12-31",
    "limitations": "If a trip stops, who would take over, how long might recovery take and which shifts, if any, have local support?"
+  },
+  {
+   "id": "cap_dlr_rm_service_scope",
+   "provider_id": "int_dlr_rm",
+   "service": "Research in humanoid manipulation and control",
+   "task": "Demonstrate part positioning inside a fuselage",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "TORO",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Research prototype and demonstration",
+   "delivery_kind": null,
+   "interfaces": "Vision-based object detection and contact-aware control",
+   "support": "DLR participated in the research demonstration. Field service in France remains unconfirmed.",
+   "evidence_stage": "provider_documented",
+   "statement": "DLR describes vision-guided part placement with its torque-controlled TORO robot.",
+   "source": {
+    "url": "https://www.dlr.de/en/rm/media/videos/comanoid-multi-contact-collaborative-humanoids-in-aircraft-manufacturing",
+    "locator": "COMANOID demonstration description"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Production tolerances and independently verified repeatability remain unknown."
   },
   {
    "id": "cap_dobot_dobot_rtj",
@@ -1680,6 +1703,27 @@
    },
    "checked_at": "2026-12-15",
    "limitations": "Video presentation establishes a demonstration, not sustained production. Bipedal and wheeled KUAVO variants are not interchangeable."
+  },
+  {
+   "id": "cap_lirmm_idh_service_scope",
+   "provider_id": "int_lirmm_idh",
+   "service": "Research in humanoid locomotion and manipulation",
+   "task": "Study humanoid locomotion with HRP-4",
+   "tasks": [],
+   "platform": "HRP-4",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Collaborative research demonstrator",
+   "delivery_kind": null,
+   "interfaces": "Motion planning and whole-body control",
+   "support": "The laboratory describes research facilities. Current field service and equipment availability are unknown.",
+   "evidence_stage": "provider_documented",
+   "statement": "LIRMM lists HRP-4 among the humanoid platforms at its robotics facility.",
+   "source": {
+    "url": "https://www.lirmm.fr/plateformes/plateforme-en-robotique/",
+    "locator": "Robotics platform, equipment in the humanoid robotics area"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "The historical research demonstration does not establish repeatability in a different aircraft layout."
   },
   {
    "id": "cap_luxai_scope",
@@ -3020,6 +3064,27 @@
    "limitations": "AI persona customisation is not evidence of reliable physical manipulation or an independently corroborated customer deployment."
   },
   {
+   "id": "cap_wandercraft_service_scope",
+   "provider_id": "int_wandercraft",
+   "service": "Manufacturer-led deployment engineering",
+   "task": "Adapt a handling system to the wheel workshop",
+   "tasks": [],
+   "platform": "Calvin",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Manufacturer engineering with customer-defined requirements",
+   "delivery_kind": null,
+   "interfaces": "Workstation replication and iterative testing with the plant team",
+   "support": "Renault reports weekly engineering adjustments during development. Maintenance response times and staffing for production are unknown.",
+   "evidence_stage": "customer_documented",
+   "statement": "Renault describes setting tyre handling requirements and testing the robot at Douai after weekly adjustments with Wandercraft.",
+   "source": {
+    "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+    "locator": "Development process and Douai test, June 2026"
+   },
+   "checked_at": "2026-12-31",
+   "limitations": "Renault is also an investor in Wandercraft. The trial does not establish routine shift acceptance or the frequency of human intervention."
+  },
+  {
    "id": "cap_wehumanoid_integration",
    "provider_id": "int_wehumanoid",
    "service": "Humanoid integration into production",
@@ -3990,6 +4055,115 @@
    "unknown": []
   },
   {
+   "id": "proj_calvin_colissimo_vivatech",
+   "name": "Heavy parcel handling prototype for Colissimo",
+   "customer": "La Poste Groupe",
+   "site": "VivaTech, Paris Expo Porte de Versailles",
+   "country": "France",
+   "platforms": "Wandercraft Calvin",
+   "task": "Explore palletising and depalletising heavy parcels",
+   "tasks": [
+    "tote_handling",
+    "kitting_packing"
+   ],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_wandercraft",
+     "role": "Developed the prototype with La Poste",
+     "kind": null
+    }
+   ],
+   "dates": "VivaTech, June 2026. Postal operator update on 16 September 2026.",
+   "results": "La Poste’s VivaTech press kit describes a prototype for Colissimo and Log’issimo. La Poste Solutions Business reported tests on 16 September 2026 without identifying a depot.",
+   "conditions": "This record covers the exhibition. The September update gives no depot address or operating results.",
+   "sources": [
+    {
+     "url": "https://www.lapostegroupe.com/assets/media/le-groupe-laposte/aiwe2qlQnVZVES8i_Dossier_de_presse_La_Poste_VivaTech_2026_vDEF.pdf#page=6",
+     "locator": "La Poste VivaTech press kit, section on industrial innovation, and La Poste Solutions Business on its innovation forum"
+    },
+    {
+     "url": "https://fr.linkedin.com/posts/la-poste-solutions-business_palettiser-et-d%C3%A9palettiser-des-colis-lourds-activity-7506044134206668803-VXh1",
+     "locator": "La Poste VivaTech press kit, section on industrial innovation, and La Poste Solutions Business on its innovation forum"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "The Paris venue is an exhibition. No specific operating depot or shift is confirmed.",
+   "unknown": []
+  },
+  {
+   "id": "proj_calvin_renault_douai",
+   "name": "Tyre handling trial at Renault",
+   "customer": "Renault Group",
+   "site": "Douai wheel workshop, Hauts-de-France",
+   "country": "France",
+   "platforms": "Wandercraft Calvin",
+   "task": "Pick up two tyres together for the wheel preparation process",
+   "tasks": [
+    "picking"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_wandercraft",
+     "role": "Adapted the robot to requirements defined by Renault",
+     "kind": null
+    }
+   ],
+   "dates": "Renault account dated 26 June 2026",
+   "results": "Renault reports testing Calvin at Douai with two tyres weighing about 30 kg together. The partners adjusted the camera position, leg length and software during development.",
+   "conditions": "Wandercraft and Renault recreated the wheel workshop at Flins before testing at Douai. The two locations belong to the same development process.",
+   "sources": [
+    {
+     "url": "https://www.renaultgroup.com/magazine/technologie/calvin-un-robot-de-nouvelle-generation-est-ne/",
+     "locator": "Renault development account and later manufacturer update"
+    },
+    {
+     "url": "https://www.wandercraft.eu/articles/wandercraft-secures-12-calvin-40-customers-as-it-accelerates-commercial-dominance-in-industrial-humanoids",
+     "locator": "Renault development account and later manufacturer update"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "Renault is also an investor in Wandercraft. The load refers to one lift. The wider fleet target does not establish throughput, staffing or acceptance at Douai.",
+   "unknown": []
+  },
+  {
+   "id": "proj_calvin_sapa_italy",
+   "name": "Heavy component handling agreement with SAPA",
+   "customer": "SAPA",
+   "site": "Italian manufacturing programme, plant undisclosed",
+   "country": "Italy",
+   "platforms": "Wandercraft Calvin-40",
+   "task": "Explore moving heavy automotive components",
+   "tasks": [],
+   "stage": "announced",
+   "participants": [
+    {
+     "provider_id": "int_wandercraft",
+     "role": "Manufacturer in the announced joint programme",
+     "kind": null
+    }
+   ],
+   "dates": "12 November 2025",
+   "results": "SAPA and Wandercraft announced an agreement to explore industrial handling with Calvin-40.",
+   "conditions": "The two organisations issued a joint announcement. The Italian factory was not identified.",
+   "sources": [
+    {
+     "url": "https://sapagroup.net/wp-content/uploads/2025/11/2025_11_11_CS-SAPA-Wandercraft-EN.pdf#page=1",
+     "locator": "Same joint announcement published by both parties"
+    },
+    {
+     "url": "https://www.wandercraft.eu/articles/wandercraft-and-sapa-announce-deployment-partnership-in-industrial-manufacturing-cementing-europes-emerging-championship-in-the-humanoids-race",
+     "locator": "Same joint announcement published by both parties"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "No site acceptance or live volumes established. The dateline does not locate a factory.",
+   "unknown": [
+    "site"
+   ]
+  },
+  {
    "id": "proj_capgemini_orano_hoxo",
    "name": "Orano Melox Hoxo humanoid test",
    "customer": "Orano",
@@ -4021,6 +4195,63 @@
    ],
    "checked_at": "2026-12-15",
    "limitations": "Tests at a trades school. They are not work in a radioactive zone, and the listed tasks are identified uses, not completed ones.",
+   "unknown": []
+  },
+  {
+   "id": "proj_comanoid_airbus_saint_nazaire",
+   "name": "Aircraft fuselage access and part placement",
+   "customer": "Airbus",
+   "site": "Saint-Nazaire aircraft assembly demonstrator, Pays de la Loire",
+   "country": "France",
+   "platforms": "HRP-4 and TORO",
+   "task": "Demonstrate access and part placement in a full-scale aircraft mock-up",
+   "tasks": [
+    "part_handling"
+   ],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_lirmm_idh",
+     "role": "HRP-4 research platform and access demonstration",
+     "kind": null
+    },
+    {
+     "provider_id": "int_dlr_rm",
+     "role": "TORO research platform and part placement demonstration",
+     "kind": null
+    }
+   ],
+   "dates": "21 February 2019",
+   "results": "The COMANOID team reports a joint demonstration with HRP-4 and TORO. DLR describes TORO using vision to position a part inside the fuselage.",
+   "conditions": "One joint research demonstration at the manufacturing site, with two research platforms.",
+   "sources": [
+    {
+     "url": "https://scaron.info/talks/jpl-2019.html",
+     "locator": "Caron on access, DLR on placement and the test campaign, CORDIS on the A350 mock-up and Kheddar et al. on the two research platforms. Only the indexed opening of the university PDF was accessible."
+    },
+    {
+     "url": "https://www.dlr.de/en/rm/media/videos/comanoid-multi-contact-collaborative-humanoids-in-aircraft-manufacturing",
+     "locator": "Caron on access, DLR on placement and the test campaign, CORDIS on the A350 mock-up and Kheddar et al. on the two research platforms. Only the indexed opening of the university PDF was accessible."
+    },
+    {
+     "url": "https://www.dlr.de/en/rm/latest/news/2019/toro-for-aircraft-production-of-the-future",
+     "locator": "Caron on access, DLR on placement and the test campaign, CORDIS on the A350 mock-up and Kheddar et al. on the two research platforms. Only the indexed opening of the university PDF was accessible."
+    },
+    {
+     "url": "https://cordis.europa.eu/project/id/645097/reporting",
+     "locator": "Caron on access, DLR on placement and the test campaign, CORDIS on the A350 mock-up and Kheddar et al. on the two research platforms. Only the indexed opening of the university PDF was accessible."
+    },
+    {
+     "url": "https://elib.dlr.de/133648/",
+     "locator": "Caron on access, DLR on placement and the test campaign, CORDIS on the A350 mock-up and Kheddar et al. on the two research platforms. Only the indexed opening of the university PDF was accessible."
+    },
+    {
+     "url": "https://iris.uniroma1.it/bitstream/11573/1334204/5/Kheddar_postprint_Humanoid-Robots_2019.pdf#page=2",
+     "locator": "Caron on access, DLR on placement and the test campaign, CORDIS on the A350 mock-up and Kheddar et al. on the two research platforms. Only the indexed opening of the university PDF was accessible."
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "limitations": "No evidence of aircraft production acceptance. Verify current capabilities before requesting support.",
    "unknown": []
   },
   {
