@@ -217,7 +217,7 @@ export function editorialPages(store, { page, crumbs, assetVersion, redirect = n
     const top = isNews && !year ? newsTop : null;
     const body = `${year ? crumbs([[`/${section}/`, isNews ? 'News' : 'Blog'], [null, String(year)]]) : ''}<p class="kicker">${isNews ? 'News' : 'Blog'}</p>
 <h1>${esc(year ? `${title}, ${year}` : title)}</h1>
-<p class="lede">${esc(isNews ? NEWS_LEDE : BLOG_LEDE)}</p>
+<p class="lede">${esc(isNews ? NEWS_LEDE : BLOG_LEDE)}</p>${year ? '' : '\n<p class="pi-link"><a href="/protagonistas/">Protagonistas · Read our robotics interviews →</a></p>'}
 ${top ? `${top.html}\n` : ''}${yearNav(years, section, year)}
 ${shown.length ? `${searchForm(isNews ? 'Search the news' : 'Search the blog')}\n${isNews ? itemGroups(shown) : editionCards(shown)}` : NONE(isNews ? 'news items' : 'blog articles')}`;
     const path = year ? yearPath(section, year) : `/${section}/`;

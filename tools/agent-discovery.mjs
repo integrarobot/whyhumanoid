@@ -74,6 +74,7 @@ function llms(site, api, mcp, answers = []) {
     { label: 'Companies', path: '/companies/', summary: 'Public company profiles with links to robots and deployment evidence.' },
     { label: 'Blog', path: '/blog/', summary: 'Integrarobot articles about humanoids and physical AI.' },
     { label: 'News', path: '/news/', summary: 'Dated news briefs with links to the original reporting.' },
+    { label: 'Protagonistas', path: '/protagonistas/', summary: 'Written interviews in English. Attribute statements to each speaker and check the linked sources.' },
     { label: 'Wiki', path: '/wiki/', summary: 'Robotics concepts with numbered references: actuation, robot mechanics, perception and sensing, locomotion and control, robot learning, and deployment and operations.' },
   ];
   const entries = (items) => items.map(({ label, path, summary }) => `- [${label}](${site}${path}): ${summary}`).join('\n');
