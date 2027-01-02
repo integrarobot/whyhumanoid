@@ -1534,6 +1534,81 @@
       "name": "UK AAIB · operating procedures",
       "url": "https://assets.publishing.service.gov.uk/media/65563615d03a8d000d07faba/DJI_Mavic_2_Pro_UAS_registration_n-a_12-23.pdf#page=2",
       "checked": "2027-01-02"
+    },
+    "robo-ready": {
+      "name": "RoboReady · operator and liability",
+      "url": "https://roboready.co.uk/about",
+      "checked": "2027-01-02"
+    },
+    "robo-fees": {
+      "name": "RoboReady · starting daily hire prices",
+      "url": "https://roboready.co.uk/",
+      "checked": "2027-01-02"
+    },
+    "robo-g1": {
+      "name": "RoboReady · Unitree G1",
+      "url": "https://roboready.co.uk/robots/unitree-g1",
+      "checked": "2027-01-02"
+    },
+    "ras-service": {
+      "name": "Ras Robotics · managed hire",
+      "url": "https://rasbot.ie/about/",
+      "checked": "2027-01-02"
+    },
+    "ras-faq": {
+      "name": "Ras Robotics · deployment terms",
+      "url": "https://rasbot.ie/faqs/",
+      "checked": "2027-01-02"
+    },
+    "heliguy-proof": {
+      "name": "heliguy · insurance for hired equipment",
+      "url": "https://www.heliguy.com/drone-hire/rental-training-and-insurance/",
+      "checked": "2027-01-02"
+    },
+    "aerial-example": {
+      "name": "Aerialworx · indicative one-week price",
+      "url": "https://aerialworxhire.co.uk/",
+      "checked": "2027-01-02"
+    },
+    "aerial-terms": {
+      "name": "Aerialworx · hire clauses 7 and 9, p. 3",
+      "url": "https://aerialworxhire.co.uk/documents/hire-tac.pdf#page=3",
+      "checked": "2027-01-02"
+    },
+    "cloud-hire": {
+      "name": "CloudVisual · insurance requirements",
+      "url": "https://cloudvisual.co.uk/drone-equipment-hire",
+      "checked": "2027-01-02"
+    },
+    "net-repair": {
+      "name": "Drone Rental Net · damage and liability schedules",
+      "url": "https://drone-rental.net/insurance/",
+      "checked": "2027-01-02"
+    },
+    "net-wording": {
+      "name": "Drone Rental Net · terms, articles 14 and 15",
+      "url": "https://drone-rental.net/kiyaku/",
+      "checked": "2027-01-02"
+    },
+    "drosatsu-third": {
+      "name": "Drosatsu · rental liability",
+      "url": "https://drosatsu.jp/pages/insurance",
+      "checked": "2027-01-02"
+    },
+    "flyuav-use": {
+      "name": "FlyUAV · equipment and insurance FAQ",
+      "url": "https://flyuav.co.nz/our-gear/",
+      "checked": "2027-01-02"
+    },
+    "keu-product": {
+      "name": "KEU · commercial drones",
+      "url": "https://keu.co.za/our-solutions/drone-all-risk/",
+      "checked": "2027-01-02"
+    },
+    "keu-conditions": {
+      "name": "KEU · 20 kg and site restrictions",
+      "url": "https://keu.co.za/wp-content/uploads/2025/01/KEU-Drone-All-Risk-Insurance-Solution-Brochure.pdf#page=1",
+      "checked": "2027-01-02"
     }
   },
   "events": [
@@ -4356,7 +4431,7 @@
       "impact": "Injury, equipment in the operator’s care and the robot itself may involve three different limits.",
       "question": "Who is insured for the demonstration? Ask when the venue can get a certificate and any required endorsement. Check guest injury, property in custody, defence costs and each excess.",
       "control": "Check access boundaries, supervision and stop procedures. Keep the approved floor plan, training record and incident chronology.",
-      "contrast": "Posevo offers proof with limits on request before signing. It also says customers can remain liable for damage attributable to them. A certificate alone cannot settle who would pay in this example. In a UK household example, a GBP 5,000 limit concerns sudden damage to the home or belongings. A Chengdu shopping centre confirmed an incident during a show. The reports establish neither the cause nor the insurance outcome.",
+      "contrast": "Posevo offers proof with limits on request before signing. It also says customers can remain liable for damage attributable to them. A certificate alone cannot settle who would pay in this example. In a UK household example, a GBP 5,000 limit concerns sudden damage to the home or belongings. A Chengdu shopping centre confirmed an incident during a show. The reports establish neither the cause nor the insurance outcome. A Japanese rental operator lists people directly involved in filming outside its definition of a third party.",
       "events": [
         "elite",
         "nebraska",
@@ -4379,7 +4454,9 @@
         "sunshine-fujian",
         "ccic-fujian",
         "posevo",
-        "one-drone"
+        "one-drone",
+        "jp-net-liability",
+        "flyuav-nz"
       ],
       "refs": [
         "g1",
@@ -4401,7 +4478,10 @@
         "aaib-morlais",
         "one-forms",
         "cd-venue",
-        "cd-show"
+        "cd-show",
+        "net-repair",
+        "net-wording",
+        "flyuav-use"
       ],
       "checked": "2027-01-02",
       "consequence": "Injury or property damage"
@@ -5323,7 +5403,13 @@
         "julc-liability",
         "dji-liability",
         "julc-hull",
-        "dji-hull"
+        "dji-hull",
+        "roboready",
+        "ras-robotics",
+        "heliguy-hire",
+        "aerial-hire",
+        "cloud-hire",
+        "drosatsu-hire"
       ],
       "refs": [
         "fos-food-use",
@@ -5338,7 +5424,17 @@
         "julc-exclusions",
         "aero-liability",
         "aero-borrower",
-        "aero-hull"
+        "aero-hull",
+        "robo-ready",
+        "robo-fees",
+        "robo-g1",
+        "ras-service",
+        "ras-faq",
+        "heliguy-proof",
+        "aerial-example",
+        "aerial-terms",
+        "cloud-hire",
+        "drosatsu-third"
       ],
       "consequence": "The company or the new operator may have no cover for the paid task",
       "checked": "2027-01-02"
@@ -5357,7 +5453,9 @@
         "forge-drone",
         "moonrock-uas",
         "julc-hull",
-        "up-drones"
+        "up-drones",
+        "jp-net-repair",
+        "keu-drone"
       ],
       "refs": [
         "forge-fleet",
@@ -5366,7 +5464,11 @@
         "moonrock-limits",
         "julc-hull",
         "julc-waiver",
-        "up-aviation"
+        "up-aviation",
+        "net-wording",
+        "net-repair",
+        "keu-product",
+        "keu-conditions"
       ],
       "consequence": "An uninsured attachment or continuing rental bill",
       "checked": "2027-01-02"
@@ -5659,7 +5761,8 @@
       "rocco": "An operator and public liability are included. Ask whether physical damage to the robot itself is insured.",
       "robozin": "A fall during a choreographed routine needs a specific answer on equipment damage and who bears the excess.",
       "posevo": "Electronics cover is listed. Ask for the clause on a fall without external impact.",
-      "ar-rentabot": "The G1 hire includes a technician. Ask if a fall without a collision is covered and who pays the excess."
+      "ar-rentabot": "The G1 hire includes a technician. Ask if a fall without a collision is covered and who pays the excess.",
+      "roboready": "A staffed booking includes liability. There is no confirmed promise to repair the G1 after a fall."
     },
     "people": {
       "hiyu": "Operating liability is included. Check the venue and injury limit.",
@@ -5677,7 +5780,8 @@
       "robozin": "An insurance inclusion is listed, but the liability limit and scope for guests need confirmation.",
       "posevo": "The operator can provide proof before contracting. Check who is insured, residual client liability and any venue endorsement.",
       "emplifai": "The company bears the premium for an unpowered display. The injury limit for a live demonstration is unknown.",
-      "ar-rentabot": "An operator is included. Request the scope of any liability cover for spectators and the venue."
+      "ar-rentabot": "An operator is included. Request the scope of any liability cover for spectators and the venue.",
+      "roboready": "Public liability comes with the operator. Check the insured parties, venue limit and who counts as a third party."
     },
     "transit": {
       "abra": "Transport and insurance appear in the quote. Transit cover is unverified.",
@@ -5706,7 +5810,8 @@
       "robozin": "The operator plans choreography and a perimeter. Confirm whether any autonomous mode is allowed.",
       "posevo": "A trained operator remains in control. Posevo rules out autonomous movement through crowds. Check any change in use.",
       "emplifai": "The operator describes the insurance cost for a static display. Ask for written terms before powering up the G1.",
-      "ar-rentabot": "The team operates the robot. Confirm the permitted modes and any supervision conditions."
+      "ar-rentabot": "The team operates the robot. Confirm the permitted modes and any supervision conditions.",
+      "roboready": "The operator manages the performance and can stop the robot. Ask about an attendee taking the controls."
     },
     "update": {
       "ping-an": "Reported data leakage protection leaves physical damage from a software update unresolved.",
@@ -5717,7 +5822,8 @@
     },
     "power": {
       "drimbot": "Equipment insurance is stated. Verify whether charging accessories and damage to the premises are included.",
-      "ar-rentabot": "Ask whether the battery and charging equipment are included while charging at a venue."
+      "ar-rentabot": "Ask whether the battery and charging equipment are included while charging at a venue.",
+      "roboready": "The operator describes battery swaps. Confirm cover for an incident during charging or a change of battery."
     },
     "service": {
       "lease": "The maintenance plan distinguishes normal wear and covered failures from accidents and misuse.",

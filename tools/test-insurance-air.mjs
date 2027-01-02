@@ -91,6 +91,24 @@ test('hire chart compares each programme with its own Plan B and leaves claims o
   assert.equal(study.histories.find(h=>h.id==='orca-update').scope,'Single unit');
 });
 
+test('managed hire and operator repair concessions are not standalone premiums',()=>{
+  const record=id=>book.records.find(r=>r.id===id);
+  for(const id of ['roboready','ras-robotics','heliguy-hire','jp-net-liability','jp-net-repair','drosatsu-hire','flyuav-nz','keu-drone']){
+    assert.equal(record(id).cost,null);
+    assert.equal(find(id).length,0);
+  }
+  assert.equal(record('roboready').pricing,'Bundled');
+  assert.match(record('roboready').scope,/GBP 1,750/);
+  assert(study.g1Notes.people.roboready);
+  assert.equal(record('aerial-hire').pricing,'Illustrative premium');
+  assert.match(record('aerial-hire').gap,/more than GBP 1m/);
+  assert.match(record('jp-net-repair').excess,/12,000/);
+  assert.match(record('jp-net-liability').excess,/50,000/);
+  assert.equal(record('flyuav-nz').limit,null);
+  assert(page.includes('£1,750 a day') && page.includes('clause 9.1 requires more'));
+  assert(page.includes(study.sources['net-wording'].url) && page.includes(study.sources['aerial-terms'].url));
+});
+
 test('renewal grade and within-year deductible are independent',()=>{
   assert.deepEqual([1,2,3,4].map(i=>core(400000,0,i)),[400000,300000,250000,250000]);
   assert.deepEqual([1,2,3].map(i=>core(400000,3,i)),[200000,150000,125000]);

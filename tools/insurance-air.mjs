@@ -179,6 +179,12 @@ export function airExample({sources,drones,records,table,details,lineBar,link,n,
         <p>Two UK motor complaints show why the job matters. One driver had business cover and was delivering food for payment. The insurer declined the claim and the ombudsman agreed. In another case the car had been parked at work. The ombudsman found insufficient evidence of a delivery and told the insurer to reconsider. The £200 award was for distress and inconvenience.</p>
         ${links('fos-food-use','fos-commute')}
         <p>For a humanoid, record who had control, the task, the fee and the exact handover time. A free demonstration and tomorrow’s paid booking can involve the same robot and very different cover.</p>
+        <p>RoboReady quotes a staffed Unitree G1 from <b>£1,750 a day</b> before VAT, including public liability. That is the full hire price. For a drone from heliguy, the renter must bring proof of equipment cover for the full hire period.</p>
+        ${details('What should a rental invoice tell us?',
+          '<p>Aerialworx gives a typical quote of £10 to £20 for a week. Its example goes up to £1m of liability, but clause 9.1 requires more than £1m. Ask for the actual schedule. Check who can take control and who pays the excess.</p>'+
+          '<p>In Japan, Drone Rental Net includes third-party liability. For a Mini 4 Pro it separately caps eligible repairs at ¥12,000. The cap is an operator benefit. Its liability insurance carries a ¥50,000 deductible per accident.</p>'+
+          links('robo-ready','robo-fees','heliguy-proof','aerial-example','aerial-terms','net-wording','net-repair')+
+          '<div class="mr-refs">'+open('roboready','G1 event hire')+open('aerial-hire','One-week example')+open('jp-net-repair','Repair cap')+'</div>')}
         ${details('Who does a pilot licence protect?',table('Japan · DPA licence cover · choose one use',['Use','Insured party','Territory','Liability limit'],[
           ['Business','Affiliated company or sole trader','Japan','¥10m'],
           ['Hobby','Licence holder','Japan and abroad','¥20m']

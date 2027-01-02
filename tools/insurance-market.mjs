@@ -549,7 +549,7 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2027-01-02-v7-r4.zip" download>Download all data · ZIP ↓</a><small>2 Jan 2027 · Model 7 · Revision 4 · 196 KB · 22 CSV files, the model in JSON and a reading guide</small></div>
+   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2027-01-02-v7-r4.zip" download>Download all data · ZIP ↓</a><small>2 Jan 2027 · Model 7 · Revision 4 · 198 KB · 22 CSV files, the model in JSON and a reading guide</small></div>
    <p>Revision 4 compares <a href="#paid-hire">the price of paid hire under two Japanese schedules</a> and the tasks behind two UK motor decisions. Follow <a href="#history-orca-update">a software change before a loss</a> and <a href="#history-inspire-tasks">two incidents involving the same model</a>.</p>
    <div class="mr-links"><b>Third edition · 2 Jan 2027</b><a href="./robot-insurance-data-2027-01-02-v7-r3.zip" download>Rental claims and return to service · 189 KB · 22 CSV files · ZIP ↓</a></div>
    <p>Revision 3 follows <a href="#rental-claim-stages">the time from a hotline report to payment</a>. It distinguishes the reported service targets from repair time and shows why the fleet disclosures cannot tell us the share insured.</p>

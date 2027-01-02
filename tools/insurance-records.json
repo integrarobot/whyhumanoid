@@ -3625,6 +3625,216 @@
       "gap": "The platform offers branding for licensed intermediaries. Confirm the local issuing entity, flight permissions, extension triggers and approved users. An alternative hire benefit does not establish cover for renting the aircraft to someone else.",
       "source": "https://updigitalrisks.com/",
       "checked": "2027-01-02"
+    },
+    {
+      "id": "roboready",
+      "category": "Humanoid",
+      "market": "United Kingdom",
+      "robot": "Unitree G1 and Go2 · managed events",
+      "company": "RoboReady",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Liability",
+        "Events"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "RoboReady says every hire includes a trained operator and public liability insurance. Day rates before VAT start at GBP 1,750 for the G1 and GBP 650 for the Go2, including delivery and setup.",
+      "gap": "These are hire prices. The insurance component, liability limit and deductible are unknown. Ask who pays for a fall or damage to property in the operator’s care.",
+      "source": "https://roboready.co.uk/about",
+      "checked": "2027-01-02",
+      "alsoCategories": [
+        "Mobile robot"
+      ]
+    },
+    {
+      "id": "ras-robotics",
+      "category": "Humanoid",
+      "market": "Ireland",
+      "robot": "AGIBOT humanoids · managed event and business use",
+      "company": "Ras Robotics · Rasbot",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Events"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The operator describes staffed humanoid rentals in Ireland and the UK. Its service page says robots come insured. Its FAQ says it can arrange cover for the deployment.",
+      "gap": "Confirm what comes as standard for this booking, whether the customer has cover and how cross-border work affects it. No policy, insured amount or premium is shown.",
+      "source": "https://rasbot.ie/faqs/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "heliguy-hire",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Hired commercial drones and equipment",
+      "company": "heliguy · rental requirements",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Equipment",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The renter must provide a policy schedule for the full cost of non-owned equipment throughout the hire. Coverdrone is a suggested provider and the renter may choose another. The operator also specifies separate public liability requirements for commercial flights.",
+      "gap": "The hire price excludes insurance. A document covering the aircraft does not show which parties have liability cover. Match values to the full equipment list.",
+      "source": "https://www.heliguy.com/drone-hire/rental-training-and-insurance/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "aerial-hire",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Short drone hire · one-week illustration",
+      "company": "Aerialworx Hire",
+      "type": "Quote terms",
+      "risks": [
+        "Rental",
+        "Damage",
+        "Theft",
+        "Liability"
+      ],
+      "pricing": "Illustrative premium",
+      "cost": "GBP 10 to 20 / week · provider illustration",
+      "limit": "Example only · up to GBP 2,000 equipment and GBP 1m third-party liability",
+      "excess": "Zero in the illustration. The renter bears applicable deductibles under the hire terms.",
+      "scope": "Aerialworx gives a typical one-week quotation and names Moonrock as one route. It gives separate instructions using a Mini 4 Pro Combo valued at GBP 1,150. The hire terms require consent before another person operates the equipment.",
+      "gap": "The sample stops at GBP 1m of liability. Clause 9.1 requires more than GBP 1m and equipment cover for at least its full value. Check the actual schedule before relying on the example. No purchase is documented.",
+      "source": "https://aerialworxhire.co.uk/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "cloud-hire",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Commercial filming drones · hired equipment",
+      "company": "CloudVisual",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Equipment",
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The operator requires drone-specific insurance for the full value of the hired equipment, including damage related to the hire.",
+      "gap": "Check the schedule against the kit list and confirm the excess, theft terms and public liability. Day rates for filming are a different cost.",
+      "source": "https://cloudvisual.co.uk/drone-equipment-hire",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "jp-net-liability",
+      "category": "Drone",
+      "market": "Japan",
+      "robot": "Hire · DJI Mini, Inspire and selected Matrice drones",
+      "company": "Drone Rental Net · third-party liability",
+      "type": "Rental contract",
+      "risks": [
+        "Rental",
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "JPY 100m per accident for standard models or JPY 500m for selected industrial units",
+      "excess": "JPY 50,000 per accident",
+      "scope": "The operator says the rental price includes third-party liability. The combined injury and property limit depends on the equipment. People directly involved in filming, such as performers and crew, fall outside its stated third-party definition.",
+      "gap": "Check flight location and exclusions. Transport is outside the stated scope. Ask about indoor filming and any overseas endorsement. The separate damage benefit addresses a different risk.",
+      "source": "https://drone-rental.net/insurance/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "jp-net-repair",
+      "category": "Drone",
+      "market": "Japan",
+      "robot": "Hire · repairable damage to the aircraft and fitted camera",
+      "company": "Drone Rental Net · operator benefit",
+      "type": "Rental contract",
+      "risks": [
+        "Damage",
+        "Rental",
+        "Repairs"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "Renter’s repair cap including tax · Mini 4 Pro JPY 12,000, Inspire 2 JPY 60,000, Matrice 4E 30% of repair cost",
+      "scope": "Article 14 describes an operator benefit that caps the renter’s share of eligible repairs. The operator reviews returned parts and may request flight logs. The attached liability policy sits in Article 15.",
+      "gap": "Lost or unrecoverable aircraft and some irreparable damage fall outside the cap. A controller has separate terms. The renter can owe the full selling price for consumables. These caps provide no evidence of an insurance premium.",
+      "source": "https://drone-rental.net/kiyaku/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "drosatsu-hire",
+      "category": "Drone",
+      "market": "Japan",
+      "robot": "Listed DJI rental drones · business or hobby",
+      "company": "Drosatsu · Drone Supply & Control",
+      "type": "Operator statement",
+      "risks": [
+        "Rental",
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "JPY 100m for injury and property damage",
+      "excess": "JPY 50,000 per accident",
+      "scope": "Domestic liability comes with the listed aircraft at no extra charge. For business use the page lists employees and sole traders. For hobby use it names the applicant. Contact the operator before a different person flies.",
+      "gap": "The page names Mitsui Sumitomo or Sompo Japan Nipponkoa depending on use. Check the current insurer and certificate for the booking. Overseas use needs a separate arrangement.",
+      "source": "https://drosatsu.jp/pages/insurance",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "flyuav-nz",
+      "category": "Drone",
+      "market": "New Zealand",
+      "robot": "Filming aircraft · DJI Inspire 2 and Matrice 600 Pro listed",
+      "company": "FlyUAV",
+      "type": "Operator statement",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "FlyUAV lists filming equipment and says it carries liability insurance. Its FAQ gives a figure of five million without specifying a currency or basis.",
+      "gap": "Verify the currency, limit per event or term and which aircraft appear on the policy. The equipment list cannot establish that the policy covers each unit or a separate hire.",
+      "source": "https://flyuav.co.nz/our-gear/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "keu-drone",
+      "category": "Drone",
+      "market": "South Africa",
+      "robot": "Commercial aircraft up to 20 kg including payload",
+      "company": "KEU Underwriting Managers · Centriq Insurance Company",
+      "type": "Underwriting programme",
+      "risks": [
+        "Damage",
+        "Loss",
+        "Liability",
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "KEU describes physical damage, loss of control and third-party liability. Its guide requires a licensed pilot and aircraft, counts payload towards the weight limit and names Centriq as insurer. Access is through brokers.",
+      "gap": "The guide excludes hobby use, theft from unattended vehicles and sites including ports, wind turbines and power lines. Check the actual route and any written extensions before an inspection.",
+      "source": "https://keu.co.za/our-solutions/drone-all-risk/",
+      "checked": "2027-01-02"
     }
   ],
   "rates": [
