@@ -1,0 +1,46 @@
+{
+  "id": "WH-20270102-1235-seguros-uso-declarado",
+  "tarea": "Comparar el uso declarado en automóviles con el alquiler de robots y la cesión del control",
+  "origen": "Investigación diaria de seguros de robots",
+  "fecha": "2027-01-02T12:35:19+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Se comparan dos decisiones británicas sobre el uso de un automóvil y cuatro diferencias de precio por alquiler en Japón. Se añaden 17 referencias de cobertura y distribución y 39 fuentes.",
+    "Cuatro investigaciones de incidentes sin pago acreditado, dos historiales y tres escenarios nuevos distinguen operación, control, equipo ajeno y alcance de la marca."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Panel",
+      "url": "https://whyhumanoid.com/insurance/"
+    },
+    {
+      "etiqueta": "Cesión del mando y precios de alquiler",
+      "url": "https://whyhumanoid.com/insurance/#paid-hire"
+    },
+    {
+      "etiqueta": "Mercado",
+      "url": "https://whyhumanoid.com/insurance/#market-size"
+    },
+    {
+      "etiqueta": "Tablas",
+      "url": "https://whyhumanoid.com/insurance/robot-insurance-data-2027-01-02-v7-r4.zip"
+    },
+    {
+      "etiqueta": "Revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1303"
+    }
+  ],
+  "despliegue": [
+    "PR 1303, 76980dd2df, CI 53288617817 y Pages 53291284218 correctos."
+  ],
+  "verificaciones": [
+    "La revisión del panel muestra 181 fichas, 35 con importe, 52 sucesos, 38 historiales y 36 escenarios. Se han superado 125 pruebas locales.",
+    "Gráficos y descarga probados a seis anchos, uno de ellos sin JavaScript. El ZIP actual tiene 22 CSV y 1.947 filas de varios tipos. Las catorce ediciones siguen accesibles."
+  ],
+  "pendientes": [
+    "Faltan dos ofertas comparables del mismo robot terrestre con y sin cesión remunerada del control y evidencia sobre el pago de los incidentes documentados."
+  ],
+  "siguiente_accion": "Revisar el objeto del contrato de alquiler y verificar las primas y los daños con exposición conocida en el siguiente pase internacional."
+}
