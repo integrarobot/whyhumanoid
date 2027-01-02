@@ -1,0 +1,101 @@
+{
+  "checked_at": "2027-01-02T14:13:00.794393+00:00",
+  "status": "read_only_reconciliation_complete_existing_approvals_pending",
+  "main": "f750f440a6f54165d08d3eebf2e23912eeba2874",
+  "source_modified": "2027-01-02T10:37:51.677Z",
+  "source_tabs": 75,
+  "active_tabs": 71,
+  "full_export_headers_compared": 71,
+  "fresh_native_header_ranges": 7,
+  "closing_native_version_unchanged": true,
+  "prior_rows_preserved": true,
+  "new_integrator_fields_exact_to_owner_receipts": 1188,
+  "new_integrators": 20,
+  "new_capabilities": 20,
+  "new_projects": 23,
+  "financial_cells_excluded": 506,
+  "static_projection_tables_exact": 12,
+  "static_live_assets_exact": 14,
+  "projection_fields": 50092,
+  "verification_limits": "Public projections cover their published fields only. Detailed backend checks reuse dated exact owner receipts for unchanged native blocks; no fresh full D1 sweep.",
+  "integrators": {
+    "total_providers": 106,
+    "total_capabilities": 135,
+    "total_projects": 102,
+    "owner_receipts_reconciled": 4,
+    "latest_product_pr": 1302,
+    "latest_pages": 53292374123,
+    "latest_owner_check": "2027-01-02T12:45:07.345309+01:00"
+  },
+  "NEO": {
+    "native_fields_unchanged": 32,
+    "current_profile_text_and_markdown_exact": true,
+    "existing_product_pr": 1277,
+    "existing_receipt_pr": 1279,
+    "owner_backend_receipt_date": "2026-12-31T15:56:21.884076+00:00",
+    "reimported": false
+  },
+  "own_native_writes": 0,
+  "own_remote_D1_DRY_TEST_APPLY": 0,
+  "own_backend_dataset_queries": 0,
+  "own_production_merges": 0,
+  "own_worker_deployments": 0,
+  "quota": {
+    "checked_at": "2027-01-02T14:11:16.039Z",
+    "rows_read": 863309,
+    "rows_written": 194,
+    "read_stop": 4000000,
+    "write_stop": 90000
+  },
+  "Grok": {
+    "last_locally_observed_seq": 403,
+    "automatically_received_today": 6,
+    "recovered_new_source_links": 5,
+    "technical_source_link_added": 1,
+    "new_research_assessments": 12,
+    "existing_pudu_identity_updated": true,
+    "original_channel_proofs_attached": 8,
+    "existing_yuyu_owner_reconciled": true,
+    "tesla_monday_lead_hold_preserved": true,
+    "upstream_complete": false,
+    "attachment_gap": "January1 numbered text recovered; referenced attachment bytes unavailable and not invented."
+  },
+  "AIM": {
+    "portals": 6,
+    "tracker_pages": 20,
+    "records": 399,
+    "added": 4,
+    "removed": 0,
+    "digital_only_excluded": 3,
+    "physical_case_already_with_weekly_owner": 1
+  },
+  "radar": {
+    "existing_today_records_reused": 17,
+    "fresh_fallbacks": 5,
+    "technical_historical_semantic_differences_pending": 4,
+    "monthly_external_failed": true,
+    "models": 485,
+    "components": 444,
+    "identity_reviews": 271,
+    "next_model_reviewed": "HMND01AlphaWheeled; variant-specific configuration and acceptance remain open."
+  },
+  "postsend": {
+    "actual_sent_editions": 18,
+    "sent_stories": 192,
+    "followup_coverage_percent": 100,
+    "pending_stories": 184,
+    "coverage_is_traceability_not_publication": true,
+    "provider_calls": 0,
+    "sender_calls": 0,
+    "pre_send_gate_installed": false
+  },
+  "pending": {
+    "queue_owner": "deployments-weekly-20270102",
+    "queue_edited": false,
+    "DHC": "Existing64-cell proposal remains unwritten and unapproved; no new publication claimed.",
+    "DM1_Kepler": "Existing specific-approval candidates retained. Kepler detailed field discrepancy is also recorded by the independent2January check.",
+    "catalogue_pending": 342,
+    "needs_decision": 24,
+    "next_check": "2027-01-03T15:00:00+01:00"
+  }
+}
