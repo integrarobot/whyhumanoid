@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/k-scale-labs-k-bot-46/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -48,7 +48,8 @@ Verify K-Scale repositories and announcement before reserving; shop domain faile
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: K-Bot; commercial status pending primary-source verification
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)

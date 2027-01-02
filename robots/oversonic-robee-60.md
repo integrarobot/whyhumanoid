@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/oversonic-robee-60/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,7 +52,8 @@ Series R is far heavier than older RoBee data (up to 293 kg against 120 kg): che
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: RoBee Series R (industrial), maker page and 2026 product sheet checked 2026-12-15; Series M and Series F are separate versions
 - 2026-11-19 | Added: Careers | https://www.oversonicrobotics.com/

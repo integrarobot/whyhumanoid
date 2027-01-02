@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/walden-general-purpose-platform-name-unconfirmed-121/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -38,7 +38,8 @@ Separate funding, orders and customer-specific operational evidence. The 340.3 s
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Walden Robotics; platform, model specification sheet unpublished
 - 2026-11-19 | Added: Careers | https://www.waldenrobotics.com/

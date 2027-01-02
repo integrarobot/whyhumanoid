@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/plim-robotics-plim-21/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,7 +49,8 @@ The maker claims 24/7 support but lists a 2 h runtime with self-docking. Ask for
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-27
+- **Initial review**: 2026-11-27
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated; Identity and former names checked against the manufacturer's announcement
 - **Model identity**: Plim (formerly Robody), made by Plim Robotics (formerly Devanthro). The manufacturer presents Plim as a home robot with an omnidirectional wheeled base.
 - 2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured

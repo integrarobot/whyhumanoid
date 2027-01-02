@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/tangible-eggie-85/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -44,7 +44,8 @@ The public evidence is a kitchen video. The recorded 150 cm and 45 kg have no ma
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Eggie | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://tangiblerobots.ai/

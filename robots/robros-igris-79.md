@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robros-igris-79/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -56,7 +56,8 @@ Match robot and SDK versions: robots on v2.1.3 return positive error codes, so c
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: IGRIS-C, robros.co.kr product page checked 2026-12-15 (154 cm, 56 kg)
 - 2026-12-03 | Introduction-date review | 2025-02 | ROBROS | IGRIS public unveiling | https://www.robros.co.kr/en/news/62a18152-3813-47f5-a346-daccfb95c739 | Scope: Issuer release 19 February 2025 dates its unveiling to Korea Robot Conference, 12–15 February. No inference of IGRIS-C date.

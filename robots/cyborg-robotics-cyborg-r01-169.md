@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/cyborg-robotics-cyborg-r01-169/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -46,7 +46,8 @@ Maker figures, not independently tested. Two versions, SE and PRO, differ in bat
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed (homepage only)
 - **Model identity**: CYBORG-R01 full-size bipedal humanoid, cyb-org.cn homepage accessed 2026-11-19 (Shenzhen Cyborg Robotics)
 - 2026-12-03 | Introduction-date review | 2025-07-26 | Cyborg Robotics | CYBORG-R01 public debut at WAIC 2025 | https://www.cyb-org.cn/index.php?id=29 | Scope: Issuer retrospective explicitly dates the event to 26 July; page upload in November is not the unveiling date.

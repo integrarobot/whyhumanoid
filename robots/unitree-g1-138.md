@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unitree-g1-138/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -57,7 +57,8 @@ Base G1 does not support secondary development; arm load varies greatly with pos
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree G1 (base) and G1 EDU, unitree.com/g1 accessed 2026-11-19; G1-A / G1-D / G1+ / G1-Comp / G1-Boxing are separate application variants not covered here
 - 2026-11-19 | Added: YouTube | https://www.unitree.com/

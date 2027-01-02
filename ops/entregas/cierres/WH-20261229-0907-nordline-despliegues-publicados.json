@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261229-0907-nordline-despliegues-publicados",
+  "tarea": "Publicar y comprobar los despliegues de la revisión de Nordline",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-29T09:07:46+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Veinte evidencias de las fuentes originales. Se incorporan 17 casos y se amplía DHL sin duplicar la red."
+  ],
+  "urls": [
+    {
+      "etiqueta": "robco linamar valvetrain",
+      "url": "https://whyhumanoid.com/deployments/robco-linamar-valvetrain/"
+    },
+    {
+      "etiqueta": "dhl cobot network",
+      "url": "https://whyhumanoid.com/deployments/dhl-cobot-network/"
+    },
+    {
+      "etiqueta": "zenrobotics remeo vantaa",
+      "url": "https://whyhumanoid.com/deployments/zenrobotics-remeo-vantaa/"
+    }
+  ],
+  "despliegue": [
+    "PR 1180 y 1183, CI 52474335894, Pages 52477939782. Importación 52472003705 e historial 52472275065."
+  ],
+  "verificaciones": [
+    "957 celdas comprobadas sin diferencias. Se conservan las evidencias previas.",
+    "Verificadas 18 fichas en la web, la API REST y MCP. Simulación posterior sin cambios."
+  ],
+  "pendientes": [
+    "ARA queda fuera hasta aclarar la clasificación."
+  ],
+  "siguiente_accion": "Revisar ARA cuando haya evidencia de autonomía de la configuración concreta."
+}

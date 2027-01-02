@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/rapid-undisclosed-model-71/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -35,7 +35,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: Not found

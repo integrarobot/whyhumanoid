@@ -1390,7 +1390,9 @@
         58,
         271
       ],
-      "organization_ids": []
+      "organization_ids": [
+        "org_neura_robotics"
+      ]
     },
     "mfr_noetix": {
       "slugs": [
@@ -9170,6 +9172,351 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "mfr_mimic_robotics": {
+      "slugs": [
+        "mimic-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_state_grid_beijing": {
+      "slugs": [
+        "state-grid-beijing"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_state_grid_beijing"
+      ]
+    },
+    "org_state_grid_mengdong": {
+      "slugs": [
+        "state-grid-mengdong"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_state_grid_mengdong"
+      ]
+    },
+    "int_groupsalto.com": {
+      "slugs": [
+        "group-salto"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_inrobics.com": {
+      "slugs": [
+        "inrobics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_invelon.com": {
+      "slugs": [
+        "invelon"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_leitat.org": {
+      "slugs": [
+        "leitat"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_smartrobot.solutions": {
+      "slugs": [
+        "smart-robot-solutions"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_changzhou_first_peoples_hospital": {
+      "slugs": [
+        "changzhou-first-peoples-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_changzhou_first_peoples_hospital"
+      ]
+    },
+    "org_colegio_gaudem": {
+      "slugs": [
+        "colegio-gaudem"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_colegio_gaudem"
+      ]
+    },
+    "org_computer_history_museum": {
+      "slugs": [
+        "computer-history-museum"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_computer_history_museum"
+      ]
+    },
+    "org_deutsches_museum": {
+      "slugs": [
+        "deutsches-museum"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_deutsches_museum"
+      ]
+    },
+    "org_heinz_nixdorf_museumsforum": {
+      "slugs": [
+        "heinz-nixdorf-museumsforum"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_heinz_nixdorf_museumsforum"
+      ]
+    },
+    "org_hospital_infantil_universitario_nino_jesus": {
+      "slugs": [
+        "hospital-infantil-universitario-nino-jesus"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hospital_infantil_universitario_nino_jesus"
+      ]
+    },
+    "org_hospital_nacional_de_paraplejicos": {
+      "slugs": [
+        "hospital-nacional-de-paraplejicos"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hospital_nacional_de_paraplejicos"
+      ]
+    },
+    "org_hospital_universitario_virgen_del_rocio": {
+      "slugs": [
+        "hospital-universitario-virgen-del-rocio"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hospital_universitario_virgen_del_rocio"
+      ]
+    },
+    "org_sjd_spain": {
+      "slugs": [
+        "sjd-spain"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sjd_spain"
+      ]
+    },
+    "mfr_softbank_robotics": {
+      "slugs": [
+        "softbank-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_uz_brussel": {
+      "slugs": [
+        "uz-brussel"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_uz_brussel"
+      ]
+    },
+    "mfr_kawasaki_heavy_industries_foxconn": {
+      "slugs": [
+        "kawasaki-heavy-industries-foxconn"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_taichung_veterans_general_hospital": {
+      "slugs": [
+        "taichung-veterans-general-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_taichung_veterans_general_hospital"
+      ]
+    },
+    "org_taipei_veterans_general_hospital": {
+      "slugs": [
+        "taipei-veterans-general-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_taipei_veterans_general_hospital"
+      ]
+    },
+    "org_tungs_taichung_metroharbor_hospital": {
+      "slugs": [
+        "tungs-taichung-metroharbor-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_tungs_taichung_metroharbor_hospital"
+      ]
+    },
+    "int_brubotics.eu": {
+      "slugs": [
+        "brubotics-vub"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_formic.co": {
+      "slugs": [
+        "formic"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_furhatrobotics.com": {
+      "slugs": [
+        "furhat-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_hiverobots.dk": {
+      "slugs": [
+        "hive-robots"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_manh.com": {
+      "slugs": [
+        "manhattan-associates"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_roboticscenter.ai": {
+      "slugs": [
+        "robotics-center"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_sir-mo.it": {
+      "slugs": [
+        "sir-s-p-a"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_umotion.ai": {
+      "slugs": [
+        "umotion"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_verveautomation.com": {
+      "slugs": [
+        "verve-automation-usa"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_docs.zorabots.be": {
+      "slugs": [
+        "zora-bots"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_alisysrobotics.com": {
+      "slugs": [
+        "alisys-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_deusens.com": {
+      "slugs": [
+        "deusens"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_homorobotis.com": {
+      "slugs": [
+        "homo-robotis-labs"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_integratecnologia.es": {
+      "slugs": [
+        "integra-tecnologia"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_tecnalia.com": {
+      "slugs": [
+        "tecnalia"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_aimbo.ch": {
+      "slugs": [
+        "aimbo-ag"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_industrialdynamics.de": {
+      "slugs": [
+        "id-industrial-dynamics-gmbh"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_casadegliumanoidi.com": {
+      "slugs": [
+        "aispiria-casa-degli-umanoidi"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_infinite-machines.ai": {
+      "slugs": [
+        "infinite-machines-infinite-five"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_madlab2.it": {
+      "slugs": [
+        "madlab-2-0"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_omitech.it": {
+      "slugs": [
+        "omitech-robot"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_scuoladirobotica.it": {
+      "slugs": [
+        "scuola-di-robotica"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -12333,6 +12680,66 @@
     ],
     "dep_zenrobotics_remeo_vantaa": [
       "zenrobotics-remeo-vantaa"
+    ],
+    "dep_mimic_audi_ingolstadt_doors": [
+      "mimic-audi-ingolstadt-doors"
+    ],
+    "dep_state_grid_ordos_inspection": [
+      "state-grid-ordos-inspection"
+    ],
+    "dep_state_grid_beijing_cigezhuang": [
+      "state-grid-beijing-cigezhuang"
+    ],
+    "dep_state_grid_hangzhou_vr_training": [
+      "state-grid-hangzhou-vr-training"
+    ],
+    "dep_robic_hnp_toledo": [
+      "robic-hnp-toledo"
+    ],
+    "dep_robic_nino_jesus": [
+      "robic-nino-jesus"
+    ],
+    "dep_robic_gaudem": [
+      "robic-gaudem"
+    ],
+    "dep_juande_cordoba": [
+      "juande-cordoba"
+    ],
+    "dep_juande_sevilla": [
+      "juande-sevilla"
+    ],
+    "dep_curro_virgen_rocio": [
+      "curro-virgen-rocio"
+    ],
+    "dep_ameca_hnf_paderborn": [
+      "ameca-hnf-paderborn"
+    ],
+    "dep_ameca_nuremberg": [
+      "ameca-nuremberg"
+    ],
+    "dep_ameca_chm_mountain_view": [
+      "ameca-chm-mountain-view"
+    ],
+    "dep_pepper_uz_brussel": [
+      "pepper-uz-brussel"
+    ],
+    "dep_changzhou_first_guidance": [
+      "changzhou-first-guidance"
+    ],
+    "dep_nurabot_tc_vgh_taichung": [
+      "nurabot-tc-vgh-taichung"
+    ],
+    "dep_nurabot_tpe_vgh_chemotherapy": [
+      "nurabot-tpe-vgh-chemotherapy"
+    ],
+    "dep_nurabot_tungs_taichung": [
+      "nurabot-tungs-taichung"
+    ],
+    "dep_neura_founders_forum_palletizing_2026": [
+      "neura-founders-forum-palletizing-2026"
+    ],
+    "dep_neura_founders_forum_baskets_2026": [
+      "neura-founders-forum-baskets-2026"
     ]
   },
   "software": [
@@ -13702,7 +14109,27 @@
     "/news/roundup-2026-12-28-why-humanoid-daily/11/",
     "/news/roundup-2026-12-28-why-humanoid-daily/12/",
     "/news/roundup-2026-12-28-why-humanoid-daily/13/",
-    "/news/roundup-2026-12-28-why-humanoid-daily/14/"
+    "/news/roundup-2026-12-28-why-humanoid-daily/14/",
+    "/news/roundup-2026-12-29-why-humanoid-daily/01/",
+    "/news/roundup-2026-12-29-why-humanoid-daily/02/",
+    "/news/roundup-2026-12-29-why-humanoid-daily/03/",
+    "/news/roundup-2026-12-29-why-humanoid-daily/04/",
+    "/news/roundup-2026-12-29-why-humanoid-daily/05/",
+    "/news/roundup-2026-12-29-why-humanoid-daily/06/",
+    "/news/roundup-2026-12-29-why-humanoid-daily/07/",
+    "/news/roundup-2026-12-29-why-humanoid-daily/08/",
+    "/news/roundup-2026-12-30-why-humanoid-daily/01/",
+    "/news/roundup-2026-12-30-why-humanoid-daily/02/",
+    "/news/roundup-2026-12-30-why-humanoid-daily/03/",
+    "/news/roundup-2026-12-30-why-humanoid-daily/04/",
+    "/news/roundup-2026-12-30-why-humanoid-daily/05/",
+    "/news/roundup-2026-12-30-why-humanoid-daily/06/",
+    "/news/roundup-2026-12-30-why-humanoid-daily/07/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/01/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/02/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/03/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/04/",
+    "/news/roundup-2026-12-31-why-humanoid-daily/05/"
   ],
   "other_robot_atlas": {
     "OR-M-LOCUS-ORIGIN": [

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/lg-kapex-co-developed-with-kist-and-lg-ai-research-50/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -43,7 +43,8 @@ Development project, not a product: field demonstration and commercial start wer
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Kapex | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review | 2025 | Electronic Times / KIST announcement | KAPEX public platform announcement | https://www.etnews.com/20250930000022 | Scope: Contemporaneous 30 September 2025 report announces named KIST/LG prototype, with staged demonstration planned November; prototype public announcement, not commercial release.

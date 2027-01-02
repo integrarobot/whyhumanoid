@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/mentee-menteebot-55/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,7 +49,8 @@ Specify generation when buying; 24/7 availability is not hours per battery (V3.0
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: MenteeBot; public specifications (generation 3 attribution is not established)
 - 2026-12-03 | Introduction-date review | 2024-04-17 | Mentee Robotics / Business Wire | MenteeBot unveiling | https://www.streetinsider.com/Business%2BWire/Mentee%2BRobotics%2BUnveils%2BMenteeBot%3A%2BA%2BHumanoid%2BRobot%2BThat%2BIntegrates%2BAI%2BAcross%2BAll%2BOperational%2BLayers/23076451.html | Scope: Company-issued announcement, not later V3 or delivery estimate.

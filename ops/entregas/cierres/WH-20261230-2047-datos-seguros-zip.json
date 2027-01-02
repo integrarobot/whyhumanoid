@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261230-2047-datos-seguros-zip",
+  "tarea": "Reunir los datos públicos del estudio de seguros en una descarga",
+  "origen": "Tarea programada de seguros de robots",
+  "fecha": "2026-12-30T20:47:57+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Desde el estudio se pueden descargar juntos los doce CSV, el modelo en JSON y una guía en inglés. La primera edición mantiene su propia dirección."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Datos y métodos",
+      "url": "https://whyhumanoid.com/insurance/#market-data"
+    },
+    {
+      "etiqueta": "Primera edición",
+      "url": "https://whyhumanoid.com/insurance/robot-insurance-data-2026-12-30-v4.zip"
+    }
+  ],
+  "despliegue": [
+    "PR 1262, versión 134235860d, CI 52807774179 y Pages 52813479526 correctos."
+  ],
+  "verificaciones": [
+    "53 pruebas del panel. Verificados los 13 archivos de datos y las 1.219 filas en doce CSV.",
+    "Ocho descargas en producción, con ratón, teclado y lectura sin JavaScript."
+  ],
+  "pendientes": [
+    "La edición conserva las hipótesis iniciales. Los escenarios personalizados se descargan por separado."
+  ],
+  "siguiente_accion": "Conservar esta edición al ampliar las fuentes y contrastar la siguiente descarga con los datos públicos."
+}

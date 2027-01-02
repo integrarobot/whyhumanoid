@@ -7,6 +7,8 @@ import { robotScopeProblems, ROBOT_SCOPE_FILE } from '../server/src/deployments/
 
 import './check-public-text.mjs';
 import { validateTechnicalRadar } from './technical-radar-view.mjs';
+import { DATA as NEO_DATA } from './neo/model.mjs';
+const NEO_FILE = NEO_DATA.slice(1);
 const TECHNICAL_RADAR_FILE = 'data/robots/technical-radar.json';
 const DECISION_METHOD_FILES = ['data/integrators/decision-framework.json', 'data/integrators/decision-worksheet.json', 'data/integrators/decision-worksheet.schema.json'];
 import { publication } from './publication.mjs';
@@ -40,7 +42,10 @@ const failures = [];
 // Accept identifiers only if they already occur in the corresponding public identifier columns.
 const commercialFile = 'data/deployments/commercial.json';
 const commercialInputs = new Set([commercialFile,'tools/commercial-evidence.json']);
-const publicEvidenceIds = new Set(JSON.parse(read('data/preview/deployments.json')).rows.flatMap(r=>[r.record_id,r.deployment_id]));
+const publicDeployments = JSON.parse(read('data/preview/deployments.json')).rows;
+const publicEvidenceIds = new Set(publicDeployments.flatMap(r=>[r.record_id,r.deployment_id]));
+const publicCaseIds = new Set(publicDeployments.map(r => r.deployment_id));
+const { REVIEW_STATE_FILE: reviewLedgerPath } = await import('./export-deployment-updates.mjs');
 if (tracked.includes(commercialFile)) {
   const { buildFromRepository } = await import('./commercial-evidence.mjs');
   if (JSON.stringify(buildFromRepository()) !== JSON.stringify(JSON.parse(read(commercialFile)))) throw Error('Commercial evidence does not match the reviewed public build');
@@ -90,7 +95,13 @@ for (const file of tracked.filter(isText)) {
   // (dep_...) are public since 24 Nov 2026: they key the permanent case addresses (tools/permalinks.json, deployments/).
   // The public case history snapshot (1 Dec 2026) lists public record and case ids by design; its own check (rule 12)
   // proves each is a published Deployments row.
-  const ids = (text.match(new RegExp(premiumId.source, 'g')) ?? []).filter((x) => !(x.startsWith('dep_') && (file === 'tools/permalinks.json' || file.startsWith('deployments/'))) && file !== 'data/deployments/updates.json' && file !== PROGRAMS_FILE && file !== ROBOT_SCOPE_FILE
+  // Rule 12 checks every historical under-review case against the public case column, including closed reviews.
+  // Keep the generic ID scan for all other fields in that ledger, including any unexpected fields.
+  const idText = file === reviewLedgerPath
+    ? JSON.stringify(JSON.parse(text), (key, value) => key === 'under_review_deployment_ids' && Array.isArray(value)
+      ? value.filter(id => !publicCaseIds.has(id)) : value)
+    : text;
+  const ids = (idText.match(new RegExp(premiumId.source, 'g')) ?? []).filter((x) => !(x.startsWith('dep_') && (file === 'tools/permalinks.json' || file.startsWith('deployments/'))) && file !== 'data/deployments/updates.json' && file !== PROGRAMS_FILE && file !== ROBOT_SCOPE_FILE
     // The answers projection (7 Dec 2026) cites public record and case ids; its own check (rule 7b) proves each is public.
     && !(file === 'data/robot-deployments.json' && publicEvidenceIds.has(x)) && file !== ANSWERS_JSON && !(commercialInputs.has(file) && publicEvidenceIds.has(x)));
   if (ids.length && !file.startsWith('data/preview/')) fail(file, 'contains a premium-style record id', ids[0]);
@@ -118,7 +129,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 if (tracked.includes(COMPONENT_SUPPLIERS_FILE)) for (const problem of supplierSnapshotProblems(readSuppliers())) fail(COMPONENT_SUPPLIERS_FILE, problem);
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/robot-deployments.json', 'data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/benchmarks/configurations.json', 'data/benchmarks/evidence-events.json', 'data/benchmarks/identity.json', 'data/benchmarks/model-evidence.json', 'data/benchmarks/source-archives.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', ...DECISION_METHOD_FILES, COMPONENT_SUPPLIERS_FILE, 'data/integrators/decision-assessments.json', 'data/safety/atlas.json', 'data/regulations/ce-register.json', 'data/regulations/frameworks.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', TECHNICAL_RADAR_FILE, 'data/robots/history.json', 'data/other-robots/atlas.json', 'data/education/projects.json', 'data/commercial-offers/atlas.json', 'data/capabilities/relations.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/software/decision-events.json','data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/simulators/robot-labs.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/components/actuation-supply-chain.json', 'data/components/tactile-sensing-supply-chain.json', 'data/components/battery-supply-chain.json', 'data/components/force-torque-sensing-supply-chain.json', 'data/components/power-electronics-motor-control-supply-chain.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, 'data/companies/nvidia-robotics.json', 'data/companies/tesla-robotics.json', 'data/companies/search.json', PROGRAMS_FILE, ROBOT_SCOPE_FILE, commercialFile, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ANSWERS_JSON, ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
+  if (!['data/robot-deployments.json', 'data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/benchmarks/configurations.json', 'data/benchmarks/evidence-events.json', 'data/benchmarks/identity.json', 'data/benchmarks/model-evidence.json', 'data/benchmarks/source-archives.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', ...DECISION_METHOD_FILES, COMPONENT_SUPPLIERS_FILE, 'data/integrators/decision-assessments.json', 'data/safety/atlas.json', 'data/regulations/ce-register.json', 'data/regulations/frameworks.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', NEO_FILE, TECHNICAL_RADAR_FILE, 'data/robots/history.json', 'data/other-robots/atlas.json', 'data/education/projects.json', 'data/commercial-offers/atlas.json', 'data/capabilities/relations.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/software/decision-events.json','data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/simulators/robot-labs.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/components/actuation-supply-chain.json', 'data/components/tactile-sensing-supply-chain.json', 'data/components/battery-supply-chain.json', 'data/components/force-torque-sensing-supply-chain.json', 'data/components/power-electronics-motor-control-supply-chain.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, 'data/companies/nvidia-robotics.json', 'data/companies/tesla-robotics.json', 'data/companies/search.json', PROGRAMS_FILE, ROBOT_SCOPE_FILE, commercialFile, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ANSWERS_JSON, ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -248,8 +259,13 @@ for (const problem of projectionProblems(JSON.parse(read('data/public/projection
 // build of tools/build-pages.mjs, which reads only public inputs (free catalogue, public rows, public relations).
 // Any hand edit, or a page for a company seen only in premium rows, fails here.
 const pageBuild = buildPages().files;
+for (const file of [NEO_FILE, 'neo/index.html', 'neo/feed.xml']) {
+  if (!tracked.includes(file) || !pageBuild.has(file) || read(file) !== pageBuild.get(file)) {
+    fail(file, 'NEO article, public data and feed must match their reviewed source');
+  }
+}
 // Every generated directory of the ten categories, Other Robots, the subscription page and Reports is checked too.
-for (const file of tracked.filter((f) => /^(robots|companies|reports|method|subscribe|humanoids|deployments|components|integrators|software|datasets|benchmarks|investment|other-robots|offers|answers)\//.test(f) || ['sitemap.xml', '404.html', 'data/pages.json', 'data/companies/search.json'].includes(f))) {
+for (const file of tracked.filter((f) => /^(robots|companies|reports|method|subscribe|humanoids|deployments|components|integrators|software|datasets|benchmarks|investment|other-robots|offers|answers|neo)\//.test(f) || ['sitemap.xml', '404.html', 'data/pages.json', 'data/companies/search.json'].includes(f))) {
   if (!pageBuild.has(file)) fail(file, 'is not produced by tools/build-pages.mjs');
   else if (read(file) !== pageBuild.get(file)) fail(file, 'differs from the build of public inputs (node tools/build-pages.mjs)');
 }
@@ -394,7 +410,7 @@ for (const f of ['data/preview/hardware.json', 'data/preview/component-software.
   const { receiptsProblems, receiptsAppendOnlyProblems, reviewStateProblems, reviewStateAppendOnlyProblems, readReviewState, snapshotProblems: updatesProblems, readReceipts, RECEIPTS_FILE, REVIEW_STATE_FILE, UPDATES_FILE } = await import('./export-deployment-updates.mjs');
   const reviewLedger = readReviewState();
   if (!tracked.includes(REVIEW_STATE_FILE)) fail(REVIEW_STATE_FILE, 'the review state ledger must be tracked (an empty list until the first history import)');
-  for (const problem of reviewStateProblems(reviewLedger)) fail(REVIEW_STATE_FILE, problem);
+  for (const problem of reviewStateProblems(reviewLedger, publicCaseIds)) fail(REVIEW_STATE_FILE, problem);
   const ledger = readReceipts();
   if (!tracked.includes(RECEIPTS_FILE)) fail(RECEIPTS_FILE, 'the receipts ledger must be tracked (an empty list until the first product update)');
   for (const problem of receiptsProblems(ledger)) fail(RECEIPTS_FILE, problem);
@@ -444,4 +460,3 @@ console.log(
   `Public data guard passed: ${tracked.length} tracked files, ${tracked.filter(isPublished).length} published, ` +
     `${exported.records.length} free Humanoids records (public values only), ${premiumColumns.length} premium column names checked.`,
 );
-

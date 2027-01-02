@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-cruzr-y1-256/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -34,7 +34,8 @@ Agent GA Robotics lists 10 kg with both arms, 90 kg robot weight, over 4 h runti
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Cruzr Y1; confirmed on the UBTECH product page, checked 2026-12-15; distinct from Cruzr 1S and S2. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-06 | GA Robotics, UBTECH distributor | Cruzr Y1 public announcement | https://ga-robotics.co.jp/pr/42511/ | Scope: Distributor dates announcement 30 June 2026; other sources refer to 25 June appearance. Month precision preserves the distinction.

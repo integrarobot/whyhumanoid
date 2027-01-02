@@ -187,6 +187,12 @@ test('review state: the export requires it, omits withheld milestones and shows 
   assert.throws(() => updatesFromExport(exportOf(), { exportedAt: AT, receipts: emptyReceipts(), reviewLedger: emptyReviewState(), published }), /has no review state yet/);
   const held = { ...emptyReviewState(), states: [state(), state(['du_a00000000002'], ['fx_dep_alpha'], 'imp_fixtureRun02')] };
   assert.deepEqual(reviewStateProblems(held), []);
+  const caseIds = new Set(['fx_dep_alpha']);
+  assert.deepEqual(reviewStateProblems(held, caseIds), []);
+  const resolved = { ...held, states: [...held.states, state()] };
+  assert.ok(reviewStateProblems(resolved, new Set(['fx_dep_beta'])).some(p => p.includes('absent from the public')));
+  assert.ok(reviewStateProblems({ ...held, extra: [] }, caseIds).length);
+  assert.ok(reviewStateProblems({ ...held, states: [state([], ['fx_rec_private'])] }, caseIds).length);
   const snap = updatesFromExport(exportOf(), { exportedAt: AT, receipts: emptyReceipts(), reviewLedger: held, published });
   assert.ok(!snap.updates.some((u) => u.update_id === 'du_a00000000002'), 'the withheld milestone is not published');
   assert.deepEqual(snap.review_state.under_review_deployment_ids, ['fx_dep_alpha']);

@@ -12,8 +12,11 @@ function leadMedia(m) {
   return `<figure data-lead-media="${esc(m.type)}" style="margin:0 0 18px"><a href="${esc(m.url)}" rel="noopener noreferrer"><img src="${esc(m.image_url)}" width="${width}" height="${height}" alt="${esc(m.alt)}" decoding="async" referrerpolicy="no-referrer" style="display:block;max-width:100%;height:auto"></a><figcaption class="dp-media-caption" style="margin-top:8px;font-size:12px;line-height:1.6"><a href="${esc(m.url)}" rel="noopener noreferrer">${leadMediaLabel(m)}</a> · Credit: <a href="${esc(m.credit_url)}" rel="noopener noreferrer">${esc(m.credit)}</a></figcaption></figure>`;
 }
 
-export function renderDailyWeb({ edition: e }, { latest = false } = {}) {
-  const story = (s, i, media) => `<div data-daily-story="${esc(s.id)}" data-ed-text="${esc((s.title + ' ' + s.summary).toLowerCase())}"><h4>${esc(s.title)}</h4>${media ? leadMedia(media) : ''}<p>${esc(s.summary)}</p><p class="dp-sources">${s.sources.map((u, n) => `<a href="${esc(u)}" rel="noopener noreferrer">Source ${n + 1}</a>`).join(' · ')} · <a href="/news/${dailyGroupId(e.date)}/${String(i + 1).padStart(2, '0')}/">Permalink</a></p></div>`;
+export function renderDailyWeb({ edition: e }, { latest = false, corrections, renderCorrection } = {}) {
+  const story = (s, i, media) => {
+    const correction = corrections?.get(`${dailyGroupId(e.date)}/${String(i + 1).padStart(2, '0')}`);
+    return `<div data-daily-story="${esc(s.id)}" data-ed-text="${esc((s.title + ' ' + s.summary + (correction ? ' ' + correction.text : '')).toLowerCase())}"><h4>${esc(s.title)}</h4>${correction ? renderCorrection(correction) : ''}${media ? leadMedia(media) : ''}<p>${esc(s.summary)}</p><p class="dp-sources">${s.sources.map((u, n) => `<a href="${esc(u)}" rel="noopener noreferrer">Source ${n + 1}</a>`).join(' · ')} · <a href="/news/${dailyGroupId(e.date)}/${String(i + 1).padStart(2, '0')}/">Permalink</a></p></div>`;
+  };
   const sections = TOPICS.map(([id, title]) => {
     const rows = e.stories.map((s, i) => ({ s, i: i + 1 })).filter(({ s }) => s.topic === id);
     return rows.length ? `<section class="dp-sec"><h4>${esc(title)}</h4>${rows.map(({ s, i }) => story(s, i)).join('\n')}</section>` : '';

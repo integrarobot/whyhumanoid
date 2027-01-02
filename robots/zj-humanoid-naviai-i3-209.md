@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/zj-humanoid-naviai-i3-209/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -47,7 +47,8 @@ Ask whether 9 km/h is walking or running: the maker text says step speed, Ningbo
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: NAVIAI i3 (智御卫士) all-terrain bipedal robot, zj-humanoid.com accessed 2026-11-19 (Zhejiang Humanoid Robot Innovation Center)
 - 2026-11-19 | Added: Careers | https://www.zj-humanoid.com/

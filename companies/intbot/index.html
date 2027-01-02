@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/manufacturing.css?v=c9c9f27ef3">
 <link rel="stylesheet" href="/assets/integrators.css?v=db6d4746e2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://whyhumanoid.com/companies/"},{"@type":"ListItem","position":3,"name":"IntBot"}]}</script>
@@ -39,6 +41,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/companies/">Companies</a> <span aria-hidden="true">/</span> <span aria-current="page">IntBot</span></nav>
 <article class="entity">
@@ -71,7 +84,7 @@
 <h3 id="capabilities">Capabilities from linked sources</h3>
 <p class="dim">2 statements, each from one source with its locator and check date. Offered is not delivered; a statement is not verified performance or a verified service territory. Delivery role stated: OEM-led delivery, Specialist (in done project work: Specialist). Tasks documented: Guidance and reception. Tasks offered only: Internal transport.</p>
 <h4>Service scope</h4><ul class="caps"><li class="cap" id="cap-intbot-services"><p class="cap-h"><span class="ip-g ip-g-ev">Offered</span> Conversational integration; venue knowledge; hotel workflow connection</p><dl class="ip-kv"><dt>Delivery</dt><dd>Selected Founding 30 hotels: six-month programme</dd><dt>Task</dt><dd>Hotel concierge: guest questions on information, directions, amenities, food and transportation; routing of requests to hotel staff <span class="dim">(Internal transport, Guidance and reception; offered only)</span></dd><dt>Platform</dt><dd>Nylo/Oto; Unitree G1 package via Toborlife</dd><dt>Territory stated</dt><dd>United States: selected hotel programme; individual acceptance required; San José Mineta International Airport, California, pilot announced 2026-03-24 <span class="dim">(as this source states it; not a verified service territory)</span></dd><dt>Interfaces</dt><dd>IntBot social-intelligence platform</dd><dt>Support</dt><dd>Not established in reviewed sources</dd><dt>Limitations</dt><dd>Programme places are an offer, not 30 completed deployments. Conversation analytics are not physical-task reliability or site ROI.</dd><dt>Source</dt><dd><a href="https://intbot.ai/founders30" rel="noopener noreferrer">intbot.ai</a> <span class="dim">(Founding 30, US properties and live deployment section; G1 package; TASK: Founding 30 page, guest needs and workflow; SERVICE TERRITORY: Airport release of 2026-03-24 at www.flysanjose.com/news-release/intbot)</span> · checked 2026-12-15</dd></dl></li></ul><h4>Social-intelligence software and concierge deployment</h4><ul class="caps"><li class="cap" id="cap-intbot-intbot-otonomus"><p class="cap-h"><span class="ip-g ip-g-ev">Provider-documented</span> Oto at Otonomus Hotel: Multilingual hotel guest interaction and workflow handoff</p><dl class="ip-kv"><dt>Delivery</dt><dd>deployment <span class="dim">(read as Specialist: Read from the source’s words)</span></dd><dt>Task</dt><dd>Multilingual hotel guest interaction and workflow handoff <span class="dim">(Guidance and reception; documented)</span></dd><dt>Platform</dt><dd>Nylo/Oto humanoid, provider naming</dd><dt>Territory stated</dt><dd>United States: documented project only; wider service territory requires confirmation <span class="dim">(as this source states it; not a verified service territory)</span></dd><dt>Interfaces</dt><dd>IntBot social-intelligence platform</dd><dt>Support</dt><dd>Not established in reviewed sources</dd><dt>Limitations</dt><dd>Provider-reported; programme places are not completed installations. Exact deployment dates and service acceptance not established</dd><dt>Source</dt><dd><a href="https://intbot.ai/founders30" rel="noopener noreferrer">intbot.ai</a> <span class="dim">(Oto example; The workflow; programme overview)</span> · checked 2026-12-01</dd></dl></li></ul>
-<h3>Named projects and collaborations</h3><ul class="links"><li><a href="/integrators/#project-proj_intbot_otonomus">Oto at Otonomus Hotel</a> <span class="dim">Deployment; role: Social-intelligence software and concierge deployment</span></li><li><a href="/integrators/#project-proj_intbot_sjc_airport">San José Mineta airport IntBot pilot</a> <span class="dim">Pilot; role: Social-intelligence software and robot deployment</span></li></ul>
+<h3>Named projects and collaborations</h3><ul class="links"><li><a href="/integrators/#project-proj_intbot_otonomus">Oto at Otonomus Hotel</a> <span class="dim">Deployment; role: Social-intelligence software and concierge deployment</span></li><li><a href="/integrators/#project-proj_intbot_sjc_airport">San José Mineta airport IntBot pilot</a> <span class="dim">Pilot; role: Social-intelligence software and robot deployment</span></li><li><a href="/integrators/#project-proj_tulse_marriott">Marriott Tulsa Hotel Southern Hills · Hotel lobby, Tulsa, Oklahoma</a> <span class="dim">Trial; role: Concierge technology partner named by the hotel</span></li></ul>
 <h3 id="dossiers">Project dossiers</h3><h4>Oto at Otonomus Hotel</h4><dl class="ip-kv pj-dossier">
 <dt>Stage</dt><dd>Deployment</dd>
 <dt>Reported by</dt><dd>Provider-documented (<a href="/companies/intbot/">IntBot</a>)</dd>
@@ -100,6 +113,20 @@
 <dt>Conditions</dt><dd>Public terminal area; conversational service</dd>
 <dt>Limitations</dt><dd>The release marks the start. Completion, results and any extension are not published in the reviewed source.</dd>
 <dt>Sources</dt><dd><a href="https://www.flysanjose.com/news-release/intbot" rel="noopener noreferrer">flysanjose.com</a> <span class="dim">(Airport release of 2026-03-24)</span> <span class="dim">· checked 2026-12-15</span></dd>
+</dl><h4>Marriott Tulsa Hotel Southern Hills · Hotel lobby, Tulsa, Oklahoma</h4><dl class="ip-kv pj-dossier">
+<dt>Stage</dt><dd>Trial</dd>
+<dt>Reported by</dt><dd><span class="na">No linked statement says who reports it; read the sources</span></dd>
+<dt>Participants</dt><dd><a href="/companies/intbot/">IntBot</a>: Concierge technology partner named by the hotel <span class="dim">(read as Specialist)</span></dd>
+<dt>Customer</dt><dd>Marriott Tulsa Hotel Southern Hills</dd>
+<dt>Site</dt><dd>Hotel lobby, Tulsa, Oklahoma</dd>
+<dt>Country</dt><dd>United States</dd>
+<dt>Task</dt><dd>Set up a lobby robot for intended visitor guidance and language assistance</dd>
+<dt>Platforms</dt><dd><span class="na">Tulse, hotel concierge robot. Hardware model and version undisclosed.</span></dd>
+<dt>Dates</dt><dd>Hotel post on 5 December 2025. Podcast announcement on 25 February 2026.</dd>
+<dt>Results</dt><dd>The hotel reported the arrival and setup of Tulse with IntBot. A subsequent podcast announcement identified IntBot as the technology provider.</dd>
+<dt>Conditions</dt><dd>Arrival and setup only. Intended uses include visitor guidance and language assistance. No guest-service trial results were reported.</dd>
+<dt>Limitations</dt><dd>Tulse is a local name. Neither source establishes accepted shifts, autonomy, handoffs, commercial terms or current use.</dd>
+<dt>Sources</dt><dd><a href="https://www.linkedin.com/posts/marriott-tulsa-hotel-southern-hills_hospitalityinnovation-smarthoteltech-guestexperience-activity-7402534879055310848-oppV" rel="noopener noreferrer">linkedin.com</a><br><a href="https://www.linkedin.com/posts/the-lobby-talks-podcast_meetingplanners-eventtech-activity-7432572021416550400-saJX" rel="noopener noreferrer">linkedin.com</a> <span class="dim">(Hotel account, opening paragraph. The Lobby Talks Podcast, episode announcement.)</span> <span class="dim">· checked 2026-12-29</span></dd>
 </dl>
 <section aria-labelledby="public-references">
 <h3 id="public-references">Public references</h3>
@@ -122,7 +149,7 @@
 
 
 <section id="company-sources"><h2>Sources</h2><ul class="sources"><li><a href="https://intbot.ai/" rel="noopener noreferrer">https://intbot.ai/</a></li><li><a href="https://intbot.ai" rel="noopener noreferrer">https://intbot.ai</a></li><li><a href="https://www.prnewswire.com/news-releases/intbot-to-debut-first-ever-unmanned-ces-booth-run-by-a-robot-humanoid-nylo-takes-the-floor-solo-302652007.html" rel="noopener noreferrer">https://www.prnewswire.com/news-releases/intbot-to-debut-first-ever-unmanned-ces-booth-run-by-a-robot-humanoid-nylo-takes-the-floor-solo-302652007.html</a></li><li><a href="https://intbot.ai/founders30" rel="noopener noreferrer">https://intbot.ai/founders30</a></li><li><a href="https://www.intbot.ai/" rel="noopener noreferrer">https://www.intbot.ai/</a></li><li><a href="https://toborlife.ai/g1-interactive-package/" rel="noopener noreferrer">https://toborlife.ai/g1-interactive-package/</a></li><li><a href="https://www.flysanjose.com/news-release/intbot" rel="noopener noreferrer">https://www.flysanjose.com/news-release/intbot</a></li></ul></section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-23T16:20:25.939Z), the public summary of every deployment case (snapshot 2026-12-29T07:19:31.563Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-15). No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-31T13:44:03.000Z), the public summary of every deployment case (snapshot 2026-12-30T12:05:18.779Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-31). No corporate data is added.</p>
 </article>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>

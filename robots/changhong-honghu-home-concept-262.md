@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/changhong-honghu-home-concept-262/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,7 +33,8 @@ Confirm hardware generation, supplied configuration, support and measured task r
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-14
+- **Initial review**: 2026-12-14
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: SCOL report quoting Changhong Group, 2026-12-02
 - **Model identity**: Home-oriented Honghu concept described by Changhong Group in the cited report; not Chengdu Honghu II. Dimensions are company-reported, not independently measured.
 - 2026-12-15 | Updated: Sensors / compute, Platform / mobility, DoF / grippers | https://sichuan.scol.com.cn/ggxw/202612/83367326.html

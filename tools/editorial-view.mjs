@@ -140,7 +140,7 @@ ${e.items.map((it) => newsEntry(it, e)).join('\n')}</div>`).join('\n')}</section
 export const newsText = newsItemText;
 function newsEntry(it, e) {
   const label = `Permalink to news item ${it.position} of ${e.items.length}, ${longDate(e.published_on)}`;
-  return `<article class="ed-entry" data-ed-text="${esc(fullText(newsText(it)).toLowerCase())}"><div class="ed-body">
+  return `<article class="ed-entry" data-ed-text="${esc((fullText(newsText(it)) + (it.correction && it.id.startsWith('roundup-') ? ' ' + it.correction.text : '')).toLowerCase())}"><div class="ed-body">
 ${renderMarkdown(newsText(it))}
 </div>${it.correction ? correctionNote(it.correction) : ''}<a class="ed-permalink" href="${itemPath(it)}" aria-label="${esc(label)}">Permalink</a></article>`;
 }
@@ -248,7 +248,7 @@ ${renderMarkdown(e.body_markdown)}
     const e = record.edition;
     if (e.date > today) continue;
     files.set(`${dailyPath(e.date).slice(1)}index.html`, page({ title: `${e.subject} · ${longDate(e.date)} · Why Humanoid? Daily`, description: e.preheader,
-      path: dailyPath(e.date), body: `${crumbs([['/news/', 'News'], [null, longDate(e.date)]])}<h1>Why Humanoid? Daily · ${longDate(e.date)}</h1>${renderDailyWeb(record)}`, noindex,
+      path: dailyPath(e.date), body: `${crumbs([['/news/', 'News'], [null, longDate(e.date)]])}<h1>Why Humanoid? Daily · ${longDate(e.date)}</h1>${renderDailyWeb(record, { corrections: store.corrections, renderCorrection: correctionNote })}`, noindex,
       head: `<link rel="stylesheet" href="/assets/daily-preview.css?v=${assetVersion('assets/daily-preview.css')}">\n` }));
   }
 

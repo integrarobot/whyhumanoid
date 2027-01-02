@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-cruzr-1s-220/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -48,7 +48,8 @@ Confirm 1S hardware, regional support and site navigation. Keep operating and st
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-01
+- **Initial review**: 2026-12-01
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: OEM Cruzr 1S page: greeting, guided tours, IoT, automatic recharging and Product Specifications diagram, visually read. Version-specific dimensions/weight not available in reviewed material. Shared corporate links/stock classification inherited, not re-audited.
 - **Model identity**: UBTECH Cruzr 1S, checked 2026-12-01; Cruzr family label is not a substitute for version; not Cruzr S2 or Y1
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.ubtrobot.com/en/commercial/products/cruzr-1s

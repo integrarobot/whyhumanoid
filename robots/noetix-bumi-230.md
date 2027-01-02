@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-bumi-230/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -36,7 +36,8 @@ The 9,998 CNY headline is the Chinese consumer launch price, not a European EDU 
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Bumi; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | Shoucheng Holdings / HKEX | Bumi public launch | https://www.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703021\_c.pdf#page=24 | Scope: Investor's 2025 ESG report explicitly states investee Noetix officially launched Bumi in 2025, not filing year 2026.

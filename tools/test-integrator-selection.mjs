@@ -45,7 +45,9 @@ test('development: Planner conversion needs confirmation and creates only native
  const b=plannerDraft(r,{revision:1,operationId:'fixture_0001',confirmed:true});assert.equal(b.items.length,2);assert.ok(b.items.every(x=>x.kind==='option'&&!('status'in x)));
  assert.equal(savedSelection({data:b.items[0].data}).brief.task,'inspection');assert.match(b.items[1].data.evidence,/offered/);
 });
-test('development: published catalogue is read only and ANIMA proposals are not added',async()=>{
+test('selection is read only and only published provider IDs appear in the atlas',async()=>{
  const atlas=JSON.parse(readFileSync(new URL('../data/integrators/atlas.json',import.meta.url)));const evidence=JSON.parse(readFileSync(new URL('../data/integrators/evidence.json',import.meta.url)));
- const old=JSON.stringify(atlas);await selectIntegrators({atlas,evidence},brief);assert.equal(JSON.stringify(atlas),old);assert.equal(atlas.providers.some(p=>p.id==='int_invelon'),false);
+ const old=JSON.stringify(atlas);await selectIntegrators({atlas,evidence},brief);assert.equal(JSON.stringify(atlas),old);const listed=JSON.parse(readFileSync(new URL('../data/preview/integrators.json',import.meta.url))).rows;
+ assert.deepEqual(atlas.providers.map(p=>p.id).sort(),listed.map(p=>p.provider_id).sort());
+ assert.equal(atlas.providers.filter(p=>p.id==='int_invelon').length,1);
 });

@@ -1,0 +1,149 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261230-neo-home-03",
+  "created_at": "2026-12-30T18:00:10Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-30T15:38:10.749Z",
+    "preconditions": [
+      "Reconfirm the exclusive NEO turn, writer, current quota, approval and independent review before a native write. Stop on any drift in identity, headers, notes or previous values. Preserve all cell notes and history.",
+      "Use only the existing 1X NEO Home Robot row. Match 1X, NEO (Home Robot) and https://www.1x.tech/neo. For publication select only the existing Humanoids ID hum_jUNp5jzYUfI8jgCn in place. No new record, verification grade, deployment, access or unrelated row change."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-29:1x-neo-2026-update",
+      "url": "https://www.1x.tech/discover/1x-2026-update#read",
+      "title": "1X 2026 Update",
+      "published": "2026-12-29",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "neo-home-rollout",
+      "edition_id": "source:2026-12-29:1x-neo-2026-update",
+      "order": 1,
+      "title": "1X 2026 Update",
+      "link": "https://www.1x.tech/discover/1x-2026-update#read",
+      "new_information": "1X reports first deliveries to a limited group, new hand hardware and a revised control model. Published prices and release notes do not establish the terms, configuration or level of assistance for any individual recipient.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 2"
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "neo-home-rollout",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 2,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "NEO (Home Robot)"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "Web",
+            "value": "https://www.1x.tech/neo"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "Software",
+          "expected_previous": "Redwood AI; integrated language model; app / VR control",
+          "proposed": "The 1X product page lists Redwood AI and a built-in language model. In its December update, 1X describes a distilled World Model running on NVIDIA Thor. Release 2026.48.1 (27 December 2026) lists NEO OS 31.17.0 and SDK 0.0.64."
+        },
+        {
+          "column": "X",
+          "header": "Model checked",
+          "expected_previous": "NEO Home Robot; current specifications accessed 2026-10-29",
+          "proposed": "NEO (Home Robot). Product page and release notes checked on 2026-12-30. Confirm the hardware revision and installed software on the individual unit."
+        },
+        {
+          "column": "Z",
+          "header": "DoF / grippers",
+          "expected_previous": "75 DoF: hands 22×2; arms 7×2; neck 3; spine 2; legs 6×2",
+          "proposed": "The 1X product sheet lists 22 degrees of freedom per hand, 7 per arm, 3 in the neck, 2 in the spine and 6 per leg. It does not specify the hand revision. For V3, 1X counts 22 in the fingers and palm plus 3 at the wrist. Its 2026 update reports a fleet upgrade to V4 without a joint breakdown."
+        },
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "USD 20,000 purchase (3-year warranty, priority delivery) or USD 499/month subscription (standard delivery); USD 200 refundable deposit. Maker states US deliveries start in 2026; checked 2026-12-15. Purchase/country terms at checkout",
+          "proposed": "On 2026-12-30, 1X advertised Early Access ownership for USD 20,000 with a three-year warranty and priority delivery, or a Standard subscription at USD 499 per month. The FAQ says the USD 200 deposit is refundable until NEO is ready for delivery. The terms dated 2025-10-28 tie the refund deadline to 14 days after 1X sends the order invitation and allow price changes before acceptance. Confirm the deadline in writing. 1X reports December deliveries to friends and family of staff who had pre-orders, starting in the San Francisco Bay Area. Developers are next. No general delivery date or unit count was given."
+        },
+        {
+          "column": "AD",
+          "header": "Autonomy / supervision",
+          "expected_previous": "Initial basic autonomy; remote Expert Mode for new tasks; app and VR",
+          "proposed": "1X says it removed Expert Mode from the core product. Release 2026.48.1 lists an onboard world model, keyboard and gamepad driving, user-only Meta Quest 3 teleoperation, Home App presets and SDK commands. Verify who controls each task and how much help it needs. Independent household success rates remain unknown."
+        },
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "Measure interventions and privacy risks; stated maximum speed is not working pace",
+          "proposed": "Check local service, cancellation terms, remote access, data sharing and initial cooking restrictions. Ask for the battery label. The product sheet lists 842 Wh and the running cost FAQ uses 0.75 kWh (750 Wh). Measure attempts, interventions and human time per task. Check working pace separately from maximum speed."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.1x.tech/discover/1x-secures-100m-in-series-b-funding\nhttps://www.1x.tech/neo\n2026-11-19 | Added: LinkedIn, Careers | https://www.linkedin.com/company/1x-technologies/posts/ ; https://www.1x.tech/\n2026-12-03 | Introduction-date review | 2025-10-28 | 1X | NEO Home Robot public introduction | https://www.1x.tech/discover/neo-home-robot | Scope: Current Home Robot generation, not NEO Beta (2024), NEO Gamma or 2026 deliveries.\n2026-12-15 | Updated: Price / availability, Sensors / compute, Platform / mobility | https://www.1x.tech/order ; https://www.1x.tech/neo",
+          "proposed": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.1x.tech/discover/1x-secures-100m-in-series-b-funding\nhttps://www.1x.tech/neo\n2026-11-19 | Added: LinkedIn, Careers | https://www.linkedin.com/company/1x-technologies/posts/ ; https://www.1x.tech/\n2026-12-03 | Introduction-date review | 2025-10-28 | 1X | NEO Home Robot public introduction | https://www.1x.tech/discover/neo-home-robot | Scope: Current Home Robot generation, not NEO Beta (2024), NEO Gamma or 2026 deliveries.\n2026-12-15 | Updated: Price / availability, Sensors / compute, Platform / mobility | https://www.1x.tech/order ; https://www.1x.tech/neo\n2026-12-30 | 1X Home Robot product sheet, FAQ and 2026-12-27 release notes (2026.48.1), V3 and V4 references, deposit terms and delivery phases reviewed. The FAQ and pre-order terms give different refund milestones. Individual purchase terms and actual control remain unverified. | https://www.1x.tech/discover/1x-2026-update#read ; https://www.1x.tech/discover/1x-delivery-update ; https://www.1x.tech/neo ; https://www.1x.tech/order ; https://www.1x.tech/legal ; https://www.1x.tech/discover/neos-hands"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "1X",
+          "url": "https://www.1x.tech/discover/1x-2026-update#read",
+          "published": "2026-12-29",
+          "reviewed": "2026-12-30"
+        },
+        {
+          "publisher": "1X",
+          "url": "https://www.1x.tech/discover/1x-delivery-update",
+          "published": "2026-12-29",
+          "reviewed": "2026-12-30"
+        },
+        {
+          "publisher": "1X",
+          "url": "https://www.1x.tech/neo",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-30"
+        },
+        {
+          "publisher": "1X",
+          "url": "https://www.1x.tech/order",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-30"
+        },
+        {
+          "publisher": "1X",
+          "url": "https://www.1x.tech/legal",
+          "published": "2025-10-28",
+          "reviewed": "2026-12-30"
+        },
+        {
+          "publisher": "1X",
+          "url": "https://www.1x.tech/discover/neos-hands",
+          "published": "2026-07-09",
+          "reviewed": "2026-12-30"
+        }
+      ]
+    }
+  ]
+}

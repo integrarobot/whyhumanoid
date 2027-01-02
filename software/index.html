@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
 <link rel="stylesheet" href="/assets/integrators.css?v=db6d4746e2">
 <link rel="stylesheet" href="/assets/software.css?v=93824bd033">
@@ -40,6 +42,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main class="wide">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <span aria-current="page">Software</span></nav>
 <article class="entity atlas-page">
@@ -486,7 +499,7 @@
 </section>
 
 <section class="atlas-sec" id="explore" aria-labelledby="explore-h">
-<div class="sec-h"><h2 id="explore-h">All entries</h2><p>All 224 entries, free, each with its link, its description as recorded, its editorial type and tasks, and its source-reviewed profile where there is one. An entry listed both as software and as a world model appears in both lists and is counted once. Filters combine: an entry shows when it matches all of them. Type filters find an entry by its catalogue type or by its reviewed profile’s type, so Physical Intelligence stays a company and its π0.5 / openpi profile is found as a model.</p></div>
+<div class="sec-h"><h2 id="explore-h">All entries</h2><p>All 224 entries are listed across 227 rows. Each is free, with its link, its description as recorded, its editorial type and tasks, and its source-reviewed profile where there is one. An entry listed both as software and as a world model appears in both lists and is counted once. Filters combine: an entry shows when it matches all of them. Type filters find an entry by its catalogue type or by its reviewed profile’s type, so Physical Intelligence stays a company and its π0.5 / openpi profile is found as a model.</p></div>
 <form class="if sw-if" id="sf" role="search" aria-label="Filter software entries" hidden>
 <label class="if-f if-q" for="sf-q"><span>Search</span><input id="sf-q" name="q" type="search" autocomplete="off" placeholder="Name, description, provider, robot"></label>
 <label class="if-f" for="sf-task"><span>Task</span><select id="sf-task" name="task"><option value="">All tasks</option><option value="simulation">Simulate robots (21)</option><option value="robot-learning">Train robot models (85)</option><option value="motion-control">Control motion (79)</option><option value="data-collection">Collect and prepare data (30)</option><option value="fleet-operations">Operate and inspect fleets (12)</option><option value="development">Develop robot software (38)</option><option value="evaluation-safety">Evaluate behaviour (12)</option><option value="none">No task established (57)</option></select></label>

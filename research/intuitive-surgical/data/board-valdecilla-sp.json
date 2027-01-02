@@ -1,0 +1,201 @@
+{
+  "version": "2026.12.29.3",
+  "template": "hospital",
+  "scope": "Independent public-record exercise by whyhumanoid. This is neither a hospital record nor an approval.",
+  "asOf": "2026-12-29",
+  "context": {
+    "date": "2026-12-29",
+    "title": "Worked review · Valdecilla · single-port colorectal programme and incremental capacity",
+    "comparator": "Existing X and Xi service and the locally appropriate non-robotic approach for comparable cases",
+    "measure": "Incremental cases, occupied theatre hours, total costs, complications and time to recovery for comparable patients.",
+    "proposal": "Editorial exercise from public sources. Reconcile technical receipt and the first case series. Ask for the eligible cohort by indication before extending the programme. A supplier obligation is not a hospital sign-off."
+  },
+  "items": [
+    {
+      "stage": "Mandate",
+      "sequence": 1,
+      "question": "What problem justifies changing care?",
+      "owner": "Clinical director and service lead",
+      "evidence": "[val-sp-need] Access routes and joint teaching · 2025-11-14",
+      "notes": "Identify which cases face a specific access limitation with the existing service and quantify that unmet need.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=5EiKLTAt9qAKkSPLGtOkf8cNuD26Vo9YZUUCfOnd3bbtUAWiWEMRaK6pFqv%2BmrAWSGCeIZrW7T%2BnspyJqpnWhTLDSerF%2F%2BVlKnTA0ctrPE73GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=8T08bF7TXGlG%2BTGlDX0g65qG3a0QwnhFb9zdIS2LWcma2qYYYPVB0kWbWcCD3TVwFvV4nD84dXIlfI5sGqXUDkwx7tLlJBV8zT8QuUxmML4ZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+      ]
+    },
+    {
+      "stage": "Evidence",
+      "sequence": 2,
+      "question": "Which outcomes justify the change?",
+      "owner": "Clinical governance and outcomes analyst",
+      "evidence": "[val-sp-colorectal] Evidence of clinical use after commissioning · Initial series, reported by 2026-12-29",
+      "notes": "Ten initial cases with a reported mean postoperative stay of two days support feasibility. Compare matched cases and include readmission and complications before claiming an improvement.",
+      "unresolved": true,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://es.linkedin.com/posts/marcos-g%C3%B3mez-ruiz-64796b76_puesta-en-marcha-del-programa-de-cirug%C3%ADa-activity-7436392913225523202-bscP"
+      ]
+    },
+    {
+      "stage": "Capacity",
+      "sequence": 3,
+      "question": "When can this room actually run?",
+      "owner": "Theatre manager and sterile services",
+      "evidence": "[val-sp-baseline] Activity before the third clinical system · 2025",
+      "notes": "The 718 procedures in 2025 preceded this SP. Split the new service into transferred work and net additional capacity by staff and list.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.humv.es/2026/02/17/valdecilla-incorpora-un-nuevo-da-vinci-de-ultima-generacion-que-refuerza-su-liderazgo-europeo-en-cirugia-robotica/",
+        "https://www.scsalud.es/w/buruaga-nuevo-robot-da-vinci-sp-en-valdecilla"
+      ]
+    },
+    {
+      "stage": "Options",
+      "sequence": 4,
+      "question": "Which alternative can deliver that service?",
+      "owner": "Procurement, biomedical engineering and the clinical leads",
+      "evidence": "[val-sp-award] Negotiating the purchase of one SP · 2025-12-26",
+      "notes": "The authority justified a technical route and received one offer. Compare the cost of the same pathway using existing equipment.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LBScvu%2Bq54EtpNKsRhxlqTpdf4bKZUnfzuq4l16k5jorl2Ku6MkLkIQ8CKqiUU2H8NDqcau91WPd5F9HbPZFDgfedjcuSO4ih73xdNrhKqK1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=l2wapUPHVi2i4Mg0gyXnx4odXBGk%2FVUMX8nOmfNdjIMSuH%2BWF6PypqCL%2BDrXQDlz0ZXsSj9DB1dBj%2FNuDi7jGJKRWL441Pa67v5exPA4RNu1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+      ]
+    },
+    {
+      "stage": "Funding",
+      "sequence": 5,
+      "question": "Who pays if volume disappoints?",
+      "owner": "Finance director and contracting authority",
+      "evidence": "[val-sp-contract] Contract 6637 and the payment trigger · 2026-01-26",
+      "notes": "Reconcile €2.3m plus €483,000 VAT with the capital authorisation. Obtain actual paid amounts and recurring instrument, staffing and service costs separately.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=oRGnIavLZodRlh93G8gnpQn0cbqKz0VvaOHpuXckNyZnXaI%2BKvFZwoxMfzfAVUQx7csDDUPiPYV7RCBGVMAhh7Syc0Zn6mPGJVNmlBqgRFaB0nvVKRzfe4rpHcnlPhSZ",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=l2wapUPHVi2i4Mg0gyXnx4odXBGk%2FVUMX8nOmfNdjIMSuH%2BWF6PypqCL%2BDrXQDlz0ZXsSj9DB1dBj%2FNuDi7jGJKRWL441Pa67v5exPA4RNu1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=5EiKLTAt9qAKkSPLGtOkf8cNuD26Vo9YZUUCfOnd3bbtUAWiWEMRaK6pFqv%2BmrAWSGCeIZrW7T%2BnspyJqpnWhTLDSerF%2F%2BVlKnTA0ctrPE73GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+      ]
+    },
+    {
+      "stage": "Agreement",
+      "sequence": 6,
+      "question": "What will count as acceptance?",
+      "owner": "Procurement, legal, privacy and security leads",
+      "evidence": "[val-sp-clock] Contradictory time limits in the same file · 2025-11 to 2026-01",
+      "notes": "Resolve the one-month and two-month wording in writing. Check the agreed start event, final delivery promise, signatories, and remedy for delay.",
+      "unresolved": true,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=oRGnIavLZodRlh93G8gnpQn0cbqKz0VvaOHpuXckNyZnXaI%2BKvFZwoxMfzfAVUQx7csDDUPiPYV7RCBGVMAhh7Syc0Zn6mPGJVNmlBqgRFaB0nvVKRzfe4rpHcnlPhSZ",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=5EiKLTAt9qAKkSPLGtOkf8cNuD26Vo9YZUUCfOnd3bbtUAWiWEMRaK6pFqv%2BmrAWSGCeIZrW7T%2BnspyJqpnWhTLDSerF%2F%2BVlKnTA0ctrPE73GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=8T08bF7TXGlG%2BTGlDX0g65qG3a0QwnhFb9zdIS2LWcma2qYYYPVB0kWbWcCD3TVwFvV4nD84dXIlfI5sGqXUDkwx7tLlJBV8zT8QuUxmML4ZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=l2wapUPHVi2i4Mg0gyXnx4odXBGk%2FVUMX8nOmfNdjIMSuH%2BWF6PypqCL%2BDrXQDlz0ZXsSj9DB1dBj%2FNuDi7jGJKRWL441Pa67v5exPA4RNu1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+      ]
+    },
+    {
+      "stage": "Site readiness",
+      "sequence": 7,
+      "question": "Can the equipment reach a prepared room?",
+      "owner": "Estates, facilities, biomedical engineering and receiving",
+      "evidence": "[val-sp-it] Interfaces and incident reporting · Tender conditions, 2025–26",
+      "notes": "Obtain the engineer’s route, room and interface acceptance records. Identify which data actually pass to local systems or remote support.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=8T08bF7TXGlG%2BTGlDX0g65qG3a0QwnhFb9zdIS2LWcma2qYYYPVB0kWbWcCD3TVwFvV4nD84dXIlfI5sGqXUDkwx7tLlJBV8zT8QuUxmML4ZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=hIkHPhlGQPP86ZLbInszH5FwtLJYPQyazUNlDx7o6ny2I85TAXUA7wBQ2o140a%2Bkydv58zyv4d0Tgza2O0zsa3kAa9hoxRBp1cXgp4JxyPPfdyQgZAdTm3EfcUAC7CJ6&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D"
+      ]
+    },
+    {
+      "stage": "Installation",
+      "sequence": 8,
+      "question": "What did the hospital receive?",
+      "owner": "Field service and hospital biomedical engineering",
+      "evidence": "[val-sp-test] SP on site and under test · 2026-02-17",
+      "notes": "The equipment was in testing in February. Obtain signed conformity, serial numbers, installed software, payment date and the effective warranty start.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.humv.es/2026/02/17/valdecilla-incorpora-un-nuevo-da-vinci-de-ultima-generacion-que-refuerza-su-liderazgo-europeo-en-cirugia-robotica/",
+        "https://www.scsalud.es/w/buruaga-nuevo-robot-da-vinci-sp-en-valdecilla",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=oRGnIavLZodRlh93G8gnpQn0cbqKz0VvaOHpuXckNyZnXaI%2BKvFZwoxMfzfAVUQx7csDDUPiPYV7RCBGVMAhh7Syc0Zn6mPGJVNmlBqgRFaB0nvVKRzfe4rpHcnlPhSZ"
+      ]
+    },
+    {
+      "stage": "Competency",
+      "sequence": 9,
+      "question": "Who is authorised for this operation?",
+      "owner": "Medical director, credentialing committee, nursing and education leads",
+      "evidence": "[val-sp-training] Training in the awarded package · Tender conditions, 2025–26",
+      "notes": "At least two weeks per system, including one in person, was specified. Verify attendance, supervised experience and independent local permissions by role.",
+      "unresolved": true,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=8T08bF7TXGlG%2BTGlDX0g65qG3a0QwnhFb9zdIS2LWcma2qYYYPVB0kWbWcCD3TVwFvV4nD84dXIlfI5sGqXUDkwx7tLlJBV8zT8QuUxmML4ZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=oRGnIavLZodRlh93G8gnpQn0cbqKz0VvaOHpuXckNyZnXaI%2BKvFZwoxMfzfAVUQx7csDDUPiPYV7RCBGVMAhh7Syc0Zn6mPGJVNmlBqgRFaB0nvVKRzfe4rpHcnlPhSZ"
+      ]
+    },
+    {
+      "stage": "Rehearsal",
+      "sequence": 10,
+      "question": "Can the entire team recover safely?",
+      "owner": "Theatre lead, anaesthesia, engineering and risk manager",
+      "evidence": "[val-sp-service] Theatre works, maintenance and repairs · Tender conditions, 2025–26",
+      "notes": "Confirm out-of-hours cover, restoration commitments, sterile backup and rehearsal of loss of availability. A response deadline is different from restoration.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=8T08bF7TXGlG%2BTGlDX0g65qG3a0QwnhFb9zdIS2LWcma2qYYYPVB0kWbWcCD3TVwFvV4nD84dXIlfI5sGqXUDkwx7tLlJBV8zT8QuUxmML4ZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=5EiKLTAt9qAKkSPLGtOkf8cNuD26Vo9YZUUCfOnd3bbtUAWiWEMRaK6pFqv%2BmrAWSGCeIZrW7T%2BnspyJqpnWhTLDSerF%2F%2BVlKnTA0ctrPE73GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=oRGnIavLZodRlh93G8gnpQn0cbqKz0VvaOHpuXckNyZnXaI%2BKvFZwoxMfzfAVUQx7csDDUPiPYV7RCBGVMAhh7Syc0Zn6mPGJVNmlBqgRFaB0nvVKRzfe4rpHcnlPhSZ"
+      ]
+    },
+    {
+      "stage": "First use",
+      "sequence": 11,
+      "question": "Who can pause or stop the list?",
+      "owner": "Accountable consultant, anaesthesia lead and theatre coordinator",
+      "evidence": "[val-sp-colorectal] Evidence of clinical use after commissioning · Initial series, reported by 2026-12-29",
+      "notes": "The clinical team describes the first ten cases. Check the dated first-list record and whether the same cases are counted in another service.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://es.linkedin.com/posts/marcos-g%C3%B3mez-ruiz-64796b76_puesta-en-marcha-del-programa-de-cirug%C3%ADa-activity-7436392913225523202-bscP"
+      ]
+    },
+    {
+      "stage": "Renewal",
+      "sequence": 12,
+      "question": "Scale, correct, pause or exit?",
+      "owner": "Programme board and independent audit lead",
+      "evidence": "[val-sp-service] Theatre works, maintenance and repairs · Tender conditions, 2025–26",
+      "notes": "Identify who services the equipment after the change in distribution, compare response with downtime and review the cost per additional completed case.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=8T08bF7TXGlG%2BTGlDX0g65qG3a0QwnhFb9zdIS2LWcma2qYYYPVB0kWbWcCD3TVwFvV4nD84dXIlfI5sGqXUDkwx7tLlJBV8zT8QuUxmML4ZyAJWGsSt0OzTSTyw9JAs&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=5EiKLTAt9qAKkSPLGtOkf8cNuD26Vo9YZUUCfOnd3bbtUAWiWEMRaK6pFqv%2BmrAWSGCeIZrW7T%2BnspyJqpnWhTLDSerF%2F%2BVlKnTA0ctrPE73GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+        "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=oRGnIavLZodRlh93G8gnpQn0cbqKz0VvaOHpuXckNyZnXaI%2BKvFZwoxMfzfAVUQx7csDDUPiPYV7RCBGVMAhh7Syc0Zn6mPGJVNmlBqgRFaB0nvVKRzfe4rpHcnlPhSZ"
+      ]
+    }
+  ],
+  "budget": null,
+  "comparison": null
+}

@@ -26,7 +26,9 @@ Free experiment at `/simulators/labs/robot-agent-lab/`. Three tasks share one DO
 
 Engines: Rapier 3D 0.21.0 through `simulators/assets/rapier/physics.js` (build `05daf753f9af`); MuJoCo 4.0.1 WASM through the unchanged Humanoid Skills core and worker (`codeSha256` 44921a4a…). Node 22.24.0, Playwright 1.62.1 with the preinstalled Chromium.
 
-## Checks (all run in CI, step "Robot Agent Lab contract, fixtures and browser checks")
+## Local checks
+
+Run these commands to check the preview locally. This draft also includes a dedicated Agent Lab step in the CI proposal.
 
 ```bash
 node --no-warnings tools/robot-agent-lab.mjs --check
@@ -38,12 +40,12 @@ node --no-warnings --test tools/test-robot-agent-lab.mjs tools/test-robot-agent-
 node tools/verify-robot-agent-lab.mjs
 ```
 
-Not in CI because of its length: the full batch (36.7 minutes at concurrency 3). `validate` re-checks the stored batch against the Humanoid Skills batch contract, and `batch-sample --rows 0,50,99` recomputes chosen rows in about a minute and compares them byte for byte.
+The full batch took 36.7 minutes at concurrency 3 in the original evaluation. `validate` re-checks the stored batch against the Humanoid Skills batch contract, and `batch-sample --rows 0,50,99` recomputes chosen rows in about a minute and compares them byte for byte.
 
 ## Stored facts
 
 - Grip: 11 N per jaw is not held from 2.500 s (minimum lift 148.01 mm against 160 mm); 12 N is held (minimum lift 179.22 mm). Hidden friction stays out of every observation until the episode ends.
-- G1 paired runs: offset −5/0 mm, mass 0.6 kg, friction 0.6. The same pickup is delivered with the default target and not delivered with the target moved to centerXm −0.85: delivery margin about −0.0674 m at 9.4 s.
+- G1 paired runs: box offset −5 cm in X and 0 cm in Y, mass 0.6 kg, friction 0.6. The same pickup is delivered with the default target and not delivered with the target moved to centerXm −0.85: delivery margin about −0.0674 m at 9.4 s.
 - G1 batch (seed 20261218): 100 runs, 93 pickups, 34 delivered, 0 falls. The 59 picked-up boxes that are not delivered all fail the upright check, and 15 of them also end outside the zone. A pickup-only rule accepts those 59 (false acceptances by the rule) and rejects the 7 runs without a pickup; the evidence-aware rule records 34 correct acceptances, 66 correct rejections and no false decisions. They are a rule's errors on recorded runs, not mistakes of any language model.
 - Dispatch (illustrative timings, 120 s, 1 position, 1 AMR, 4 boxes per pallet): (6, 42), (3, 42) and (6, 18) are compared; the target (at least 4 pallets at dispatch, 0 blocked seconds at 6 s per box) is met for integer AMR cycles from 10 to 24 s.
 

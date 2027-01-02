@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-yanshee-249/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -32,7 +32,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Yanshee; confirmed on the UBTECH product page, checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2018 | UBTECH prospectus / HKEX | Yanshee product introduction | https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1229/11018852/sehk23082502236.pdf#page=45 | Scope: Issuer prospectus explicitly says Yanshee humanoid educational robot launched in 2018.

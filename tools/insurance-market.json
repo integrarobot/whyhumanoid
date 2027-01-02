@@ -1,0 +1,2041 @@
+{
+  "date": "2026-12-31",
+  "version": 7,
+  "baseYear": 2025,
+  "units": "Annualised USD at 2025 prices per year-end machine with identifiable paid coverage. Scenario estimate. Written premium totals remain unobserved.",
+  "cases": [
+    "Slow",
+    "Working",
+    "Expansion"
+  ],
+  "segments": [
+    {
+      "id": "industrial",
+      "label": "Industrial",
+      "long": "Industrial robots",
+      "base": 5079078,
+      "metric": "stock",
+      "source": "ifr",
+      "kept": 100,
+      "growth": [
+        [
+          4,
+          3
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "take": [
+        [
+          6,
+          10
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          30,
+          45
+        ]
+      ],
+      "usd": [
+        90,
+        200,
+        350
+      ],
+      "cover": "Equipment damage or breakdown on a scheduled machine. The existing factory policy may already absorb the risk.",
+      "reason": "The working path extends IFR’s 7% stock outlook one year through 2030, then slows. This is the first category allocated in the model. A separate price on one in four machines in 2035 assumes most still sit inside wider policies."
+    },
+    {
+      "id": "humanoid",
+      "label": "Humanoids",
+      "long": "Humanoid robots",
+      "base": 15000,
+      "metric": "shipments",
+      "source": "omdia",
+      "kept": 70,
+      "units": [
+        [
+          30000,
+          100000,
+          250000
+        ],
+        [
+          60000,
+          350000,
+          1400000
+        ],
+        [
+          100000,
+          700000,
+          4000000
+        ]
+      ],
+      "life": [
+        3,
+        4,
+        5
+      ],
+      "take": [
+        [
+          10,
+          15
+        ],
+        [
+          30,
+          45
+        ],
+        [
+          50,
+          65
+        ]
+      ],
+      "usd": [
+        300,
+        650,
+        900
+      ],
+      "cover": "Physical damage during declared operations. Liability, transport and lost bookings require separate evidence.",
+      "reason": "The 2030 working case halves a 700,000 shipment benchmark. The 2035 working case uses an early 1.4m shipment projection. We set aside 30% for possible overlap with other categories, using the industrial application mix only as a stress test."
+    },
+    {
+      "id": "logistics",
+      "label": "Logistics",
+      "long": "Transport and logistics",
+      "base": 117500,
+      "metric": "sales",
+      "source": "ifrservice",
+      "kept": 90,
+      "growth": [
+        [
+          5,
+          3
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "life": [
+        4,
+        5,
+        6
+      ],
+      "take": [
+        [
+          10,
+          15
+        ],
+        [
+          30,
+          45
+        ],
+        [
+          55,
+          70
+        ]
+      ],
+      "usd": [
+        120,
+        225,
+        400
+      ],
+      "cover": "Site or delivery liability for the mobile platform. Charge a mounted industrial arm only to the industrial segment.",
+      "reason": "The working path moderates the reported 21% sales increase. Ten per cent is reserved for packages or systems already counted. A few concentrated fleet buyers could bring many machines under one contract."
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer",
+      "long": "Consumer service robots",
+      "base": 34200000,
+      "metric": "sales",
+      "source": "ifrservice",
+      "kept": 100,
+      "growth": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          10,
+          7
+        ]
+      ],
+      "life": [
+        3,
+        4,
+        5
+      ],
+      "take": [
+        [
+          0.5,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "usd": [
+        8,
+        15,
+        22
+      ],
+      "cover": "A paid damage or theft add-on. Exclude warranties, repair subscriptions and unpriced contents coverage.",
+      "reason": "A broad sample dominated by cleaning devices. We treat consumer sales as a distinct category and allow for crossover in humanoids. Low replacement costs and existing home cover limit the incentive to buy a separate policy."
+    },
+    {
+      "id": "surgery",
+      "label": "Surgery",
+      "long": "Surgery · da Vinci only",
+      "base": 11106,
+      "metric": "stock",
+      "source": "isrg10",
+      "kept": 75,
+      "growth": [
+        [
+          5,
+          3
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          13,
+          10
+        ]
+      ],
+      "take": [
+        [
+          5,
+          8
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          30,
+          40
+        ]
+      ],
+      "usd": [
+        1600,
+        4800,
+        9600
+      ],
+      "cover": "Identifiable equipment cover. Exclude clinical liability, malpractice, service contracts and other manufacturers.",
+      "reason": "The installed base includes leased systems. Working growth starts below the 12% reported increase. One quarter is held out for potential overlap with industrial reporting. Both this adjustment and the dedicated share are unknown."
+    }
+  ],
+  "observations": {
+    "industrial2025": {
+      "installations": 603307,
+      "hardwareUsdBn": 18.6,
+      "stockGrowthTo2029": 7
+    },
+    "service2025": {
+      "suppliers": 238,
+      "universe": 1001,
+      "logisticsGrowth": 21,
+      "professionalApprox": 250000,
+      "fullSizeApprox": 7000,
+      "surgerySales": 8400
+    },
+    "humanoid": {
+      "industrialMix2026": 30,
+      "omdia2030Floor": 700000,
+      "omdia2031Floor": 1120000,
+      "gs2035Approx": 1400000
+    },
+    "davinci": {
+      "avgUsd": 1600000,
+      "serviceMinUsd": 95000,
+      "serviceMaxUsd": 225000
+    },
+    "drones": {
+      "usPart107": 424516,
+      "usPart107Base2030": 540845,
+      "chinaRegistered": 3287000,
+      "chinaFlightHours": 45302900,
+      "china2024": {
+        "premiumCnyM": 700,
+        "registered": 2177000,
+        "flightHours": 26667000,
+        "sources": [
+          "pingair",
+          "caac24"
+        ]
+      },
+      "korea": {
+        "source": "krkiri",
+        "release": "2026-03-23",
+        "scope": "KIRI estimate for drone liability plus the drone cover in agricultural machinery insurance. Values in KRW million. Contracts are not unique aircraft. Payment counts and amounts refer to payments, not accident cohorts or ultimate claims.",
+        "annual": [
+          {
+            "year": 2022,
+            "contracts": 6280,
+            "premiumKrwM": 6974,
+            "payments": 158,
+            "paidKrwM": 429
+          },
+          {
+            "year": 2023,
+            "contracts": 11098,
+            "premiumKrwM": 9411,
+            "payments": 255,
+            "paidKrwM": 740
+          },
+          {
+            "year": 2024,
+            "contracts": 12381,
+            "premiumKrwM": 12777,
+            "payments": 424,
+            "paidKrwM": 1660
+          }
+        ],
+        "products": [
+          {
+            "year": 2024,
+            "product": "Drone liability",
+            "contracts": 8074,
+            "premiumKrwM": 5737,
+            "paidKrwM": 82,
+            "reportedPaidPct": 5
+          },
+          {
+            "year": 2024,
+            "product": "Agricultural machinery",
+            "contracts": 4307,
+            "premiumKrwM": 7040,
+            "paidKrwM": 1578,
+            "reportedPaidPct": 95
+          }
+        ],
+        "reports": {
+          "year": 2024,
+          "accidentReports": 25,
+          "scope": "Accidents reported to regional aviation authorities. Not linked to insurance payments."
+        }
+      }
+    },
+    "outside": {
+      "premium2026Bn": [
+        0.3,
+        0.6
+      ],
+      "premium2036Bn": [
+        4.14,
+        8.27
+      ],
+      "cagr": 30
+    },
+    "usProgramme": {
+      "sources": [
+        "koopnews",
+        "koopreport"
+      ],
+      "companies": 392,
+      "fromYear": 2021,
+      "toYear": 2025,
+      "limitsUsdM": [
+        80,
+        572
+      ],
+      "comparison": [
+        2022,
+        2025
+      ],
+      "premiumPerRevenueIndex": [
+        100,
+        31
+      ],
+      "medianPolicyRateIndex": [
+        100,
+        60
+      ],
+      "priceIndex": [
+        {
+          "label": "Robotics software",
+          "value": 6
+        },
+        {
+          "label": "Drones",
+          "value": 50
+        },
+        {
+          "label": "Mobile robots (AMRs)",
+          "value": 100
+        },
+        {
+          "label": "Robot arms",
+          "value": 172
+        },
+        {
+          "label": "Delivery robots",
+          "value": 191
+        },
+        {
+          "label": "Cleaning, digging or moving loads near people",
+          "value": 360,
+          "upper": 700
+        }
+      ],
+      "cyberLossDollarsPct": 34,
+      "publicInjuryLossDollarsPct": 12,
+      "companiesEverReportingPct": 4,
+      "scope": "US robotics companies in one programme. Includes applications and quotes. Relative pricing, aggregate limits and reported loss shares cannot measure annual insured machine counts."
+    },
+    "korea": {
+      "source": "krdecree",
+      "effectiveText": "2026-12-01",
+      "reported": {
+        "source": "krreported",
+        "published": "2026-10-02",
+        "insuredMonth": "2026-09",
+        "insuredUnits": 357,
+        "fromYear": 2024,
+        "reports": 16,
+        "locations": {
+          "crosswalk": 10,
+          "sidewalk": 4,
+          "sideStreetOrParking": 2
+        },
+        "outcomes": {
+          "property": 15,
+          "injury": 1
+        },
+        "scope": "Money Today cited KIRIA for reported incidents and malfunctions. The insurance count is a separate snapshot. No matching insured exposure or claims payments were published."
+      },
+      "route": {
+        "source": "krflow",
+        "published": "2026-10-08",
+        "issued": "2026-10-07",
+        "product": "NEUBI FLOW",
+        "model": "NB015R3-F",
+        "certificate": "KIRIA-01-26-006-01",
+        "condition": "Remote approval before autonomous travel over a crosswalk without traffic lights.",
+        "scope": "Product and control-system certification. It identifies neither the insured fleet nor any robot involved in the incident series."
+      },
+      "scope": "Liability insurance or mutual cover before operating a safety-certified outdoor mobile robot."
+    },
+    "ningbo": {
+      "source": "ningbo",
+      "start": "2025-07-05",
+      "end": "2027-12-31",
+      "maxRatePct": 3,
+      "subsidyCeilingPct": 80,
+      "subsidyCapCny": 2000000,
+      "scope": "Municipal policy exploring application insurance for humanoids. Stated ceilings, conditional on eligibility. No proof of a subsidy paid."
+    }
+  },
+  "prices": {
+    "yuanPerUsd": 7.1875,
+    "usdPerEuro": 1.1306,
+    "wuhanCnyApprox": 5000,
+    "wuhanLimitCny": 500000,
+    "mowerEurFrom": 19.9,
+    "serviceExampleCny": 1600,
+    "liabilityLimitCny": 1000000,
+    "boiler": {
+      "premiumYen": 40000,
+      "sumYen": 13000000
+    },
+    "building": {
+      "premiumYen": 440000,
+      "sumYen": 313900000
+    },
+    "droneFromUsd": 750
+  },
+  "motor": {
+    "ireland": {
+      "online": {
+        "source": "iequotes",
+        "month": "2026-06",
+        "insurers": 8,
+        "marketShareAbovePct": 90,
+        "pair": [
+          1,
+          10
+        ],
+        "additionalPenaltyPoints": 6,
+        "profiles": [
+          {
+            "profile": 1,
+            "valueEur": 28000,
+            "carYear": 2023,
+            "annualKm": 20000,
+            "lowEur": 334.74,
+            "medianEur": 442.165,
+            "highEur": 554.52
+          },
+          {
+            "profile": 2,
+            "valueEur": 15000,
+            "carYear": 2017,
+            "annualKm": 18000,
+            "lowEur": 322.67,
+            "medianEur": 461.745,
+            "highEur": 617.41
+          },
+          {
+            "profile": 3,
+            "valueEur": 13000,
+            "carYear": 2016,
+            "annualKm": 15000,
+            "lowEur": 384.04,
+            "medianEur": 463.755,
+            "highEur": 705.57
+          },
+          {
+            "profile": 4,
+            "valueEur": 7000,
+            "carYear": 2015,
+            "annualKm": 16000,
+            "lowEur": 323.23,
+            "medianEur": 487.015,
+            "highEur": 1155.1
+          },
+          {
+            "profile": 5,
+            "valueEur": 20000,
+            "carYear": 2019,
+            "annualKm": 15000,
+            "lowEur": 372.16,
+            "medianEur": 523.05,
+            "highEur": 833
+          },
+          {
+            "profile": 6,
+            "valueEur": 20000,
+            "carYear": 2021,
+            "annualKm": 15000,
+            "lowEur": 416.51,
+            "medianEur": 525.44,
+            "highEur": 644.1
+          },
+          {
+            "profile": 7,
+            "valueEur": 12000,
+            "carYear": 2019,
+            "annualKm": 5000,
+            "lowEur": 360.28,
+            "medianEur": 610.75,
+            "highEur": 905.02
+          },
+          {
+            "profile": 8,
+            "valueEur": 35000,
+            "carYear": 2022,
+            "annualKm": 10000,
+            "lowEur": 490.92,
+            "medianEur": 614.835,
+            "highEur": 1130.62
+          },
+          {
+            "profile": 9,
+            "valueEur": 24000,
+            "carYear": 2020,
+            "annualKm": 25000,
+            "lowEur": 507.44,
+            "medianEur": 619.465,
+            "highEur": 864.01
+          },
+          {
+            "profile": 10,
+            "valueEur": 28000,
+            "carYear": 2023,
+            "annualKm": 20000,
+            "lowEur": 520.78,
+            "medianEur": 620.55,
+            "highEur": 720.87
+          },
+          {
+            "profile": 11,
+            "valueEur": 35000,
+            "carYear": 2022,
+            "annualKm": 20000,
+            "lowEur": 516.94,
+            "medianEur": 629.285,
+            "highEur": 910.43
+          },
+          {
+            "profile": 12,
+            "valueEur": 23000,
+            "carYear": 2021,
+            "annualKm": 4000,
+            "lowEur": 385.16,
+            "medianEur": 629.29,
+            "highEur": 800.49
+          },
+          {
+            "profile": 13,
+            "valueEur": 12000,
+            "carYear": 2017,
+            "annualKm": 15000,
+            "lowEur": 592.61,
+            "medianEur": 673.92,
+            "highEur": 980.29
+          },
+          {
+            "profile": 14,
+            "valueEur": 7000,
+            "carYear": 2013,
+            "annualKm": 5000,
+            "lowEur": 834.28,
+            "medianEur": 1377.26,
+            "highEur": 4909.37
+          },
+          {
+            "profile": 15,
+            "valueEur": 11000,
+            "carYear": 2018,
+            "annualKm": 20000,
+            "lowEur": 951.02,
+            "medianEur": 1679.845,
+            "highEur": 3138.74
+          },
+          {
+            "profile": 16,
+            "valueEur": 5000,
+            "carYear": 2012,
+            "annualKm": 9000,
+            "lowEur": 1344.91,
+            "medianEur": 1732.84,
+            "highEur": 3848.75
+          }
+        ]
+      },
+      "switching": {
+        "source": "iequotes",
+        "fromMonth": "2026-06",
+        "throughMonth": "2026-08",
+        "surveySize": 127,
+        "switchedPct": 9
+      },
+      "annual": {
+        "source": "iencid",
+        "year": 2025,
+        "premiumsSamplePct": 97,
+        "claimsSamplePct": 94,
+        "incomeSamplePct": 94,
+        "claims": {
+          "writtenPerPolicyEur": 655,
+          "claimsPerPolicyEur": 424,
+          "lossRatioPct": 67,
+          "grossCombinedPct": 93,
+          "netCombinedPct": 94,
+          "currentGrossPct": 99.1,
+          "currentNetPct": 99.1,
+          "beforeInterestTaxPct": 7,
+          "afterTaxPct": 5
+        },
+        "income": {
+          "earnedEurM": 1545,
+          "investmentEurM": 83,
+          "otherIncomeEurM": 23,
+          "underwritingEurM": -1432,
+          "reinsuranceEurM": -52,
+          "otherExpensesEurM": -38,
+          "interestTaxEurM": -23,
+          "ifrs17EurM": -17,
+          "beforeInterestTaxEurM": 112,
+          "afterTaxEurM": 89
+        },
+        "underwritingCosts": {
+          "incurredEurM": -926,
+          "handlingEurM": -87,
+          "mibiEurM": -53,
+          "commissionEurM": -116,
+          "managementEurM": -249
+        },
+        "distribution": {
+          "directPct": 36,
+          "relatedPct": 16,
+          "thirdPartyPct": 48,
+          "thirdPartySalesPct": 10,
+          "thirdPartyServicesPct": 2,
+          "thirdPartyTotalPct": 12
+        },
+        "profit": [
+          {
+            "year": 2016,
+            "currentEurM": 17.5,
+            "priorEurM": -49.8,
+            "operatingEurM": -32.3
+          },
+          {
+            "year": 2017,
+            "currentEurM": 127.2,
+            "priorEurM": -35.4,
+            "operatingEurM": 91.8
+          },
+          {
+            "year": 2018,
+            "currentEurM": 84.6,
+            "priorEurM": 50.3,
+            "operatingEurM": 134.9
+          },
+          {
+            "year": 2019,
+            "currentEurM": 61.5,
+            "priorEurM": 89.3,
+            "operatingEurM": 150.8
+          },
+          {
+            "year": 2020,
+            "currentEurM": 70.9,
+            "priorEurM": 87.5,
+            "operatingEurM": 158.5
+          },
+          {
+            "year": 2021,
+            "currentEurM": 129.9,
+            "priorEurM": 64.5,
+            "operatingEurM": 194.5
+          },
+          {
+            "year": 2022,
+            "currentEurM": 59.7,
+            "priorEurM": 100.8,
+            "operatingEurM": 160.5
+          },
+          {
+            "year": 2023,
+            "currentEurM": -18.2,
+            "priorEurM": 123.2,
+            "operatingEurM": 105
+          },
+          {
+            "year": 2024,
+            "currentEurM": 14.1,
+            "priorEurM": 59.5,
+            "operatingEurM": 73.6
+          },
+          {
+            "year": 2025,
+            "currentEurM": 39.3,
+            "priorEurM": 49.4,
+            "operatingEurM": 88.7
+          }
+        ]
+      }
+    },
+    "timeExample": {
+      "source": "naictime",
+      "classification": "Illustration of calendar exposure, not a price observation",
+      "effective": "2008-10-01",
+      "contractMonths": 6,
+      "cars": 2,
+      "writtenUsd": 600,
+      "monthsCovered": [
+        3,
+        1
+      ],
+      "earnedUsd": [
+        300,
+        100
+      ],
+      "refundUsd": 200
+    },
+    "world": [
+      {
+        "year": 2022,
+        "personal": 650,
+        "commercial": 210,
+        "source": "sigma23"
+      },
+      {
+        "year": 2023,
+        "personal": 680,
+        "commercial": 210,
+        "source": "sigma24"
+      },
+      {
+        "year": 2024,
+        "personal": 725,
+        "commercial": 225,
+        "source": "sigma25"
+      },
+      {
+        "year": 2025,
+        "personal": 784,
+        "commercial": 211,
+        "source": "sigma26"
+      }
+    ],
+    "nonLife2025Bn": 4772,
+    "realGrowth2025": 2.4,
+    "realOutlook": [
+      0.6,
+      0.4
+    ],
+    "usWritten": [
+      {
+        "year": 2020,
+        "liability": {
+          "premium": 143224191402,
+          "carYears": 226878478,
+          "average": 631.28
+        },
+        "collision": {
+          "premium": 63226737871,
+          "carYears": 170398478,
+          "average": 371.05
+        },
+        "comprehensive": {
+          "premium": 31261209530,
+          "carYears": 179188851,
+          "average": 174.46
+        },
+        "expenditure": 1047.75,
+        "combined": 1176.79
+      },
+      {
+        "year": 2021,
+        "liability": {
+          "premium": 146635442625,
+          "carYears": 232118214,
+          "average": 631.73
+        },
+        "collision": {
+          "premium": 66394188601,
+          "carYears": 175908230,
+          "average": 377.44
+        },
+        "comprehensive": {
+          "premium": 33209430446,
+          "carYears": 184514514,
+          "average": 179.98
+        },
+        "expenditure": 1060.83,
+        "combined": 1189.15
+      },
+      {
+        "year": 2022,
+        "liability": {
+          "premium": 154032260045,
+          "carYears": 233051959,
+          "average": 660.94
+        },
+        "collision": {
+          "premium": 71399965862,
+          "carYears": 178303888,
+          "average": 400.44
+        },
+        "comprehensive": {
+          "premium": 36659647053,
+          "carYears": 186833884,
+          "average": 196.22
+        },
+        "expenditure": 1124.61,
+        "combined": 1257.59
+      },
+      {
+        "year": 2023,
+        "liability": {
+          "premium": 173480709667,
+          "carYears": 235568929,
+          "average": 736.43
+        },
+        "collision": {
+          "premium": 83546161398,
+          "carYears": 180269958,
+          "average": 463.45
+        },
+        "comprehensive": {
+          "premium": 44880775625,
+          "carYears": 188077873,
+          "average": 238.63
+        },
+        "expenditure": 1281.61,
+        "combined": 1438.51
+      },
+      {
+        "year": 2024,
+        "liability": {
+          "premium": 193700840288,
+          "carYears": 238174969,
+          "average": 813.27
+        },
+        "collision": {
+          "premium": 93836827744,
+          "carYears": 181717842,
+          "average": 516.39
+        },
+        "comprehensive": {
+          "premium": 53441790540,
+          "carYears": 188741530,
+          "average": 283.15
+        },
+        "expenditure": 1431.63,
+        "combined": 1612.81
+      }
+    ],
+    "usPaid": [
+      {
+        "year": 2015,
+        "bodily": [
+          0.89,
+          17014
+        ],
+        "property": [
+          3.45,
+          3628
+        ],
+        "collision": [
+          6.01,
+          3377
+        ],
+        "comprehensive": [
+          2.62,
+          1679
+        ]
+      },
+      {
+        "year": 2016,
+        "bodily": [
+          1.04,
+          16082
+        ],
+        "property": [
+          3.41,
+          3969
+        ],
+        "collision": [
+          5.51,
+          3454
+        ],
+        "comprehensive": [
+          2.3,
+          1951
+        ]
+      },
+      {
+        "year": 2017,
+        "bodily": [
+          1.06,
+          16234
+        ],
+        "property": [
+          3.16,
+          3797
+        ],
+        "collision": [
+          5.98,
+          3517
+        ],
+        "comprehensive": [
+          2.86,
+          1811
+        ]
+      },
+      {
+        "year": 2018,
+        "bodily": [
+          0.94,
+          18213
+        ],
+        "property": [
+          3.09,
+          4174
+        ],
+        "collision": [
+          4.92,
+          3665
+        ],
+        "comprehensive": [
+          2.7,
+          1806
+        ]
+      },
+      {
+        "year": 2019,
+        "bodily": [
+          0.93,
+          19151
+        ],
+        "property": [
+          3.14,
+          4326
+        ],
+        "collision": [
+          5,
+          3828
+        ],
+        "comprehensive": [
+          2.99,
+          1796
+        ]
+      },
+      {
+        "year": 2020,
+        "bodily": [
+          0.78,
+          20769
+        ],
+        "property": [
+          2.39,
+          4703
+        ],
+        "collision": [
+          3.93,
+          3854
+        ],
+        "comprehensive": [
+          2.91,
+          1918
+        ]
+      },
+      {
+        "year": 2021,
+        "bodily": [
+          0.68,
+          23592
+        ],
+        "property": [
+          2.28,
+          5036
+        ],
+        "collision": [
+          4.31,
+          4583
+        ],
+        "comprehensive": [
+          3.35,
+          1947
+        ]
+      },
+      {
+        "year": 2022,
+        "bodily": [
+          0.7,
+          24681
+        ],
+        "property": [
+          2.54,
+          6024
+        ],
+        "collision": [
+          4.48,
+          5377
+        ],
+        "comprehensive": [
+          3.78,
+          2175
+        ]
+      },
+      {
+        "year": 2023,
+        "bodily": [
+          0.78,
+          26178
+        ],
+        "property": [
+          2.59,
+          6554
+        ],
+        "collision": [
+          4.48,
+          5521
+        ],
+        "comprehensive": [
+          4.08,
+          2305
+        ]
+      },
+      {
+        "year": 2024,
+        "bodily": [
+          0.8,
+          28278
+        ],
+        "property": [
+          2.5,
+          6770
+        ],
+        "collision": [
+          4.16,
+          5489
+        ],
+        "comprehensive": [
+          3.95,
+          2306
+        ]
+      }
+    ],
+    "spain": [
+      {
+        "year": 2021,
+        "earnedEurM": 11385,
+        "benefitsHandling": 69.3,
+        "reserveChange": 1.93,
+        "loss": 71.23,
+        "acquisition": 17.06,
+        "admin": 4.32,
+        "reinsurance": 1.65,
+        "combined": 92.61,
+        "netTechnical": 6.02,
+        "netFinancial": 2.7,
+        "netAccount": 8.72
+      },
+      {
+        "year": 2022,
+        "earnedEurM": 11364,
+        "benefitsHandling": 74.66,
+        "reserveChange": 1.86,
+        "loss": 76.51,
+        "acquisition": 16.58,
+        "admin": 4.2,
+        "reinsurance": 0.92,
+        "combined": 97.29,
+        "netTechnical": 2.11,
+        "netFinancial": 3.03,
+        "netAccount": 5.14
+      },
+      {
+        "year": 2023,
+        "earnedEurM": 11814,
+        "benefitsHandling": 77.14,
+        "reserveChange": 2.98,
+        "loss": 80.12,
+        "acquisition": 16.56,
+        "admin": 3.94,
+        "reinsurance": 1.01,
+        "combined": 100.61,
+        "netTechnical": -1.7,
+        "netFinancial": 3.22,
+        "netAccount": 1.51
+      },
+      {
+        "year": 2024,
+        "earnedEurM": 12677,
+        "benefitsHandling": 75.31,
+        "reserveChange": 5.25,
+        "loss": 80.56,
+        "acquisition": 16.21,
+        "admin": 3.48,
+        "reinsurance": 1.22,
+        "combined": 100.25,
+        "netTechnical": -1.58,
+        "netFinancial": 3.77,
+        "netAccount": 2.19
+      },
+      {
+        "year": 2025,
+        "earnedEurM": 13794,
+        "benefitsHandling": 71.08,
+        "reserveChange": 6.58,
+        "loss": 77.66,
+        "acquisition": 16.13,
+        "admin": 3.24,
+        "reinsurance": 1.54,
+        "combined": 97.03,
+        "netTechnical": 1.68,
+        "netFinancial": 4.16,
+        "netAccount": 5.83
+      }
+    ],
+    "esMix2024": [
+      {
+        "cover": "Roadside assistance",
+        "events": 40.27,
+        "payouts": 6.52,
+        "meanEur": 149
+      },
+      {
+        "cover": "Own damage",
+        "events": 21.39,
+        "payouts": 25.33,
+        "meanEur": 1090
+      },
+      {
+        "cover": "Third-party property",
+        "events": 15.85,
+        "payouts": 23.48,
+        "meanEur": 1363
+      },
+      {
+        "cover": "Glass",
+        "events": 13.94,
+        "payouts": 7.11,
+        "meanEur": 470
+      },
+      {
+        "cover": "Third-party injury",
+        "events": 4.26,
+        "payouts": 33.45,
+        "meanEur": 7218
+      },
+      {
+        "cover": "Legal defence",
+        "events": 1.82,
+        "payouts": 0.88,
+        "meanEur": 444
+      },
+      {
+        "cover": "Theft",
+        "events": 1.02,
+        "payouts": 1.51,
+        "meanEur": 1361
+      },
+      {
+        "cover": "Recovery action",
+        "events": 0.92,
+        "payouts": 0.32,
+        "meanEur": 322
+      },
+      {
+        "cover": "Driver injury",
+        "events": 0.41,
+        "payouts": 0.84,
+        "meanEur": 1871
+      },
+      {
+        "cover": "Fire",
+        "events": 0.12,
+        "payouts": 0.56,
+        "meanEur": 4436
+      },
+      {
+        "cover": "Licence loss",
+        "events": 0.01,
+        "payouts": 0.01,
+        "meanEur": 887
+      }
+    ],
+    "esCost2024M": 10189,
+    "esInsuredQ42025": 34723151,
+    "esLiabilityPct": 50.62,
+    "naic2025": [
+      {
+        "line": "Private passenger",
+        "written": 371041999429,
+        "earned": 369592133646,
+        "loss": 61.49,
+        "withDefence": 63.36,
+        "top5": 65.14
+      },
+      {
+        "line": "Commercial",
+        "written": 77105307967,
+        "earned": 74728198755,
+        "loss": 66.81,
+        "withDefence": 73.61,
+        "top5": 31.69
+      }
+    ],
+    "progressive2025": [
+      {
+        "channel": "Agency",
+        "autoShare": 42,
+        "vehicleLoss": 65.3,
+        "expenses": 20.1,
+        "combined": 85.4
+      },
+      {
+        "channel": "Direct",
+        "autoShare": 58,
+        "vehicleLoss": 68,
+        "expenses": 22.1,
+        "combined": 90.1
+      }
+    ],
+    "uk2025": {
+      "payoutGbpBn": 11.9,
+      "vehicleDamageApproxGbpBn": 7.5,
+      "claimsM": 2.5,
+      "q4Average": 559
+    },
+    "cnNev2025": {
+      "unitsM": 43.58,
+      "premiumsCnyBn": 190,
+      "limitsCnyTn": 159,
+      "underwritingCnyBn": -5.6,
+      "modelsOver100": 143
+    },
+    "picc": [
+      {
+        "year": 2024,
+        "revenueCnyM": 294701,
+        "underwritingCnyM": 9285,
+        "loss": 72.6,
+        "expenses": 24.2,
+        "combined": 96.8
+      },
+      {
+        "year": 2025,
+        "revenueCnyM": 305335,
+        "underwritingCnyM": 14258,
+        "loss": 74.4,
+        "expenses": 20.9,
+        "combined": 95.3
+      }
+    ],
+    "uk2026": [
+      {
+        "source": "abi261",
+        "quarter": "Q1",
+        "payoutGbpBn": 2.9,
+        "averagePriceGbp": 560,
+        "averageClaimGbp": null,
+        "windscreenGbp": null,
+        "accidentalDamageGbp": 3699
+      },
+      {
+        "source": "abi262",
+        "quarter": "Q2",
+        "payoutGbpBn": 3.2,
+        "averagePriceGbp": 566,
+        "averageClaimGbp": 4900,
+        "windscreenGbp": 283,
+        "accidentalDamageGbp": null
+      },
+      {
+        "source": "abi263",
+        "quarter": "Q3",
+        "payoutGbpBn": 3.2,
+        "averagePriceGbp": 562,
+        "averageClaimGbp": 4900,
+        "windscreenGbp": 298,
+        "accidentalDamageGbp": null
+      }
+    ],
+    "korea": {
+      "source": "krfss25",
+      "comparison": "krfss24",
+      "release": "2026-03-26",
+      "status": "Provisional. Monetary amounts in KRW million. Direct written premium differs from the earned denominator of the loss and expense ratios.",
+      "annual": [
+        {
+          "year": 2016,
+          "directKrwM": 16377800,
+          "lossPct": 83,
+          "expensePct": 19.4,
+          "combinedPct": 102.4,
+          "underwritingKrwM": -341800
+        },
+        {
+          "year": 2017,
+          "directKrwM": 16816500,
+          "lossPct": 80.9,
+          "expensePct": 18.9,
+          "combinedPct": 99.8,
+          "underwritingKrwM": 26600
+        },
+        {
+          "year": 2018,
+          "directKrwM": 16665500,
+          "lossPct": 86.6,
+          "expensePct": 18.2,
+          "combinedPct": 104.8,
+          "underwritingKrwM": -723700
+        },
+        {
+          "year": 2019,
+          "directKrwM": 17516000,
+          "lossPct": 92.9,
+          "expensePct": 17.7,
+          "combinedPct": 110.6,
+          "underwritingKrwM": -1644500
+        },
+        {
+          "year": 2020,
+          "directKrwM": 19551000,
+          "lossPct": 85.7,
+          "expensePct": 16.6,
+          "combinedPct": 102.3,
+          "underwritingKrwM": -379900
+        },
+        {
+          "year": 2021,
+          "directKrwM": 20277400,
+          "lossPct": 81.5,
+          "expensePct": 16.3,
+          "combinedPct": 97.8,
+          "underwritingKrwM": 398100
+        },
+        {
+          "year": 2022,
+          "directKrwM": 20767400,
+          "lossPct": 81.2,
+          "expensePct": 16.2,
+          "combinedPct": 97.4,
+          "underwritingKrwM": 478000
+        },
+        {
+          "year": 2023,
+          "directKrwM": 21048400,
+          "lossPct": 80.7,
+          "expensePct": 16.4,
+          "combinedPct": 97.1,
+          "underwritingKrwM": 553900
+        },
+        {
+          "year": 2024,
+          "directKrwM": 20664100,
+          "lossPct": 83.8,
+          "expensePct": 16.3,
+          "combinedPct": 100.1,
+          "underwritingKrwM": -9700,
+          "investmentKrwM": 598800,
+          "totalKrwM": 589100
+        },
+        {
+          "year": 2025,
+          "directKrwM": 20289000,
+          "lossPct": 87.5,
+          "expensePct": 16.2,
+          "combinedPct": 103.7,
+          "underwritingKrwM": -708000,
+          "investmentKrwM": 803100,
+          "totalKrwM": 95100
+        }
+      ],
+      "distribution": [
+        {
+          "year": 2021,
+          "fourLargestPct": 84.7,
+          "inPersonPct": 53.9,
+          "phonePct": 17.3,
+          "onlinePct": 28.8,
+          "platformPct": null
+        },
+        {
+          "year": 2022,
+          "fourLargestPct": 84.9,
+          "inPersonPct": 51.9,
+          "phonePct": 16.5,
+          "onlinePct": 31.6,
+          "platformPct": null
+        },
+        {
+          "year": 2023,
+          "fourLargestPct": 85.3,
+          "inPersonPct": 49.7,
+          "phonePct": 16.5,
+          "onlinePct": 33.8,
+          "platformPct": null
+        },
+        {
+          "year": 2024,
+          "fourLargestPct": 85.3,
+          "inPersonPct": 47.8,
+          "phonePct": 16,
+          "onlinePct": 35.8,
+          "platformPct": 0.4
+        },
+        {
+          "year": 2025,
+          "fourLargestPct": 85,
+          "inPersonPct": 46.1,
+          "phonePct": 15.8,
+          "onlinePct": 37.4,
+          "platformPct": 0.7
+        }
+      ],
+      "companyNotes": "FSS p. 6. Reporting rows, not independent full-year entities. Carrot Jan to Sep 2025 before its October merger with Hanwha. Yebyeol (formerly MG) preliminary close. Direct totals may differ due to rounding.",
+      "firms": [
+        {
+          "label": "Samsung",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 5924200,
+              "lossPct": 81.1,
+              "underwritingKrwM": 194400
+            },
+            {
+              "year": 2024,
+              "directKrwM": 5904300,
+              "lossPct": 83.2,
+              "underwritingKrwM": 103300
+            },
+            {
+              "year": 2025,
+              "directKrwM": 5789000,
+              "lossPct": 87.6,
+              "underwritingKrwM": -146100
+            }
+          ]
+        },
+        {
+          "label": "Hyundai",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 4526900,
+              "lossPct": 79.6,
+              "underwritingKrwM": 202900
+            },
+            {
+              "year": 2024,
+              "directKrwM": 4290700,
+              "lossPct": 84.7,
+              "underwritingKrwM": 1000
+            },
+            {
+              "year": 2025,
+              "directKrwM": 4022500,
+              "lossPct": 87.1,
+              "underwritingKrwM": -92600
+            }
+          ]
+        },
+        {
+          "label": "KB",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 2938300,
+              "lossPct": 80.2,
+              "underwritingKrwM": 71900
+            },
+            {
+              "year": 2024,
+              "directKrwM": 2966500,
+              "lossPct": 83.7,
+              "underwritingKrwM": -14500
+            },
+            {
+              "year": 2025,
+              "directKrwM": 3041400,
+              "lossPct": 86.9,
+              "underwritingKrwM": -79200
+            }
+          ]
+        },
+        {
+          "label": "DB",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 4575500,
+              "lossPct": 78.3,
+              "underwritingKrwM": 269200
+            },
+            {
+              "year": 2024,
+              "directKrwM": 4457500,
+              "lossPct": 81.7,
+              "underwritingKrwM": 129100
+            },
+            {
+              "year": 2025,
+              "directKrwM": 4395200,
+              "lossPct": 86.5,
+              "underwritingKrwM": -66600
+            }
+          ]
+        },
+        {
+          "label": "Meritz",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 787800,
+              "lossPct": 80.9,
+              "underwritingKrwM": -25700
+            },
+            {
+              "year": 2024,
+              "directKrwM": 785900,
+              "lossPct": 82.6,
+              "underwritingKrwM": -45800
+            },
+            {
+              "year": 2025,
+              "directKrwM": 799700,
+              "lossPct": 86.3,
+              "underwritingKrwM": -59700
+            }
+          ]
+        },
+        {
+          "label": "Hanwha",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 702100,
+              "lossPct": 81.2,
+              "underwritingKrwM": -18500
+            },
+            {
+              "year": 2024,
+              "directKrwM": 671400,
+              "lossPct": 83.8,
+              "underwritingKrwM": -23200
+            },
+            {
+              "year": 2025,
+              "directKrwM": 816400,
+              "lossPct": 88,
+              "underwritingKrwM": -70200
+            }
+          ]
+        },
+        {
+          "label": "Lotte",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 131400,
+              "lossPct": 82,
+              "underwritingKrwM": -8700
+            },
+            {
+              "year": 2024,
+              "directKrwM": 134900,
+              "lossPct": 84.5,
+              "underwritingKrwM": -12300
+            },
+            {
+              "year": 2025,
+              "directKrwM": 136000,
+              "lossPct": 89.2,
+              "underwritingKrwM": -17900
+            }
+          ]
+        },
+        {
+          "label": "Yebyeol",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 22400,
+              "lossPct": 110.3,
+              "underwritingKrwM": -8400
+            },
+            {
+              "year": 2024,
+              "directKrwM": 20300,
+              "lossPct": 114.7,
+              "underwritingKrwM": -9000
+            },
+            {
+              "year": 2025,
+              "directKrwM": 4100,
+              "lossPct": 120.7,
+              "underwritingKrwM": -7100
+            }
+          ]
+        },
+        {
+          "label": "Heungkuk",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 123900,
+              "lossPct": 91.4,
+              "underwritingKrwM": -11400
+            },
+            {
+              "year": 2024,
+              "directKrwM": 115400,
+              "lossPct": 93.7,
+              "underwritingKrwM": -16700
+            },
+            {
+              "year": 2025,
+              "directKrwM": 142800,
+              "lossPct": 101.4,
+              "underwritingKrwM": -36200
+            }
+          ]
+        },
+        {
+          "label": "AXA",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 645100,
+              "lossPct": 89.1,
+              "underwritingKrwM": -500
+            },
+            {
+              "year": 2024,
+              "directKrwM": 623300,
+              "lossPct": 87.8,
+              "underwritingKrwM": -17000
+            },
+            {
+              "year": 2025,
+              "directKrwM": 567300,
+              "lossPct": 89.4,
+              "underwritingKrwM": -40000
+            }
+          ]
+        },
+        {
+          "label": "Hana",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 319200,
+              "lossPct": 94.8,
+              "underwritingKrwM": -39200
+            },
+            {
+              "year": 2024,
+              "directKrwM": 256800,
+              "lossPct": 92.1,
+              "underwritingKrwM": -31900
+            },
+            {
+              "year": 2025,
+              "directKrwM": 241100,
+              "lossPct": 96.8,
+              "underwritingKrwM": -44100
+            }
+          ]
+        },
+        {
+          "label": "Carrot",
+          "annual": [
+            {
+              "year": 2023,
+              "directKrwM": 351600,
+              "lossPct": 101.8,
+              "underwritingKrwM": -72100
+            },
+            {
+              "year": 2024,
+              "directKrwM": 437100,
+              "lossPct": 97.4,
+              "underwritingKrwM": -72700
+            },
+            {
+              "year": 2025,
+              "directKrwM": 333500,
+              "lossPct": 93,
+              "underwritingKrwM": -48300
+            }
+          ]
+        }
+      ],
+      "reconciliation": "FSS 2024 p. 3 differs from its summary. The sum of underwriting and investment matches both p. 1 of the 2024 release and p. 1 of the 2025 release."
+    }
+  },
+  "sources": [
+    {
+      "id": "iequotes",
+      "label": "Central Bank of Ireland · motor quotes",
+      "scope": "June 2026 online new business. Minimum, median and maximum by profile. Separate survey of 127 policyholders, June to August. Published November 2026.",
+      "url": "https://www.centralbank.ie/publication/insurance-publications/understanding-your-motor-insurance-premium"
+    },
+    {
+      "id": "iencid",
+      "label": "Central Bank of Ireland · private motor 2025",
+      "scope": "NCID report 8, October 2026. Scope and premiums pp. 5–7, loss ratio pp. 22–23, results pp. 24–25, reserves and commissions pp. 38–41. Rounded figures.",
+      "url": "https://www.centralbank.ie/docs/default-source/statistics/data-and-analysis/national-claims-information-database/ncid-private-motor-insurance-report-8.pdf#page=7"
+    },
+    {
+      "id": "naictime",
+      "label": "NAIC · Motor exposure and premium timing",
+      "scope": "2022/2023 Auto Insurance Database Report, adopted December 2025, PDF pp. 7–8. Definitions and a hypothetical cancellation, example 1. Timing assumptions for robots are our own.",
+      "url": "https://content.naic.org/sites/default/files/publication-aut-pb-auto-insurance-database.pdf?lv=true#page=7"
+    },
+    {
+      "id": "sigma26",
+      "label": "Swiss Re Institute · sigma 2/2026",
+      "scope": "Figure 11 and text below it. Global 2025 non-life and motor premiums, growth and outlook.",
+      "url": "https://www.swissre.com/dam/jcr%3A409c0f6b-ae4a-4de3-aec1-9864abb3fa62/2026-07-sri-world-insurance-sigma.pdf#page=20"
+    },
+    {
+      "id": "sigma25",
+      "label": "Swiss Re Institute · sigma 2/2025",
+      "scope": "Figure 16. Global 2024 premiums by line.",
+      "url": "https://www.swissre.com/dam/jcr%3A816af17a-c04b-49cb-8895-3c1833a28672/2025-07-swiss-re-institute-world-insurance-sigma-02-2025.pdf#page=27"
+    },
+    {
+      "id": "sigma24",
+      "label": "Swiss Re Institute · sigma 3/2024",
+      "scope": "Figure 22. Global 2023 premiums by line.",
+      "url": "https://www.swissre.com/dam/jcr%3A2d26776f-20e4-4228-8ee0-97cec2ddb3c4/sri-sigma3-2024-world-insurance.pdf#page=31"
+    },
+    {
+      "id": "sigma23",
+      "label": "Swiss Re Institute · sigma 3/2023",
+      "scope": "Figure 9. Global 2022 premiums by line.",
+      "url": "https://www.swissre.com/dam/jcr%3A0e365e0b-cb43-4c35-a72a-db4fb4a0ea51/2023-07-10-sri-sigma-world-insurance-en.pdf#page=19"
+    },
+    {
+      "id": "methodsw",
+      "label": "Swiss Re Institute · methods",
+      "scope": "Direct written premiums and real growth conventions.",
+      "url": "https://www.swissre.com/dam/jcr%3Ac1b98465-0e22-4c1a-b434-80c022f6ec62/Methodolgy_WIS.pdf"
+    },
+    {
+      "id": "motores",
+      "label": "Spain · official legal text",
+      "scope": "Royal Legislative Decree 8/2004, Articles 1 bis and 2. Scope and compulsory liability.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-18911&tn=1"
+    },
+    {
+      "id": "naicpdf",
+      "label": "NAIC · US auto supplement",
+      "scope": "Definitions and tables 1–5. Written premiums, car-years and expenditure, 2020–24.",
+      "url": "https://content.naic.org/sites/default/files/2024-adb-average-premium-supplement.pdf#page=5"
+    },
+    {
+      "id": "iii",
+      "label": "Verisk ISO via Triple-I",
+      "scope": "US paid claims by coverage and earned car-year, 2015–24. See notes 1–9.",
+      "url": "https://www.iii.org/table-chart/private-passenger-auto-insurance-losses-2015-2024-1"
+    },
+    {
+      "id": "naic",
+      "label": "NAIC · 2025 market shares",
+      "scope": "Countrywide private passenger and commercial auto. March 18, 2026 filing snapshot.",
+      "url": "https://content.naic.org/sites/default/files/research-actuarial-property-casualty-market-share.pdf#page=6"
+    },
+    {
+      "id": "prog25",
+      "label": "Progressive · 2025 Form 10-K",
+      "scope": "Underwriting Performance and Personal Auto. Channel mix and personal vehicle results.",
+      "url": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000086/pgr-20251231_d2.htm"
+    },
+    {
+      "id": "espana",
+      "label": "DGSFP · Spain, 2025",
+      "scope": "Motor chapter. Premiums, gross combined ratios and net technical and financial margins, PDF pages 157–160.",
+      "url": "https://dgsfp.mineco.gob.es/es/Publicaciones/DocumentosPublicaciones/Informe%20del%20sector%202025.pdf#page=157"
+    },
+    {
+      "id": "unefiva",
+      "label": "UNESPA · FIVA",
+      "scope": "Average number of vehicles insured in Spain in Q4 2025.",
+      "url": "https://www.unespa.es/notasdeprensa/vehiculos-asegurados-diciembre-2025/"
+    },
+    {
+      "id": "unepdf",
+      "label": "UNESPA · claims by cover",
+      "scope": "Spanish 2024 claims handled, payments and average cost, table 1.",
+      "url": "https://www.unespa.es/main-files/uploads/2026/02/NdP-Siniestros-del-seguro-de-auto-2024-FINAL.pdf#page=3"
+    },
+    {
+      "id": "abi",
+      "label": "Association of British Insurers",
+      "scope": "UK motor payments for 2025 and average cost of cover in Q4.",
+      "url": "https://www.abi.org.uk/media-hub/news-post/119-billion-paid-out-in-2025-to-support-motorists-across-25-million-claims"
+    },
+    {
+      "id": "ia2",
+      "label": "China · MOFCOM portal",
+      "scope": "2025 new energy vehicle data from the China Association of Actuaries and China Banking and Insurance Information Technology.",
+      "url": "https://tradeinservices.mofcom.gov.cn/article/tjsj/gn/202604/182466.html"
+    },
+    {
+      "id": "picc25",
+      "label": "PICC P&C · audited results",
+      "scope": "Motor segment, insurance revenue and underwriting result, 2024–25.",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032601312.pdf#page=16"
+    },
+    {
+      "id": "ifr",
+      "label": "IFR · World Robotics 2026, industrial",
+      "scope": "2025 operational stock, new installations, value and outlook to 2029.",
+      "url": "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf#page=4"
+    },
+    {
+      "id": "ifrservice",
+      "label": "IFR · 2026 service release",
+      "scope": "2025 sales for logistics, consumers, medical robots and full-size humanoids.",
+      "url": "https://ifr.org/news/global-sales-of-professional-service-robots-surge-24-percent"
+    },
+    {
+      "id": "ifr26summary",
+      "label": "IFR · World Robotics 2026, service",
+      "scope": "Humanoid reporting boundary and stage of deployment.",
+      "url": "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Service_Robots.pdf#page=6"
+    },
+    {
+      "id": "iftest",
+      "label": "IFR · Sources and Methods 2026",
+      "scope": "Double reporting and mobile manipulators, PDF pages 8–9. Sample and fleets, pages 17–19.",
+      "url": "https://ifr.org/img/worldrobotics/Sources___Methods_WR_2026_-_Service_Robots.pdf#page=8"
+    },
+    {
+      "id": "isrg10",
+      "label": "Intuitive Surgical · 2025 Form 10-K",
+      "scope": "Installed base, system selling price and annual service agreements.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm"
+    },
+    {
+      "id": "omdia",
+      "label": "Omdia · December 2026",
+      "scope": "Humanoid shipments in 2025, application mix in 2026 and 2031 projection.",
+      "url": "https://omdia.tech.informa.com/blogs/2026/dec/humanoid-robots--sensing-and-dexterity-as-key-enablers-of-commercial-scale"
+    },
+    {
+      "id": "omdiaearly",
+      "label": "Omdia · September 2026",
+      "scope": "2030 humanoid shipment projection.",
+      "url": "https://omdia.tech.informa.com/pr/2026/sep/omdia-identifies-four-forces-set-to-reshape-technology-in-2027"
+    },
+    {
+      "id": "gs",
+      "label": "Goldman Sachs Research · 2024",
+      "scope": "Early worldwide humanoid shipment scenario for 2035.",
+      "url": "https://www.goldmansachs.com/pdfs/insights/pages/gs-research/global-automation-humanoid-robot-the-ai-accelerant/report.pdf#page=1"
+    },
+    {
+      "id": "faa",
+      "label": "FAA · FY 2026–46 forecast",
+      "scope": "Nonrecreational small unmanned aircraft. Base active fleet, 2025 and 2030.",
+      "url": "https://www.faa.gov/data_research/aviation/aerospace_forecasts/2026_Emerging_Aviation_Entrants_Unmanned_Aircraft_Systems_Advanced_Air_Mobility-1.pdf#page=7"
+    },
+    {
+      "id": "caac25",
+      "label": "Civil Aviation Administration of China · 2025",
+      "scope": "2025 registered drones and operating hours.",
+      "url": "https://www.caac.gov.cn/xwzx/mhyw/art/2026/art_912810323.html"
+    },
+    {
+      "id": "fed",
+      "label": "US Federal Reserve · G.5A",
+      "scope": "2025 annual exchange rates, published January 5, 2026.",
+      "url": "https://www.federalreserve.gov/releases/g5a/20260105/"
+    },
+    {
+      "id": "wuhan2",
+      "label": "Wuhan financial office · local report",
+      "scope": "Two machines, annual physical damage premium and limit.",
+      "url": "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202511/t20251128_2684310.shtml"
+    },
+    {
+      "id": "automower",
+      "label": "HanseMerkur · Germany",
+      "scope": "Automower Protect. Model-specific annual starting price.",
+      "url": "https://www.hansemerkur.de/angebot/husqvarna/"
+    },
+    {
+      "id": "juzhibao",
+      "label": "Ju Zhi Bao · China",
+      "scope": "Service robot liability example for ten machines. Illustrative pricing only.",
+      "url": "https://www.robot-bao.com/products/"
+    },
+    {
+      "id": "tk",
+      "label": "Tokio Marine & Nichido · Japan",
+      "scope": "Two machinery examples. Boiler with accessories and office equipment.",
+      "url": "https://www.tokiomarine-nichido.co.jp/hojin/zaisan/kikai/plan.html"
+    },
+    {
+      "id": "skywatch",
+      "label": "SkyWatch · US",
+      "scope": "Drone liability pricing example. The advertised annual starting point is separate from the monthly example.",
+      "url": "https://www.skywatch.ai/blog/how-to-lower-your-drone-insurance-cost"
+    },
+    {
+      "id": "other",
+      "label": "Meticulous Research · 2026 outlook",
+      "scope": "External model of 2026 and 2036 gross written premiums. Different perimeter.",
+      "url": "https://www.meticulousresearch.com/meticulous-next/humanoid-and-industrial-robot-liability-insurance-outlook-2026-2036"
+    },
+    {
+      "id": "koopnews",
+      "label": "Koop · US underwriting sample",
+      "scope": "21 September 2026. Pricing index by use, capacity and losses. 392 firms with applications, quotes, policies or claims in 2021–25.",
+      "url": "https://www.koop.ai/news/robots-are-earning-the-worlds-trust-and-koop-has-the-data-to-prove-it"
+    },
+    {
+      "id": "koopreport",
+      "label": "Koop · report highlights",
+      "scope": "Public summary of the same sample. Liability premium per dollar of revenue, loss mix and restrictions.",
+      "url": "https://www.koop.ai/reports/in-bots-we-trust-report-2026"
+    },
+    {
+      "id": "krdecree",
+      "label": "South Korea · Article 24-3",
+      "scope": "Enforcement Decree of the Intelligent Robots Development and Distribution Promotion Act. Safety-certified outdoor mobile robots.",
+      "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=183081"
+    },
+    {
+      "id": "ningbo",
+      "label": "Ningbo · 2025 municipal measures",
+      "scope": "Section VII and closing provisions. Conditional support for humanoid application insurance. No award or payment implied.",
+      "url": "https://qf.ningbo.gov.cn/qfpt/zxfw/zc/art/2025/art_1548319206.html"
+    },
+    {
+      "id": "krreported",
+      "label": "Money Today · Korea, 2 October 2026",
+      "scope": "A September snapshot of insured outdoor mobile robots and a separate cumulative count of incidents and malfunctions since 2024. Secondary reporting.",
+      "url": "https://www.mt.co.kr/economy/2026/10/02/2026100116290748945"
+    },
+    {
+      "id": "krflow",
+      "label": "KIRIA · NEUBI FLOW certificate",
+      "scope": "Korea Institute for Robot Industry Advancement. Published 8 October 2026. Operating condition 11 applies to model NB015R3-F at crossings without traffic lights.",
+      "url": "https://www.kiria.org/portal/info/portalInfoNotiDetail.do?notiCode=NOTI_000000000001111"
+    },
+    {
+      "id": "abi261",
+      "label": "ABI · UK motor, Q1 2026",
+      "scope": "Price paid for cover, aggregate quarterly payments and accidental damage claims. Released 30 April.",
+      "url": "https://www.abi.org.uk/media-hub/news-post/motor-premiums-remain-stable-but-cost-of-repairs-still-high"
+    },
+    {
+      "id": "abi262",
+      "label": "ABI · UK motor, Q2 2026",
+      "scope": "Published quarterly totals, average claim and windscreen cost. Released 29 July.",
+      "url": "https://www.abi.org.uk/media-hub/news-post/record-32-billion-paid-out-to-support-motor-insurance-customers-in-q2-2026"
+    },
+    {
+      "id": "abi263",
+      "label": "ABI · UK motor, Q3 2026",
+      "scope": "Published quarterly totals, average claim and windscreen cost. Released 9 November.",
+      "url": "https://www.abi.org.uk/media-hub/news-post/motor-insurance-payouts-remain-at-32-billion-for-second-consecutive-quarter"
+    },
+    {
+      "id": "caac24",
+      "label": "Civil Aviation Administration of China · 2024",
+      "scope": "End-year registrations and annual flight hours in the 2024 statistical bulletin, PDF p. 14.",
+      "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TJSJ/202505/P020250515367555717699.pdf#page=14"
+    },
+    {
+      "id": "pingair",
+      "label": "Green Transport Insurance Blue Book · China",
+      "scope": "Chapter 2, PDF p. 32. Estimate of Chinese drone premiums attributed to Ping An P&C. The broader low-altitude aviation forecast includes other aircraft.",
+      "url": "https://www.pingan.com/app_upload/images/info/upload/e826bf4b-c686-45e9-bd0f-d6c325138bac.pdf#page=32"
+    },
+    {
+      "id": "krkiri",
+      "url": "https://www.kiri.or.kr/report/downloadFile.do?docId=801439#page=5",
+      "label": "KIRI · Korean drone insurance",
+      "scope": "23 March 2026, printed p. 13. Tables 4 and 5 estimate contracts, premiums, payments and the 2024 split by insurance product. Two lines only."
+    },
+    {
+      "id": "krfss25",
+      "url": "https://www.kiri.or.kr/PDF/weeklytrend/20260406/trend20260406_7.pdf#page=7",
+      "label": "Korea FSS · 2025 motor results",
+      "scope": "26 March 2026, provisional. Pages 1–3 and 6–7. Motor premiums, ratios, channels, reporting companies and earnings, 2016–25. Published in units of KRW 100 million."
+    },
+    {
+      "id": "krfss24",
+      "url": "https://kiri.or.kr/PDF/weeklytrend/20250421/trend20250421_3.pdf#page=1",
+      "label": "Korea FSS · 2024 motor results",
+      "scope": "7 April 2025, provisional. Page 1 confirms the result used for 2024. The total on p. 3 disagrees with the components and the following year’s release."
+    }
+  ]
+}

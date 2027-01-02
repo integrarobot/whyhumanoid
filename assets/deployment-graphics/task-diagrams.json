@@ -1,5 +1,5 @@
 {
-  "catalogue_snapshot": "2026-12-29T07:19:31.563Z",
+  "catalogue_snapshot": "2026-12-30T12:05:18.779Z",
   "scope": "Decision diagrams based on public sources. Editorial interpretations explain the limits of cited reports. No site verification is implied. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.",
   "guide": "Reference numbers start at 1 in the refs array of each item. A null reference marks a proposed check. A null date means the source date is unknown. Step order is editorial.",
   "items": [
@@ -2968,6 +2968,612 @@
           "title": "Pilot assembly at Beijing Humanoid Robot Innovation Center",
           "url": "https://finance.sina.com.cn/tech/discovery/2026-12-21/doc-inkevxvh1284030.shtml",
           "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/state-grid-ordos-inspection/#task-diagram",
+      "title": "What did the Ordos inspection trial cover?",
+      "steps": [
+        {
+          "label": "Assign the route",
+          "explanation": "On 14 December, a team sent a humanoid a mission through the inspection platform at the 1,000 kV Ordos substation.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Collect readings",
+          "explanation": "The report describes a visual check, meter readings, infrared measurements and checks on switch positions. The robot sent data back as it moved.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The account reports no manual intervention on site during this trial. It leaves remote oversight and repeat performance open.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Check accuracy",
+          "explanation": "Compare readings with reference measurements across repeated routes. Record missed faults and remote interventions.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many faults did the robot miss, and how often did a person have to intervene?",
+      "safety": "Who can stop the robot if it strays from its route or loses its connection?",
+      "refs": [
+        {
+          "publisher": "Zhengbeifang via Ifeng",
+          "title": "Humanoid inspection test at an ultra-high-voltage substation (Chinese)",
+          "url": "https://news.ifeng.com/c/8yvhyYcgws4",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/state-grid-beijing-cigezhuang/#task-diagram",
+      "title": "What does TianGong’s admission to the programme establish?",
+      "steps": [
+        {
+          "label": "Identify the programme",
+          "explanation": "The Beijing municipal bureau describes a power robotics validation and training facility at Cigezhuang in Daxing.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Identify the robot",
+          "explanation": "Its July notice names TianGong among eight models from seven brands. The list includes several types of robot.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The notice gives no individual result for TianGong. The equipment available at the facility cannot establish which tests this robot completed.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Request a test record",
+          "explanation": "Match the robot version, trial protocol and acceptance criteria to a dated result before evaluating performance.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which task did this version of TianGong attempt, and what was its result?",
+      "safety": "How does the facility separate training commands from live equipment controls?",
+      "refs": [
+        {
+          "publisher": "Beijing Municipal Bureau of Economy and Information Technology",
+          "title": "Beijing opens its power robotics validation facility (Chinese)",
+          "url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202607/t20260714_4761361.html",
+          "date": "2026-07-14"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/state-grid-hangzhou-vr-training/#task-diagram",
+      "title": "Who controlled the humanoids during switching practice?",
+      "steps": [
+        {
+          "label": "Identify the setting",
+          "explanation": "A Guangming Daily reporter saw three humanoids at the Hangzhou power company’s training base.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Trace the controls",
+          "explanation": "Staff wore VR headsets and moved hand controllers. The robots followed their movements during switching exercises.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "This account documents teleoperation in training. It gives no evidence that these robots operated switches on a live network.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Measure human input",
+          "explanation": "Record operator time, corrections and pauses for each exercise. Distinguish commanded movements from any automated steps.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How much operator time does one complete switching exercise require?",
+      "safety": "What prevents unintended movement if the headset view freezes or the control link drops?",
+      "refs": [
+        {
+          "publisher": "Guangming Daily via People.cn",
+          "title": "Robots support holiday power supply in Hangzhou (Chinese)",
+          "url": "https://society.people.com.cn/n1/2026/0209/c1008-40662105.html",
+          "date": "2026-02-09"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/robic-hnp-toledo/#task-diagram",
+      "title": "Where did the physical robot take part in the Toledo study?",
+      "steps": [
+        {
+          "label": "Identify the setting",
+          "explanation": "The National Hospital for Paraplegics in Toledo took part in a study of rehabilitation for children with spinal cord injuries.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Separate the interfaces",
+          "explanation": "In hospital, Robic can demonstrate exercises. At home, the therapist can assign activities on a mobile device with a virtual avatar.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The two interfaces belong to one study. The home activity provides no evidence of a second physical robot.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Check attendance",
+          "explanation": "Compare scheduled and completed hospital sessions separately from home exercises.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many supervised sessions involved the physical robot?",
+      "safety": "Who can interrupt an exercise if a child shows discomfort?",
+      "refs": [
+        {
+          "publisher": "Agencia Estatal de Investigación",
+          "title": "Robic, un robot social al servicio de la rehabilitación infantil | Agencia Estatal de Investigación",
+          "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+          "date": "2026-05-25"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/robic-nino-jesus/#task-diagram",
+      "title": "How did the Madrid study use Robic?",
+      "steps": [
+        {
+          "label": "Define the group",
+          "explanation": "The research agency describes a group of children with acquired brain injury at Hospital Infantil Universitario Niño Jesús.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Identify the activity",
+          "explanation": "The project uses a physical humanoid for supervised hospital activities and a virtual avatar for exercises at home.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The report describes an evaluation. It does not show that the children completed the programme or establish a clinical effect.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Separate the records",
+          "explanation": "Check hospital session logs against the study protocol and keep home exercises separate.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which activities did clinicians run with Robic at this hospital?",
+      "safety": "How does the hospital restrict access to session data?",
+      "refs": [
+        {
+          "publisher": "Agencia Estatal de Investigación",
+          "title": "Robic, un robot social al servicio de la rehabilitación infantil | Agencia Estatal de Investigación",
+          "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+          "date": "2026-05-25"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/robic-gaudem/#task-diagram",
+      "title": "What did the Gaudem pilot cover?",
+      "steps": [
+        {
+          "label": "Identify the pilot",
+          "explanation": "The Community of Madrid reports that 30 pupils took part in an eight-month pilot at Colegio Gaudem.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Follow the activity",
+          "explanation": "Pupils interacted with Robic during individual and group activities. Sensors helped the system adapt to their pace.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The announcement documents the Gaudem pilot. It does not establish that sessions had begun at the nine additional schools.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Verify expansion",
+          "explanation": "Request the first completed session date and the supervising team at each additional school.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Did Gaudem continue the sessions after the pilot?",
+      "safety": "Who decides when to stop an activity and what sensor data to retain?",
+      "refs": [
+        {
+          "publisher": "Comunidad de Madrid",
+          "title": "La Comunidad de Madrid amplía a diez centros educativos la robótica e IA para reforzar la atención temprana de alumnos con necesidades especiales | Comunidad de Madrid",
+          "url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+          "date": "2026-08-17"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/juande-cordoba/#task-diagram",
+      "title": "What did the Córdoba centre count?",
+      "steps": [
+        {
+          "label": "Identify the setting",
+          "explanation": "The early intervention centre at Hospital San Juan de Dios in Córdoba presented Juande, a NAO-type robot.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Follow the session",
+          "explanation": "Therapists used play and reinforcement to engage children during work on motor skills.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The centre counted children who interacted with Juande. The figure cannot establish session frequency or treatment effects.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Check frequency",
+          "explanation": "Review anonymised session counts and record how often therapists intervened.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How often did therapists use the robot after its introduction?",
+      "safety": "Who checks that the exercise area is clear before the robot moves?",
+      "refs": [
+        {
+          "publisher": "Hospital San Juan de Dios de Córdoba",
+          "title": "El CAIT del Hospital San Juan de Dios de Córdoba incorpora un robot como apoyo a sus terapias para niños con dificultades neuromotoras » Hospital San Juan de Dios",
+          "url": "https://hsjdcordoba.es/el-cait-del-hospital-san-juan-de-dios-de-cordoba-incorpora-un-robot-como-apoyo-a-sus-terapias-para-ninos-con-dificultades-neuromotoras/",
+          "date": "2024-06-27"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/juande-sevilla/#task-diagram",
+      "title": "Which activities did the Seville centre report?",
+      "steps": [
+        {
+          "label": "Identify the programme",
+          "explanation": "San Juan de Dios identified Juande as a NAO-type robot and reported that the programme was already in place in Seville in April 2024.",
+          "basis": "cited_source",
+          "reference": 2
+        },
+        {
+          "label": "Identify the role",
+          "explanation": "The agency highlighted the use of Juande to support motor and cognitive rehabilitation.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The review gives no session count for this centre. The number reported in Córdoba belongs to another site.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Check continued use",
+          "explanation": "Compare dated session records with equipment service records for this centre.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which activities continued after the quality review?",
+      "safety": "How do staff check the robot before the first session each day?",
+      "refs": [
+        {
+          "publisher": "Agencia de Calidad Sanitaria de Andalucía",
+          "title": "El Centro de Atención Infantil Temprana San Juan de Dios Sevilla obtiene el nivel Óptimo de la ACSA",
+          "url": "https://www.sspa.juntadeandalucia.es/agenciadecalidadsanitaria/cait-sjd-sevilla/",
+          "date": "2024-09-23"
+        },
+        {
+          "publisher": "San Juan de Dios",
+          "title": "La Orden Hospitalaria de San Juan de Dios presenta los programas de innovación digital que están implementando en sus centros andaluces de Atención Infantil Temprana",
+          "url": "https://sjd.es/orden-hospitalaria-san-juan-de-dios-programas-de-innovacion-digital-centros-andaluces-de-atencion-infantil-temprana/",
+          "date": "2024-04-05"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/curro-virgen-rocio/#task-diagram",
+      "title": "What does the announcement establish about Curro?",
+      "steps": [
+        {
+          "label": "Place the activity",
+          "explanation": "Virgen del Rocío used Curro in its paediatric oncohaematology ward in Seville.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Trace the transition",
+          "explanation": "In November 2023 the health service said Haru would follow Curro.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The report describes past activity. It gives neither a final session date for Curro nor a first session date for Haru.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Check the handover",
+          "explanation": "Look for separate dated session records for the two robots before assigning a transition date.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "When did staff last use Curro in a session?",
+      "safety": "How did the team check a replacement robot before use on the ward?",
+      "refs": [
+        {
+          "publisher": "Servicio Andaluz de Salud",
+          "title": "El robot Curro da paso a Haru en el Virgen del Rocío para detectar señales sociales y emocionales en los niños que padecen cáncer|Servicio Andaluz de Salud",
+          "url": "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/todas-noticia/el-robot-curro-da-paso-haru-en-el-virgen-del-rocio-para-detectar-senales-sociales-y-emocionales-en",
+          "date": "2023-11-15"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/ameca-hnf-paderborn/#task-diagram",
+      "title": "What could Ameca do at the Paderborn museum?",
+      "steps": [
+        {
+          "label": "Start a conversation",
+          "explanation": "The museum describes a visitor exhibit using ChatGPT to generate conversational replies.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Observe movement",
+          "explanation": "Ameca could move its upper body, fingers and face. Its legs remained fixed.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "This installation supports conversation in one place. It does not demonstrate walking or navigation.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Review conversations",
+          "explanation": "Sample questions that required a staff member to clarify the answer.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How often did a visitor receive a useful answer without staff assistance?",
+      "safety": "How are visitors kept clear of the moving arms?",
+      "refs": [
+        {
+          "publisher": "Heinz Nixdorf MuseumsForum",
+          "title": "HNF - Neue Attraktion im HNF: Humanoider Roboter Ameca",
+          "url": "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+          "date": "2025-07-22"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/ameca-nuremberg/#task-diagram",
+      "title": "How did the Nuremberg exhibit change?",
+      "steps": [
+        {
+          "label": "Identify the first visit",
+          "explanation": "Ameca appeared at the Zukunftsmuseum as a guest in May 2022.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Trace the return",
+          "explanation": "In 2024 the museum described Ameca returning to stay, with an AI interface for interaction.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The two appearances form one site history. The announcement gives no measure of availability during opening hours.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Check availability",
+          "explanation": "Compare scheduled exhibit hours with time available for visitor conversations.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How often was the exhibit available to visitors?",
+      "safety": "How does staff supervision change when a crowd gathers?",
+      "refs": [
+        {
+          "publisher": "Deutsches Museum",
+          "title": "Roboter AMECA im Zukunftsmuseum - Deutsches Museum",
+          "url": "https://www.deutsches-museum.de/en/nuernberg/news?cHash=f56cce393fe14c0729c4501cb9ea5b46&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=491",
+          "date": "2024-07-09"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/ameca-chm-mountain-view/#task-diagram",
+      "title": "How did Ameca fit into Chatbots Decoded?",
+      "steps": [
+        {
+          "label": "Identify the exhibit",
+          "explanation": "The Computer History Museum opened the exhibition in November 2024 in partnership with Engineered Arts for the Ameca installation.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Follow the interaction",
+          "explanation": "The museum describes visitors interacting with the humanoid in multiple languages alongside historical chatbot exhibits.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The opening announcement does not establish daily visitor numbers or continued availability.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Check language coverage",
+          "explanation": "Compare completed conversations and requests for staff help by language.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which languages could visitors use consistently?",
+      "safety": "What notice do visitors receive before speaking with the robot?",
+      "refs": [
+        {
+          "publisher": "Computer History Museum",
+          "title": "Computer History Museum Unveils “Chatbots Decoded: Exploring AI” Exhibit - CHM",
+          "url": "https://computerhistory.org/press-releases/computer-history-museum-unveils-chatbots-decoded-exploring-ai-exhibit/",
+          "date": "2024-11-20"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/pepper-uz-brussel/#task-diagram",
+      "title": "How did Pepper assist reception staff?",
+      "steps": [
+        {
+          "label": "Prepare the robot",
+          "explanation": "BruBotics at Vrije Universiteit Brussel programmed Pepper for the hospital trial.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Explain precautions",
+          "explanation": "Pepper delivered reminders in Dutch and French, using gestures and a screen to support its explanations.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The hospital describes a supervised test. The announcement does not demonstrate reduced transmission or a change in staff workload.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Measure staff input",
+          "explanation": "Compare time spent helping patients and supervising the robot with a usual reception shift.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How often did patients need clarification from reception staff?",
+      "safety": "Who takes over when a patient cannot follow the instructions?",
+      "refs": [
+        {
+          "publisher": "UZ Brussel",
+          "title": "UZ Brussel test sociale robot uit in de strijd tegen COVID-19",
+          "url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+          "date": "2020-05-26"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/changzhou-first-guidance/#task-diagram",
+      "title": "Which work can be attributed to the two robots?",
+      "steps": [
+        {
+          "label": "Identify the equipment",
+          "explanation": "The hospital introduced two humanoids known locally as Zhenzhen and Ruru in its outpatient hall.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Follow a question",
+          "explanation": "The robots used a hospital knowledge base to provide department information and directions.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The digital system had already handled more than 84,000 interactions. That total cannot be assigned to the two physical robots.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Check resolution",
+          "explanation": "Compare robot-specific requests with staff handovers and confirmed arrivals at the intended department.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many visitors reached the correct department after asking a robot?",
+      "safety": "When does a member of staff take over an ambiguous request?",
+      "refs": [
+        {
+          "publisher": "Soochow University hospital administration",
+          "title": "附三院人形导诊机器人“上岗”， 门诊服务“智”造新高度",
+          "url": "https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm",
+          "date": "2026-03-04"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/neura-founders-forum-palletizing-2026/#task-diagram",
+      "title": "Which part of palletizing did 4NE1 handle?",
+      "steps": [
+        {
+          "label": "Shared task",
+          "explanation": "NEURA reports that 4NE1 Gen 4 and MAiRA worked together on a palletizing task at its Founders Forum.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The report does not say which robot picked up each item, moved it or placed it on the pallet.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Trace one cycle",
+          "explanation": "Record the load, each robot’s actions and any intervention from the first pick to an accepted placement.",
+          "basis": "proposed_check",
+          "reference": null
+        },
+        {
+          "label": "Repeat with varied loads",
+          "explanation": "Count stable placements, failed picks and resets per hour across a mix of package sizes and weights.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many packages can the pair place correctly per hour without help, and how does that compare with MAiRA working alone?",
+      "safety": "If one robot stops while carrying a package, how does the cell prevent a collision or a dropped load before restart?",
+      "refs": [
+        {
+          "publisher": "NEURA Robotics",
+          "title": "NEURA Robotics Expands Physical AI Training Infrastructure with Flagship NEURA Gym in Stuttgart",
+          "url": "https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/",
+          "date": "2026-12-17"
         }
       ]
     }

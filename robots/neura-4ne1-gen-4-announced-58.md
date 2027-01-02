@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/neura-4ne1-gen-4-announced-58/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,10 +52,12 @@ The 180 cm / 80 kg figures are not confirmed for Gen 4; request signed configura
 - [Technical University of Munich (TUM)](https://whyhumanoid.com/deployments/neura-tum-robogym-gen4-2026/)
 - [BITZER](https://whyhumanoid.com/deployments/neura-bitzer-001/)
 - [HD Hyundai Samho](https://whyhumanoid.com/deployments/neura-samho-001/)
+- [NEURA Robotics](https://whyhumanoid.com/deployments/neura-founders-forum-palletizing-2026/)
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Page combines Gen 4 announcement and unversioned 4NE1 table; verify specifications
 - 2026-11-19 | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/

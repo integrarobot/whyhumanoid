@@ -1,0 +1,257 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261230-nurabot-taipei-review-02",
+  "created_at": "2026-12-30T09:54:52Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-30T09:54:28.022Z",
+    "preconditions": [
+      "Exclusive writer. Only the Taipei task category, linked review state and one empty replacement history row. Preserve all prior evidence and history IDs. No deleted rows. Stop on drift."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-11-26:nurabot-taipei-review",
+      "url": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+      "title": "臺北榮總攜手鴻海打造智慧醫療新場域 AI 化療自動化系統正式亮相",
+      "published": "2026-11-26",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "nurabot-taipei-review",
+      "edition_id": "source:2026-11-26:nurabot-taipei-review",
+      "order": 1,
+      "title": "Taipei Veterans General Hospital | chemotherapy handoff",
+      "link": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+      "new_information": "Correct the task classification for the demonstrated nursing handoff. Preserve the same record, source and case. Retain the prior milestone and supersede it with the reviewed correction.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing Taipei demonstration in Deployments and its linked history."
+      },
+      "ops": [
+        "op-001",
+        "op-002",
+        "op-003"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "nurabot-taipei-review",
+      "kind": "update_cells",
+      "sheet": "Deployments",
+      "row": 912,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "d2d7611a52a3b12fd55071f4f062078f3889d5b4639767c6921fcb24bb0aa419"
+        }
+      },
+      "cells": [
+        {
+          "column": "V",
+          "header": "task_category",
+          "private": true,
+          "proposed_hmac": "0201e689d7eb3d1cd68fe1ad0e1f7ac93cbfbd855fa36e06d9610f009643f546",
+          "expected_previous_hmac": "6baf61c22f7a4135eb1eb29392ee52ebed14fcdda5092405bc2d6bf09611b062"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+          "publisher": "Taipei Veterans General Hospital",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "nurabot-taipei-review",
+      "kind": "update_cells",
+      "sheet": "Deployment Updates",
+      "row": 410,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "7bc5b2d7f3a476ba134f183d2cf95512f818ec9aeed80ac0c9d07967b5a773eb"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "review_state",
+          "private": true,
+          "proposed_hmac": "20867c8638b4e7871aa874c879854e26e725711ca9150ce8b318c290ce2ba267",
+          "expected_previous_hmac": "61a4e089f741c3a60f0b966864d9f01cfd7c8c6a5f624a61f9e96fc1e099e9cc"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+          "publisher": "Taipei Veterans General Hospital",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "nurabot-taipei-review",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 413,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "181b2d583191aa96b08b8684bc7a3ea3938b072f70aea8a0a8f86cb259aa62fe"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d16feff927d2e435127e3e402eb0156c8df1e5f021f8995937d84b192ed08c71"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4b28bba7e723ad444006ed3d6f4349e19baeacb23386278eeb738fabe705cfc1"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9c48862eee7bfff6bab47edd4103b70006abb92779007ce766a46021dd24bfe5"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "70ebc14462b7216490e6d75fe9ca522b939614c12062f01a3f2f24185b3f7327"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ddf55e5babfdbc724895f2dde8b6b682dd8dc51f8fe4c2d3d28dd6731499cf9"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3d9aaa6f81453110a7a370fe122767d2655893db1fc8ced4e0118244744d4e16"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "804508399bfe05ede0f0ed0324f9645db918fd278108bf57db3df9220fb62a2d"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fe647a358ac2a79cdc9c20dd14988bba53c54ff0017e56d2a252101985bf4f25"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f1e48605c247b8225c96cf11a0ec4b485ff9ab5b438be59c0471349c48de2557"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ef9a202ac0f9457703afc06a2575c7f83b9f8b44f290319d6dca07e6a3af8d8b"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "20fd17eca364313d8ade5712344b7d28d412d014c2fe3118c932abb2c7ac868d"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7c2bc3d152886a8ecb4621fce1deb539325834203ed397343cbd6a2112ac8eb6"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4b9967060e063d35df2027e837e4193fd329b89dd3d3a527310a31e83a3219ad"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5d77ea394b189eeb2fd5f5716edb6f6721f83885babbe81b3f1032932efd6c03"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "455e85ef935c78b7b7d574e0b51de6519f9cba89981d91fe2b3c233967416a93"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25f2f2b67dcc8f42ef7e6caa99b62239c4acc1a694f6e29d3a7be9825e096c0c"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "19c97506fa2334d7f5772e6d7fa343e23263c3c6b65bcf0567b8dfd644e538a8"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+          "publisher": "Taipei Veterans General Hospital",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-30"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Retained by the native writer outside Git.",
+    "cells": 19,
+    "sha256": "b3b765882034ff939415dc4e773935d8bf8b196bda16b22bb9fa97bc8a8d31a5"
+  }
+}

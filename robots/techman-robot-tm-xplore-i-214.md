@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/techman-robot-tm-xplore-i-214/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,7 +49,8 @@ The 2025 prototype used Jetson Orin and the 2026 robot is presented with Jetson 
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official company news page
 - **Model identity**: TM Xplore I humanoid robot platform, tm-robot.com news accessed 2026-11-19
 - 2026-11-19 | Added: Stock, Investors, Rounds | https://www.twse.com.tw/market\_insights/en/detail/8a8216d6993b71c501993b876b27001b

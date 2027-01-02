@@ -1,18 +1,18 @@
 {
  "version": 1,
- "snapshot": "2026-12-29T07:19:31.563Z",
+ "snapshot": "2026-12-30T12:05:18.779Z",
  "totals": {
-  "records": 888,
-  "deployments": 429,
-  "organisations": 305
+  "records": 917,
+  "deployments": 449,
+  "organisations": 320
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 118,
-   "pilot": 364,
-   "ann": 131,
-   "unc": 275
+   "op": 126,
+   "pilot": 381,
+   "ann": 134,
+   "unc": 276
   },
   "by_sector": [
    {
@@ -21,19 +21,19 @@
    },
    {
     "key": "automotive_manufacturing",
-    "records": 113
+    "records": 114
    },
    {
     "key": "manufacturing",
-    "records": 82
+    "records": 84
+   },
+   {
+    "key": "healthcare",
+    "records": 54
    },
    {
     "key": "retail",
     "records": 39
-   },
-   {
-    "key": "healthcare",
-    "records": 37
    },
    {
     "key": "automotive_components",
@@ -104,6 +104,10 @@
     "records": 10
    },
    {
+    "key": "electricity_transmission",
+    "records": 8
+   },
+   {
     "key": "footwear_manufacturing",
     "records": 8
    },
@@ -124,6 +128,10 @@
     "records": 6
    },
    {
+    "key": "robotics_research",
+    "records": 6
+   },
+   {
     "key": "social assistance",
     "records": 6
    },
@@ -136,7 +144,7 @@
     "records": 5
    },
    {
-    "key": "electricity_transmission",
+    "key": "education",
     "records": 5
    },
    {
@@ -156,10 +164,6 @@
     "records": 4
    },
    {
-    "key": "education",
-    "records": 4
-   },
-   {
     "key": "hospitality and entertainment",
     "records": 4
    },
@@ -172,15 +176,15 @@
     "records": 4
    },
    {
-    "key": "robotics_research",
-    "records": 4
-   },
-   {
     "key": "aerospace_manufacturing",
     "records": 3
    },
    {
     "key": "automotive manufacturing",
+    "records": 3
+   },
+   {
+    "key": "culture",
     "records": 3
    },
    {
@@ -219,19 +223,19 @@
   "by_country": [
    {
     "key": "China",
-    "records": 270
+    "records": 274
    },
    {
     "key": "United States",
-    "records": 222
+    "records": 223
    },
    {
     "key": "Germany",
-    "records": 75
+    "records": 80
    },
    {
     "key": "Multiple countries (not named)",
-    "records": 35
+    "records": 37
    },
    {
     "key": "France",
@@ -246,12 +250,16 @@
     "records": 21
    },
    {
+    "key": "Spain",
+    "records": 20
+   },
+   {
     "key": "United Kingdom",
     "records": 15
    },
    {
-    "key": "Spain",
-    "records": 14
+    "key": "Taiwan",
+    "records": 10
    },
    {
     "key": "Italy",
@@ -274,6 +282,10 @@
     "records": 4
    },
    {
+    "key": "Belgium",
+    "records": 4
+   },
+   {
     "key": "Brazil",
     "records": 4
    },
@@ -292,10 +304,6 @@
    {
     "key": "Norway",
     "records": 4
-   },
-   {
-    "key": "Belgium",
-    "records": 3
    },
    {
     "key": "Finland",
@@ -321,7 +329,7 @@
    },
    {
     "key": "2020",
-    "records": 8
+    "records": 9
    },
    {
     "key": "2021",
@@ -333,19 +341,19 @@
    },
    {
     "key": "2023",
-    "records": 38
+    "records": 39
    },
    {
     "key": "2024",
-    "records": 48
+    "records": 52
    },
    {
     "key": "2025",
-    "records": 142
+    "records": 150
    },
    {
     "key": "2026",
-    "records": 551
+    "records": 566
    },
    {
     "key": "other",
@@ -619,6 +627,39 @@
   {
    "stage": "op",
    "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_changzhou_first_peoples_hospital",
+    "name": "Changzhou First People’s Hospital"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Zhenzhen and Ruru (local names)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
    "tie": true,
    "status": {
     "op": 2,
@@ -694,6 +735,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_computer_history_museum",
+    "name": "Computer History Museum"
+   },
+   "maker": {
+    "company": "mfr_engineered_arts",
+    "name": "Engineered Arts"
+   },
+   "robot_recorded": "Engineered Arts Ameca",
+   "robot": 28,
+   "level": "model",
+   "sector": "culture",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_denim_forward",
     "name": "Denim Forward, Inc."
    },
@@ -713,6 +787,39 @@
    "years": [
     2022,
     2022
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_deutsches_museum",
+    "name": "Deutsches Museum"
+   },
+   "maker": {
+    "company": "mfr_engineered_arts",
+    "name": "Engineered Arts"
+   },
+   "robot_recorded": "Engineered Arts Ameca",
+   "robot": 28,
+   "level": "model",
+   "sector": "culture",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
    ]
   },
   {
@@ -1602,6 +1709,39 @@
   },
   {
    "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_heinz_nixdorf_museumsforum",
+    "name": "Heinz Nixdorf MuseumsForum"
+   },
+   "maker": {
+    "company": "mfr_engineered_arts",
+    "name": "Engineered Arts"
+   },
+   "robot_recorded": "Engineered Arts Ameca",
+   "robot": 28,
+   "level": "model",
+   "sector": "culture",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "op",
    "dated": false,
    "tie": false,
    "status": {
@@ -1659,6 +1799,39 @@
    "country_notes": [],
    "country_multiple": false,
    "years": null
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hospital_universitario_virgen_del_rocio",
+    "name": "Hospital Universitario Virgen del Rocío"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Curro (historical use)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2023,
+    2023
+   ]
   },
   {
    "stage": "op",
@@ -2114,6 +2287,72 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_sjd_spain",
+    "name": "Orden Hospitalaria de San Juan de Dios"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Juande (local name)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_sjd_spain",
+    "name": "Orden Hospitalaria de San Juan de Dios"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Juande (NAO-type robot)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
    ]
   },
   {
@@ -2708,6 +2947,39 @@
    "years": [
     2021,
     2021
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_tungs_taichung_metroharbor_hospital",
+    "name": "Tungs' Taichung MetroHarbor Hospital"
+   },
+   "maker": {
+    "company": "mfr_kawasaki_heavy_industries_foxconn",
+    "name": "Kawasaki Heavy Industries / Foxconn"
+   },
+   "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Taiwan"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -3566,6 +3838,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_audi",
+    "name": "Audi AG"
+   },
+   "maker": {
+    "company": "mfr_mimic_robotics",
+    "name": "Mimic Robotics"
+   },
+   "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "automotive_manufacturing",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 2,
     "ann": 0,
     "unc": 0
@@ -4284,6 +4589,39 @@
    "years": [
     2021,
     2021
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_colegio_gaudem",
+    "name": "Colegio Gaudem"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Robic (Inrobics platform)",
+   "robot": null,
+   "level": null,
+   "sector": "education",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -5135,6 +5473,72 @@
    "sector": "automotive_manufacturing",
    "countries": [
     "Japan"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hospital_infantil_universitario_nino_jesus",
+    "name": "Hospital Infantil Universitario Niño Jesús"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Robic (Inrobics platform)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hospital_nacional_de_paraplejicos",
+    "name": "Hospital Nacional de Parapléjicos"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Robic (Inrobics platform)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -6335,6 +6739,72 @@
    },
    "records": 1,
    "organisation": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "maker": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "robot_recorded": "NEURA Robotics 4NE1",
+   "robot": 58,
+   "level": "model",
+   "sector": "robotics_research",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "maker": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "robot_recorded": "NEURA Robotics MiPA",
+   "robot": null,
+   "level": null,
+   "sector": "robotics_research",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_nio",
     "name": "NIO"
    },
@@ -7459,6 +7929,72 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_state_grid_beijing",
+    "name": "State Grid Beijing Electric Power"
+   },
+   "maker": {
+    "company": "mfr_x_humanoid",
+    "name": "X-Humanoid"
+   },
+   "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_state_grid_mengdong",
+    "name": "State Grid Eastern Inner Mongolia Electric Power"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_hangzhou_grid",
     "name": "State Grid Hangzhou Power Supply"
    },
@@ -7478,6 +8014,39 @@
    "years": [
     2023,
     2023
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hangzhou_grid",
+    "name": "State Grid Hangzhou Power Supply"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -7538,6 +8107,39 @@
    "sector": "education",
    "countries": [
     "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_taipei_veterans_general_hospital",
+    "name": "Taipei Veterans General Hospital"
+   },
+   "maker": {
+    "company": "mfr_kawasaki_heavy_industries_foxconn",
+    "name": "Kawasaki Heavy Industries / Foxconn"
+   },
+   "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Taiwan"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -7937,6 +8539,39 @@
    "years": [
     2018,
     2018
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_uz_brussel",
+    "name": "UZ Brussel"
+   },
+   "maker": {
+    "company": "mfr_softbank_robotics",
+    "name": "SoftBank Robotics"
+   },
+   "robot_recorded": "SoftBank Robotics Pepper",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Belgium"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2020,
+    2020
    ]
   },
   {
@@ -11519,6 +12154,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 6,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 7,
+   "organisation": {
+    "company": "org_taichung_veterans_general_hospital",
+    "name": "Taichung Veterans General Hospital"
+   },
+   "maker": {
+    "company": "mfr_kawasaki_heavy_industries_foxconn",
+    "name": "Kawasaki Heavy Industries / Foxconn"
+   },
+   "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Taiwan"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 0,
     "ann": 0,
     "unc": 1
@@ -13842,10 +14510,10 @@
    "status": {
     "op": 0,
     "pilot": 0,
-    "ann": 1,
+    "ann": 3,
     "unc": 0
    },
-   "records": 1,
+   "records": 3,
    "organisation": {
     "company": "org_schaeffler",
     "name": "Schaeffler Group"
@@ -16683,16 +17351,103 @@
    "slug": "engineered-arts",
    "name": "Engineered Arts",
    "identity": "catalogue_lab",
-   "roles": {},
+   "roles": {
+    "maker": 3
+   },
    "countries": [],
    "robots": [
     28
    ],
    "organization_ids": [],
    "entity": null,
-   "as_maker": null,
+   "as_maker": {
+    "records": 3,
+    "status": {
+     "op": 3,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "culture"
+    ],
+    "site_countries": [
+     "Germany",
+     "United States"
+    ],
+    "years": [
+     2024,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Computer History Museum",
+      "company": "org_computer_history_museum",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     },
+     {
+      "name": "Deutsches Museum",
+      "company": "org_deutsches_museum",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     },
+     {
+      "name": "Heinz Nixdorf MuseumsForum",
+      "company": "org_heinz_nixdorf_museumsforum",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
    "as_organisation": null,
-   "evidence": null
+   "evidence": {
+    "organization_name": "Heinz Nixdorf MuseumsForum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Heinz Nixdorf MuseumsForum",
+    "source_url": "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+    "publication_date": "2025-07-22",
+    "match_level": "model"
+   }
   },
   {
    "id": "mfr_estun_codroid",
@@ -18297,20 +19052,25 @@
    "name": "NEURA Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 6
+    "maker": 8,
+    "manufacturer_operator": 2
    },
-   "countries": [],
+   "countries": [
+    "Germany"
+   ],
    "robots": [
     58,
     271
    ],
-   "organization_ids": [],
+   "organization_ids": [
+    "org_neura_robotics"
+   ],
    "entity": null,
    "as_maker": {
-    "records": 6,
+    "records": 8,
     "status": {
      "op": 0,
-     "pilot": 3,
+     "pilot": 5,
      "ann": 3,
      "unc": 0
     },
@@ -18395,6 +19155,42 @@
       "years": [
        2025,
        2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "NEURA Robotics",
+      "company": "mfr_neura",
+      "robot_recorded": "NEURA Robotics 4NE1",
+      "robot": 58,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "NEURA Robotics",
+      "company": "mfr_neura",
+      "robot_recorded": "NEURA Robotics MiPA",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      }
@@ -19683,7 +20479,7 @@
    "name": "Humanoid (The Humanoid)",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 32
+    "maker": 34
    },
    "countries": [],
    "robots": [
@@ -19697,11 +20493,11 @@
     "reviewed_at": "2026-10-28"
    },
    "as_maker": {
-    "records": 32,
+    "records": 34,
     "status": {
      "op": 0,
      "pilot": 26,
-     "ann": 4,
+     "ann": 6,
      "unc": 2
     },
     "sectors": [
@@ -19775,6 +20571,24 @@
       "records": 7
      },
      {
+      "name": "Schaeffler Group",
+      "company": "org_schaeffler",
+      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
+      "robot": 88,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 3,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
       "name": "Bosch",
       "company": "org_bosch",
       "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
@@ -19832,24 +20646,6 @@
       "name": "Bosch",
       "company": "org_bosch",
       "robot_recorded": "Humanoid HMND 01",
-      "robot": 88,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 1,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
-     },
-     {
-      "name": "Schaeffler Group",
-      "company": "org_schaeffler",
-      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
       "robot": 88,
       "level": "model",
       "status": {
@@ -22777,7 +23573,7 @@
    "name": "X-Humanoid",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 12,
+    "maker": 13,
     "manufacturer_operator": 1
    },
    "countries": [
@@ -22795,10 +23591,10 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 12,
+    "records": 13,
     "status": {
      "op": 0,
-     "pilot": 8,
+     "pilot": 9,
      "ann": 2,
      "unc": 2
     },
@@ -22939,6 +23735,24 @@
       "years": [
        2025,
        2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "State Grid Beijing Electric Power",
+      "company": "org_state_grid_beijing",
+      "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      },
@@ -30526,6 +31340,234 @@
    }
   },
   {
+   "id": "mfr_mimic_robotics",
+   "slug": "mimic-robotics",
+   "name": "Mimic Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "automotive_manufacturing"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Audi AG",
+      "company": "org_audi",
+      "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Audi AG",
+    "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
+    "country": "Germany",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Golem.de",
+    "source_url": "https://www.golem.de/news/mimic-robotics-black-forest-labs-schielt-auf-roboter-2612-216211.html",
+    "publication_date": "2026-12-10",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_softbank_robotics",
+   "slug": "softbank-robotics",
+   "name": "SoftBank Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Belgium"
+    ],
+    "years": [
+     2020,
+     2020
+    ],
+    "counterparts": [
+     {
+      "name": "UZ Brussel",
+      "company": "org_uz_brussel",
+      "robot_recorded": "SoftBank Robotics Pepper",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2020,
+       2020
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "UZ Brussel",
+    "robot_recorded": "SoftBank Robotics Pepper",
+    "country": "Belgium",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "UZ Brussel",
+    "source_url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+    "publication_date": "2020-05-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_kawasaki_heavy_industries_foxconn",
+   "slug": "kawasaki-heavy-industries-foxconn",
+   "name": "Kawasaki Heavy Industries / Foxconn",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 10
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 10,
+    "status": {
+     "op": 1,
+     "pilot": 7,
+     "ann": 1,
+     "unc": 1
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2025,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Taichung Veterans General Hospital",
+      "company": "org_taichung_veterans_general_hospital",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 6,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 7
+     },
+     {
+      "name": "Tungs' Taichung MetroHarbor Hospital",
+      "company": "org_tungs_taichung_metroharbor_hospital",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     },
+     {
+      "name": "Taipei Veterans General Hospital",
+      "company": "org_taipei_veterans_general_hospital",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Tungs' Taichung MetroHarbor Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Tungs' Taichung MetroHarbor Hospital",
+    "source_url": "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+    "publication_date": "2026-12-07",
+    "match_level": null
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
@@ -30697,7 +31739,7 @@
    "name": "Schaeffler Group",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_investor": 6,
+    "customer_investor": 8,
     "customer_operator": 19
    },
    "countries": [
@@ -30710,11 +31752,11 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 25,
+    "records": 27,
     "status": {
      "op": 6,
      "pilot": 8,
-     "ann": 9,
+     "ann": 11,
      "unc": 2
     },
     "sectors": [
@@ -30785,6 +31827,24 @@
       "records": 5
      },
      {
+      "name": "Humanoid (The Humanoid)",
+      "company": "org_humanoid",
+      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
+      "robot": 88,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 3,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
       "name": "Multiple / not disclosed",
       "company": null,
       "robot_recorded": "Multiple / not disclosed Humanoid systems",
@@ -30837,24 +31897,6 @@
        2025
       ],
       "records": 2
-     },
-     {
-      "name": "Humanoid (The Humanoid)",
-      "company": "org_humanoid",
-      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
-      "robot": 88,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 1,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
      }
     ]
    },
@@ -33343,7 +34385,7 @@
    "name": "Audi AG",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "Germany"
@@ -33355,10 +34397,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 0
     },
@@ -33377,6 +34419,24 @@
       "name": "Agile Robots",
       "company": "mfr_agile",
       "robot_recorded": "Agile Robots Mobile humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Mimic Robotics",
+      "company": "mfr_mimic_robotics",
+      "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
       "robot": null,
       "level": null,
       "status": {
@@ -50800,7 +51860,7 @@
    "name": "State Grid Hangzhou Power Supply",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "China"
@@ -50812,14 +51872,15 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 0
     },
     "sectors": [
+     "electricity_transmission",
      "energy"
     ],
     "site_countries": [
@@ -50827,7 +51888,7 @@
     ],
     "years": [
      2023,
-     2023
+     2026
     ],
     "counterparts": [
      {
@@ -50847,18 +51908,36 @@
        2023
       ],
       "records": 1
+     },
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "evidence": {
     "organization_name": "State Grid Hangzhou Power Supply",
-    "robot_recorded": "DEEP Robotics X20",
+    "robot_recorded": "Humanoid (model not disclosed)",
     "country": "China",
     "status": "pilot",
     "verification_status": "media_reported",
-    "source_publisher": "Jimu News",
-    "source_url": "https://www.ctdsb.net/c1673_202310/1936623.html",
-    "publication_date": "2023-10-29",
+    "source_publisher": "Guangming Daily via People.cn",
+    "source_url": "https://society.people.com.cn/n1/2026/0209/c1008-40662105.html",
+    "publication_date": "2026-02-09",
     "match_level": null
    }
   },
@@ -52350,6 +53429,1044 @@
     "publication_date": "2022-02-15",
     "match_level": null
    }
+  },
+  {
+   "id": "org_state_grid_mengdong",
+   "slug": "state-grid-mengdong",
+   "name": "State Grid Eastern Inner Mongolia Electric Power",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_state_grid_mengdong"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "electricity_transmission"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Eastern Inner Mongolia Electric Power",
+    "robot_recorded": "Humanoid (model not disclosed)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Zhengbeifang via Ifeng",
+    "source_url": "https://news.ifeng.com/c/8yvhyYcgws4",
+    "publication_date": "2026-12-17",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_state_grid_beijing",
+   "slug": "state-grid-beijing",
+   "name": "State Grid Beijing Electric Power",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_state_grid_beijing"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "electricity_transmission"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "X-Humanoid",
+      "company": "mfr_x_humanoid",
+      "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Beijing Electric Power",
+    "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Beijing Municipal Bureau of Economy and Information Technology",
+    "source_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202607/t20260714_4761361.html",
+    "publication_date": "2026-07-14",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_hospital_nacional_de_paraplejicos",
+   "slug": "hospital-nacional-de-paraplejicos",
+   "name": "Hospital Nacional de Parapléjicos",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hospital_nacional_de_paraplejicos"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Robic (Inrobics platform)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hospital Nacional de Parapléjicos",
+    "robot_recorded": "Robic (Inrobics platform)",
+    "country": "Spain",
+    "status": "pilot",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Agencia Estatal de Investigación",
+    "source_url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+    "publication_date": "2026-05-25",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_hospital_infantil_universitario_nino_jesus",
+   "slug": "hospital-infantil-universitario-nino-jesus",
+   "name": "Hospital Infantil Universitario Niño Jesús",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hospital_infantil_universitario_nino_jesus"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Robic (Inrobics platform)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hospital Infantil Universitario Niño Jesús",
+    "robot_recorded": "Robic (Inrobics platform)",
+    "country": "Spain",
+    "status": "pilot",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Agencia Estatal de Investigación",
+    "source_url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+    "publication_date": "2026-05-25",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_colegio_gaudem",
+   "slug": "colegio-gaudem",
+   "name": "Colegio Gaudem",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_colegio_gaudem"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "education"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Robic (Inrobics platform)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Colegio Gaudem",
+    "robot_recorded": "Robic (Inrobics platform)",
+    "country": "Spain",
+    "status": "pilot",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Comunidad de Madrid",
+    "source_url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+    "publication_date": "2026-08-17",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_sjd_spain",
+   "slug": "sjd-spain",
+   "name": "Orden Hospitalaria de San Juan de Dios",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_sjd_spain"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 2,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Juande (NAO-type robot)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     },
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Juande (local name)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Orden Hospitalaria de San Juan de Dios",
+    "robot_recorded": "Juande (NAO-type robot)",
+    "country": "Spain",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Hospital San Juan de Dios de Córdoba",
+    "source_url": "https://hsjdcordoba.es/el-cait-del-hospital-san-juan-de-dios-de-cordoba-incorpora-un-robot-como-apoyo-a-sus-terapias-para-ninos-con-dificultades-neuromotoras/",
+    "publication_date": "2024-06-27",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_hospital_universitario_virgen_del_rocio",
+   "slug": "hospital-universitario-virgen-del-rocio",
+   "name": "Hospital Universitario Virgen del Rocío",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hospital_universitario_virgen_del_rocio"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2023,
+     2023
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Curro (historical use)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hospital Universitario Virgen del Rocío",
+    "robot_recorded": "Curro (historical use)",
+    "country": "Spain",
+    "status": "op",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Servicio Andaluz de Salud",
+    "source_url": "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/todas-noticia/el-robot-curro-da-paso-haru-en-el-virgen-del-rocio-para-detectar-senales-sociales-y-emocionales-en",
+    "publication_date": "2023-11-15",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_heinz_nixdorf_museumsforum",
+   "slug": "heinz-nixdorf-museumsforum",
+   "name": "Heinz Nixdorf MuseumsForum",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_heinz_nixdorf_museumsforum"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "culture"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Engineered Arts",
+      "company": "mfr_engineered_arts",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Heinz Nixdorf MuseumsForum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Heinz Nixdorf MuseumsForum",
+    "source_url": "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+    "publication_date": "2025-07-22",
+    "match_level": "model"
+   }
+  },
+  {
+   "id": "org_deutsches_museum",
+   "slug": "deutsches-museum",
+   "name": "Deutsches Museum",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_deutsches_museum"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "culture"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "Engineered Arts",
+      "company": "mfr_engineered_arts",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Deutsches Museum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Deutsches Museum",
+    "source_url": "https://www.deutsches-museum.de/en/nuernberg/news?cHash=f56cce393fe14c0729c4501cb9ea5b46&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=491",
+    "publication_date": "2024-07-09",
+    "match_level": "model"
+   }
+  },
+  {
+   "id": "org_computer_history_museum",
+   "slug": "computer-history-museum",
+   "name": "Computer History Museum",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_computer_history_museum"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "culture"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "Engineered Arts",
+      "company": "mfr_engineered_arts",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Computer History Museum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Computer History Museum",
+    "source_url": "https://computerhistory.org/press-releases/computer-history-museum-unveils-chatbots-decoded-exploring-ai-exhibit/",
+    "publication_date": "2024-11-20",
+    "match_level": "model"
+   }
+  },
+  {
+   "id": "org_uz_brussel",
+   "slug": "uz-brussel",
+   "name": "UZ Brussel",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Belgium"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_uz_brussel"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Belgium"
+    ],
+    "years": [
+     2020,
+     2020
+    ],
+    "counterparts": [
+     {
+      "name": "SoftBank Robotics",
+      "company": "mfr_softbank_robotics",
+      "robot_recorded": "SoftBank Robotics Pepper",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2020,
+       2020
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "UZ Brussel",
+    "robot_recorded": "SoftBank Robotics Pepper",
+    "country": "Belgium",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "UZ Brussel",
+    "source_url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+    "publication_date": "2020-05-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_changzhou_first_peoples_hospital",
+   "slug": "changzhou-first-peoples-hospital",
+   "name": "Changzhou First People’s Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_changzhou_first_peoples_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Zhenzhen and Ruru (local names)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Changzhou First People’s Hospital",
+    "robot_recorded": "Zhenzhen and Ruru (local names)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Soochow University hospital administration",
+    "source_url": "https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm",
+    "publication_date": "2026-03-04",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_taichung_veterans_general_hospital",
+   "slug": "taichung-veterans-general-hospital",
+   "name": "Taichung Veterans General Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 7
+   },
+   "countries": [
+    "Taiwan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_taichung_veterans_general_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 7,
+    "status": {
+     "op": 0,
+     "pilot": 6,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Kawasaki Heavy Industries / Foxconn",
+      "company": "mfr_kawasaki_heavy_industries_foxconn",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 6,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 7
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Taichung Veterans General Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "pilot",
+    "verification_status": "partner_reported",
+    "source_publisher": "NVIDIA",
+    "source_url": "https://blogs.nvidia.com/blog/foxconn-smart-hospital-robot/",
+    "publication_date": "2025-05-18",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_taipei_veterans_general_hospital",
+   "slug": "taipei-veterans-general-hospital",
+   "name": "Taipei Veterans General Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Taiwan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_taipei_veterans_general_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Kawasaki Heavy Industries / Foxconn",
+      "company": "mfr_kawasaki_heavy_industries_foxconn",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Taipei Veterans General Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Taipei Veterans General Hospital",
+    "source_url": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+    "publication_date": "2026-11-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_tungs_taichung_metroharbor_hospital",
+   "slug": "tungs-taichung-metroharbor-hospital",
+   "name": "Tungs' Taichung MetroHarbor Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Taiwan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_tungs_taichung_metroharbor_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Kawasaki Heavy Industries / Foxconn",
+      "company": "mfr_kawasaki_heavy_industries_foxconn",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Tungs' Taichung MetroHarbor Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Tungs' Taichung MetroHarbor Hospital",
+    "source_url": "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+    "publication_date": "2026-12-07",
+    "match_level": null
+   }
   }
  ],
  "robots": {
@@ -53083,6 +55200,94 @@
     "match_level": "model"
    }
   },
+  "28": {
+   "records": 3,
+   "status": {
+    "op": 3,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "sectors": [
+    "culture"
+   ],
+   "site_countries": [
+    "Germany",
+    "United States"
+   ],
+   "years": [
+    2024,
+    2025
+   ],
+   "counterparts": [
+    {
+     "name": "Computer History Museum",
+     "company": "org_computer_history_museum",
+     "robot_recorded": "Engineered Arts Ameca",
+     "robot": 28,
+     "level": "model",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2024,
+      2024
+     ],
+     "records": 1
+    },
+    {
+     "name": "Deutsches Museum",
+     "company": "org_deutsches_museum",
+     "robot_recorded": "Engineered Arts Ameca",
+     "robot": 28,
+     "level": "model",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2024,
+      2024
+     ],
+     "records": 1
+    },
+    {
+     "name": "Heinz Nixdorf MuseumsForum",
+     "company": "org_heinz_nixdorf_museumsforum",
+     "robot_recorded": "Engineered Arts Ameca",
+     "robot": 28,
+     "level": "model",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2025,
+      2025
+     ],
+     "records": 1
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "Heinz Nixdorf MuseumsForum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Heinz Nixdorf MuseumsForum",
+    "source_url": "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+    "publication_date": "2025-07-22",
+    "match_level": "model"
+   }
+  },
   "30": {
    "records": 4,
    "status": {
@@ -53709,10 +55914,10 @@
    }
   },
   "58": {
-   "records": 6,
+   "records": 7,
    "status": {
     "op": 0,
-    "pilot": 3,
+    "pilot": 4,
     "ann": 3,
     "unc": 0
    },
@@ -53797,6 +56002,24 @@
      "years": [
       2025,
       2025
+     ],
+     "records": 1
+    },
+    {
+     "name": "NEURA Robotics",
+     "company": "mfr_neura",
+     "robot_recorded": "NEURA Robotics 4NE1",
+     "robot": 58,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
      ],
      "records": 1
     }
@@ -54231,11 +56454,11 @@
    }
   },
   "88": {
-   "records": 30,
+   "records": 32,
    "status": {
     "op": 0,
     "pilot": 24,
-    "ann": 4,
+    "ann": 6,
     "unc": 2
    },
    "sectors": [
@@ -54309,6 +56532,24 @@
      "records": 7
     },
     {
+     "name": "Schaeffler Group",
+     "company": "org_schaeffler",
+     "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
+     "robot": 88,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 3,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 3
+    },
+    {
      "name": "Bosch",
      "company": "org_bosch",
      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
@@ -54348,24 +56589,6 @@
      "name": "Bosch",
      "company": "org_bosch",
      "robot_recorded": "Humanoid HMND 01",
-     "robot": 88,
-     "level": "model",
-     "status": {
-      "op": 0,
-      "pilot": 0,
-      "ann": 1,
-      "unc": 0
-     },
-     "years": [
-      2026,
-      2026
-     ],
-     "records": 1
-    },
-    {
-     "name": "Schaeffler Group",
-     "company": "org_schaeffler",
-     "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
      "robot": 88,
      "level": "model",
      "status": {

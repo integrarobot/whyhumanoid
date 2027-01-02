@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robotis-darwin-mini-253/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,7 +33,8 @@ End-of-life product: confirm stock, spare parts and app compatibility before bas
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: DARWIN-MINI, named ROBOTIS MINI in the maker manual; manufacturer identity confirmed, checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2014 | Vstone, ROBOTIS distributor | DARWIN-MINI public product introduction | https://www.vstone.co.jp/robotshop/index.php?cPath=383&amp;main\_page=product\_info&amp;products\_id=4421 | Scope: Contemporaneous distributor product listing registered July 2014, plus May 2014 unboxing and official product material; year precision, not page registration as exact launch day.

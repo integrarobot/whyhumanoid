@@ -11,7 +11,28 @@ import * as audi from './audi.mjs';
 
 import * as digit from './digit.mjs';
 
+import * as helix from './helix.mjs';
+
+import * as pepper from './pepper.mjs';
+
+import * as bmw from './bmw.mjs';
+
 const entries = [
+  {
+    key:'bmw', date:'2027-01-01', paths:bmw.casePaths, title:bmw.studyTitle, crumb:{es:'BMW · Figure 02',en:'BMW · Figure 02'},
+    jump:{es:'Caso BMW',en:'BMW case'}, teaser:bmw.caseTeaser, article:bmw.bmwArticle,
+    pdf:bmw.pdfPath, file:bmw.csvFile, csv:bmw.trialCsv
+  },
+  {
+    key:'pepper', date:'2026-12-31', paths:pepper.casePaths, title:pepper.studyTitle, crumb:{es:'Pepper · UZ Brussel',en:'Pepper · UZ Brussel'},
+    jump:{es:'Caso Pepper',en:'Pepper case'}, teaser:pepper.caseTeaser, article:pepper.pepperArticle,
+    pdf:pepper.pdfPath, file:pepper.csvFile, csv:pepper.trialCsv
+  },
+  {
+    key:'helix', date:'2026-12-30', paths:helix.casePaths, title:helix.studyTitle, crumb:{es:'Figure · Helix 2.5',en:'Figure · Helix 2.5'},
+    jump:{es:'Caso Figure',en:'Figure case'}, teaser:helix.caseTeaser, article:helix.helixArticle,
+    pdf:helix.pdfPath, file:helix.csvFile, csv:helix.trialCsv
+  },
   {
     key:'digit', date:'2026-12-29', paths:digit.casePaths, title:digit.studyTitle, crumb:{es:'GXO · Flowery Branch',en:'GXO · Flowery Branch'},
     jump:{es:'Caso GXO',en:'GXO case'}, teaser:digit.caseTeaser, article:digit.digitArticle,

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/minerva-humanoids-roger-263/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -29,6 +29,8 @@ Confirm the offered generation, pilot terms and supervision requirements. Announ
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-14
+- **Latest dated source note (may cover one field)**: 2026-12-14
 - **Model identity**: Roger; development platform, checked 2026-12-14.
 - <https://www.minervahumanoids.com/press/minerva-humanoids-raises-10m-pre-seed-led-by-general-catalyst>
 - <https://www.minervahumanoids.com/>

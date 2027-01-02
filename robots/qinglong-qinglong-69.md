@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/qinglong-qinglong-69/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -44,7 +44,8 @@ RMB 1,000M registered capital is not a funding round; state the hardware design 
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Qinglong / OpenLoong; Shanghai innovation center
 - 2026-12-03 | Introduction-date review | 2024-07 | China Electronics News | Qinglong unveiling at WAIC 2024 | https://epaper.cena.com.cn/pc/content/202407/12/content\_10792.html | Scope: Contemporaneous launch report; exact manufacturer day not established here, month precision.

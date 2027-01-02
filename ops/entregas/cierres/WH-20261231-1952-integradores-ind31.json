@@ -1,0 +1,77 @@
+{
+  "id": "WH-20261231-1952-integradores-ind31",
+  "tarea": "Incorporar siete proveedores y doce expedientes de integración industrial y hospitalaria.",
+  "origen": "Javier Martín, ampliación de integradores por lotes revisados.",
+  "fecha": "2026-12-31T19:52:57+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El directorio suma siete proveedores y siete capacidades. Alcanza 98 proveedores, 126 capacidades y 91 expedientes de proyecto. Se mantienen cinco direcciones de empresa y se crean dos.",
+    "Los doce expedientes distinguen dos operaciones hospitalarias históricas, dos pilotos, siete pruebas y un anuncio. Moxi es un manipulador móvil con ruedas. Los entrenamientos de AEON y la propuesta de Fill conservan sus fases.",
+    "Sin cambios en los 449 casos y las 917 evidencias de despliegue. Sin puntuaciones ni reseñas nuevas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integradores",
+      "url": "https://whyhumanoid.com/integrators/"
+    },
+    {
+      "etiqueta": "Plan",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1283"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1284"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53020043508"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/integrators?limit=100"
+    },
+    {
+      "etiqueta": "aimbo-ag",
+      "url": "https://whyhumanoid.com/companies/aimbo-ag/"
+    },
+    {
+      "etiqueta": "sap",
+      "url": "https://whyhumanoid.com/companies/sap/"
+    },
+    {
+      "etiqueta": "nucleus",
+      "url": "https://whyhumanoid.com/companies/nucleus/"
+    },
+    {
+      "etiqueta": "id-industrial-dynamics-gmbh",
+      "url": "https://whyhumanoid.com/companies/id-industrial-dynamics-gmbh/"
+    },
+    {
+      "etiqueta": "diligent",
+      "url": "https://whyhumanoid.com/companies/diligent/"
+    },
+    {
+      "etiqueta": "hexagon",
+      "url": "https://whyhumanoid.com/companies/hexagon/"
+    },
+    {
+      "etiqueta": "fill-maschinenbau",
+      "url": "https://whyhumanoid.com/companies/fill-maschinenbau/"
+    }
+  ],
+  "despliegue": [
+    "Plan aec84c93809cf89e250ac7387589a447cee1ecff, CI 53011755777. Publicación 4da13959bc0063e292b619e0169b68f75a470406, CI 53016259290. Pages 53020043508.",
+    "Simulación 53015773900, importación de integradores 53015913942 y comprobación posterior 53016052477 sin diferencias."
+  ],
+  "verificaciones": [
+    "El maestro coincide en las 479 celdas escritas. Se verificaron aparte los formatos y 114 celdas vecinas.",
+    "Web, API y MCP coinciden en los 98 registros. Se conservan las 91 fichas previas y los expedientes anteriores.",
+    "Pasaron 201 pruebas locales y 341 comprobaciones de navegador en producción."
+  ],
+  "pendientes": [
+    "Comprobar el alcance del servicio local y la continuidad en cada planta antes de recomendar un proveedor."
+  ],
+  "siguiente_accion": "Revalidar el siguiente lote con fuentes de operador y límites de capacidad."
+}

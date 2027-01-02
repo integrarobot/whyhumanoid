@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 429,
+  "cases": 449,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -4029,7 +4029,7 @@
      "path": "/deployments/humanoid-schaeffler-global-2026/",
      "status": "ann",
      "status_detail": "Announced (planned or agreed)",
-     "status_as_of": "2026-05-13"
+     "status_as_of": "2026-12-23"
     },
     {
      "case_id": "dep_humanoid_schaeffler_erlangen_poc_2025",
@@ -4052,14 +4052,14 @@
    },
    "latest_report": {
     "kind": "catalogue_record",
-    "id": "rec_humanoid_schaeffler_001",
+    "id": "rec_humanoid_schaeffler_002",
     "case_id": "dep_humanoid_schaeffler_global_2026",
     "status": "planned",
     "label": "Announced (planned or agreed)",
-    "speaker": "supplier",
-    "published": "2026-05-13",
-    "publisher": "Humanoid",
-    "url": "https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/"
+    "speaker": "media",
+    "published": "2026-12-23",
+    "publisher": "Reuters",
+    "url": "https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/"
    },
    "events": [
     {
@@ -21439,8 +21439,8 @@
    "countries": [],
    "status": "ann",
    "status_detail": "Announced (planned or agreed)",
-   "status_as_of": "2026-05-13",
-   "reported_by": "vendor_reported",
+   "status_as_of": "2026-12-23",
+   "reported_by": "media_reported",
    "relationship_id": "cr_schaeffler_humanoid",
    "commitment": "signed_agreement",
    "changes": []
@@ -39100,6 +39100,548 @@
    "status_detail": "In operation",
    "status_as_of": "2022-02-15",
    "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_mimic_audi_ingolstadt_doors",
+   "outcome": null,
+   "path": "/deployments/mimic-audi-ingolstadt-doors/",
+   "organisations": [
+    {
+     "id": "org_audi",
+     "name": "Audi AG",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Mimic Robotics"
+   ],
+   "robots": [
+    "Robot arm (model not disclosed)"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-12-10",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_state_grid_ordos_inspection",
+   "outcome": null,
+   "path": "/deployments/state-grid-ordos-inspection/",
+   "organisations": [
+    {
+     "id": "org_state_grid_mengdong",
+     "name": "State Grid Eastern Inner Mongolia Electric Power",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Humanoid (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-12-17",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_state_grid_beijing_cigezhuang",
+   "outcome": null,
+   "path": "/deployments/state-grid-beijing-cigezhuang/",
+   "organisations": [
+    {
+     "id": "org_state_grid_beijing",
+     "name": "State Grid Beijing Electric Power",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "X-Humanoid"
+   ],
+   "robots": [
+    "TianGong (variant not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-07-14",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_state_grid_hangzhou_vr_training",
+   "outcome": null,
+   "path": "/deployments/state-grid-hangzhou-vr-training/",
+   "organisations": [
+    {
+     "id": "org_hangzhou_grid",
+     "name": "State Grid Hangzhou Power Supply",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Humanoid (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-02-09",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_robic_hnp_toledo",
+   "outcome": null,
+   "path": "/deployments/robic-hnp-toledo/",
+   "organisations": [
+    {
+     "id": "org_hospital_nacional_de_paraplejicos",
+     "name": "Hospital Nacional de Parapléjicos",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Robic (Inrobics platform)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-05-25",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_robic_nino_jesus",
+   "outcome": null,
+   "path": "/deployments/robic-nino-jesus/",
+   "organisations": [
+    {
+     "id": "org_hospital_infantil_universitario_nino_jesus",
+     "name": "Hospital Infantil Universitario Niño Jesús",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Robic (Inrobics platform)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-05-25",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_robic_gaudem",
+   "outcome": null,
+   "path": "/deployments/robic-gaudem/",
+   "organisations": [
+    {
+     "id": "org_colegio_gaudem",
+     "name": "Colegio Gaudem",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Robic (Inrobics platform)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-08-17",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_juande_cordoba",
+   "outcome": null,
+   "path": "/deployments/juande-cordoba/",
+   "organisations": [
+    {
+     "id": "org_sjd_spain",
+     "name": "Orden Hospitalaria de San Juan de Dios",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Juande (NAO-type robot)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-06-27",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_juande_sevilla",
+   "outcome": null,
+   "path": "/deployments/juande-sevilla/",
+   "organisations": [
+    {
+     "id": "org_sjd_spain",
+     "name": "Orden Hospitalaria de San Juan de Dios",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Juande (local name)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-09-23",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_curro_virgen_rocio",
+   "outcome": null,
+   "path": "/deployments/curro-virgen-rocio/",
+   "organisations": [
+    {
+     "id": "org_hospital_universitario_virgen_del_rocio",
+     "name": "Hospital Universitario Virgen del Rocío",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Curro (historical use)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2023-11-15",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ameca_hnf_paderborn",
+   "outcome": null,
+   "path": "/deployments/ameca-hnf-paderborn/",
+   "organisations": [
+    {
+     "id": "org_heinz_nixdorf_museumsforum",
+     "name": "Heinz Nixdorf MuseumsForum",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Engineered Arts"
+   ],
+   "robots": [
+    "Ameca"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2025-07-22",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ameca_nuremberg",
+   "outcome": null,
+   "path": "/deployments/ameca-nuremberg/",
+   "organisations": [
+    {
+     "id": "org_deutsches_museum",
+     "name": "Deutsches Museum",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Engineered Arts"
+   ],
+   "robots": [
+    "Ameca"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-07-09",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ameca_chm_mountain_view",
+   "outcome": null,
+   "path": "/deployments/ameca-chm-mountain-view/",
+   "organisations": [
+    {
+     "id": "org_computer_history_museum",
+     "name": "Computer History Museum",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Engineered Arts"
+   ],
+   "robots": [
+    "Ameca"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-11-20",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_pepper_uz_brussel",
+   "outcome": null,
+   "path": "/deployments/pepper-uz-brussel/",
+   "organisations": [
+    {
+     "id": "org_uz_brussel",
+     "name": "UZ Brussel",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "SoftBank Robotics"
+   ],
+   "robots": [
+    "Pepper"
+   ],
+   "countries": [
+    "Belgium"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2020-05-26",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_changzhou_first_guidance",
+   "outcome": null,
+   "path": "/deployments/changzhou-first-guidance/",
+   "organisations": [
+    {
+     "id": "org_changzhou_first_peoples_hospital",
+     "name": "Changzhou First People’s Hospital",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Zhenzhen and Ruru (local names)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-03-04",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_nurabot_tc_vgh_taichung",
+   "outcome": null,
+   "path": "/deployments/nurabot-tc-vgh-taichung/",
+   "organisations": [
+    {
+     "id": "org_taichung_veterans_general_hospital",
+     "name": "Taichung Veterans General Hospital",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Kawasaki Heavy Industries / Foxconn"
+   ],
+   "robots": [
+    "Nurabot"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2025-12-04",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_nurabot_tpe_vgh_chemotherapy",
+   "outcome": null,
+   "path": "/deployments/nurabot-tpe-vgh-chemotherapy/",
+   "organisations": [
+    {
+     "id": "org_taipei_veterans_general_hospital",
+     "name": "Taipei Veterans General Hospital",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Kawasaki Heavy Industries / Foxconn"
+   ],
+   "robots": [
+    "Nurabot"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-11-26",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_nurabot_tungs_taichung",
+   "outcome": null,
+   "path": "/deployments/nurabot-tungs-taichung/",
+   "organisations": [
+    {
+     "id": "org_tungs_taichung_metroharbor_hospital",
+     "name": "Tungs' Taichung MetroHarbor Hospital",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Kawasaki Heavy Industries / Foxconn"
+   ],
+   "robots": [
+    "Nurabot"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-12-07",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_neura_founders_forum_palletizing_2026",
+   "outcome": null,
+   "path": "/deployments/neura-founders-forum-palletizing-2026/",
+   "organisations": [
+    {
+     "id": "org_neura_robotics",
+     "name": "NEURA Robotics",
+     "role": "manufacturer_operator"
+    }
+   ],
+   "suppliers": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    "4NE1"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-12-17",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_neura_founders_forum_baskets_2026",
+   "outcome": null,
+   "path": "/deployments/neura-founders-forum-baskets-2026/",
+   "organisations": [
+    {
+     "id": "org_neura_robotics",
+     "name": "NEURA Robotics",
+     "role": "manufacturer_operator"
+    }
+   ],
+   "suppliers": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    "MiPA"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-12-17",
+   "reported_by": "vendor_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []

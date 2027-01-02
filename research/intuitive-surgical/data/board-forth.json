@@ -1,0 +1,194 @@
+{
+  "version": "2026.12.29.3",
+  "template": "hospital",
+  "scope": "Independent public-record exercise by whyhumanoid. This is neither a hospital record nor an approval.",
+  "asOf": "2026-12-29",
+  "context": {
+    "date": "2026-12-29",
+    "title": "Worked review · Forth Valley · expanding colorectal and general surgery on Xi",
+    "comparator": "Existing local surgery, referral or travel by a local surgeon and patient to a trained service",
+    "measure": "Eligible patients treated locally, outcomes and waiting time by indication, staffed sessions and net cash per completed procedure.",
+    "proposal": "Editorial exercise from public sources. Test an additional operating list before expanding to another service. Reconcile who will staff it, the full recurring budget and actual outcomes from the first six weeks. The published plans do not establish later delivery."
+  },
+  "items": [
+    {
+      "stage": "Mandate",
+      "sequence": 1,
+      "question": "What problem justifies changing care?",
+      "owner": "Clinical director and service lead",
+      "evidence": "[forth-choice] Four options for regional access · 2026-02-24",
+      "notes": "The board weighed local access against limited capacity elsewhere. Quantify avoidable travel and waits by indication.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/wp-content/uploads/2026/04/NHS-Forth-Valley-Board-Meeting-Papers-28-April-2026.pdf#page=11",
+        "https://nhsforthvalley.com/nhs-forth-valley-approves-plans-to-introduce-robotic-assisted-surgery/"
+      ]
+    },
+    {
+      "stage": "Evidence",
+      "sequence": 2,
+      "question": "Which outcomes justify the change?",
+      "owner": "Clinical governance and outcomes analyst",
+      "evidence": "[forth-patients] How the first patients described the service · 2026-07-15",
+      "notes": "Positive accounts from two patients suggest what to measure. Compare all consecutive cases with equivalent local and referred patients.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/celebrating-success/first-robotic-assisted-surgery-procedures-take-place/",
+        "https://news.stv.tv/east-central/first-robotic-assisted-surgeries-take-place-at-forth-valley-hospital"
+      ]
+    },
+    {
+      "stage": "Capacity",
+      "sequence": 3,
+      "question": "When can this room actually run?",
+      "owner": "Theatre manager and sterile services",
+      "evidence": "[forth-list] First lists and three-year operating plan · Six weeks reported 2026-07-15",
+      "notes": "Nineteen in six weeks averages 3.17 per week. Reaching 200 in a 52-week year would need 181 more over 46 weeks, about 3.93 a week. Check actual staffed weeks and specialty mix.",
+      "unresolved": true,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/celebrating-success/first-robotic-assisted-surgery-procedures-take-place/",
+        "https://news.stv.tv/east-central/first-robotic-assisted-surgeries-take-place-at-forth-valley-hospital"
+      ]
+    },
+    {
+      "stage": "Options",
+      "sequence": 4,
+      "question": "Which alternative can deliver that service?",
+      "owner": "Procurement, biomedical engineering and the clinical leads",
+      "evidence": "[forth-choice] Four options for regional access · 2026-02-24",
+      "notes": "Obtain written receiving capacity, transport and follow-up costs for each alternative. Confirm the continuing role of local conventional surgery.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/wp-content/uploads/2026/04/NHS-Forth-Valley-Board-Meeting-Papers-28-April-2026.pdf#page=11",
+        "https://nhsforthvalley.com/nhs-forth-valley-approves-plans-to-introduce-robotic-assisted-surgery/"
+      ]
+    },
+    {
+      "stage": "Funding",
+      "sequence": 5,
+      "question": "Who pays if volume disappoints?",
+      "owner": "Finance director and contracting authority",
+      "evidence": "[forth-money] Funding the robot and decontamination work · 2026-02-24",
+      "notes": "Test the £2.6m capital plan and separate commissioning funds from recurring costs. Do not book all anticipated bed days as cash savings.",
+      "unresolved": true,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/wp-content/uploads/2026/04/NHS-Forth-Valley-Board-Meeting-Papers-28-April-2026.pdf#page=11",
+        "https://nhsforthvalley.com/nhs-forth-valley-approves-plans-to-introduce-robotic-assisted-surgery/"
+      ]
+    },
+    {
+      "stage": "Agreement",
+      "sequence": 6,
+      "question": "What will count as acceptance?",
+      "owner": "Procurement, legal, privacy and security leads",
+      "evidence": "[forth-money] Funding the robot and decontamination work · 2026-02-24",
+      "notes": "Seek the actual purchase and service schedules, decontamination scope and exclusions. Board approval alone does not price the signed offer.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/wp-content/uploads/2026/04/NHS-Forth-Valley-Board-Meeting-Papers-28-April-2026.pdf#page=11",
+        "https://nhsforthvalley.com/nhs-forth-valley-approves-plans-to-introduce-robotic-assisted-surgery/"
+      ]
+    },
+    {
+      "stage": "Site readiness",
+      "sequence": 7,
+      "question": "Can the equipment reach a prepared room?",
+      "owner": "Estates, facilities, biomedical engineering and receiving",
+      "evidence": "[forth-delivery] Installation before the financial year closed · 2026-03-26 to 2026-03-31",
+      "notes": "Theatre 3 was selected for a dual-console Xi. Check decontamination flow and the staffing of a second concurrent service.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/forth-valley-royal-hospital-takes-delivery-of-new-surgical-robot/",
+        "https://nhsforthvalley.com/wp-content/uploads/2026/04/NHS-Forth-Valley-Board-Meeting-Papers-28-April-2026.pdf#page=11"
+      ]
+    },
+    {
+      "stage": "Installation",
+      "sequence": 8,
+      "question": "What did the hospital receive?",
+      "owner": "Field service and hospital biomedical engineering",
+      "evidence": "[forth-delivery] Installation before the financial year closed · 2026-03-26 to 2026-03-31",
+      "notes": "Installation by 31 March was reported. Obtain acceptance, version, maintenance and support records for the complete configuration.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/forth-valley-royal-hospital-takes-delivery-of-new-surgical-robot/",
+        "https://nhsforthvalley.com/wp-content/uploads/2026/04/NHS-Forth-Valley-Board-Meeting-Papers-28-April-2026.pdf#page=11"
+      ]
+    },
+    {
+      "stage": "Competency",
+      "sequence": 9,
+      "question": "Who is authorised for this operation?",
+      "owner": "Medical director, credentialing committee, nursing and education leads",
+      "evidence": "[forth-governance] Limiting early access while planning succession · 2026-02-24",
+      "notes": "Two colorectal surgeons completed training according to the July account. Confirm supervising privileges, funded sessions and a succession plan before adding another service.",
+      "unresolved": true,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/wp-content/uploads/2026/04/NHS-Forth-Valley-Board-Meeting-Papers-28-April-2026.pdf#page=11"
+      ]
+    },
+    {
+      "stage": "Rehearsal",
+      "sequence": 10,
+      "question": "Can the entire team recover safely?",
+      "owner": "Theatre lead, anaesthesia, engineering and risk manager",
+      "evidence": "[forth-governance] Limiting early access while planning succession · 2026-02-24",
+      "notes": "Look for a multi-role rehearsal record and named escalation responsibilities. No completed rehearsal is inferred.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/wp-content/uploads/2026/04/NHS-Forth-Valley-Board-Meeting-Papers-28-April-2026.pdf#page=11"
+      ]
+    },
+    {
+      "stage": "First use",
+      "sequence": 11,
+      "question": "Who can pause or stop the list?",
+      "owner": "Accountable consultant, anaesthesia lead and theatre coordinator",
+      "evidence": "[forth-list] First lists and three-year operating plan · Six weeks reported 2026-07-15",
+      "notes": "Separate hernia and bowel work. Retrieve the actual first list and its post-list review, cancellations and conversions.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/celebrating-success/first-robotic-assisted-surgery-procedures-take-place/",
+        "https://news.stv.tv/east-central/first-robotic-assisted-surgeries-take-place-at-forth-valley-hospital"
+      ]
+    },
+    {
+      "stage": "Renewal",
+      "sequence": 12,
+      "question": "Scale, correct, pause or exit?",
+      "owner": "Programme board and independent audit lead",
+      "evidence": "[forth-reuse] Potential recoveries on existing equipment · 2026-04-28",
+      "notes": "No surgical equipment was to be decommissioned under action 125. Check actual avoided expenses, retained equipment costs and quarterly performance before expansion.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://nhsforthvalley.com/wp-content/uploads/2026/04/NHS-Forth-Valley-Board-Meeting-Papers-28-April-2026.pdf#page=11"
+      ]
+    }
+  ],
+  "budget": null,
+  "comparison": null
+}

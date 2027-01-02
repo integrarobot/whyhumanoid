@@ -2,11 +2,15 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/1x-neo-home-robot-1/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+[NEO at home](https://whyhumanoid.com/neo/) · [Dated evidence in JSON](https://whyhumanoid.com/data/robots/1x-neo-home.json) · [RSS updates](https://whyhumanoid.com/neo/feed.xml)
+
+On 29 December 2026, 1X reported first deliveries to friends and family and removal of Expert Mode from the core product. Treat older references to Redwood and Expert Mode as launch history. Check the installed version and invitation terms. A recipient identified Carlton as a Friends & Family unit. Payment and task autonomy remain unverified.
 
 ## Before comparing
 
-Measure interventions and privacy risks; stated maximum speed is not working pace
+Check local service, cancellation terms, remote access, data sharing and initial cooking restrictions. Ask for the battery label. The product sheet lists 842 Wh and the running cost FAQ uses 0.75 kWh (750 Wh). Measure attempts, interventions and human time per task. Check working pace separately from maximum speed.
 
 ## Specifications
 
@@ -18,17 +22,17 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 - **Running speed (km/h)**: 22.32
 - **Unveiled**: 2025-10-28 (NEO Home Robot public introduction)
 - **Platform and mobility**: Bipedal humanoid; tendon actuators; body IP44, hands IP68 (maker)
-- **Degrees of freedom and grippers**: 75 DoF: hands 22×2; arms 7×2; neck 3; spine 2; legs 6×2
+- **Degrees of freedom and grippers**: The 1X product sheet lists 22 degrees of freedom per hand, 7 per arm, 3 in the neck, 2 in the spine and 6 per leg. It does not specify the hand revision. For V3, 1X counts 22 in the fingers and palm plus 3 at the wrist. Its 2026 update reports a fleet upgrade to V4 without a joint breakdown.
 - **Sensors and compute**: NVIDIA Jetson Thor / NEO Cortex, up to 2070 FP4 TFLOPS; dual 8.85 MP 90 Hz stereo fisheye cameras; 4 microphones (maker); integrated vision and audio
 - **Battery and charging**: 842 Wh; self-charging; manufacturer claims 6 minutes of charging per hour of use
-- **Software**: Redwood AI; integrated language model; app / VR control
+- **Software**: The 1X product page lists Redwood AI and a built-in language model. In its December update, 1X describes a distilled World Model running on NVIDIA Thor. Release 2026.48.1 (27 December 2026) lists NEO OS 31.17.0 and SDK 0.0.64.
 - **Voice**: Yes; voice interface
 - **Clothed**: Yes
-- **Autonomy and supervision**: Initial basic autonomy; remote Expert Mode for new tasks; app and VR
+- **Autonomy and supervision**: 1X says it removed Expert Mode from the core product. Release 2026.48.1 lists an onboard world model, keyboard and gamepad driving, user-only Meta Quest 3 teleoperation, Home App presets and SDK commands. Verify who controls each task and how much help it needs. Independent household success rates remain unknown.
 
 ## Market
 
-- **Price and availability**: USD 20,000 purchase (3-year warranty, priority delivery) or USD 499/month subscription (standard delivery); USD 200 refundable deposit. Maker states US deliveries start in 2026; checked 2026-12-15. Purchase/country terms at checkout
+- **Price and availability**: On 2026-12-30, 1X advertised Early Access ownership for USD 20,000 with a three-year warranty and priority delivery, or a Standard subscription at USD 499 per month. The FAQ says the USD 200 deposit is refundable until NEO is ready for delivery. The terms dated 2025-10-28 tie the refund deadline to 14 days after 1X sends the order invitation and allow price changes before acceptance. Confirm the deadline in writing. 1X reports December deliveries to friends and family of staff who had pre-orders, starting in the San Francisco Bay Area. Developers are next. No general delivery date or unit count was given.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -53,18 +57,24 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-30
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
-- **Model identity**: NEO Home Robot; current specifications accessed 2026-10-29
+- **Model identity**: NEO (Home Robot). Product page and release notes checked on 2026-12-30. Confirm the hardware revision and installed software on the individual unit.
 - 2026-11-19 | Added: LinkedIn, Careers | https://www.linkedin.com/company/1x-technologies/posts/ ; https://www.1x.tech/
 - 2026-12-03 | Introduction-date review | 2025-10-28 | 1X | NEO Home Robot public introduction | https://www.1x.tech/discover/neo-home-robot | Scope: Current Home Robot generation, not NEO Beta (2024), NEO Gamma or 2026 deliveries.
 - 2026-12-15 | Updated: Price / availability, Sensors / compute, Platform / mobility | https://www.1x.tech/order ; https://www.1x.tech/neo
+- 2026-12-30 | 1X Home Robot product sheet, FAQ and 2026-12-27 release notes (2026.48.1), V3 and V4 references, deposit terms and delivery phases reviewed. The FAQ and pre-order terms give different refund milestones. Individual purchase terms and actual control remain unverified. | https://www.1x.tech/discover/1x-2026-update#read ; https://www.1x.tech/discover/1x-delivery-update ; https://www.1x.tech/neo ; https://www.1x.tech/order ; https://www.1x.tech/legal ; https://www.1x.tech/discover/neos-hands
 - <https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding>
 - <https://www.1x.tech/neo>
 - <https://www.linkedin.com/company/1x-technologies/posts/>
 - <https://www.1x.tech/>
 - <https://www.1x.tech/discover/neo-home-robot>
 - <https://www.1x.tech/order>
+- <https://www.1x.tech/discover/1x-2026-update#read>
+- <https://www.1x.tech/discover/1x-delivery-update>
+- <https://www.1x.tech/legal>
+- <https://www.1x.tech/discover/neos-hands>
 
 ## Per-attribute verification
 

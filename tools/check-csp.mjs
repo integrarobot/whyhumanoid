@@ -21,7 +21,7 @@ export function policyProblems(policy) {
   if (JSON.stringify(policy.hosts) !== JSON.stringify(['whyhumanoid.com', 'www.whyhumanoid.com'])) problems.push('unexpected host scope');
   const general = directives(policy.general ?? ''), simulator = directives(policy.simulators?.policy ?? '');
   const script = general.get('script-src') ?? [];
-  for (const text of [policy.general ?? '', policy.simulators?.policy ?? '', policy.market?.policy ?? '']) {
+  for (const text of [policy.neo?.policy ?? '', policy.general ?? '', policy.simulators?.policy ?? '', policy.market?.policy ?? '']) {
     const names = text.split(';').map((s) => s.trim().split(/\s+/)[0]).filter(Boolean);
     if (new Set(names).size !== names.length) problems.push('duplicate CSP directive');
   }
@@ -51,6 +51,13 @@ export function policyProblems(policy) {
   if (JSON.stringify([...directives(policy.market?.policy ?? '')]) !== JSON.stringify([...expectedMarket])) {
     problems.push('market policy may add only the reviewed TradingView scripts and frames');
   }
+  const expectedNeo = new Map(general);
+  expectedNeo.set('frame-src', [...(general.get('frame-src') ?? []), 'https://www.youtube-nocookie.com/embed/']);
+  if (JSON.stringify(policy.neo?.paths) !== JSON.stringify(['/neo/', '/neo/index.html']) ||
+      JSON.stringify([...directives(policy.neo?.policy ?? '')]) !== JSON.stringify([...expectedNeo]) ||
+      [policy.general, policy.simulators?.policy, policy.market?.policy, policy.planner?.policy].some(p => /youtube/i.test(p))) {
+    problems.push('only NEO may add the YouTube privacy-enhanced embed path to frame-src');
+  }
   const expectedPlanner = new Map(general);
   expectedPlanner.set('img-src', [...(general.get('img-src') ?? []), 'blob:']);
   expectedPlanner.set('media-src', ["'self'", 'blob:']);
@@ -77,6 +84,9 @@ export function htmlProblems(html, policy, file = 'index.html') {
     const node = queue.pop(), attrs = new Map((node.attrs ?? []).map((a) => [a.prefix ? `${a.prefix}:${a.name}` : a.name, a.value]));
     queue.push(...(node.childNodes ?? []));
     if (node.content) queue.push(node.content);
+    if (node.tagName === 'iframe' && (/youtube/i.test(attrs.get('src') ?? '') || path === '/neo/index.html')) {
+      problems.push('video frames must be created only on explicit playback');
+    }
     if (node.tagName === 'base' && attrs.has('href')) problems.push('base href conflicts with base-uri none');
     for (const [name, value] of attrs) {
       if (/^on/i.test(name) || /^(?:href|xlink:href|action|formaction)$/i.test(name) && /^\s*javascript:/i.test(value)) {

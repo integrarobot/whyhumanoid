@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/mirrorme-bolt-193/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -46,7 +46,8 @@ Company claims fastest ground humanoid; peak speed is a company claim. The 50 kg
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Bolt full-size high-performance humanoid, mirrormetech.com product page accessed 2026-11-19 (MirrorMe / 镜识科技)
 - 2026-12-03 | Introduction-date review | 2026-02-02 | Gasgoo | Bolt public unveiling | https://autonews.gasgoo.com/articles/news/mirrorme-technology-unveils-full-size-humanoid-robot-2018710186120552449 | Scope: Contemporaneous report explicitly dates unveiling 2 February 2026; no speed claim adopted from it.

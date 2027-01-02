@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/diden-robotics-diden-humanoid-266/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -28,7 +28,8 @@ A company video on X (December 2026) shows the robot lifting a 30 kg load; it is
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-16
+- **Initial review**: 2026-12-16
+- **Latest dated source note (may cover one field)**: 2026-12-16
 - **Checks recorded**: https://www.didenrobotics.com/en/products (product line); https://x.com/didenrobotics/status/2130181063238648145 (company video, 30 kg lift demonstration)
 - **Model identity**: Diden Humanoid; identity and stated design environment reviewed 2026-12-16 on the maker's product page. Separate from the maker's Diden Spider quadruped and Diden Walker biped work platforms with magnetic feet.
 - <https://www.didenrobotics.com/en/products>

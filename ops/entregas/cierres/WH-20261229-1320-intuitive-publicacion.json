@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261229-1320-intuitive-publicacion",
+  "tarea": "Publicar y comprobar la primera edición de Inside Intuitive en whyhumanoid",
+  "origen": "Javier",
+  "fecha": "2026-12-29T13:20:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex / GPT-6",
+  "cambios": [
+    "16 capítulos con 252 centros, 496 observaciones y 110 historiales, con ejercicios de compra y valoración de ISRG.",
+    "27 referencias audiovisuales con seis fotos CC BY-SA 4.0 y enlaces a ocho vídeos originales de sus editores."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Estudio",
+      "url": "https://whyhumanoid.com/research/intuitive-surgical/"
+    },
+    {
+      "etiqueta": "Fotos y vídeos",
+      "url": "https://whyhumanoid.com/research/intuitive-surgical/media/"
+    },
+    {
+      "etiqueta": "Historiales por ID",
+      "url": "https://whyhumanoid.com/research/intuitive-surgical/data/programme-histories.csv"
+    },
+    {
+      "etiqueta": "Cambio revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1193"
+    },
+    {
+      "etiqueta": "Pruebas de la propuesta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52514328906"
+    },
+    {
+      "etiqueta": "Publicación de Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52518655046"
+    }
+  ],
+  "despliegue": [
+    "PR 1193, revisión 481c81ee23 aprobada por Claude, CI 52514328906 y fusión 891e0895c6.",
+    "Pages 52518494863 se canceló. Pages 52518655046 publicó 843810a150, que conserva íntegro el estudio e incluye el PR 1194.",
+    "El PR 1193 solo modifica las páginas, los recursos, el mapa y las herramientas del estudio."
+  ],
+  "verificaciones": [
+    "96 destinos en producción. Los 16 capítulos coinciden con la edición aprobada. El CSV de historiales contiene 110 ID distintos en 354 filas.",
+    "26 recorridos en navegador, 22 registros y cuatro anchos para la galería. Sin reproducción automática."
+  ],
+  "pendientes": [
+    "La cobertura hospitalaria es parcial. Los enlaces externos dependen de sus editores. No se certifican los subtítulos de todos los vídeos."
+  ],
+  "siguiente_accion": "Conservar las fuentes y revalidar cada cambio de modelo, contrato o evidencia antes de actualizar la edición."
+}

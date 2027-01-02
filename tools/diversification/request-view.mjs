@@ -3,7 +3,7 @@
 // readable without JavaScript; assets/dv-solicitud.js signs in, loads the private request, saves and submits it, all
 // on this page and in Spanish. Submitting never charges anything: payment stays closed on the server.
 import { PAID_ES_FIELDS as DV_ES_FIELDS } from '../../server/src/orders/intake-es.js';
-import { GATES, PATHS, PRICE, REQUEST_PATH_ES, SAMPLE_PDF } from './offer.mjs';
+import { GATES, PATHS, PRICE, ORDER_URL, REQUEST_PATH_ES, SAMPLE_PDF } from './offer.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LIMITS = { text: 200, url: 300, paragraph: 4000 };
@@ -29,25 +29,11 @@ export function requestPageBody() {
   return `<article class="svc-page dv-page dv-request" lang="es">
 <header class="dv-request-head"><p class="kicker">Diversificación industrial</p><h1>Solicita el informe para tu empresa</h1>
 <p class="lede">Cuéntanos a qué se dedica tu empresa y déjanos tu correo para que podamos enviarte un cuestionario. Con él conoceremos los productos que fabricáis, los medios de los que disponéis y la inversión que os planteáis hacer. Puedes completarlo con tus compañeros y devolvérnoslo por correo.</p>
-<p>El informe cuesta <b>${esc(PRICE.full.es)}</b> por empresa. En cuanto recibamos el cuestionario cumplimentado, empezaremos a preparar el informe y te enviaremos la factura para que puedas pagarla por transferencia. Desde ese día, el plazo máximo de entrega es de 7 días.</p></header>
+<p>El informe cuesta <b>${esc(PRICE.full.es)}</b> por empresa. En cuanto recibamos el cuestionario cumplimentado, empezaremos a preparar el informe y te enviaremos la factura para que puedas pagarla en una única transferencia bancaria. Desde ese día, el plazo máximo de entrega es de 7 días.</p></header>
 <div id="dv-inquiry" class="dv-request-box">
-<form id="dv-lead" method="post">
-<div class="dv-pair">
-<label class="dv-field">Persona de contacto<input type="text" name="person" autocomplete="name" maxlength="100" required></label>
-<label class="dv-field">Correo de trabajo<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
-</div>
-<label class="dv-field">A qué se dedica tu empresa<textarea name="activity" rows="3" maxlength="1500" placeholder="Cuéntanos qué fabricáis o qué servicios prestáis y para qué sectores trabajáis." required></textarea></label>
-<fieldset><legend>Datos de facturación</legend>
-<div class="dv-pair">
-<label class="dv-field">Razón social<input type="text" name="company" autocomplete="organization" maxlength="150" required></label>
-<label class="dv-field">NIF de la empresa<input type="text" name="tax" maxlength="15" required></label>
-</div>
-<label class="dv-field">Domicilio fiscal con localidad y provincia<input type="text" name="address" maxlength="250" required></label>
-<label class="dv-field">Código postal<input name="postcode" type="text" autocomplete="billing postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
-</fieldset>
-<p class="svc-small">Usaremos estos datos para gestionar tu solicitud y la facturación. <a href="/privacy/" hreflang="en">Política de privacidad</a> (en inglés).</p>
-<button type="submit" class="svc-button" disabled>Enviar solicitud</button></form>
-<p id="dv-result" tabindex="-1" role="status" aria-live="polite"></p></div>
+<p>La consulta inicial no tiene coste ni pone en marcha el plazo de entrega. Si tu empresa tiene alguna particularidad fiscal, la revisamos por correo.</p>
+<a class="svc-button" href="${ORDER_URL}">Solicitar el estudio</a>
+<p class="svc-small"><a href="https://estudios.integrarobot.com/privacidad/">Privacidad del formulario de Integrarobot Estudios</a></p></div>
 <p class="svc-small"><a href="${PATHS.es}">Volver a la descripción del informe</a> · <a href="${esc(SAMPLE_PDF)}" type="application/pdf" download>Descargar la muestra (PDF, 20 páginas y anexo de competidores)</a></p>
 <div id="dv-request" class="dv-request-box" hidden aria-busy="true">
 <p id="dv-status" role="status" aria-live="polite">Comprobando tu sesión…</p>
@@ -64,7 +50,7 @@ export function requestPageBody() {
 <p id="dv-form-status" class="dv-form-status" role="status" aria-live="polite"></p></form>
 <button id="dv-signout" type="button" class="dv-link" hidden>Usar otro correo</button>
 </div>
-<noscript><p>Activa JavaScript para enviar el formulario. También puedes escribir a soporte desde la página de <a href="/contact/" hreflang="en">contacto</a> (en inglés).</p></noscript>
+<noscript><p>Para consultar una solicitud anterior, activa JavaScript. También puedes escribir a soporte desde la página de <a href="/contact/" hreflang="en">contacto</a> (en inglés).</p></noscript>
 
 </article>`;
 }

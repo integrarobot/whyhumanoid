@@ -1,0 +1,193 @@
+{
+  "version": "2026.12.29.3",
+  "template": "hospital",
+  "scope": "Independent public-record exercise by whyhumanoid. This is neither a hospital record nor an approval.",
+  "asOf": "2026-12-29",
+  "context": {
+    "date": "2026-12-29",
+    "title": "Worked review · Melilla · reconciling procurement, commissioning and clinical activity",
+    "comparator": "Locally available conventional surgery and referral arrangements, to be documented",
+    "measure": "The first accepted system, first authorised case and sustained staffed activity, with dates and actual cash commitments.",
+    "proposal": "Editorial exercise from public sources. Reconstruct the timeline before attributing delay or approving further spending. Keep the alternative pathway available. The public record reviewed here does not settle the present operating state."
+  },
+  "items": [
+    {
+      "stage": "Mandate",
+      "sequence": 1,
+      "question": "What problem justifies changing care?",
+      "owner": "Clinical director and service lead",
+      "evidence": "[melilla-award] Supply and installation · 2023-02-20",
+      "notes": "Identify the original service gap and check how the eligible cohort changed while the new hospital was prepared.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2023-10040",
+        "https://ingesa.sanidad.gob.es/melilla/Comunicaci-n-y-prensa/Listado-Noticias/NoticiaDetalle.html?uuid=191d0820-c44a-48b5-a00f-6226b0ba2e89"
+      ]
+    },
+    {
+      "stage": "Evidence",
+      "sequence": 2,
+      "question": "Which outcomes justify the change?",
+      "owner": "Clinical governance and outcomes analyst",
+      "evidence": "[melilla-use] Availability after opening · 2026-12-18",
+      "notes": "Obtain current outcomes and access for patients using the existing pathway. An account of a delay supplies no comparative result.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.rtve.es/play/videos/noticias-de-melilla/hospital-universitario-melilla-100-mil-consultas-servicios-pendientes/17367153/",
+        "https://ingesa.sanidad.gob.es/melilla/Comunicaci-n-y-prensa/Listado-Noticias/NoticiaDetalle.html?uuid=191d0820-c44a-48b5-a00f-6226b0ba2e89"
+      ]
+    },
+    {
+      "stage": "Capacity",
+      "sequence": 3,
+      "question": "When can this room actually run?",
+      "owner": "Theatre manager and sterile services",
+      "evidence": "[melilla-management] Management’s account of availability · 2026-12-17",
+      "notes": "Request staffed theatre and sterile-processing schedules for the intended service. The date the building opened is not a count of available sessions.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://elfarodemelilla.es/el-hospital-universitario-cumple-su-primer-ano-con-mas-de-100-000-consultas-externas/"
+      ]
+    },
+    {
+      "stage": "Options",
+      "sequence": 4,
+      "question": "Which alternative can deliver that service?",
+      "owner": "Procurement, biomedical engineering and the clinical leads",
+      "evidence": "[melilla-award] Supply and installation · 2023-02-20",
+      "notes": "Reconstruct the original comparison and confirm the current cost and capacity of referral and local alternatives.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2023-10040",
+        "https://ingesa.sanidad.gob.es/melilla/Comunicaci-n-y-prensa/Listado-Noticias/NoticiaDetalle.html?uuid=191d0820-c44a-48b5-a00f-6226b0ba2e89"
+      ]
+    },
+    {
+      "stage": "Funding",
+      "sequence": 5,
+      "question": "Who pays if volume disappoints?",
+      "owner": "Finance director and contracting authority",
+      "evidence": "[melilla-award] Supply and installation · 2023-02-20",
+      "notes": "Reconcile the reported €2.1m offer with signed value, taxes, payments, service start, storage and consumable expiry. Do not infer idle cash expense from an award.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2023-10040",
+        "https://ingesa.sanidad.gob.es/melilla/Comunicaci-n-y-prensa/Listado-Noticias/NoticiaDetalle.html?uuid=191d0820-c44a-48b5-a00f-6226b0ba2e89"
+      ]
+    },
+    {
+      "stage": "Agreement",
+      "sequence": 6,
+      "question": "What will count as acceptance?",
+      "owner": "Procurement, legal, privacy and security leads",
+      "evidence": "[melilla-award] Supply and installation · 2023-02-20",
+      "notes": "Obtain the effective contract, change orders and signed timing trigger before testing the announced three-month execution period.",
+      "unresolved": true,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2023-10040",
+        "https://ingesa.sanidad.gob.es/melilla/Comunicaci-n-y-prensa/Listado-Noticias/NoticiaDetalle.html?uuid=191d0820-c44a-48b5-a00f-6226b0ba2e89"
+      ]
+    },
+    {
+      "stage": "Site readiness",
+      "sequence": 7,
+      "question": "Can the equipment reach a prepared room?",
+      "owner": "Estates, facilities, biomedical engineering and receiving",
+      "evidence": "[melilla-management] Management’s account of availability · 2026-12-17",
+      "notes": "Check room surveys and utilities, sterile services, interfaces, the engineering handover and the support route. Identify which items remain open.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://elfarodemelilla.es/el-hospital-universitario-cumple-su-primer-ano-con-mas-de-100-000-consultas-externas/"
+      ]
+    },
+    {
+      "stage": "Installation",
+      "sequence": 8,
+      "question": "What did the hospital receive?",
+      "owner": "Field service and hospital biomedical engineering",
+      "evidence": "[melilla-award] Supply and installation · 2023-02-20",
+      "notes": "Request delivery, storage and technical acceptance records by serial number. Do not assign a cause to the gap before those dates are known.",
+      "unresolved": true,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2023-10040",
+        "https://ingesa.sanidad.gob.es/melilla/Comunicaci-n-y-prensa/Listado-Noticias/NoticiaDetalle.html?uuid=191d0820-c44a-48b5-a00f-6226b0ba2e89"
+      ]
+    },
+    {
+      "stage": "Competency",
+      "sequence": 9,
+      "question": "Who is authorised for this operation?",
+      "owner": "Medical director, credentialing committee, nursing and education leads",
+      "evidence": "[melilla-management] Management’s account of availability · 2026-12-17",
+      "notes": "Obtain the active team, supervision roster and authority to start. Confirm whether any training has to be renewed.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://elfarodemelilla.es/el-hospital-universitario-cumple-su-primer-ano-con-mas-de-100-000-consultas-externas/"
+      ]
+    },
+    {
+      "stage": "Rehearsal",
+      "sequence": 10,
+      "question": "Can the entire team recover safely?",
+      "owner": "Theatre lead, anaesthesia, engineering and risk manager",
+      "evidence": "[melilla-use] Availability after opening · 2026-12-18",
+      "notes": "Check the site rehearsal and fallback pathway. No causal connection to a missing rehearsal is established.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.rtve.es/play/videos/noticias-de-melilla/hospital-universitario-melilla-100-mil-consultas-servicios-pendientes/17367153/",
+        "https://ingesa.sanidad.gob.es/melilla/Comunicaci-n-y-prensa/Listado-Noticias/NoticiaDetalle.html?uuid=191d0820-c44a-48b5-a00f-6226b0ba2e89"
+      ]
+    },
+    {
+      "stage": "First use",
+      "sequence": 11,
+      "question": "Who can pause or stop the list?",
+      "owner": "Accountable consultant, anaesthesia lead and theatre coordinator",
+      "evidence": "[melilla-management] Management’s account of availability · 2026-12-17",
+      "notes": "A December 2026 management account and subsequent union report described pending service. Obtain the dated first list or a more recent status record.",
+      "unresolved": true,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://elfarodemelilla.es/el-hospital-universitario-cumple-su-primer-ano-con-mas-de-100-000-consultas-externas/"
+      ]
+    },
+    {
+      "stage": "Renewal",
+      "sequence": 12,
+      "question": "Scale, correct, pause or exit?",
+      "owner": "Programme board and independent audit lead",
+      "evidence": "[melilla-use] Availability after opening · 2026-12-18",
+      "notes": "Compare paid commitments, available weeks and results against the updated business case. Record correction, continued hold or exit separately.",
+      "unresolved": false,
+      "reviewed": false,
+      "due": "",
+      "references": [
+        "https://www.rtve.es/play/videos/noticias-de-melilla/hospital-universitario-melilla-100-mil-consultas-servicios-pendientes/17367153/",
+        "https://ingesa.sanidad.gob.es/melilla/Comunicaci-n-y-prensa/Listado-Noticias/NoticiaDetalle.html?uuid=191d0820-c44a-48b5-a00f-6226b0ba2e89"
+      ]
+    }
+  ],
+  "budget": null,
+  "comparison": null
+}

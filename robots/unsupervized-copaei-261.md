@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unsupervized-copaei-261/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -32,7 +32,8 @@ Only studio renders are shown; specifications may change. CoPAEI and Open CoPAEI
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-14
+- **Initial review**: 2026-12-14
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer: prototype 0.1 and historical Founding Cohort, 2026-10-02
 - **Model identity**: CoPAEI platform. The dated announcement describes 180 cm prototype 0.1. The current home page separately advertises a 180 cm Developer Edition with grippers and stereo vision; dimensions are manufacturer-stated, not independently measured.
 - 2026-12-14 | Undated current manufacturer page: Developer Edition, sample readings, research claim and planned training workflow | https://unsupervized.com/

@@ -1,6 +1,7 @@
 (() => {
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const COLS = DATA.cols;
+  const reviews = JSON.parse(document.getElementById('rows')?.dataset.reviews || '{}');
   const CI = {}; COLS.forEach((c, i) => CI[c] = i);
   const F = (m, c) => (m.f[CI[c]] == null ? '' : String(m.f[CI[c]])).trim();
   const $ = (s, el = document) => el.querySelector(s);
@@ -328,7 +329,7 @@
         ['Investors', val(F(m, 'Investors')), F(m, 'Investors')],
       ])}</div>
       ${depSec(m)}
-      <div class="d-sec"><span class="lbl">Check log · ${esc(m.chk.date || 'no date')}</span><div class="log">${logLines(m)}</div></div>
+      <div class="d-sec"><span class="lbl">Initial review · ${esc(reviews[m.id]?.date || m.chk.date || 'no date')}</span><p>Latest dated source note · ${esc(reviews[m.id]?.latestNote || 'no date')}. A note may cover a single field.</p><div class="log">${logLines(m)}</div></div>
       <div class="d-sec"><span class="lbl">Model identity</span><p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--bone-2)">${val(F(m, 'Model checked'))}</p></div>
       <div class="d-sec"><span class="lbl">Links and sources</span>${soc ? `<div class="socials">${soc}</div>` : ''}<div class="links">${src || '<span class="na">No linked sources</span>'}</div></div>
       <div class="d-foot">Row ${m.row} of the Humanoids tab · values as recorded in the record</div>`;
@@ -352,16 +353,7 @@
   }
 
   // Eventos
-  // One search (17 Dec 2026): the form sends the words to the global search of the app (/app/?q=), over every category.
-  // It never filters the selected robots below, which keep their own filters.
-  const q = $('#q'), syncClear = () => { $('#q-clear').hidden = !q.value; };
-  q.addEventListener('input', syncClear);
-  q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; syncClear(); } });
-  $('#q-clear').addEventListener('click', () => { q.value = ''; syncClear(); q.focus(); });
-  $('#home-search').addEventListener('submit', e => { q.value = q.value.trim(); syncClear(); if (!q.value) { e.preventDefault(); q.focus(); } });
-  window.addEventListener('pageshow', syncClear); // Back can bring the typed words back
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && !/input|select|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
     if (e.key === 'Escape' && $('#dossier').classList.contains('open')) closeSheet();
   });
   $('#f-mob').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.mob = b.dataset.mob; renderRows(); });

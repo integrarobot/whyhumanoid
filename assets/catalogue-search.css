@@ -1,0 +1,47 @@
+/* The home search in the content frame, outside the sticky navigation. */
+#wh-catalogue-search {
+  max-width:var(--page-max,1380px);
+  margin:0 auto;
+  padding:16px var(--page-gutter,0) 0;
+  color:var(--bone,#eae6dd);
+  font:400 15px/1.3 var(--f-sans,'Instrument Sans',sans-serif);
+}
+#wh-catalogue-search .search-row {display:flex;gap:8px;max-width:550px}
+#wh-catalogue-search .field {
+  flex:1;min-width:0;display:flex;align-items:center;gap:12px;
+  height:56px;padding:0 14px;border:1px solid var(--line-2,#3c3c3c);
+  color:var(--bone-3,#aaa8a3);
+}
+#wh-catalogue-search .field:focus-within {border-color:var(--amber)}
+#wh-catalogue-search svg {flex:none}
+#wh-catalogue-search input {
+  flex:1;min-width:0;width:100%;height:100%;padding:0;margin:0;
+  color:var(--bone,#eae6dd);background:transparent;border:0;border-radius:0;
+  outline:none;font:inherit;caret-color:var(--amber);appearance:none;
+}
+#wh-catalogue-search input::placeholder {color:var(--bone-3,#aaa8a3);opacity:1}
+#wh-catalogue-search input::-webkit-search-cancel-button {display:none}
+#wh-catalogue-search .kbd {font:10px/1.3 var(--f-mono,monospace);border:1px solid var(--line-2,#3c3c3c);padding:2px 6px}
+#wh-catalogue-search button {
+  flex:none;min-height:44px;padding:0 22px;cursor:pointer;border:0;border-radius:0;
+  font:400 12px var(--f-mono,'JetBrains Mono',monospace);letter-spacing:.08em;text-transform:uppercase;
+  background:var(--amber);color:var(--ink-0,#0b0c0e);
+}
+#wh-catalogue-search .primary:hover {background:var(--amber-hi,#ffba5e)}
+#wh-catalogue-search .clear {padding:0 4px;background:transparent;color:inherit}
+#wh-catalogue-search .clear:hover {color:var(--amber)}
+#wh-catalogue-search button:focus-visible {outline:2px solid var(--amber);outline-offset:2px}
+@media (max-width:700px) {
+  #wh-catalogue-search {padding-top:10px;font-size:16px}
+  #wh-catalogue-search .field {height:50px;gap:8px;padding:0 10px}
+  #wh-catalogue-search .kbd {display:none}
+  #wh-catalogue-search .primary {padding:0 16px}
+}
+@media (max-width:420px) {
+  #wh-catalogue-search svg {display:none}
+  #wh-catalogue-search .primary {padding:0 12px}
+}
+@media (max-width:360px) {
+  #wh-catalogue-search input::placeholder {font-size:14px}
+}
+@media print {#wh-catalogue-search {display:none}}

@@ -50,7 +50,9 @@ function mountCompare(host, { engine, engineProblem }) {
       if (my !== token) return;
       if (data.type === 'progress') { bar.max = data.total; bar.value = data.done; status.textContent = `${data.done} of ${data.total} trials · ${data.caseId}`; return; }
       if (data.type === 'error') { stop(`Stopped: ${data.error}`); return; }
-      const fresh = data.results, rec = await recorded; stop();
+      const fresh = data.results, rec = await recorded;
+      if (my !== token) return;
+      stop();
       const same = rec ? fresh.cases.filter((c, k) => JSON.stringify(strip(c)) === JSON.stringify(strip(rec.cases[k] ?? {}))).length : null;
       status.textContent = `Done in ${(data.wallMs / 1000).toFixed(1)} s of wall time for ${fresh.cases.length} cases. ${same === null ? 'The recorded file could not load for comparison.' : `${same} of ${fresh.cases.length} cases match the recorded results exactly.`} Feasible ${fresh.summary.feasible.cases}, infeasible ${fresh.summary.infeasible.cases}, incomplete pairs ${fresh.summary.incompletePairs.length}.`;
       files.replaceChildren(
@@ -137,7 +139,7 @@ function mountCreate(host, { engine, engineProblem, onTask }) {
       preview.textContent = JSON.stringify(previewOf(task), null, 2);
       onTask?.(task);
     } catch (error) {
-      task = null; status.textContent = `Not a valid task: ${error.message}`; status.className = 'ral-note ral-fail'; preview.textContent = '';
+      task = null; onTask?.(null); status.textContent = `Not a valid task: ${error.message}`; status.className = 'ral-note ral-fail'; preview.textContent = '';
     }
     const stale = runFor && (!task || runFor !== task.id);
     results.classList.toggle('ral-stale', Boolean(stale));
@@ -203,43 +205,61 @@ function mountEvaluate(host, { fixture, editorTask, sessionEpisode }) {
 <label class="ral-block">Brief, plain text<textarea data-brief-text readonly rows="16" spellcheck="false"></textarea></label>`;
   host.hidden = false;
   const $ = (s) => host.querySelector(s), sel = $('[data-brief-source]'), text = $('[data-brief-text]'), status = $('[data-brief-status]');
-  let current = null, suite = null, claude = null, g1d = null, disp = null;
+  let current = null, revision = 0;
+  const actions = host.querySelectorAll('[data-brief-copy], [data-brief-txt], [data-brief-json]');
+  const enable = (ready) => { for (const button of actions) button.disabled = !ready; };
+  const assets = { suite: SUITE, claude: CLAUDE, g1: G1_DECISIONS, dispatch: DISPATCH_REF };
+  const loaded = new Map();
   const getJson = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
   const build = async () => {
-    const v = sel.value;
+    const v = sel.value, request = ++revision;
+    const active = () => revision === request && sel.value === v;
+    current = null; text.value = ''; enable(false);
+    status.textContent = 'Preparing the selected brief…';
     try {
-      if (v === 'suite' && !suite) suite = await fetch(SUITE).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
-      if (v === 'claude' && !claude) claude = await fetch(CLAUDE).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
-      if (v === 'g1' && !g1d) g1d = await getJson(G1_DECISIONS);
-      if (v === 'dispatch' && !disp) disp = await getJson(DISPATCH_REF);
+      if (assets[v] && !loaded.has(v)) {
+        const data = await getJson(assets[v]);
+        if (!active()) return;
+        loaded.set(v, data);
+      }
+      const data = loaded.get(v);
+      if (v === 'editor' && !editorTask()) throw new Error('enter a valid task in Create first');
       const reference = makeTask(grip.adapter, grip.REFERENCE);
       const pick = {
         codex: () => [fixture?.episodes?.codex.task ?? reference, { kind: 'session', episode: fixture?.episodes?.codex }],
-        claude: () => [claude.task, { kind: 'session', episode: claude }],
+        claude: () => [data.task, { kind: 'session', episode: data }],
         session: () => [sessionEpisode().task, { kind: 'session', episode: sessionEpisode() }],
-        suite: () => [reference, { kind: 'suite', suite }],
-        editor: () => [editorTask() ?? reference, { kind: 'none' }],
+        suite: () => [reference, { kind: 'suite', suite: data }],
+        editor: () => [editorTask(), { kind: 'none' }],
         none: () => [reference, { kind: 'none' }],
-        g1: () => { const e = g1d.paired.shifted.episodes; return [e.pickupOnly.task, { kind: 'episodes', episodes: [e.pickupOnly, e.evidenceAware] }]; },
-        dispatch: () => [disp.task, { kind: 'episodes', episodes: [disp.episodes.fixed, disp.episodes.queue] }],
+        g1: () => { const e = data.paired.shifted.episodes; return [e.pickupOnly.task, { kind: 'episodes', episodes: [e.pickupOnly, e.evidenceAware] }]; },
+        dispatch: () => [data.task, { kind: 'episodes', episodes: [data.episodes.fixed, data.episodes.queue] }],
       }[v];
       const [t, ev] = pick();
       if (ev.kind === 'session' && !ev.episode) throw new Error('that episode is not available');
-      current = buildBrief(t, ev); text.value = current.text;
+      current = { ...buildBrief(t, ev), source: v }; text.value = current.text; enable(true);
       status.textContent = 'The text stays in this browser until you copy or download it.';
-    } catch (error) { current = null; text.value = ''; status.textContent = `The brief could not be built: ${error.message}.`; }
+    } catch (error) {
+      if (!active()) return;
+      status.textContent = `The brief could not be built: ${error.message}.`;
+    }
   };
+  const ready = () => current && current.source === sel.value;
   sel.addEventListener('change', build);
   $('[data-brief-copy]').addEventListener('click', async () => {
-    if (!current) return;
-    try { await navigator.clipboard.writeText(current.text); status.textContent = 'Copied. Paste it into your Planner case requirements; nothing was sent from this page.'; }
-    catch { text.focus(); text.select(); status.textContent = 'This browser did not allow copying. The text is selected: press Ctrl+C or ⌘C.'; }
+    if (!ready()) return;
+    const copied = current;
+    try {
+      await navigator.clipboard.writeText(copied.text);
+      if (copied !== current) return;
+      status.textContent = 'Copied. Paste it into your Planner case requirements; nothing was sent from this page.'; }
+    catch { if (copied !== current) return; text.focus(); text.select(); status.textContent = 'This browser did not allow copying. The text is selected: press Ctrl+C or ⌘C.'; }
   });
-  $('[data-brief-txt]').addEventListener('click', () => current && download('whyhumanoid-robot-agent-lab-supplier-brief.txt', 'text/plain;charset=utf-8', current.text));
-  $('[data-brief-json]').addEventListener('click', () => current && download('whyhumanoid-robot-agent-lab-supplier-brief.json', 'application/json', JSON.stringify(current.structured, null, 2)));
+  $('[data-brief-txt]').addEventListener('click', () => ready() && download('whyhumanoid-robot-agent-lab-supplier-brief.txt', 'text/plain;charset=utf-8', current.text));
+  $('[data-brief-json]').addEventListener('click', () => ready() && download('whyhumanoid-robot-agent-lab-supplier-brief.json', 'application/json', JSON.stringify(current.structured, null, 2)));
   build();
   return {
-    sessionReady() { const o = sel.querySelector('option[value="session"]'); o.disabled = false; o.textContent = 'Your finished session'; },
+    sessionReady() { const o = sel.querySelector('option[value="session"]'); o.disabled = false; o.textContent = 'Your finished session'; if (sel.value === 'session') build(); },
     refreshEditor() { if (sel.value === 'editor') build(); },
   };
 }

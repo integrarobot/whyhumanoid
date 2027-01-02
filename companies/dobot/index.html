@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/manufacturing.css?v=c9c9f27ef3">
 <link rel="stylesheet" href="/assets/integrators.css?v=db6d4746e2">
 <link rel="stylesheet" href="/assets/investment.css?v=5f4569c9be">
@@ -43,6 +45,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/companies/">Companies</a> <span aria-hidden="true">/</span> <span aria-current="page">Dobot</span></nav>
 <article class="entity">
@@ -126,7 +139,7 @@
 
 
 <section id="company-sources"><h2>Sources</h2><ul class="sources"><li><a href="https://www.dobot-robots.com/" rel="noopener noreferrer">https://www.dobot-robots.com/</a></li><li><a href="https://www.gtjai.com/en/docviewer?cat=press_releases&amp;id=130061&amp;lang=en" rel="noopener noreferrer">https://www.gtjai.com/en/docviewer?cat=press_releases&amp;id=130061&amp;lang=en</a></li><li><a href="https://www.dobot-robots.com/insights/case-studies/dobot-atom.html" rel="noopener noreferrer">https://www.dobot-robots.com/insights/case-studies/dobot-atom.html</a></li><li><a href="https://www.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092200660.pdf#page=8" rel="noopener noreferrer">https://www.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092200660.pdf#page=8</a></li><li><a href="https://www.dobot-robots.com/products/humanoid-robots/atom.html" rel="noopener noreferrer">https://www.dobot-robots.com/products/humanoid-robots/atom.html</a></li><li><a href="https://terra-robotics.de/products/dobot-atom-w-serie" rel="noopener noreferrer">https://terra-robotics.de/products/dobot-atom-w-serie</a></li><li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001520.pdf" rel="noopener noreferrer">https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001520.pdf</a></li><li><a href="https://a.storyblok.com/f/298593/x/c630717603/dobot-atom-w-wheeled-humanoid-robot-user-guide_v1-0_20260807_en.pdf" rel="noopener noreferrer">https://a.storyblok.com/f/298593/x/c630717603/dobot-atom-w-wheeled-humanoid-robot-user-guide_v1-0_20260807_en.pdf</a></li><li><a href="https://a.storyblok.com/f/298593/x/b9055ba087/rbtx_dobot_atom-w_technical_datasheet_en.pdf" rel="noopener noreferrer">https://a.storyblok.com/f/298593/x/b9055ba087/rbtx_dobot_atom-w_technical_datasheet_en.pdf</a></li><li><a href="https://terra-robotics.de/products/dobot-lumo-l1-humanoider-roboter" rel="noopener noreferrer">https://terra-robotics.de/products/dobot-lumo-l1-humanoider-roboter</a></li><li><a href="https://www.dobot-robots.com/insights/news/dobot-unveils-three-new-products-at-its-2026-european-ecosystem-conference.html" rel="noopener noreferrer">https://www.dobot-robots.com/insights/news/dobot-unveils-three-new-products-at-its-2026-european-ecosystem-conference.html</a></li><li><a href="https://www.dobot-robots.com/products/humanoid-robots/lumo.html?lang=en" rel="noopener noreferrer">https://www.dobot-robots.com/products/humanoid-robots/lumo.html?lang=en</a></li><li><a href="https://www.dobot-robots.com/products/humanoid-robots/lumo.html" rel="noopener noreferrer">https://www.dobot-robots.com/products/humanoid-robots/lumo.html</a></li><li><a href="https://www.dobot-robots.com/insights/news/dobot-showcases-humanoid-robots-and-automation-solutions-at-rtj-2026.html" rel="noopener noreferrer">https://www.dobot-robots.com/insights/news/dobot-showcases-humanoid-robots-and-automation-solutions-at-rtj-2026.html</a></li><li><a href="https://www.dobot-robots.com/insights/news/dobot-debuted-global-delivery-of-humanoid-robot.html?lang=cn" rel="noopener noreferrer">https://www.dobot-robots.com/insights/news/dobot-debuted-global-delivery-of-humanoid-robot.html?lang=cn</a></li><li><a href="https://www.globalxetfs.com/funds/botz/" rel="noopener noreferrer">https://www.globalxetfs.com/funds/botz/</a></li><li><a href="https://www.ishares.com/uk/individual/en/products/284219/ishares-automation-robotics-ucits-etf/latest-holdings.csv" rel="noopener noreferrer">https://www.ishares.com/uk/individual/en/products/284219/ishares-automation-robotics-ucits-etf/latest-holdings.csv</a></li></ul></section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-23T16:20:25.939Z), the public summary of every deployment case (snapshot 2026-12-29T07:19:31.563Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-15). No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-31T13:44:03.000Z), the public summary of every deployment case (snapshot 2026-12-30T12:05:18.779Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-31). No corporate data is added.</p>
 </article>
 </main>
 <script src="/assets/market.js?v=3018cebedf" defer></script>

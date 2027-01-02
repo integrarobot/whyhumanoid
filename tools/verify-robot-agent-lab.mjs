@@ -285,6 +285,13 @@ for (const width of [320, 390, 1280, 1440]) {
   await page.selectOption('[data-brief-source]', 'session');
   await page.waitForFunction(() => /attempts 1, holds 1/.test(document.querySelector('[data-brief-text]').value));
   check(true, 'your finished session can be attached to the brief');
+  const firstSession = await brief();
+  await page.getByRole('button', { name: 'New session' }).click();
+  await page.locator('[data-ral-try-force]').fill('8');
+  await page.getByRole('button', { name: 'Submit attempt' }).click();
+  await waitText(page, '[data-ral-try-status]', /^Attempt 1/, 60000);
+  await page.getByRole('button', { name: 'Finish session' }).click();
+  check(firstSession !== await brief() && /Attempt 1: 8 N/.test(await brief()), 'a second finished session updates the selected brief');
   await page.selectOption('[data-brief-source]', 'g1');
   await page.waitForFunction(() => /inspectors 2, correct 1/.test(document.querySelector('[data-brief-text]').value));
   check(/false acceptance/.test(await brief()) && /graded separately from this outcome/.test(await brief()) && /delivery zone defined on the floor/.test(await brief()), 'G1 brief keeps the report apart from the robot outcome and asks pilot questions');
@@ -294,6 +301,57 @@ for (const width of [320, 390, 1280, 1440]) {
   await page.locator('#compare').screenshot({ path: join(out, 'compare-1280.png') });
   await page.locator('#create').screenshot({ path: join(out, 'create-1280.png') });
   await page.locator('#evaluate').screenshot({ path: join(out, 'evaluate-1280.png') });
+  await context.close();
+}
+
+// The active selection, never an older response, owns the brief and its export controls.
+{
+  const { page, context } = await open({ hash: '#evaluate' });
+  await page.waitForSelector('[data-brief-source]');
+  const checks = await page.evaluate(async () => {
+    const $ = (s) => document.querySelector(s), sel = $('[data-brief-source]'), brief = $('[data-brief-text]');
+    const buttons = [...document.querySelectorAll('[data-brief-copy], [data-brief-json], [data-brief-txt]')];
+    const locked = () => buttons.length === 3 && buttons.every(b => b.disabled) && !brief.value;
+    const select = (v) => { sel.value = v; sel.dispatchEvent(new Event('change')); };
+    const next = () => new Promise(resolve => setTimeout(resolve, 0));
+    const nativeFetch = window.fetch, NativeWorker = window.Worker;
+    const path = '/simulators/assets/robot-agent-lab/fixtures/';
+    const g1 = await (await nativeFetch(path + 'g1-decisions.json')).json();
+    const dispatch = await (await nativeFetch(path + 'dispatch-reference.json')).json();
+    const suite = await (await nativeFetch(path + 'grip-suite-v1.json')).json();
+    const ok = data => ({ok:true, json:async () => data});
+    const pending = [], workers = [], results = {};
+    window.fetch = url => String(url).includes('/fixtures/') ? new Promise(resolve => pending.push(resolve)) : nativeFetch(url);
+    try {
+      select('g1');
+      results.emptyDuringLoad = locked();
+      select('dispatch'); pending.pop()(ok(dispatch)); await next();
+      const last = brief.value;
+      pending.shift()(ok(g1)); await next();
+      results.ignoreLateSuccess = /36 s blocked/.test(last) && last === brief.value && buttons.every(b => !b.disabled);
+      select('claude'); select('dispatch');
+      pending.shift()({ok:false, status:404}); await next();
+      results.ignoreLateError = last === brief.value && buttons.every(b => !b.disabled);
+      select('claude'); pending.shift()({ok:false, status:404}); await next();
+      results.blockAfterError = locked() && /404/.test($('[data-brief-status]').textContent);
+      select('editor');
+      const mass = $('[data-editor] [name=massKg]');
+      const change = value => { mass.value = value; mass.dispatchEvent(new Event('input',{bubbles:true})); };
+      change('0.75'); const valid = brief.value;
+      change(''); results.noStaleEditorBrief = !!valid && locked();
+      change('0.6'); results.restoreValidEditor = !!brief.value && brief.value !== valid && buttons.every(b => !b.disabled);
+      // A late comparison must not terminate the next worker.
+      window.Worker = class { constructor(){ workers.push(this); } postMessage(){} terminate(){ this.stopped = true; } };
+      $('[data-suite-run]').click();
+      const old = workers[0].onmessage({data:{results:suite,wallMs:100}});
+      $('[data-suite-cancel]').click(); $('[data-suite-run]').click();
+      pending.shift()(ok(suite)); await old;
+      results.preserveNewRun = !workers[1].stopped && $('[data-suite-run]').disabled && !$('[data-suite-files] button');
+      $('[data-suite-cancel]').click(); pending.shift()(ok(suite));
+    } finally { window.fetch = nativeFetch; window.Worker = NativeWorker; }
+    return results;
+  });
+  for (const [label, passed] of Object.entries(checks)) check(passed, 'selection and cancellation: ' + label);
   await context.close();
 }
 

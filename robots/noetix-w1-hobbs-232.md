@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-w1-hobbs-232/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -35,7 +35,8 @@ Reception and guidance robot: 32 of its 54 DoF are facial. The distributor says 
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: W1 (Hobbs); manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025-12 | RoboHorizon / NOETIX launch footage | Hobbs W1 public introduction | https://robohorizon.com/en-us/videos/noetix-unveils-hobbs-w1-all-rounder-service-bot/ | Scope: Contemporaneous dated 17 December 2025 launch-footage report, corroborated by 16 December launch reports; month precision avoids video upload-day substitution.

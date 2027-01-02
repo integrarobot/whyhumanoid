@@ -1,5 +1,5 @@
 {
-  "note": "Reviewed evidence grouping, updated 2026-12-15. Every grouping cites the literal provider evidence-stage cell. New linked project dossiers preserve stage and source-party limits; a named project is not automatically independently corroborated or a production rollout.",
+  "note": "Reviewed evidence grouping, updated 2026-12-29. Every grouping cites the literal provider evidence-stage cell. New linked project dossiers preserve stage and source-party limits; a named project is not automatically independently corroborated or a production rollout.",
   "evidence_groups": [
     {
       "id": "corroborated_project",
@@ -12,6 +12,12 @@
       "status": "humanoid",
       "label": "Named project, provider-reported",
       "explanation": "A named project or operated robot described by the provider itself, without customer or partner corroboration in the reviewed sources."
+    },
+    {
+      "id": "external_project",
+      "status": "humanoid",
+      "label": "Named project, third-party account",
+      "explanation": "A third party describes a named application. The operator has not verified continuing use or results in these sources."
     },
     {
       "id": "partnership",
@@ -336,6 +342,138 @@
     "int_e3r_automation": {
       "group": "offering",
       "basis": "Provider-described offering and experimentation; delivered humanoid project not established"
+    },
+    "int_inrobics": {
+      "group": "corroborated_project",
+      "basis": "Application described by an operator, project partner or public authority"
+    },
+    "int_invelon": {
+      "group": "provider_project",
+      "basis": "Named work reported by the provider, scope limited to listed projects"
+    },
+    "int_group_salto": {
+      "group": "external_project",
+      "basis": "Named work described by a third party, continuing use unconfirmed"
+    },
+    "int_leitat": {
+      "group": "external_project",
+      "basis": "Named work described by a third party, continuing use unconfirmed"
+    },
+    "int_luxai": {
+      "group": "provider_project",
+      "basis": "Named work reported by the provider, scope limited to listed projects"
+    },
+    "int_smart_robot_solutions": {
+      "group": "corroborated_project",
+      "basis": "Operator confirms participation in a field test"
+    },
+    "int_furhat": {
+      "group": "corroborated_project",
+      "basis": "Fraport documents a four-week passenger pilot in spring 2018. It identifies Furhat Robotics and DB Systel as collaborators."
+    },
+    "int_brubotics": {
+      "group": "corroborated_project",
+      "basis": "Application described by an operator, project partner or public authority"
+    },
+    "int_zora_bots": {
+      "group": "external_project",
+      "basis": "Named work described by a third party, continuing use unconfirmed"
+    },
+    "int_umotion": {
+      "group": "offering",
+      "basis": "Provider reports delivery of a Unitree G1 EDU to VipaHelda BV. No operational task confirmed."
+    },
+    "int_hive_robots": {
+      "group": "corroborated_project",
+      "basis": "The operator confirms testing. AP documents human guidance at the store. Two industrial partnerships remain announcements."
+    },
+    "int_sir_robotics": {
+      "group": "partnership",
+      "basis": "Integration agreement announced, delivery unconfirmed"
+    },
+    "int_formic": {
+      "group": "technical",
+      "basis": "Technical work or research, customer delivery unconfirmed"
+    },
+    "int_manhattan_associates": {
+      "group": "partnership",
+      "basis": "Integration agreement announced, delivery unconfirmed"
+    },
+    "int_robotics_center_us": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_verve_automation_usa": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_alisys_robotics": {
+      "group": "technical",
+      "basis": "Technical work or research, customer delivery unconfirmed"
+    },
+    "int_deusens": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_homo_robotis": {
+      "group": "offering",
+      "basis": "Declared offering, no named customer delivery established"
+    },
+    "int_integra_tecnologia": {
+      "group": "partnership",
+      "basis": "Partner confirms the AI training role. Industrial operation and repeat delivery remain unverified."
+    },
+    "int_tecnalia": {
+      "group": "technical",
+      "basis": "Technical work or research, customer delivery unconfirmed"
+    },
+    "int_aimbo": {
+      "group": "corroborated_project",
+      "basis": "Partner-documented proof of concept in a dedicated test environment"
+    },
+    "int_sap_se": {
+      "group": "corroborated_project",
+      "basis": "Operator and partner sources document software integration in named projects"
+    },
+    "int_nucleus_robotics": {
+      "group": "technical",
+      "basis": "Provider-reported factory trial with undisclosed operator"
+    },
+    "int_id_industrial_dynamics": {
+      "group": "technical",
+      "basis": "Internal technical activity only. No customer deployment established."
+    },
+    "int_diligent_robotics": {
+      "group": "corroborated_project",
+      "basis": "ThedaCare and Northwestern Medicine report deliveries. Saint Luke’s confirms a pilot in Kansas City."
+    },
+    "int_hexagon_robotics": {
+      "group": "corroborated_project",
+      "basis": "Volvo staff train AEON with Hexagon support. Pilatus reports joint testing. BMW describes a line-side pilot. Hexagon documents training at Schaeffler. Fill announced a partnership."
+    },
+    "int_fill_gurten": {
+      "group": "partnership",
+      "basis": "Joint programme announced. Site acceptance remains unresolved."
+    },
+    "int_aispiria": {
+      "group": "offering",
+      "basis": "Provider describes an integration offer. Customer acceptance remains unverified."
+    },
+    "int_infinite_machines": {
+      "group": "technical",
+      "basis": "Provider reports an internal trial"
+    },
+    "int_madlab_italy": {
+      "group": "corroborated_project",
+      "basis": "Partner and cultural institution accounts"
+    },
+    "int_omitech": {
+      "group": "technical",
+      "basis": "Provider account of a donation and demonstration"
+    },
+    "int_scuola_robotica": {
+      "group": "corroborated_project",
+      "basis": "Operator confirms staff-led sessions with NAO in Monza"
     }
   },
   "project_types": {

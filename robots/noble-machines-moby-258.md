@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noble-machines-moby-258/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -36,7 +36,8 @@ Confirm exact hardware version, price, shipment terms, developer access, safety 
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-10
+- **Initial review**: 2026-12-10
+- **Latest dated source note (may cover one field)**: 2026-12-11
 - **Checks recorded**: Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned.
 - **Model identity**: Moby; next generation announced 2026-12-09. Earlier unnamed Noble platform kept separately; no inherited technical specifications
 - 2026-12-10 | Official model page reviewed | Product URL linked by the Noble release; landing-page task videos are labelled animated renderings. Customer quotes do not establish this generation, site, unit count or delivered operation | https://moby.noblemachines.ai/

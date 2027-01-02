@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.2.0",
+  "studyId": "factory-evidence-comparison",
+  "asOf": "2026-12-29",
+  "sources": [
+    {
+      "id": "kukaz",
+      "publisher": "KUKA",
+      "role": "supplier",
+      "locator": "ZIMM cell, automation partners, part mix and unattended shifts",
+      "interest": "Supplier case with operator and integrator interviews.",
+      "published": null,
+      "url": "https://www.kuka.com/en-sg/industries/solutions-database/2020/06/automated-manufacturing-cell-at-zimm",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "zimmowner",
+      "publisher": "ZIMM Group",
+      "role": "operator",
+      "locator": "Headquarters and production sites",
+      "interest": "Operator directory establishes an address. It supplies no cell-level yield.",
+      "published": null,
+      "url": "https://zimm.com/info/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "fanucde",
+      "publisher": "FANUC Europe",
+      "role": "supplier",
+      "locator": "Task, solution, results, company and application story",
+      "interest": "Commercial case. Check the operator’s location independently.",
+      "published": null,
+      "url": "https://www.fanuc.eu/eu-en/case-studies/securely-welded-fanuc-arc-welding-robot",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "axoperator",
+      "publisher": "SpanSet Axzion",
+      "role": "operator",
+      "locator": "North-east branch, Neustrelitz",
+      "interest": "Confirms location, without a weld audit or commercial terms.",
+      "published": null,
+      "url": "https://axzion.de/kontakt/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "axdoc",
+      "publisher": "SpanSet Axzion",
+      "role": "operator",
+      "locator": "Production site list, PDF p. 35",
+      "interest": "Company brochure. Direct evidence of production locations.",
+      "published": "2022",
+      "url": "https://axzion.de/wp-content/uploads/2022/02/Axzion_Quality7_2022.pdf#page=35",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "axcity",
+      "publisher": "City of Neustrelitz",
+      "role": "other",
+      "locator": "Municipal legal notice and postcode",
+      "interest": "Municipal evidence of location only.",
+      "published": null,
+      "url": "https://neustrelitz.de/de/impressum",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "abb2",
+      "publisher": "ABB",
+      "role": "supplier",
+      "locator": "Orkla Foods case, especially PDF pp. 2 and 4",
+      "interest": "Supplier account. Its stated pallet rate and later line rate have different contexts.",
+      "published": "2018-04",
+      "url": "https://library.e.abb.com/public/8eeb460d262a45dfaf613b75c55ebe5f/Palletizing%20for%20the%20palate_Case%20Study_Orkla%20Foods_USL.pdf",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "figbmw",
+      "publisher": "Figure AI",
+      "role": "supplier",
+      "locator": "Figure 02 deployment, targets and reliability",
+      "interest": "Company description of the pilot. Targets are distinct from achieved performance.",
+      "published": "2025-11-19",
+      "url": "https://www.figure.ai/news/production-at-bmw",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "bmw",
+      "publisher": "BMW Group",
+      "role": "operator",
+      "locator": "Spartanburg pilot section",
+      "interest": "The operator was a partner in the trial. Its figures may share the same underlying records.",
+      "published": "2026-02-27",
+      "url": "https://www.press.bmwgroup.com/united-kingdom/article/detail/T0455876EN_GB/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time?language=en_GB",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "fig03",
+      "publisher": "Figure AI",
+      "role": "supplier",
+      "locator": "Figure 03 arrival and logistics demonstration",
+      "interest": "Demonstration reported by the manufacturer.",
+      "published": "2026-06-30",
+      "url": "https://www.figure.ai/news/f-03-at-bmw",
+      "checked": "2026-12-29"
+    }
+  ],
+  "claims": [
+    {
+      "id": "zimm-configuration",
+      "scope": {
+        "entity": "ZIMM headquarters, Lustenau",
+        "facility": "ZIMM headquarters, Lustenau",
+        "level": "site",
+        "country": "Austria",
+        "manufacturer": "KUKA",
+        "product": "KR QUANTEC and KR AGILUS",
+        "version": null,
+        "configuration": "GROB five-axis mill, lift, trays, fixtures and finishing station",
+        "task": "Feed a cutting centre and finish screw jack components",
+        "alternative": "Manual loading of pallets and current machining process",
+        "acceptedUnit": "One part passing dimensional inspection, counting handling and finishing time"
+      },
+      "stage": "installed",
+      "kind": "integration",
+      "observedPeriod": "ZIMM case study",
+      "sourceIds": [
+        "kukaz",
+        "zimmowner"
+      ],
+      "assertion": "KUKA describes two robots in a cell developed by Vischer & Bolli and HBI Robotics. One prepares the next fixture while the mill works. The other finishes parts. People replenish trays and remove output.",
+      "limitations": "The robots, fixtures, mill and loading tower are a coupled investment. No isolated arm price identifies its cost.",
+      "decision": "Budget for the complete cell and the machine interfaces.",
+      "nextEvidence": "Recover the bill of materials, integration hours and acceptance protocol for the actual part mix.",
+      "metrics": [
+        {
+          "measure": "Blanks per fixture",
+          "value": 4,
+          "unit": "blanks",
+          "period": "Described setup",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        }
+      ],
+      "status": "reported",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": []
+    },
+    {
+      "id": "zimm-operation",
+      "scope": {
+        "entity": "ZIMM headquarters, Lustenau",
+        "facility": "ZIMM headquarters, Lustenau",
+        "level": "site",
+        "country": "Austria",
+        "manufacturer": "KUKA",
+        "product": "KR QUANTEC and KR AGILUS",
+        "version": null,
+        "configuration": "GROB five-axis mill, lift, trays, fixtures and finishing station",
+        "task": "Feed a cutting centre and finish screw jack components",
+        "alternative": "Manual loading of pallets and current machining process",
+        "acceptedUnit": "One part passing dimensional inspection, counting handling and finishing time"
+      },
+      "stage": "use-reported",
+      "kind": "operation",
+      "observedPeriod": "Supplier account of shifts",
+      "sourceIds": [
+        "kukaz"
+      ],
+      "assertion": "The production lead describes running at night and on weekends without an operator in the cell. The integrator reports about 30 component types, with batches ranging from one to 200.",
+      "limitations": "The report gives neither rejected parts nor interventions and off-shift recovery time.",
+      "decision": "Check whether more hours yield more accepted parts.",
+      "nextEvidence": "Compare good units, preparation labour and restart logs by product and shift.",
+      "metrics": [
+        {
+          "measure": "Approximate component types",
+          "value": 30,
+          "unit": "types",
+          "period": "Case study",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        },
+        {
+          "measure": "Minimum reported batch",
+          "value": 1,
+          "unit": "part",
+          "period": "Case study",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        },
+        {
+          "measure": "Maximum reported batch",
+          "value": 200,
+          "unit": "parts",
+          "period": "Case study",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        }
+      ],
+      "status": "reported",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": []
+    },
+    {
+      "id": "axzion-location",
+      "scope": {
+        "entity": "Axzion, Neustrelitz",
+        "facility": "Axzion, Neustrelitz",
+        "level": "site",
+        "country": "Switzerland",
+        "manufacturer": "FANUC",
+        "product": "ARC Mate",
+        "version": null,
+        "configuration": "EWM-Euen portal, workholding and welding sources",
+        "task": "Weld lifting equipment",
+        "alternative": "Equivalent manual production with the same inspection plan",
+        "acceptedUnit": "One joint accepted to the applicable inspection standard, including rework"
+      },
+      "stage": "unknown",
+      "kind": "integration",
+      "observedPeriod": "Undated supplier page",
+      "sourceIds": [
+        "fanucde"
+      ],
+      "assertion": "FANUC’s company summary places the Neustrelitz operation in Switzerland.",
+      "limitations": "The operator and local public records point to Germany. This location label is kept solely for reconciliation.",
+      "decision": "Hold any automatic country assignment from the supplier page.",
+      "nextEvidence": "Match the production address with the operator and municipal records.",
+      "metrics": [],
+      "status": "contested",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": [
+        "axzion-site"
+      ]
+    },
+    {
+      "id": "axzion-site",
+      "scope": {
+        "entity": "Axzion, Neustrelitz",
+        "facility": "Axzion, Neustrelitz",
+        "level": "site",
+        "country": "Germany",
+        "manufacturer": "FANUC",
+        "product": "ARC Mate",
+        "version": null,
+        "configuration": "EWM-Euen portal, workholding and welding sources",
+        "task": "Weld lifting equipment",
+        "alternative": "Equivalent manual production with the same inspection plan",
+        "acceptedUnit": "One joint accepted to the applicable inspection standard, including rework"
+      },
+      "stage": "unknown",
+      "kind": "integration",
+      "observedPeriod": "Production location in the operator directory",
+      "sourceIds": [
+        "axoperator",
+        "axdoc",
+        "axcity"
+      ],
+      "assertion": "Axzion identifies its Neustrelitz production site at postcode 17235. The municipal record supports the German location.",
+      "limitations": "Country is a location decision. A site directory alone says nothing about the installed robot or its output.",
+      "decision": "Use Germany for research on local implementation and service.",
+      "nextEvidence": "Confirm that the cited welding cell is at the same physical address if the scope changes.",
+      "metrics": [],
+      "status": "documented",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": [
+        "axzion-location"
+      ]
+    },
+    {
+      "id": "axzion-work",
+      "scope": {
+        "entity": "Axzion, Neustrelitz",
+        "facility": "Axzion, Neustrelitz",
+        "level": "site",
+        "country": "Germany",
+        "manufacturer": "FANUC",
+        "product": "ARC Mate",
+        "version": null,
+        "configuration": "EWM-Euen portal, workholding and welding sources",
+        "task": "Weld lifting equipment",
+        "alternative": "Equivalent manual production with the same inspection plan",
+        "acceptedUnit": "One joint accepted to the applicable inspection standard, including rework"
+      },
+      "stage": "use-reported",
+      "kind": "requirement",
+      "observedPeriod": "Undated application account",
+      "sourceIds": [
+        "fanucde"
+      ],
+      "assertion": "The buyer needed a portal for parts as long as 10 metres and as heavy as 5,000 kg, with offline programming. The integrator built a solution around an ARC Mate.",
+      "limitations": "Workpiece weight belongs to the installation envelope. It is not the robot arm payload. Reported savings have no disclosed baseline here.",
+      "decision": "Specify positioning, clamping, inspection, programming and recovery in the acceptance test.",
+      "nextEvidence": "Seek actual preparation time, accepted joints per shift, rework and cost records.",
+      "metrics": [
+        {
+          "measure": "Workpiece length requirement",
+          "value": 10,
+          "unit": "m",
+          "period": "Requested envelope",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        },
+        {
+          "measure": "Workpiece mass requirement",
+          "value": 5000,
+          "unit": "kg",
+          "period": "Requested envelope",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        }
+      ],
+      "status": "reported",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": []
+    },
+    {
+      "id": "orkla-line",
+      "scope": {
+        "entity": "Orkla Foods, Örebro",
+        "facility": "Orkla Foods, Örebro",
+        "level": "site",
+        "country": "Sweden",
+        "manufacturer": "ABB",
+        "product": "IRB 460",
+        "version": null,
+        "configuration": "Front Automation, vacuum gripper, trays and connected food line",
+        "task": "Palletise packaged snacks",
+        "alternative": "Alternative dedicated palletiser or existing packing operation",
+        "acceptedUnit": "One dispatchable pallet with the right pattern, quantity and intact packs"
+      },
+      "stage": "installed",
+      "kind": "integration",
+      "observedPeriod": "Original snack line",
+      "sourceIds": [
+        "abb2"
+      ],
+      "assertion": "ABB describes a four-month acceleration of the launch schedule. The team included Orkla Foods and Front Automation. The palletising robot also positions a fresh pallet.",
+      "limitations": "Installation on time cannot establish either commercial demand or throughput across all shifts.",
+      "decision": "Require a representative acceptance run with changes of pallet and product.",
+      "nextEvidence": "Inspect dispatch acceptance, stops, labour and lost product during changeover.",
+      "metrics": [
+        {
+          "measure": "Stated pallet filling time",
+          "value": 10,
+          "unit": "minutes per pallet",
+          "period": "Supplier case",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        },
+        {
+          "measure": "Stated equipment rate",
+          "value": 8500,
+          "unit": "products per hour",
+          "period": "Supplier case",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        }
+      ],
+      "status": "reported",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": []
+    },
+    {
+      "id": "orkla-reuse",
+      "scope": {
+        "entity": "Orkla Foods, Örebro",
+        "facility": "Orkla Foods, Örebro",
+        "level": "site",
+        "country": "Sweden",
+        "manufacturer": "ABB",
+        "product": "IRB 460",
+        "version": null,
+        "configuration": "Front Automation, vacuum gripper, trays and connected food line",
+        "task": "Palletise packaged snacks",
+        "alternative": "Alternative dedicated palletiser or existing packing operation",
+        "acceptedUnit": "One dispatchable pallet with the right pattern, quantity and intact packs"
+      },
+      "stage": "use-reported",
+      "kind": "operation",
+      "observedPeriod": "Product change in 2015",
+      "sourceIds": [
+        "abb2"
+      ],
+      "assertion": "The first snack did not find sufficient demand. The site reused the line for a replacement in 2015. ABB describes assembly at two items per second.",
+      "limitations": "Two per second would be 7,200 an hour without stops. The stated palletising rate of 8,500 refers to a different step. The difference cannot be labelled lost output.",
+      "decision": "Value adaptation to another product alongside the initial business case.",
+      "nextEvidence": "Get the conversion cost, accepted loads, demand and throughput on a common time basis.",
+      "metrics": [
+        {
+          "measure": "Described assembly pace",
+          "value": 2,
+          "unit": "products per second",
+          "period": "Replacement product",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        }
+      ],
+      "status": "reported",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": []
+    },
+    {
+      "id": "spartanburg-target",
+      "scope": {
+        "entity": "BMW Group Plant Spartanburg",
+        "facility": "BMW Group Plant Spartanburg",
+        "level": "site",
+        "country": "United States",
+        "manufacturer": "Figure AI",
+        "product": "Figure",
+        "version": "02",
+        "configuration": "Assembly line and welding fixture",
+        "task": "Position sheet metal parts before welding",
+        "alternative": "Existing loading station or a dedicated automated fixture",
+        "acceptedUnit": "One correctly loaded and released fixture with all interventions logged"
+      },
+      "stage": "evaluation",
+      "kind": "requirement",
+      "observedPeriod": "2025 trial",
+      "sourceIds": [
+        "figbmw"
+      ],
+      "assertion": "Figure describes an 84-second cycle requirement, a 37-second loading window, a target above 99% for correct placement of all three parts and a goal of zero interventions per shift.",
+      "limitations": "These are the supplier’s criteria. Achievement requires distributions by shift, including stops, partial cycles and failed attempts.",
+      "decision": "Fix acceptance criteria before counting units.",
+      "nextEvidence": "Check release logs, all attempted cycles and the full distribution of human assistance.",
+      "metrics": [
+        {
+          "measure": "Required cycle",
+          "value": 84,
+          "unit": "seconds",
+          "period": "Requirement",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        },
+        {
+          "measure": "Loading window",
+          "value": 37,
+          "unit": "seconds",
+          "period": "Requirement",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        },
+        {
+          "measure": "Shift accuracy threshold, strictly above",
+          "value": 99,
+          "unit": "percent",
+          "period": "Target",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        },
+        {
+          "measure": "Intervention goal",
+          "value": 0,
+          "unit": "interventions per shift",
+          "period": "Target",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        }
+      ],
+      "status": "reported",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": []
+    },
+    {
+      "id": "spartanburg-trial",
+      "scope": {
+        "entity": "BMW Group Plant Spartanburg",
+        "facility": "BMW Group Plant Spartanburg",
+        "level": "site",
+        "country": "United States",
+        "manufacturer": "Figure AI",
+        "product": "Figure",
+        "version": "02",
+        "configuration": "Assembly line and welding fixture",
+        "task": "Position sheet metal parts before welding",
+        "alternative": "Existing loading station or a dedicated automated fixture",
+        "acceptedUnit": "One correctly loaded and released fixture with all interventions logged"
+      },
+      "stage": "repeated-use",
+      "kind": "operation",
+      "observedPeriod": "2025 trial",
+      "sourceIds": [
+        "bmw",
+        "figbmw"
+      ],
+      "assertion": "BMW reports more than 90,000 components moved in around 1,250 operating hours. Both parties describe a contribution to roughly 30,000 vehicles. BMW identifies early work with IT, safety, production and logistics.",
+      "limitations": "A contribution to vehicle assembly is not a finished vehicle per robot. The two parties may share the same records. The hours are not scheduled hours.",
+      "decision": "Check yield, reliability and integration effort against the alternatives.",
+      "nextEvidence": "Obtain provider-independent shift records, coverage of manual cases, resets and incremental cost.",
+      "metrics": [
+        {
+          "measure": "Components, reported lower bound",
+          "value": 90000,
+          "unit": "components",
+          "period": "2025 trial",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        },
+        {
+          "measure": "Approximate operating hours",
+          "value": 1250,
+          "unit": "hours",
+          "period": "2025 trial",
+          "numerator": null,
+          "denominator": null,
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        }
+      ],
+      "status": "reported",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": []
+    },
+    {
+      "id": "spartanburg-new",
+      "scope": {
+        "entity": "BMW Group Plant Spartanburg",
+        "facility": "BMW Group Plant Spartanburg",
+        "level": "site",
+        "country": "United States",
+        "manufacturer": "Figure AI",
+        "product": "Figure",
+        "version": "03",
+        "configuration": "Hall 52, logistics workflow",
+        "task": "Sequence parts for assembly",
+        "alternative": "Current sequencing process",
+        "acceptedUnit": "A complete set of parts delivered to the correct slot, in order, within the required window"
+      },
+      "stage": "evaluation",
+      "kind": "capability",
+      "observedPeriod": "2026-06-30 announcement",
+      "sourceIds": [
+        "fig03"
+      ],
+      "assertion": "Figure describes the arrival of Figure 03 in Hall 52 for a demonstration of part sequencing. The physical workflow and version change together.",
+      "limitations": "The earlier sheet metal totals and timings cannot be carried forward to this new job. No claim is made here about subsequent operation.",
+      "decision": "Open a separate acceptance record for this version and task.",
+      "nextEvidence": "Get site confirmation, station interface checks, correct sequences per shift, exceptions and labour for recovery.",
+      "metrics": [],
+      "status": "reported",
+      "asOf": "2026-12-29",
+      "nextReview": "When an updated operator record or contract is published",
+      "supersedes": [],
+      "contradicts": []
+    }
+  ]
+}

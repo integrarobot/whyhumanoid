@@ -132,10 +132,10 @@ test('the signup form: same-origin post, unchecked required consent with the rec
   assert.doesNotMatch(html, /\u2014|crucial|@[a-z0-9-]+\.[a-z]/i, 'no long dash, no address');
 });
 
-test('the built /news/ page: the signup once, above the sample, with its script; the sample wording is truthful', () => {
+test('the built /news/ page: the compact signup precedes the latest briefing and preserves the archive', () => {
   const news = read('news/index.html');
-  assert.equal(news.split('<section class="ds" id="daily-signup"').length - 1, 1);
-  assert.ok(news.indexOf('id="daily-briefing"') < news.indexOf('id="daily-signup"'), 'latest edition above signup');
+  assert.equal(news.split('<section class="ds ds-home" id="daily-signup"').length - 1, 1);
+  assert.ok(news.indexOf('id="daily-signup"') < news.indexOf('id="daily-briefing"'), 'signup before the latest edition');
   assert.ok(news.indexOf('<h1>') < news.indexOf('id="daily-signup"'), 'after the page heading');
   assert.match(news, /<script src="\/assets\/daily-signup\.js\?v=[0-9a-f]+" defer><\/script>/);
   assert.match(news, /Latest briefing/);
@@ -203,11 +203,11 @@ test('the built home page: one signup band after the hero and its charts, right 
   assert.ok(allIds(read('news/index.html')).includes(anchor), `#${anchor} exists on /news/`);
 });
 
-test('the /news/ signup is rendered as before, once, with the shared stylesheet', () => {
+test('the /news/ signup reuses the Home form verbatim, once, with the shared stylesheet', () => {
   const news = read('news/index.html');
-  assert.ok(news.includes(renderDailySignup()));
+  assert.ok(news.includes(renderDailySignup({ variant: 'home' })));
   assert.match(news, /<link rel="stylesheet" href="\/assets\/daily-preview\.css\?v=[0-9a-f]+">\n<link rel="stylesheet" href="\/assets\/daily-signup\.css\?v=[0-9a-f]+">/);
-  assert.doesNotMatch(news, /ds-home|ds-sample/);
+  assert.equal(news.split('class="ds-sample"').length - 1, 1, 'one link to the briefing');
   assert.doesNotMatch(read('assets/daily-preview.css'), /\.ds[\s{.,-]/, 'the signup rules live in daily-signup.css only');
   for (const f of ['news/check-your-inbox/index.html', 'news/confirm/index.html']) assert.match(read(f), /<link rel="stylesheet" href="\/assets\/daily-signup\.css\?v=[0-9a-f]+">/, f);
 });

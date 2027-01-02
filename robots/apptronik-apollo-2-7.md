@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/apptronik-apollo-2-7/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -60,7 +60,8 @@ Request Apollo 2 specifications and configuration
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Apollo 2
 - 2026-12-03 | Introduction-date review | 2026-06-30 | Apptronik | Apollo 2 public unveiling | https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work | Scope: Issuer explicitly unveils Apollo 2 on 30 June 2026. Original Apollo presentation in 2023 does not date Apollo 2.

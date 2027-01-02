@@ -316,3 +316,30 @@ test('values are shown as stated: units, qualifiers and ranges, never converted'
   assert.equal(findings.length, 3);
   for (const f of findings) { assert.equal(f.kind, "qualitative"); assert.ok(f.value == null); assert.ok(f.target_year == null); }
  });
+
+test('Spanish diversification separates new enquiries from existing private links', async () => {
+  const path = 'es/diversificacion-industrial/solicitud/';
+  const markup = readFileSync(new URL(path + 'index.html', root), 'utf8');
+  const script = readFileSync(new URL('assets/dv-solicitud.js', root), 'utf8');
+  for (const hash of ['', '#solicitud=sample', '#pedido=sample', '#login=example']) {
+    const { window } = new JSDOM(markup, { url: 'https://example.test/' + path + hash, runScripts: 'outside-only' });
+    try {
+      const calls = [];
+      window.fetch = async (url, opts) => {
+        calls.push([url, opts.method]);
+        return { status: 401, json: async () => ({}) };
+      };
+      window.eval(script);
+      await new Promise(resolve => setImmediate(resolve));
+      const el = id => window.document.getElementById('dv-' + id);
+      assert.equal(el('inquiry').hidden, Boolean(hash), hash);
+      assert.equal(el('request').hidden, !hash, hash);
+      assert.equal(el('inquiry').querySelector('a').href, 'https://estudios.integrarobot.com/diversificacion-industrial/#solicitar');
+      const confirm = hash.startsWith('#login=');
+      assert.deepEqual(calls, hash && !confirm ? [['/v1/me', 'GET']] : []);
+      assert.equal(el('confirm').hidden, !confirm);
+      assert.equal(el('login').hidden, !hash || confirm);
+      assert.equal(el('form').hidden, true);
+    } finally { window.close(); }
+  }
+});

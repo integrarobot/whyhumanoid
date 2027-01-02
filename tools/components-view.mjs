@@ -1,3 +1,4 @@
+import { ORDER_URL as diversificationRequest } from './diversification/offer.mjs';
 import { sourcingSection, jointComparisons } from './component-sourcing.mjs';
 // Components is free in full (Javier, 3 Dec 2026). Static passports, filters and
 // comparisons use the full published customer records and retain their original provenance.
@@ -205,7 +206,7 @@ function head(cm, c) {
 <aside class="cx-report" aria-labelledby="cx-report-title">
 <h2 id="cx-report-title">Industrial diversification report</h2>
 <p>Which robot parts could your factory make with its existing equipment? Identify potential buyers and see who already supplies them.</p>
-<div><a class="cx-request" href="/es/diversificacion-industrial/solicitud/" hreflang="es">Request a report (ES) →</a><a href="/industrial-diversification/">Scope and pricing</a></div>
+<div><a class="cx-request" href="${diversificationRequest}" hreflang="es">Request in Spanish</a><a href="/industrial-diversification/">Scope and pricing</a></div>
 </aside>
 </div>
 <nav class="views" aria-label="Components views"><a href="#families">By function</a><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a>${cm.manufacturing?.profiles.length ? '<a href="#manufacturing">Manufacturing</a>' : ''}<a href="#catalogue">Catalogue</a>${cm.suppliers?.suppliers.length ? '<a href="#suppliers">Suppliers</a>' : ''}<a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>

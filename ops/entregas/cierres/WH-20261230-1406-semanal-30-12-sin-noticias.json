@@ -1,0 +1,31 @@
+{
+  "id": "WH-20261230-1406-semanal-30-12-sin-noticias",
+  "tarea": "Actualización semanal de Why Humanoid? desde la newsletter de Integrarobot, fase 1 (investigación y plan) de la edición del 30/12/2026, solo la sección de noticias.",
+  "origen": "Tarea programada de los miércoles a las 14:00 (Europe/Madrid).",
+  "fecha": "2026-12-30T14:06:03+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "sin_novedades",
+  "ejecuta": "claude",
+  "cambios": [
+    "Edición leída: «NEO llega a casa por Navidad» (30/12/2026). No tiene sección de noticias: el autor dice que esta semana no hay resumen y remite a las noticias diarias de Why Humanoid?. El cuerpo es un artículo sobre NEO de 1X, completo y sin muro de pago.",
+    "Sin plan de escritura, sin celdas, sin publicación ni importación.",
+    "state.json: la edición pasa a last_processed_edition con 0 noticias; la del 23/12 queda como previous. Fichero de la ejecución ops/weekly-update/runs/2026-12-30-integrarobot.json."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Edición",
+      "url": "https://www.integrarobot.com/p/neo-llega-a-casa-por-navidad"
+    }
+  ],
+  "despliegue": [
+    "No aplica: no hay noticias que incorporar."
+  ],
+  "verificaciones": [
+    "Feed de integrarobot.com: única edición posterior a la del 23/12 es la del 30/12.",
+    "Lectura de la edición: cinco apartados sobre NEO, cierre completo y ninguna lista de noticias con enlaces."
+  ],
+  "pendientes": [
+    "Los known_pending anteriores no se han revisado en esta ejecución y siguen abiertos."
+  ],
+  "siguiente_accion": "Ninguna para esta edición. La próxima ejecución semanal (miércoles 06/01/2027, 14:00) lee las ediciones posteriores."
+}
