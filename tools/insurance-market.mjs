@@ -549,7 +549,9 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2027-01-02-v7-r2.zip" download>Download all data · ZIP ↓</a><small>2 Jan 2027 · Model 7 · Revision 2 · 186 KB · 21 CSV files, the model in JSON and a reading guide</small></div>
+   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2027-01-02-v7-r3.zip" download>Download all data · ZIP ↓</a><small>2 Jan 2027 · Model 7 · Revision 3 · 189 KB · 22 CSV files, the model in JSON and a reading guide</small></div>
+   <p>Revision 3 follows <a href="#rental-claim-stages">the time from a hotline report to payment</a>. It distinguishes the reported service targets from repair time and shows why the fleet disclosures cannot tell us the share insured.</p>
+   <div class="mr-links"><b>Second edition · 2 Jan 2027</b><a href="./robot-insurance-data-2027-01-02-v7-r2.zip" download>Home robots and rental cover · 186 KB · 21 CSV files · ZIP ↓</a></div>
    <p>Revision 2 adds <a href="#mower-limits">garden equipment limits and annual costs</a>, <a href="#history-lely-a4">the difference between a class settlement and an insurance payment</a> and <a href="#risk-policy-start">a check before a robot rental begins</a>.</p>
    <div class="mr-links"><b>First edition · 2 Jan 2027</b><a href="./robot-insurance-data-2027-01-02-v7.zip" download>Fleet renewals · 179 KB · 19 CSV files · ZIP ↓</a></div>
    <p>The first 2 January edition adds <a href="#motor-autonomy">renewal prices relative to a taxi, mileage discounts and liability comparisons</a>. Two tables keep the different units separate.</p>

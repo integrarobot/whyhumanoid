@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {rentalClaimsSection} from './insurance-rental-claims.mjs';
 import {mowerSection} from './insurance-mower-limits.mjs';
 import {householdExample} from './insurance-households.mjs';
 import {readFileSync} from 'node:fs';
@@ -160,6 +161,7 @@ export function buildResearch({date, records, esc, link, label}) {
     ...(['dji-liability','dji-hull','shimonoseki','kyoei-hull','kyoei-liability','haiyan','xag-pingan','mapfre-drone'].includes(id)?['<a href="#drone-pricing">Drone prices and claims history →</a>']:[]),
     ...(['pony-renewal','eve-auto','zmp-robot','uber-avip','us-av-tests','zego-av','beijing-av','waymo-europe'].includes(id)?['<a href="#motor-autonomy">Renewals, claims and billing →</a>']:[]),
     ...(id==='serve-product'?['<a href="#motor-robots">Contract and fleet activity →</a>']:[]),
+    ...(id==='qingtianzu'?['<a href="#rental-claim-stages">Claim timing and return to service →</a>']:[]),
     ...(['ee-ergo','ee-seesam','ee-pzu'].includes(id)?['<a href="#mower-limits">Compare policy limits and loss costs →</a>']:[]),
     ...(['if-sweden-mower','folksam-mower','automower','donau-garden-mower','hdi-garden-mower'].includes(id)?['<a href="#mower-cover">Home cover and repair costs →</a>']:[]),
     ...(['rov-japan-included','rov-japan-liability','rov-japan-hull','jp-rov-rental','theseus-cable'].includes(id)?['<a href="#subsea-pricing">Underwater drones · rates and retrieval →</a>']:[]),
@@ -216,14 +218,14 @@ ${references(e.refs)}
 <p class="ask">A rental claim in Shanghai included photos and a repair estimate. In Nantes, the point of handover mattered. The ROBO保 platform also lists control logs and service evidence. The list is an editorial guide. Requirements vary by policy.</p>
 <div class="refs">${caseLink('shanghai')} ${caseLink('nantes')} ${src('robo-bao-underwriting')}</div></div>`;
   const cases=`<section id="incidents"><div class="line"><h2>Claims &amp; incidents</h2><button class="js reset" id="case-reset">Reset filters</button></div>
-<p>Find out what was damaged, what was paid and how long recovery took. A site settlement can include buildings, inventory and lost trading income. <a href="#claim-file">Check the evidence for one incident ↓</a></p>
+<p>Find out what was damaged, what was paid and how long recovery took. A site settlement can include buildings, inventory and lost trading income. <a href="#rental-claim-stages">Follow a rental claim ↓</a> · <a href="#claim-file">Check the evidence for one incident ↓</a></p>
 <div class="case-counts"><div><strong>${nClaims+nProceeds}</strong> Payments or settlements</div><div><strong>${nDecisions}</strong> Court ${nDecisions===1?'order':'orders'} only</div><div><strong>${nIncidents-nDecisions-nProceeds}</strong> Other incidents</div><div><strong>${nRecalls}</strong> Recall notices</div></div>
 <div class="case-tools js"><label>Search<input type="search" id="case-query" placeholder="Robot or event" autocomplete="off"></label>
 <label>Evidence<select id="case-type"><option value="">All evidence</option><option value="all-paid">Payments &amp; settlements</option><option value="money">Payment or settlement total known</option><option value="justice">All court decisions</option>${evidenceOptions}</select></label>
 <label>Location<select id="case-place"><option value="">All locations</option>${options(events,'market')}</select></label>
 <label>Risk<select id="case-risk"><option value="">All risks</option>${scenarios.filter(s=>events.some(e=>e.risk===s.id)).map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></label></div>
 <div class="line"><small>A claim and a later court order for the same loss count once, under payments. An order alone does not establish payment. Each recall counts once. These records cannot establish a failure rate.</small><span class="kicker js" role="status" id="case-count"></span></div>
-<div class="case-rows">${events.map(eventCard).join('\n')}</div><p id="case-empty" hidden>No results. Try a broader search.</p>${claimSheet}</section>`;
+<div class="case-rows">${events.map(eventCard).join('\n')}</div><p id="case-empty" hidden>No results. Try a broader search.</p>${rentalClaimsSection({incident,references,caseLink,riskLink})}${claimSheet}</section>`;
   const history=`<section id="history"><div class="line"><h2>Robot histories</h2><a href="#log">Build a private log ↓</a></div>
 <p>Trace a machine from a trial to an operating site, a repair or retirement. The label tells you whether the evidence follows one unit, a deployment, a fleet or a model family.</p>
 <div class="reader"><nav aria-label="Robot histories" class="side">${histories.map(h=>`<a href="#history-${h.id}">${esc(h.robot)}<small>${esc(h.scope)} · ${esc(h.use)}</small></a>`).join('')}</nav>

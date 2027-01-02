@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {rentalClaimsFile} from './insurance-rental-claims.mjs';
 import {mowerFiles} from './insurance-mower-limits.mjs';
 import {autonomyFiles} from './insurance-autonomy.mjs';
 import {subseaFile} from './insurance-subsea.mjs';
@@ -53,5 +54,5 @@ export function evidenceFiles({records,models},{sources,events,histories,scenari
   const scale=make('adoption.csv','Sales and deployment examples',
     ['robot_or_family','reported_scale','basis','protection_context','related_record_id','scale_source_url','comparison_url'],
     models.map(([name,metric,basis,description,id,source])=>[name,metric,basis,description,id,source,url(id)]));
-  return [evidence,claims,history,risks,scale,operatingFile(sources,make),airFile(sources,make),priceFile(records,sources,make),usageFile(records,sources,make),fleetFile(sources,make),lossFile(make),subseaFile(sources,make),...autonomyFiles(sources,make),...mowerFiles(sources,make)];
+  return [evidence,claims,history,risks,scale,operatingFile(sources,make),airFile(sources,make),priceFile(records,sources,make),usageFile(records,sources,make),fleetFile(sources,make),lossFile(make),subseaFile(sources,make),...autonomyFiles(sources,make),...mowerFiles(sources,make),rentalClaimsFile(sources,make)];
 }
