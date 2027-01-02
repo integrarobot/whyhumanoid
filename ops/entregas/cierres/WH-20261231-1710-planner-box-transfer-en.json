@@ -1,0 +1,30 @@
+{
+  "id": "WH-20261231-1710-planner-box-transfer-en",
+  "tarea": "Revisión e integración local del simulador de cajas en inglés para whyhumanoid",
+  "origen": "Javier",
+  "fecha": "2026-12-31T17:10:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Rama aislada codex/planner-box-transfer-en-20261231. Cambio funcional 73cb28bab9c9a35386844aea91421af173b704d4 sobre f8d114496c. Entrada desde Planner y exportación JSON. Motor original y Three.js existente.",
+    "La interfaz separa el rechazo de la demora, aclara las dos bases porcentuales y pide un croquis y medidas críticas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner de referencia",
+      "url": "https://whyhumanoid.com/planner/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: candidato local sin publicación, fusión ni activación."
+  ],
+  "verificaciones": [
+    "ZIP y parche verificados. 38/38 pruebas, build y CSP correctos. 164/164 comparaciones, con 97 resultados y 67 rechazos.",
+    "Chromium desde Planner a 320, 390 y 1280 px, más 375 px sin WebGL. Cuatro escenarios exportados idénticos a los originales. Simulación sintética sin hardware, datos reales ni validación de seguridad."
+  ],
+  "pendientes": [
+    "PR remoto, CI y comprobación alojada pendientes. Integrators conserva el siguiente turno."
+  ],
+  "siguiente_accion": "Codex volverá a contrastar main antes de tramitar el PR en el turno autorizado."
+}

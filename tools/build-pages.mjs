@@ -2814,7 +2814,7 @@ function listGenerated() {
   for (const dir of GENERATED_DIRS) {
     const base = new URL(`${dir}/`, root);
     if (!existsSync(base)) continue;
-    const walk = (rel) => { for (const e of readdirSync(new URL(rel, base), { withFileTypes: true })) { const p = `${rel}${e.name}`; if (e.isDirectory()) walk(`${p}/`); else if (dir !== 'simulators' || p.endsWith('index.html')) out.push(`${dir}/${p}`); } };
+    const walk = (rel) => { for (const e of readdirSync(new URL(rel, base), { withFileTypes: true })) { const p = `${rel}${e.name}`; if (dir === 'planner' && p === 'box-transfer' && e.isDirectory()) continue; else if (e.isDirectory()) walk(`${p}/`); else if (dir !== 'simulators' || p.endsWith('index.html')) out.push(`${dir}/${p}`); } };
     walk('');
   }
   return out;
