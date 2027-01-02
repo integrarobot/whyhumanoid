@@ -11944,6 +11944,107 @@
           "removed": 0
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261231-integrators-fr01",
+      "plan": "ops/weekly-update/plans/WP-20261231-integrators-fr01.json",
+      "editions": [
+        "source:2026-06-26:integrators-fr01-row-1",
+        "source:2019-06-05:integrators-fr01-row-2",
+        "source:2019-02-26:integrators-fr01-row-3",
+        "source:2026-06-26:integrators-fr01-row-4",
+        "source:undated:integrators-fr01-row-5",
+        "source:2019-08-22:integrators-fr01-row-6",
+        "source:2026-06-26:integrators-fr01-row-7",
+        "source:2025-11-12:integrators-fr01-row-8",
+        "source:2019-06-05:integrators-fr01-row-9",
+        "source:2026-09-16:integrators-fr01-row-10"
+      ],
+      "status": "awaiting_write",
+      "operations": 10,
+      "cells": 187,
+      "private_cells": 109,
+      "public_plan_sha256": "b97591117f7495170ed06dc26427aa723e7b8b996b7783a192a191077892e6f0",
+      "private_payload": {
+        "sha256": "790e531c9bd25f4892bf603126e7b01c6d846f2d805e1848c68d63d30c8cb2df",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-31T21:22:43.278Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 187,
+        "native_grid_bounds_verified": true
+      },
+      "local_simulation": {
+        "providers": 106,
+        "capabilities": 135,
+        "projects": 102,
+        "pending": [
+          60,
+          79
+        ],
+        "changes": {
+          "integrators": {
+            "added": 3,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 103
+          }
+        },
+        "previousPreserved": true,
+        "deploymentsUnchanged": 917,
+        "uniqueDeploymentCases": 449,
+        "sheetDiffs": {
+          "Integrators": {
+            "added": 3,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 103,
+            "new_ids": [
+              "int_dlr_rm",
+              "int_lirmm_idh",
+              "int_wandercraft"
+            ],
+            "cells": 78
+          },
+          "Integrator Capabilities": {
+            "added": 3,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 132,
+            "new_ids": [
+              "cap_dlr_rm_service_scope",
+              "cap_lirmm_idh_service_scope",
+              "cap_wandercraft_service_scope"
+            ],
+            "cells": 45
+          },
+          "Integrator Projects": {
+            "added": 4,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 98,
+            "new_ids": [
+              "proj_calvin_colissimo_vivatech",
+              "proj_calvin_renault_douai",
+              "proj_calvin_sapa_italy",
+              "proj_comanoid_airbus_saint_nazaire"
+            ],
+            "cells": 64
+          }
+        },
+        "hypotheticalCells": 187,
+        "remainingOriginal": {
+          "providers": 44,
+          "capabilities": 46,
+          "projects": 62,
+          "heldWithinProjects": 2
+        },
+        "pendingMeaning": "Providers and projects in public research, including 16 and 17 outside the approved scope",
+        "relativeTo": "B04 verified readback and native bounds, 31 December UTC.",
+        "production": false
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal integrators import and publication."
     }
   ]
 }
