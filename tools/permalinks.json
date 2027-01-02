@@ -9517,6 +9517,20 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "int_dlr.de": {
+      "slugs": [
+        "dlr-institute-of-robotics-and-mechatronics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_lirmm.fr": {
+      "slugs": [
+        "lirmm-cnrs-and-university-of-montpellier"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

@@ -1966,13 +1966,13 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "53 dated projects, partnerships and test results from 35 of 103 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "57 dated projects, partnerships and test results from 38 of 106 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Dates refer to published sources. Each selected site appears once. One report can cover several sites. A demonstration or trial does not establish routine use.",
    "unit": "events",
    "precision": "day",
    "domain": {
     "start": "2016-01-01",
-    "end": "2026-12-31"
+    "end": "2027-01-02"
    },
    "rows": [
     {
@@ -2022,6 +2022,19 @@
      "href": "/integrators/#project-proj_pepper_az_damiaan",
      "hollow": false,
      "t": "2016-06-19"
+    },
+    {
+     "id": "geo-comanoid-airbus-saint-nazaire",
+     "label": "COMANOID team demonstrates two robots on an aircraft mock-up",
+     "row": "provider",
+     "date": "2019-02-21",
+     "precision": "day",
+     "x": "2019-02-21",
+     "reveal": "2019-02-21",
+     "note": "LIRMM and DLR Institute of Robotics and Mechatronics",
+     "href": "/integrators/#project-proj_comanoid_airbus_saint_nazaire",
+     "hollow": false,
+     "t": "2019-02-21"
     },
     {
      "id": "geo-furhat-db-frankfurt",
@@ -2349,6 +2362,19 @@
      "t": "2025-11-05"
     },
     {
+     "id": "geo-calvin-sapa-italy",
+     "label": "SAPA and Wandercraft announce a handling programme",
+     "row": "announcement",
+     "date": "2025-11-12",
+     "precision": "day",
+     "x": "2025-11-12",
+     "reveal": "2025-11-12",
+     "note": "Wandercraft",
+     "href": "/integrators/#project-proj_calvin_sapa_italy",
+     "hollow": false,
+     "t": "2025-11-12"
+    },
+    {
      "id": "geo-sir-agibot-italy",
      "label": "No named end customer · announced",
      "row": "announcement",
@@ -2466,6 +2492,19 @@
      "t": "2026-05-28"
     },
     {
+     "id": "geo-calvin-renault-douai",
+     "label": "Renault reports a tyre handling trial at Douai",
+     "row": "corroborated",
+     "date": "2026-06-26",
+     "precision": "day",
+     "x": "2026-06-26",
+     "reveal": "2026-06-26",
+     "note": "Wandercraft",
+     "href": "/integrators/#project-proj_calvin_renault_douai",
+     "hollow": false,
+     "t": "2026-06-26"
+    },
+    {
      "id": "asahi-kasei",
      "label": "GMO AI & Robotics: Asahi Kasei carrier-transport case (trial February 2026)",
      "row": "provider",
@@ -2542,6 +2581,19 @@
      "href": "/integrators/#project-gmo-techshare",
      "hollow": false,
      "t": "2026-09-14"
+    },
+    {
+     "id": "geo-calvin-colissimo-vivatech",
+     "label": "La Poste reports parcel handling tests without naming a depot",
+     "row": "corroborated",
+     "date": "2026-09-16",
+     "precision": "day",
+     "x": "2026-09-16",
+     "reveal": "2026-09-16",
+     "note": "Wandercraft",
+     "href": "/integrators/#project-proj_calvin_colissimo_vivatech",
+     "hollow": false,
+     "t": "2026-09-16"
     },
     {
      "id": "geo-aeon-bmw-leipzig",
@@ -2688,19 +2740,19 @@
     }
    ],
    "final": {
-    "events": 53,
+    "events": 57,
     "by_row": {
-     "corroborated": 23,
-     "announcement": 10,
-     "provider": 15,
+     "corroborated": 25,
+     "announcement": 11,
+     "provider": 16,
      "simulation": 2,
      "external": 3
     }
    },
-   "summary": "53 dated events from 2016 to 2026-12-18: 23 corroborated by a customer, partner or university; 10 partnership or programme announced; 15 reported by the provider only; 2 simulation only; 3 reported by a third party. An announcement is not delivered work.",
+   "summary": "57 dated events from 2016 to 2026-12-18: 25 corroborated by a customer, partner or university; 11 partnership or programme announced; 16 reported by the provider only; 2 simulation only; 3 reported by a third party. An announcement is not delivered work.",
    "coverage": {
-    "included": 35,
-    "total": 103,
+    "included": 38,
+    "total": 106,
     "unit": "providers",
     "excluded": [
      {
@@ -2959,10 +3011,10 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "35 of 103 providers have dated evidence; 68 have none on their reviewed pages.",
+   "status_note": "38 of 106 providers have dated evidence; 68 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-31",
+     "label": "Integrators atlas, snapshot 2027-01-02",
      "url": "/data/integrators/atlas.json"
     }
    ],
@@ -2985,6 +3037,12 @@
       "AZ Damiaan · trial",
       "Zora Bots",
       "Reported by a third party"
+     ],
+     [
+      "2019-02-21",
+      "COMANOID team demonstrates two robots on an aircraft mock-up",
+      "LIRMM and DLR Institute of Robotics and Mechatronics",
+      "Reported by the provider only"
      ],
      [
       "2019-04-08",
@@ -3137,6 +3195,12 @@
       "Corroborated by a customer, partner or university"
      ],
      [
+      "2025-11-12",
+      "SAPA and Wandercraft announce a handling programme",
+      "Wandercraft",
+      "Partnership or programme announced"
+     ],
+     [
       "2026-01-30",
       "No named end customer · announced",
       "SIR S.p.A. and AGIBOT",
@@ -3191,6 +3255,12 @@
       "Reported by the provider only"
      ],
      [
+      "2026-06-26",
+      "Renault reports a tyre handling trial at Douai",
+      "Wandercraft",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
       "2026-07-01",
       "GMO AI & Robotics: Asahi Kasei carrier-transport case (trial February 2026)",
       "GMO AI & Robotics Corporation",
@@ -3225,6 +3295,12 @@
       "GMO AI & Robotics and TechShare cooperation (one event, two providers)",
       "GMO AI & Robotics Corporation and TechShare",
       "Partnership or programme announced"
+     ],
+     [
+      "2026-09-16",
+      "La Poste reports parcel handling tests without naming a depot",
+      "Wandercraft",
+      "Corroborated by a customer, partner or university"
      ],
      [
       "2026-09-21",

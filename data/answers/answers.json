@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-16b5fb8ef665",
+ "snapshot_id": "answers-30584dc588a5",
  "inputs": [
   {
    "id": "humanoids",
@@ -32,7 +32,7 @@
   {
    "id": "integrators",
    "label": "Integrators",
-   "date": "2026-12-31",
+   "date": "2027-01-02",
    "meaning": "snapshot date"
   },
   {
@@ -550,7 +550,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-31",
+     "date": "2027-01-02",
      "meaning": "snapshot date"
     }
    ],
@@ -13867,7 +13867,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-31",
+     "date": "2027-01-02",
      "meaning": "snapshot date"
     },
     {
