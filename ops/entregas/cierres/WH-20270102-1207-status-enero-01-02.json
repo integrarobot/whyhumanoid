@@ -1,0 +1,53 @@
+{
+  "id": "WH-20270102-1207-status-enero-01-02",
+  "tarea": "Publicar y comprobar los cortes históricos del catálogo del 1 y el 2 de enero de 2027",
+  "origen": "Javier, seguimiento de publicación de whyhumanoid",
+  "fecha": "2027-01-02T12:07:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El historial de Status pasa de cinco a siete días registrados. Se conservan sin cambios los cinco cortes del 26 al 30 de diciembre.",
+    "El PR 1300 modifica exclusivamente status/history.json. No cambia la medición, la ingesta ni los permisos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Status",
+      "url": "https://whyhumanoid.com/status/"
+    },
+    {
+      "etiqueta": "Historial",
+      "url": "https://whyhumanoid.com/status/history.json"
+    },
+    {
+      "etiqueta": "PR 1300",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1300"
+    },
+    {
+      "etiqueta": "Commit",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/1e3388f0f64584c2851b77f9c23346925b20f29f"
+    },
+    {
+      "etiqueta": "CI de la rama",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53286302971"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53288428261"
+    }
+  ],
+  "despliegue": [
+    "PR 1300, revisión b71d90fd78bfcffaff2c9c4136fd6f01c50f0707, CI 53286302971 superada.",
+    "Fusión 1e3388f0f64584c2851b77f9c23346925b20f29f y publicación verificada en Pages 53288428261.",
+    "El historial servido coincide con el contenido revisado. SHA-256 192f3a10b2a2946dcc5fd0a75caef157eb8ac5fb05ce41903a8fe6c75dff27bb."
+  ],
+  "verificaciones": [
+    "Se reprodujeron los 76 recuentos y las 72 comparaciones por corte. Las once pruebas del historial pasaron.",
+    "Al abrir Status a 320, 390 y 1280 píxeles se pudieron elegir las dos fechas y comprobar los 76 indicadores.",
+    "La web, API y MCP coinciden en los identificadores de 917 evidencias de 449 casos y en los 273 registros de humanoides. El resumen de modelos identifica 272 y deja fuera una plataforma de alcance incierto."
+  ],
+  "pendientes": [
+    "El 31 de diciembre queda sin corte por superar la ventana de validación. El contraste de recuentos no certifica que todos los campos sean iguales."
+  ],
+  "siguiente_accion": "Mantener las comprobaciones ordinarias y comparar el siguiente corte con el historial ya publicado."
+}

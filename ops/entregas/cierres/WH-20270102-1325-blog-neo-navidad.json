@@ -1,0 +1,48 @@
+{
+  "id": "WH-20270102-1325-blog-neo-navidad",
+  "tarea": "Publicar en Blog la edición inglesa de NEO comes home for Christmas",
+  "origen": "Javier, autorización expresa del 2 de enero de 2027",
+  "fecha": "2027-01-02T13:25:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El archivo del Blog pasa de 125 a 126 artículos. Conserva la fecha editorial del 30 de diciembre de 2026 y el enlace al original."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Artículo",
+      "url": "https://whyhumanoid.com/blog/nl-2026-12-30-neo-llega-a-casa-por-navidad/"
+    },
+    {
+      "etiqueta": "Blog",
+      "url": "https://whyhumanoid.com/blog/"
+    },
+    {
+      "etiqueta": "PR 1256",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1256"
+    },
+    {
+      "etiqueta": "Commit",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/50aa634a33247e34518f9f3af2dc1102276d873e"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53292543254"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53296029629"
+    }
+  ],
+  "despliegue": [
+    "PR 1256 fusionado en 50aa634a33247e34518f9f3af2dc1102276d873e. CI 53292543254 y Pages 53296029629 completados.",
+    "Comprobación de 5 recursos públicos y 8 vistas de navegación. Se conservaron los cambios de Integradores y Seguros."
+  ],
+  "verificaciones": [
+    "Se verificaron los 27 bloques de contenido, las cuatro referencias y las dos citas.",
+    "Se comprobaron los dos índices, el artículo, el enlace anterior y una única dirección canónica en el mapa de sitio. No hubo envíos ni cambios en Substack."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar las rutas en el archivo y comprobarlas en la siguiente revisión ordinaria."
+}

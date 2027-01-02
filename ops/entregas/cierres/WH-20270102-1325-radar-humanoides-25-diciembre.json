@@ -1,0 +1,60 @@
+{
+  "id": "WH-20270102-1325-radar-humanoides-25-diciembre",
+  "tarea": "Incorporar a News los cinco artículos del radar del 25 de diciembre de 2026",
+  "origen": "Javier, autorización expresa del 2 de enero de 2027",
+  "fecha": "2027-01-02T13:25:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Se incorporaron cinco direcciones canónicas y se mantuvieron las ediciones anteriores y sus fechas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News 25 de diciembre, 1",
+      "url": "https://whyhumanoid.com/news/roundup-2026-12-25-humanoid-robots/01/"
+    },
+    {
+      "etiqueta": "News 25 de diciembre, 2",
+      "url": "https://whyhumanoid.com/news/roundup-2026-12-25-humanoid-robots/02/"
+    },
+    {
+      "etiqueta": "News 25 de diciembre, 3",
+      "url": "https://whyhumanoid.com/news/roundup-2026-12-25-humanoid-robots/03/"
+    },
+    {
+      "etiqueta": "News 25 de diciembre, 4",
+      "url": "https://whyhumanoid.com/news/roundup-2026-12-25-humanoid-robots/04/"
+    },
+    {
+      "etiqueta": "News 25 de diciembre, 5",
+      "url": "https://whyhumanoid.com/news/roundup-2026-12-25-humanoid-robots/05/"
+    },
+    {
+      "etiqueta": "PR 1156",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1156"
+    },
+    {
+      "etiqueta": "Commit",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/732c09c56603208b01c52ff124accb2ef3224539"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53292656294"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53296701244"
+    }
+  ],
+  "despliegue": [
+    "PR 1156 fusionado en 732c09c56603208b01c52ff124accb2ef3224539. CI 53292656294 y Pages 53296701244 completados.",
+    "Comprobación de 14 recursos públicos y 12 vistas de navegación. Se conservaron los cambios de Integradores y Seguros."
+  ],
+  "verificaciones": [
+    "Se comprobaron las cinco noticias desde News y el archivo de 2026, con sus textos, fechas y diez enlaces de fuente.",
+    "Dos hechos también figuran en la Daily posterior. Se mantienen las dos referencias históricas sin contar dos veces esos hechos y sin reenviar correos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar las rutas en el archivo y comprobarlas en la siguiente revisión ordinaria."
+}
