@@ -1,0 +1,65 @@
+{
+  "id": "WH-20270102-1245-integradores-fr01",
+  "tarea": "Documentar tres participantes y cuatro proyectos industriales de Francia e Italia.",
+  "origen": "Javier Martín, ampliación de integradores por lotes revisados.",
+  "fecha": "2027-01-02T12:45:14+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El directorio suma tres proveedores y tres capacidades. Alcanza 106 proveedores, 135 capacidades y 102 expedientes de proyecto. Wandercraft conserva su dirección. LIRMM y DLR figuran por su trabajo de investigación.",
+    "Renault documenta una prueba en Douai. SAPA anunció un acuerdo. COMANOID probó HRP-4 y TORO en una maqueta de Airbus. Colissimo mostró un prototipo en VivaTech.",
+    "Sin cambios en los 449 casos y las 917 evidencias de despliegue. Sin puntuaciones ni reseñas nuevas. El directorio conserva dos enlaces de investigación y recupera otros ocho."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integradores",
+      "url": "https://whyhumanoid.com/integrators/"
+    },
+    {
+      "etiqueta": "Plan",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1289"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1302"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/53292374123"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/integrators?limit=100"
+    },
+    {
+      "etiqueta": "API desde el registro 101",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/integrators?limit=100&offset=100"
+    },
+    {
+      "etiqueta": "wandercraft",
+      "url": "https://whyhumanoid.com/companies/wandercraft/"
+    },
+    {
+      "etiqueta": "lirmm-cnrs-and-university-of-montpellier",
+      "url": "https://whyhumanoid.com/companies/lirmm-cnrs-and-university-of-montpellier/"
+    },
+    {
+      "etiqueta": "dlr-institute-of-robotics-and-mechatronics",
+      "url": "https://whyhumanoid.com/companies/dlr-institute-of-robotics-and-mechatronics/"
+    }
+  ],
+  "despliegue": [
+    "Plan 2956130aa63e7cdfdc0a9714fc685474a8f9046c, CI 53282839270. Publicación bdc96f129898e7ba63a2d8a266cdd1a845376891, CI 53289529671. Pages 53292374123.",
+    "Simulación 53285717039, importación de integradores 53285811858 y comprobación posterior 53285899901 sin diferencias."
+  ],
+  "verificaciones": [
+    "El maestro coincide en las 187 celdas escritas. Se verificaron aparte los formatos y 114 celdas vecinas.",
+    "Web, API y MCP coinciden en los 106 registros. Se conservan las 103 fichas previas y los expedientes anteriores.",
+    "Pasaron 202 pruebas locales y 357 comprobaciones de navegador en producción."
+  ],
+  "pendientes": [
+    "Comprobar el alcance del servicio local y la continuidad en cada centro antes de recomendar un proveedor."
+  ],
+  "siguiente_accion": "Revalidar el siguiente lote con fuentes de operador y límites de capacidad."
+}
