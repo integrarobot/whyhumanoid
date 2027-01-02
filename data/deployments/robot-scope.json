@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-23T18:17:46.708Z",
+   "snapshot": "2026-12-30T12:05:18.779Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 438,
-  "humanoid": 158,
-  "other": 154,
+  "all": 477,
+  "humanoid": 173,
+  "other": 177,
   "both": 3,
-  "not_established": 129,
-  "deployment_cases": 410,
+  "not_established": 130,
+  "deployment_cases": 449,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -776,9 +776,9 @@
    "deployment_case": {
     "deployment_id": "dep_humanoid_schaeffler_global_2026",
     "path": "/deployments/humanoid-schaeffler-global-2026/",
-    "records": 1,
-    "sources": 1,
-    "reported_by": "Reported by the vendor"
+    "records": 3,
+    "sources": 2,
+    "reported_by": "Reported by the media"
    },
    "other_robots_cases": [],
    "organisations": [
@@ -833,11 +833,11 @@
    "status": {
     "key": "ann",
     "label": "Announced",
-    "as_of": "2026-05-13",
+    "as_of": "2026-12-23",
     "as_recorded": "Announced (planned or agreed)"
    },
    "first_date": "2026-05-13",
-   "last_date": "2026-05-13"
+   "last_date": "2026-12-23"
   },
   {
    "entry_id": "dep_schaeffler_multi_oem_factories",
@@ -3313,8 +3313,8 @@
    "deployment_case": {
     "deployment_id": "dep_bd_atlas_hmgma_rmac_2026",
     "path": "/deployments/bd-atlas-hmgma-rmac-2026/",
-    "records": 6,
-    "sources": 6,
+    "records": 9,
+    "sources": 7,
     "reported_by": "Reported by the vendor"
    },
    "other_robots_cases": [],
@@ -5455,9 +5455,9 @@
    "deployment_case": {
     "deployment_id": "dep_robotera_chinapost_hangzhou",
     "path": "/deployments/robotera-chinapost-hangzhou/",
-    "records": 5,
-    "sources": 3,
-    "reported_by": "Reported by the vendor"
+    "records": 8,
+    "sources": 4,
+    "reported_by": "Reported by the customer or operator"
    },
    "other_robots_cases": [],
    "organisations": [
@@ -5519,11 +5519,11 @@
    "status": {
     "key": "pilot",
     "label": "Pilot or trial",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-14",
     "as_recorded": "Testing or demonstration"
    },
    "first_date": "2026-11",
-   "last_date": "2026-11-26"
+   "last_date": "2026-12-14"
   },
   {
    "entry_id": "dep_robotera_sf_chengdu",
@@ -14009,13 +14009,13 @@
   {
    "entry_id": "dep_dhl_cobot_network",
    "kind": "deployment_case",
-   "title": "DHL Supply Chain · Multiple Collaborative robots",
+   "title": "DHL Supply Chain · Multiple Collaborative robots; Locus Robotics Locus assisted-picking robot (model not disclosed)",
    "path": "/deployments/dhl-cobot-network/",
    "deployment_case": {
     "deployment_id": "dep_dhl_cobot_network",
     "path": "/deployments/dhl-cobot-network/",
-    "records": 1,
-    "sources": 1,
+    "records": 2,
+    "sources": 2,
     "reported_by": "Reported by the customer or operator"
    },
    "other_robots_cases": [],
@@ -14029,12 +14029,33 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "Locus Robotics Locus assisted-picking robot (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "transport-logistics"
+     ],
+     "page": null,
+     "other_robots_model_id": null
     }
    ],
-   "scopes": [],
-   "class_established": false,
-   "class_basis": [],
-   "families": [],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Locus Robotics|Locus assisted-picking robot (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "transport-logistics"
+   ],
    "tasks": [
     {
      "key": "material_handling",
@@ -14054,7 +14075,7 @@
     "as_of": "2026-03-16",
     "as_recorded": "In operation"
    },
-   "first_date": "2026-03-16",
+   "first_date": "2025-07-09",
    "last_date": "2026-03-16"
   },
   {
@@ -26479,6 +26500,2567 @@
    },
    "first_date": "2026-10-16",
    "last_date": "2026-10-16"
+  },
+  {
+   "entry_id": "dep_gb_gaslini_genoa",
+   "kind": "deployment_case",
+   "title": "IRCCS Istituto Giannina Gaslini · Generative Bionics",
+   "path": "/deployments/gb-gaslini-genoa/",
+   "deployment_case": {
+    "deployment_id": "dep_gb_gaslini_genoa",
+    "path": "/deployments/gb-gaslini-genoa/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "IRCCS Istituto Giannina Gaslini"
+   ],
+   "robots": [
+    {
+     "name": "Generative Bionics",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-12-16",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-12-16",
+   "last_date": "2026-12-16"
+  },
+  {
+   "entry_id": "dep_chinapost_jianggao",
+   "kind": "deployment_case",
+   "title": "China Post Group Guangdong Branch · Robot not recorded",
+   "path": "/deployments/chinapost-jianggao/",
+   "deployment_case": {
+    "deployment_id": "dep_chinapost_jianggao",
+    "path": "/deployments/chinapost-jianggao/",
+    "records": 3,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "China Post Group Guangdong Branch"
+   ],
+   "robots": [
+    {
+     "name": "Robot not recorded",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-11-23",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-11-23",
+   "last_date": "2026-11-23"
+  },
+  {
+   "entry_id": "dep_robco_linamar_valvetrain",
+   "kind": "deployment_case",
+   "title": "Linamar Valvetrain GmbH · RobCo modular production system (model not disclosed)",
+   "path": "/deployments/robco-linamar-valvetrain/",
+   "deployment_case": {
+    "deployment_id": "dep_robco_linamar_valvetrain",
+    "path": "/deployments/robco-linamar-valvetrain/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Linamar Valvetrain GmbH"
+   ],
+   "robots": [
+    {
+     "name": "RobCo modular production system (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "RobCo|RobCo modular production system (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [],
+   "sectors": [
+    "automotive"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_rivelin_raf_wittering",
+   "kind": "deployment_case",
+   "title": "Royal Air Force, 71 (Inspect and Repair) Squadron · Rivelin Robotics NetShape robotic finishing cell",
+   "path": "/deployments/rivelin-raf-wittering/",
+   "deployment_case": {
+    "deployment_id": "dep_rivelin_raf_wittering",
+    "path": "/deployments/rivelin-raf-wittering/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Royal Air Force, 71 (Inspect and Repair) Squadron"
+   ],
+   "robots": [
+    {
+     "name": "Rivelin Robotics NetShape robotic finishing cell",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Rivelin Robotics|NetShape robotic finishing cell",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "aerospace"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2024-02-13",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2024-02-13",
+   "last_date": "2024-02-13"
+  },
+  {
+   "entry_id": "dep_dexory_gxo_oosterhout",
+   "kind": "deployment_case",
+   "title": "GXO Logistics · Dexory inventory robot (generation not disclosed)",
+   "path": "/deployments/dexory-gxo-oosterhout/",
+   "deployment_case": {
+    "deployment_id": "dep_dexory_gxo_oosterhout",
+    "path": "/deployments/dexory-gxo-oosterhout/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "GXO Logistics"
+   ],
+   "robots": [
+    {
+     "name": "Dexory inventory robot (generation not disclosed)",
+     "scope": "other",
+     "families": [
+      "transport-logistics"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Dexory|Dexory inventory robot (generation not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "transport-logistics"
+   ],
+   "tasks": [
+    {
+     "key": "inspect",
+     "label": "Inspect",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Netherlands"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-03-03",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-03-03",
+   "last_date": "2025-03-03"
+  },
+  {
+   "entry_id": "dep_brightpick_rohlik_prague",
+   "kind": "deployment_case",
+   "title": "Rohlik Group · Brightpick robotic fulfilment solution (pilot configuration not fully specified)",
+   "path": "/deployments/brightpick-rohlik-prague/",
+   "deployment_case": {
+    "deployment_id": "dep_brightpick_rohlik_prague",
+    "path": "/deployments/brightpick-rohlik-prague/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Rohlik Group"
+   ],
+   "robots": [
+    {
+     "name": "Brightpick robotic fulfilment solution (pilot configuration not fully specified)",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Brightpick|Brightpick robotic fulfilment solution (pilot configuration not fully specified)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Czech Republic"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-06-20",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2023-06-20",
+   "last_date": "2023-06-20"
+  },
+  {
+   "entry_id": "dep_exotec_decathlon_northampton",
+   "kind": "deployment_case",
+   "title": "Decathlon · Exotec Skypod",
+   "path": "/deployments/exotec-decathlon-northampton/",
+   "deployment_case": {
+    "deployment_id": "dep_exotec_decathlon_northampton",
+    "path": "/deployments/exotec-decathlon-northampton/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Decathlon"
+   ],
+   "robots": [
+    {
+     "name": "Exotec Skypod",
+     "scope": "other",
+     "families": [
+      "transport-logistics"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Exotec|Skypod",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "transport-logistics"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-10-06",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-10-06",
+   "last_date": "2026-10-06"
+  },
+  {
+   "entry_id": "dep_verity_ikea_spreitenbach",
+   "kind": "deployment_case",
+   "title": "IKEA Switzerland · Verity inventory drone (model not disclosed)",
+   "path": "/deployments/verity-ikea-spreitenbach/",
+   "deployment_case": {
+    "deployment_id": "dep_verity_ikea_spreitenbach",
+    "path": "/deployments/verity-ikea-spreitenbach/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "IKEA Switzerland"
+   ],
+   "robots": [
+    {
+     "name": "Verity inventory drone (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "drones-delivery"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Verity|Verity inventory drone (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "drones-delivery"
+   ],
+   "tasks": [
+    {
+     "key": "inspect",
+     "label": "Inspect",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "Switzerland"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2021-03-22",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2021-03-22",
+   "last_date": "2021-03-22"
+  },
+  {
+   "entry_id": "dep_starship_coop_milton_keynes",
+   "kind": "deployment_case",
+   "title": "Co-op (UK) · Starship Technologies Starship delivery robot (generation not disclosed)",
+   "path": "/deployments/starship-coop-milton-keynes/",
+   "deployment_case": {
+    "deployment_id": "dep_starship_coop_milton_keynes",
+    "path": "/deployments/starship-coop-milton-keynes/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Co-op (UK)"
+   ],
+   "robots": [
+    {
+     "name": "Starship Technologies Starship delivery robot (generation not disclosed)",
+     "scope": "other",
+     "families": [
+      "drones-delivery"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Starship Technologies|Starship delivery robot (generation not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "drones-delivery"
+   ],
+   "tasks": [
+    {
+     "key": "deliver",
+     "label": "Deliver",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2020-06-01",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2020-06-01",
+   "last_date": "2020-06-01"
+  },
+  {
+   "entry_id": "dep_taurob_aker_bp_fenris",
+   "kind": "deployment_case",
+   "title": "Aker BP · Taurob inspection robot (model not disclosed)",
+   "path": "/deployments/taurob-aker-bp-fenris/",
+   "deployment_case": {
+    "deployment_id": "dep_taurob_aker_bp_fenris",
+    "path": "/deployments/taurob-aker-bp-fenris/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Aker BP"
+   ],
+   "robots": [
+    {
+     "name": "Taurob inspection robot (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Taurob|Taurob inspection robot (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "inspect",
+     "label": "Inspect",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "Norway"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-05-27",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-05-27",
+   "last_date": "2026-05-27"
+  },
+  {
+   "entry_id": "dep_saga_clockhouse_kent_2021",
+   "kind": "deployment_case",
+   "title": "Clock House Farm · Saga Robotics Thorvald",
+   "path": "/deployments/saga-clockhouse-kent-2021/",
+   "deployment_case": {
+    "deployment_id": "dep_saga_clockhouse_kent_2021",
+    "path": "/deployments/saga-clockhouse-kent-2021/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Clock House Farm"
+   ],
+   "robots": [
+    {
+     "name": "Saga Robotics Thorvald",
+     "scope": "other",
+     "families": [
+      "service-robots"
+     ],
+     "page": "/other-robots/models/saga-thorvald/",
+     "other_robots_model_id": "OR-M-SAGA-THORVALD"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Saga Robotics|Thorvald",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "service-robots"
+   ],
+   "tasks": [
+    {
+     "key": "cultivate",
+     "label": "Seed, weed and treat crops",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "agriculture"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2021-12-13",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2021-12-13",
+   "last_date": "2021-12-13"
+  },
+  {
+   "entry_id": "dep_fieldwork_place_uk_norfolk",
+   "kind": "deployment_case",
+   "title": "PLACE UK · Fieldwork Robotics Fieldwork raspberry-harvesting robot (model not disclosed)",
+   "path": "/deployments/fieldwork-place-uk-norfolk/",
+   "deployment_case": {
+    "deployment_id": "dep_fieldwork_place_uk_norfolk",
+    "path": "/deployments/fieldwork-place-uk-norfolk/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "PLACE UK"
+   ],
+   "robots": [
+    {
+     "name": "Fieldwork Robotics Fieldwork raspberry-harvesting robot (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Fieldwork Robotics|Fieldwork raspberry-harvesting robot (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "agriculture"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-06-22",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-04-07",
+   "last_date": "2026-06-22"
+  },
+  {
+   "entry_id": "dep_naio_univitis_chateau_vergnes",
+   "kind": "deployment_case",
+   "title": "Univitis · Naïo Technologies Ted",
+   "path": "/deployments/naio-univitis-chateau-vergnes/",
+   "deployment_case": {
+    "deployment_id": "dep_naio_univitis_chateau_vergnes",
+    "path": "/deployments/naio-univitis-chateau-vergnes/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Univitis"
+   ],
+   "robots": [
+    {
+     "name": "Naïo Technologies Ted",
+     "scope": "other",
+     "families": [
+      "service-robots"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Naïo Technologies|Ted",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "service-robots"
+   ],
+   "tasks": [
+    {
+     "key": "cultivate",
+     "label": "Seed, weed and treat crops",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "agriculture"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2019-07-08",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2019-07-08",
+   "last_date": "2019-07-08"
+  },
+  {
+   "entry_id": "dep_circus_meta_munich",
+   "kind": "deployment_case",
+   "title": "Meta · Circus Group CA-1",
+   "path": "/deployments/circus-meta-munich/",
+   "deployment_case": {
+    "deployment_id": "dep_circus_meta_munich",
+    "path": "/deployments/circus-meta-munich/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Meta"
+   ],
+   "robots": [
+    {
+     "name": "Circus Group CA-1",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Circus Group|CA-1",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-10-06",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2025-10-06",
+   "last_date": "2025-10-06"
+  },
+  {
+   "entry_id": "dep_circus_meta_london",
+   "kind": "deployment_case",
+   "title": "Meta · Circus Group CA-1",
+   "path": "/deployments/circus-meta-london/",
+   "deployment_case": {
+    "deployment_id": "dep_circus_meta_london",
+    "path": "/deployments/circus-meta-london/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Meta"
+   ],
+   "robots": [
+    {
+     "name": "Circus Group CA-1",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Circus Group|CA-1",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-11-25",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-11-25",
+   "last_date": "2026-11-25"
+  },
+  {
+   "entry_id": "dep_goodbytz_robyns_leipzig",
+   "kind": "deployment_case",
+   "title": "ROBYN'S Leipzig · goodBytz robotic kitchen (revision not disclosed)",
+   "path": "/deployments/goodbytz-robyns-leipzig/",
+   "deployment_case": {
+    "deployment_id": "dep_goodbytz_robyns_leipzig",
+    "path": "/deployments/goodbytz-robyns-leipzig/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "ROBYN'S Leipzig"
+   ],
+   "robots": [
+    {
+     "name": "goodBytz robotic kitchen (revision not disclosed)",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "goodBytz|goodBytz robotic kitchen (revision not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-11-17",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-11-17",
+   "last_date": "2026-11-17"
+  },
+  {
+   "entry_id": "dep_baubot_cartesius_utrecht",
+   "kind": "deployment_case",
+   "title": "fischer BauBot Services GmbH · fischer / BauBot fischer BauBot (version not disclosed)",
+   "path": "/deployments/baubot-cartesius-utrecht/",
+   "deployment_case": {
+    "deployment_id": "dep_baubot_cartesius_utrecht",
+    "path": "/deployments/baubot-cartesius-utrecht/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "fischer BauBot Services GmbH"
+   ],
+   "robots": [
+    {
+     "name": "fischer / BauBot fischer BauBot (version not disclosed)",
+     "scope": "other",
+     "families": [
+      "construction-machinery"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "fischer / BauBot|fischer BauBot (version not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "construction-machinery"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "construction"
+   ],
+   "countries": [
+    "Netherlands"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_cmr_milton_keynes_versius",
+   "kind": "deployment_case",
+   "title": "Milton Keynes University Hospital NHS Foundation Trust · CMR Surgical Versius",
+   "path": "/deployments/cmr-milton-keynes-versius/",
+   "deployment_case": {
+    "deployment_id": "dep_cmr_milton_keynes_versius",
+    "path": "/deployments/cmr-milton-keynes-versius/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Milton Keynes University Hospital NHS Foundation Trust"
+   ],
+   "robots": [
+    {
+     "name": "CMR Surgical Versius",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "CMR Surgical|Versius",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "In operation"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_zenrobotics_remeo_vantaa",
+   "kind": "deployment_case",
+   "title": "Remeo · ZenRobotics Heavy Picker; ZenRobotics sorting robot (model not disclosed)",
+   "path": "/deployments/zenrobotics-remeo-vantaa/",
+   "deployment_case": {
+    "deployment_id": "dep_zenrobotics_remeo_vantaa",
+    "path": "/deployments/zenrobotics-remeo-vantaa/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Remeo"
+   ],
+   "robots": [
+    {
+     "name": "ZenRobotics Heavy Picker",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "ZenRobotics sorting robot (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "ZenRobotics|Heavy Picker",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    },
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "ZenRobotics|ZenRobotics sorting robot (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "recycling"
+   ],
+   "countries": [
+    "Finland"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2022-02-15",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2022-02-15",
+   "last_date": "2022-02-15"
+  },
+  {
+   "entry_id": "dep_mimic_audi_ingolstadt_doors",
+   "kind": "deployment_case",
+   "title": "Audi AG · Mimic Robotics Robot arm (model not disclosed)",
+   "path": "/deployments/mimic-audi-ingolstadt-doors/",
+   "deployment_case": {
+    "deployment_id": "dep_mimic_audi_ingolstadt_doors",
+    "path": "/deployments/mimic-audi-ingolstadt-doors/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Audi AG"
+   ],
+   "robots": [
+    {
+     "name": "Mimic Robotics Robot arm (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Mimic Robotics|Robot arm (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "assembly",
+     "label": "Assembly",
+     "match": "recorded"
+    },
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "automotive_manufacturing"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-10",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-12-10",
+   "last_date": "2026-12-10"
+  },
+  {
+   "entry_id": "dep_state_grid_ordos_inspection",
+   "kind": "deployment_case",
+   "title": "State Grid Eastern Inner Mongolia Electric Power · Humanoid (model not disclosed)",
+   "path": "/deployments/state-grid-ordos-inspection/",
+   "deployment_case": {
+    "deployment_id": "dep_state_grid_ordos_inspection",
+    "path": "/deployments/state-grid-ordos-inspection/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Eastern Inner Mongolia Electric Power"
+   ],
+   "robots": [
+    {
+     "name": "Humanoid (model not disclosed)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Humanoid (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "inspect",
+     "label": "Inspect",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "electricity_transmission"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-17",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-12-17",
+   "last_date": "2026-12-17"
+  },
+  {
+   "entry_id": "dep_state_grid_beijing_cigezhuang",
+   "kind": "deployment_case",
+   "title": "State Grid Beijing Electric Power · X-Humanoid TianGong (variant not disclosed)",
+   "path": "/deployments/state-grid-beijing-cigezhuang/",
+   "deployment_case": {
+    "deployment_id": "dep_state_grid_beijing_cigezhuang",
+    "path": "/deployments/state-grid-beijing-cigezhuang/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Regulator reported"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Beijing Electric Power"
+   ],
+   "robots": [
+    {
+     "name": "X-Humanoid TianGong (variant not disclosed)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "X-Humanoid|TianGong (variant not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "electricity_transmission"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-07-14",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-07-14",
+   "last_date": "2026-07-14"
+  },
+  {
+   "entry_id": "dep_state_grid_hangzhou_vr_training",
+   "kind": "deployment_case",
+   "title": "State Grid Hangzhou Power Supply · Humanoid (model not disclosed)",
+   "path": "/deployments/state-grid-hangzhou-vr-training/",
+   "deployment_case": {
+    "deployment_id": "dep_state_grid_hangzhou_vr_training",
+    "path": "/deployments/state-grid-hangzhou-vr-training/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Hangzhou Power Supply"
+   ],
+   "robots": [
+    {
+     "name": "Humanoid (model not disclosed)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Humanoid (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "electricity_transmission"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-02-09",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-02-09",
+   "last_date": "2026-02-09"
+  },
+  {
+   "entry_id": "dep_robic_hnp_toledo",
+   "kind": "deployment_case",
+   "title": "Hospital Nacional de Parapléjicos · Robic (Inrobics platform)",
+   "path": "/deployments/robic-hnp-toledo/",
+   "deployment_case": {
+    "deployment_id": "dep_robic_hnp_toledo",
+    "path": "/deployments/robic-hnp-toledo/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Regulator reported"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Hospital Nacional de Parapléjicos"
+   ],
+   "robots": [
+    {
+     "name": "Robic (Inrobics platform)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Robic (Inrobics platform)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-05-25",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-05-25",
+   "last_date": "2026-05-25"
+  },
+  {
+   "entry_id": "dep_robic_nino_jesus",
+   "kind": "deployment_case",
+   "title": "Hospital Infantil Universitario Niño Jesús · Robic (Inrobics platform)",
+   "path": "/deployments/robic-nino-jesus/",
+   "deployment_case": {
+    "deployment_id": "dep_robic_nino_jesus",
+    "path": "/deployments/robic-nino-jesus/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Regulator reported"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Hospital Infantil Universitario Niño Jesús"
+   ],
+   "robots": [
+    {
+     "name": "Robic (Inrobics platform)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Robic (Inrobics platform)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-05-25",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-05-25",
+   "last_date": "2026-05-25"
+  },
+  {
+   "entry_id": "dep_robic_gaudem",
+   "kind": "deployment_case",
+   "title": "Colegio Gaudem · Robic (Inrobics platform)",
+   "path": "/deployments/robic-gaudem/",
+   "deployment_case": {
+    "deployment_id": "dep_robic_gaudem",
+    "path": "/deployments/robic-gaudem/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Regulator reported"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Colegio Gaudem"
+   ],
+   "robots": [
+    {
+     "name": "Robic (Inrobics platform)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Robic (Inrobics platform)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "education"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-08-17",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-08-17",
+   "last_date": "2026-08-17"
+  },
+  {
+   "entry_id": "dep_juande_cordoba",
+   "kind": "deployment_case",
+   "title": "Orden Hospitalaria de San Juan de Dios · Juande (NAO-type robot)",
+   "path": "/deployments/juande-cordoba/",
+   "deployment_case": {
+    "deployment_id": "dep_juande_cordoba",
+    "path": "/deployments/juande-cordoba/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Orden Hospitalaria de San Juan de Dios"
+   ],
+   "robots": [
+    {
+     "name": "Juande (NAO-type robot)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Juande (NAO-type robot)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2024-06-27",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2024-06-27",
+   "last_date": "2024-06-27"
+  },
+  {
+   "entry_id": "dep_juande_sevilla",
+   "kind": "deployment_case",
+   "title": "Orden Hospitalaria de San Juan de Dios · Juande (local name)",
+   "path": "/deployments/juande-sevilla/",
+   "deployment_case": {
+    "deployment_id": "dep_juande_sevilla",
+    "path": "/deployments/juande-sevilla/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Regulator reported"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Orden Hospitalaria de San Juan de Dios"
+   ],
+   "robots": [
+    {
+     "name": "Juande (local name)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Juande (local name)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2024-09-23",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2024-09-23",
+   "last_date": "2024-09-23"
+  },
+  {
+   "entry_id": "dep_curro_virgen_rocio",
+   "kind": "deployment_case",
+   "title": "Hospital Universitario Virgen del Rocío · Curro (historical use)",
+   "path": "/deployments/curro-virgen-rocio/",
+   "deployment_case": {
+    "deployment_id": "dep_curro_virgen_rocio",
+    "path": "/deployments/curro-virgen-rocio/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Regulator reported"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Hospital Universitario Virgen del Rocío"
+   ],
+   "robots": [
+    {
+     "name": "Curro (historical use)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Curro (historical use)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2023-11-15",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2023-11-15",
+   "last_date": "2023-11-15"
+  },
+  {
+   "entry_id": "dep_ameca_hnf_paderborn",
+   "kind": "deployment_case",
+   "title": "Heinz Nixdorf MuseumsForum · Engineered Arts Ameca",
+   "path": "/deployments/ameca-hnf-paderborn/",
+   "deployment_case": {
+    "deployment_id": "dep_ameca_hnf_paderborn",
+    "path": "/deployments/ameca-hnf-paderborn/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Heinz Nixdorf MuseumsForum"
+   ],
+   "robots": [
+    {
+     "name": "Engineered Arts Ameca",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Ameca by Engineered Arts",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/engineered-arts-ameca-28/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "28",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "culture"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-07-22",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-07-22",
+   "last_date": "2025-07-22"
+  },
+  {
+   "entry_id": "dep_ameca_nuremberg",
+   "kind": "deployment_case",
+   "title": "Deutsches Museum · Engineered Arts Ameca",
+   "path": "/deployments/ameca-nuremberg/",
+   "deployment_case": {
+    "deployment_id": "dep_ameca_nuremberg",
+    "path": "/deployments/ameca-nuremberg/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Deutsches Museum"
+   ],
+   "robots": [
+    {
+     "name": "Engineered Arts Ameca",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Ameca by Engineered Arts",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/engineered-arts-ameca-28/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "28",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "culture"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2024-07-09",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2024-07-09",
+   "last_date": "2024-07-09"
+  },
+  {
+   "entry_id": "dep_ameca_chm_mountain_view",
+   "kind": "deployment_case",
+   "title": "Computer History Museum · Engineered Arts Ameca",
+   "path": "/deployments/ameca-chm-mountain-view/",
+   "deployment_case": {
+    "deployment_id": "dep_ameca_chm_mountain_view",
+    "path": "/deployments/ameca-chm-mountain-view/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Computer History Museum"
+   ],
+   "robots": [
+    {
+     "name": "Engineered Arts Ameca",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Ameca by Engineered Arts",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/engineered-arts-ameca-28/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "28",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "culture"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2024-11-20",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2024-11-20",
+   "last_date": "2024-11-20"
+  },
+  {
+   "entry_id": "dep_pepper_uz_brussel",
+   "kind": "deployment_case",
+   "title": "UZ Brussel · SoftBank Robotics Pepper",
+   "path": "/deployments/pepper-uz-brussel/",
+   "deployment_case": {
+    "deployment_id": "dep_pepper_uz_brussel",
+    "path": "/deployments/pepper-uz-brussel/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "UZ Brussel"
+   ],
+   "robots": [
+    {
+     "name": "SoftBank Robotics Pepper",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "SoftBank Robotics|Pepper",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "interact",
+     "label": "Guide and interact",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Belgium"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2020-05-26",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2020-05-26",
+   "last_date": "2020-05-26"
+  },
+  {
+   "entry_id": "dep_changzhou_first_guidance",
+   "kind": "deployment_case",
+   "title": "Changzhou First People’s Hospital · Zhenzhen and Ruru (local names)",
+   "path": "/deployments/changzhou-first-guidance/",
+   "deployment_case": {
+    "deployment_id": "dep_changzhou_first_guidance",
+    "path": "/deployments/changzhou-first-guidance/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Changzhou First People’s Hospital"
+   ],
+   "robots": [
+    {
+     "name": "Zhenzhen and Ruru (local names)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Zhenzhen and Ruru (local names)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "interact",
+     "label": "Guide and interact",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-03-04",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-03-04",
+   "last_date": "2026-03-04"
+  },
+  {
+   "entry_id": "dep_nurabot_tc_vgh_taichung",
+   "kind": "deployment_case",
+   "title": "Taichung Veterans General Hospital · Kawasaki Heavy Industries / Foxconn Nurabot",
+   "path": "/deployments/nurabot-tc-vgh-taichung/",
+   "deployment_case": {
+    "deployment_id": "dep_nurabot_tc_vgh_taichung",
+    "path": "/deployments/nurabot-tc-vgh-taichung/",
+    "records": 7,
+    "sources": 5,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Taichung Veterans General Hospital"
+   ],
+   "robots": [
+    {
+     "name": "Kawasaki Heavy Industries / Foxconn Nurabot",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Kawasaki Heavy Industries / Foxconn|Nurabot",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    },
+    {
+     "key": "interact",
+     "label": "Guide and interact",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-12-04",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-05-18",
+   "last_date": "2025-12-04"
+  },
+  {
+   "entry_id": "dep_nurabot_tpe_vgh_chemotherapy",
+   "kind": "deployment_case",
+   "title": "Taipei Veterans General Hospital · Kawasaki Heavy Industries / Foxconn Nurabot",
+   "path": "/deployments/nurabot-tpe-vgh-chemotherapy/",
+   "deployment_case": {
+    "deployment_id": "dep_nurabot_tpe_vgh_chemotherapy",
+    "path": "/deployments/nurabot-tpe-vgh-chemotherapy/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Taipei Veterans General Hospital"
+   ],
+   "robots": [
+    {
+     "name": "Kawasaki Heavy Industries / Foxconn Nurabot",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Kawasaki Heavy Industries / Foxconn|Nurabot",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-11-26",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-11-26",
+   "last_date": "2026-11-26"
+  },
+  {
+   "entry_id": "dep_nurabot_tungs_taichung",
+   "kind": "deployment_case",
+   "title": "Tungs' Taichung MetroHarbor Hospital · Kawasaki Heavy Industries / Foxconn Nurabot",
+   "path": "/deployments/nurabot-tungs-taichung/",
+   "deployment_case": {
+    "deployment_id": "dep_nurabot_tungs_taichung",
+    "path": "/deployments/nurabot-tungs-taichung/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Tungs' Taichung MetroHarbor Hospital"
+   ],
+   "robots": [
+    {
+     "name": "Kawasaki Heavy Industries / Foxconn Nurabot",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Kawasaki Heavy Industries / Foxconn|Nurabot",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-07",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-06-01",
+   "last_date": "2026-12-07"
+  },
+  {
+   "entry_id": "dep_neura_founders_forum_palletizing_2026",
+   "kind": "deployment_case",
+   "title": "NEURA Robotics · NEURA Robotics 4NE1",
+   "path": "/deployments/neura-founders-forum-palletizing-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_neura_founders_forum_palletizing_2026",
+    "path": "/deployments/neura-founders-forum-palletizing-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    {
+     "name": "NEURA Robotics 4NE1",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "4NE1 (Gen 4 announced) by Neura",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/neura-4ne1-gen-4-announced-58/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "58",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "robotics_research"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-17",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-12-17",
+   "last_date": "2026-12-17"
+  },
+  {
+   "entry_id": "dep_neura_founders_forum_baskets_2026",
+   "kind": "deployment_case",
+   "title": "NEURA Robotics · NEURA Robotics MiPA",
+   "path": "/deployments/neura-founders-forum-baskets-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_neura_founders_forum_baskets_2026",
+    "path": "/deployments/neura-founders-forum-baskets-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    {
+     "name": "NEURA Robotics MiPA",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "NEURA Robotics|MiPA",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "robotics_research"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-17",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-12-17",
+   "last_date": "2026-12-17"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

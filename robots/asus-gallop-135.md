@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/asus-gallop-135/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,7 +53,8 @@ Training and testing at an ASUS group EMS station, not production. 99.5% within 
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-18
+- **Initial review**: 2026-11-18
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes); Listing checked (ASUS investor profile)
 - **Model identity**: Gallop, ASUS's first humanoid (Humanoid Robotics BU, Physical AI Solutions Business Group); no version or specification sheet published
 - 2026-12-03 | Introduction-date review | 2026 | ASUS | Gallop public prototype introduction | https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot/ | Scope: Manufacturer identifies recent CNBC introduction and explains current prototype. Planned 2027 pilots and 2028 market availability do not prevent dating public presentation in 2026.

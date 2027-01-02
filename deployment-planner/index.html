@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/agente.css?v=e9fc5ea554">
 <link rel="stylesheet" href="/assets/deployment-planner.css?v=8e7f061a4b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Deployments","item":"https://whyhumanoid.com/deployments/"},{"@type":"ListItem","position":3,"name":"Deployment Planner"}]}</script>
@@ -39,6 +41,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/deployments/">Deployments</a> <span aria-hidden="true">/</span> <span aria-current="page">Deployment Planner</span></nav>
 <article class="entity planner-guide">
@@ -96,7 +109,7 @@
 <aside class="planner-report">
 <h3>Custom Report and populated Planner</h3>
 <p>Request a <a href="/robot-deployment-report/">Robot integration diagnostic</a> by email. Mention your case in the questionnaire. Choose a business, technical or mixed audience. You receive a private PDF with priorities, alternatives, preparation, economics and a first pilot proposal. The same release opens and populates your Planner, which you can continue to edit while keeping the issued report and its scope on record.</p>
-<p>EUR 1,000 plus VAT per company · one-off payment by bank transfer · no subscription required. We email the questionnaire and invoice you when you return it. We deliver within 7 days of receiving your completed questionnaire. Businesses with a tax address in mainland Spain or the Balearic Islands can use the form. Other businesses can also order by contacting us first.</p>
+<p>EUR 1,000 plus VAT per company · one-off payment by bank transfer · no subscription required. We email the questionnaire and invoice you when you return it. We deliver within 7 days of receiving your completed questionnaire. The initial enquiry carries no charge and does not start the delivery period. We clarify special tax arrangements by email.</p>
 </aside>
 </section>
 <section id="planner-data"><h2>How your evidence is used</h2>

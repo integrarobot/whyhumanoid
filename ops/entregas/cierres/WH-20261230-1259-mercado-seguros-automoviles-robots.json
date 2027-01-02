@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261230-1259-mercado-seguros-automoviles-robots",
+  "tarea": "Estimar el mercado de seguros de robots a partir del automóvil",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-30T12:59:12+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Tres escenarios de primas para cinco familias de robots entre 2030 y 2035. El escenario de trabajo calcula 437 millones de USD en 2030 y 1.547 millones en 2035.",
+    "Gráficos, hipótesis editables, análisis de siniestros y márgenes de automóviles, economía de flotas y descargas con 37 referencias."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Análisis",
+      "url": "https://whyhumanoid.com/insurance/#market-size"
+    },
+    {
+      "etiqueta": "Modelo",
+      "url": "https://whyhumanoid.com/insurance/#market-model"
+    },
+    {
+      "etiqueta": "Automóviles",
+      "url": "https://whyhumanoid.com/insurance/#motor"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/insurance/#market-data"
+    }
+  ],
+  "despliegue": [
+    "PR 1239, versión 1270f48eaf, CI 52740002633 y Pages 52744727267 correctos."
+  ],
+  "verificaciones": [
+    "31 pruebas y comprobación de seguridad. Recálculo independiente de 90 líneas, 18 totales y nueve combinaciones de precio y contratación.",
+    "Revisados el acceso público, siete anchos, la lectura sin JavaScript y las descargas de tres CSV y un JSON."
+  ],
+  "pendientes": [
+    "Faltan datos representativos de la prima pagada por robot y de la proporción que contrata cobertura separada."
+  ],
+  "siguiente_accion": "Contrastar las hipótesis con las nuevas fuentes públicas en la revisión diaria de seguros."
+}

@@ -1,39 +1,39 @@
 {
  "version": 1,
- "snapshot": "2026-12-23T18:17:46.708Z",
+ "snapshot": "2026-12-30T12:05:18.779Z",
  "totals": {
-  "records": 857,
-  "deployments": 410,
-  "organisations": 291
+  "records": 917,
+  "deployments": 449,
+  "organisations": 320
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 111,
-   "pilot": 349,
-   "ann": 126,
-   "unc": 271
+   "op": 126,
+   "pilot": 381,
+   "ann": 134,
+   "unc": 276
   },
   "by_sector": [
    {
     "key": "logistics",
-    "records": 157
+    "records": 167
    },
    {
     "key": "automotive_manufacturing",
-    "records": 110
+    "records": 114
    },
    {
     "key": "manufacturing",
-    "records": 82
-   },
-   {
-    "key": "retail",
-    "records": 37
+    "records": 84
    },
    {
     "key": "healthcare",
-    "records": 34
+    "records": 54
+   },
+   {
+    "key": "retail",
+    "records": 39
    },
    {
     "key": "automotive_components",
@@ -57,6 +57,10 @@
    },
    {
     "key": "energy",
+    "records": 17
+   },
+   {
+    "key": "food_service",
     "records": 16
    },
    {
@@ -72,20 +76,16 @@
     "records": 13
    },
    {
-    "key": "food_service",
-    "records": 13
-   },
-   {
     "key": "research",
     "records": 13
    },
    {
-    "key": "domestic_services",
+    "key": "construction",
     "records": 12
    },
    {
-    "key": "construction",
-    "records": 11
+    "key": "domestic_services",
+    "records": 12
    },
    {
     "key": "not_disclosed",
@@ -96,8 +96,16 @@
     "records": 11
    },
    {
+    "key": "agriculture",
+    "records": 10
+   },
+   {
     "key": "retail_logistics",
     "records": 10
+   },
+   {
+    "key": "electricity_transmission",
+    "records": 8
    },
    {
     "key": "footwear_manufacturing",
@@ -112,15 +120,15 @@
     "records": 7
    },
    {
-    "key": "agriculture",
-    "records": 6
-   },
-   {
     "key": "ecommerce_logistics",
     "records": 6
    },
    {
     "key": "railway",
+    "records": 6
+   },
+   {
+    "key": "robotics_research",
     "records": 6
    },
    {
@@ -132,7 +140,11 @@
     "records": 5
    },
    {
-    "key": "electricity_transmission",
+    "key": "automotive",
+    "records": 5
+   },
+   {
+    "key": "education",
     "records": 5
    },
    {
@@ -152,14 +164,6 @@
     "records": 4
    },
    {
-    "key": "automotive",
-    "records": 4
-   },
-   {
-    "key": "education",
-    "records": 4
-   },
-   {
     "key": "hospitality and entertainment",
     "records": 4
    },
@@ -172,15 +176,15 @@
     "records": 4
    },
    {
-    "key": "robotics_research",
-    "records": 4
-   },
-   {
     "key": "aerospace_manufacturing",
     "records": 3
    },
    {
     "key": "automotive manufacturing",
+    "records": 3
+   },
+   {
+    "key": "culture",
     "records": 3
    },
    {
@@ -213,33 +217,33 @@
    },
    {
     "key": "other",
-    "records": 46
+    "records": 49
    }
   ],
   "by_country": [
    {
     "key": "China",
-    "records": 264
+    "records": 274
    },
    {
     "key": "United States",
-    "records": 219
+    "records": 223
    },
    {
     "key": "Germany",
-    "records": 73
+    "records": 80
    },
    {
     "key": "Multiple countries (not named)",
-    "records": 34
+    "records": 37
+   },
+   {
+    "key": "France",
+    "records": 22
    },
    {
     "key": "Japan",
     "records": 22
-   },
-   {
-    "key": "France",
-    "records": 21
    },
    {
     "key": "South Korea",
@@ -247,22 +251,26 @@
    },
    {
     "key": "Spain",
-    "records": 14
+    "records": 20
+   },
+   {
+    "key": "United Kingdom",
+    "records": 15
+   },
+   {
+    "key": "Taiwan",
+    "records": 10
+   },
+   {
+    "key": "Italy",
+    "records": 8
    },
    {
     "key": "Singapore",
     "records": 7
    },
    {
-    "key": "United Kingdom",
-    "records": 7
-   },
-   {
     "key": "Canada",
-    "records": 6
-   },
-   {
-    "key": "Italy",
     "records": 6
    },
    {
@@ -271,6 +279,10 @@
    },
    {
     "key": "Austria",
+    "records": 4
+   },
+   {
+    "key": "Belgium",
     "records": 4
    },
    {
@@ -286,11 +298,15 @@
     "records": 4
    },
    {
-    "key": "Belgium",
-    "records": 3
+    "key": "Netherlands",
+    "records": 4
    },
    {
     "key": "Norway",
+    "records": 4
+   },
+   {
+    "key": "Finland",
     "records": 3
    },
    {
@@ -298,42 +314,50 @@
     "records": 3
    },
    {
+    "key": "Switzerland",
+    "records": 3
+   },
+   {
     "key": "other",
-    "records": 138
+    "records": 135
    }
   ],
   "by_year": [
    {
+    "key": "2018",
+    "records": 3
+   },
+   {
     "key": "2020",
-    "records": 7
+    "records": 9
    },
    {
     "key": "2021",
-    "records": 14
+    "records": 16
    },
    {
     "key": "2022",
-    "records": 25
+    "records": 26
    },
    {
     "key": "2023",
-    "records": 37
+    "records": 39
    },
    {
     "key": "2024",
-    "records": 47
+    "records": 52
    },
    {
     "key": "2025",
-    "records": 139
+    "records": 150
    },
    {
     "key": "2026",
-    "records": 534
+    "records": 566
    },
    {
     "key": "other",
-    "records": 54
+    "records": 56
    }
   ]
  },
@@ -612,6 +636,138 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_changzhou_first_peoples_hospital",
+    "name": "Changzhou First People’s Hospital"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Zhenzhen and Ruru (local names)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": true,
+   "status": {
+    "op": 2,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 3,
+   "organisation": {
+    "company": "org_china_post_guangdong",
+    "name": "China Post Group Guangdong Branch"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": null,
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_coop_uk",
+    "name": "Co-op (UK)"
+   },
+   "maker": {
+    "company": "mfr_starship_technologies",
+    "name": "Starship Technologies"
+   },
+   "robot_recorded": "Starship Technologies Starship delivery robot (generation not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "retail",
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2020,
+    2020
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_computer_history_museum",
+    "name": "Computer History Museum"
+   },
+   "maker": {
+    "company": "mfr_engineered_arts",
+    "name": "Engineered Arts"
+   },
+   "robot_recorded": "Engineered Arts Ameca",
+   "robot": 28,
+   "level": "model",
+   "sector": "culture",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_denim_forward",
     "name": "Denim Forward, Inc."
    },
@@ -631,6 +787,39 @@
    "years": [
     2022,
     2022
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_deutsches_museum",
+    "name": "Deutsches Museum"
+   },
+   "maker": {
+    "company": "mfr_engineered_arts",
+    "name": "Engineered Arts"
+   },
+   "robot_recorded": "Engineered Arts Ameca",
+   "robot": 28,
+   "level": "model",
+   "sector": "culture",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
    ]
   },
   {
@@ -669,12 +858,12 @@
    "dated": true,
    "tie": false,
    "status": {
-    "op": 1,
+    "op": 2,
     "pilot": 0,
     "ann": 0,
     "unc": 0
    },
-   "records": 1,
+   "records": 2,
    "organisation": {
     "company": "org_dhl_supply_chain",
     "name": "DHL Supply Chain"
@@ -683,7 +872,7 @@
     "company": null,
     "name": "Multiple"
    },
-   "robot_recorded": "Multiple Collaborative robots",
+   "robot_recorded": "Locus Robotics Locus assisted-picking robot (model not disclosed)",
    "robot": null,
    "level": null,
    "sector": "logistics",
@@ -691,7 +880,7 @@
    "country_notes": [],
    "country_multiple": true,
    "years": [
-    2026,
+    2025,
     2026
    ]
   },
@@ -1520,6 +1709,39 @@
   },
   {
    "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_heinz_nixdorf_museumsforum",
+    "name": "Heinz Nixdorf MuseumsForum"
+   },
+   "maker": {
+    "company": "mfr_engineered_arts",
+    "name": "Engineered Arts"
+   },
+   "robot_recorded": "Engineered Arts Ameca",
+   "robot": 28,
+   "level": "model",
+   "sector": "culture",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "op",
    "dated": false,
    "tie": false,
    "status": {
@@ -1577,6 +1799,39 @@
    "country_notes": [],
    "country_multiple": false,
    "years": null
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hospital_universitario_virgen_del_rocio",
+    "name": "Hospital Universitario Virgen del Rocío"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Curro (historical use)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2023,
+    2023
+   ]
   },
   {
    "stage": "op",
@@ -1772,6 +2027,36 @@
     2020,
     2020
    ]
+  },
+  {
+   "stage": "op",
+   "dated": false,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_milton_keynes_university_hospital",
+    "name": "Milton Keynes University Hospital NHS Foundation Trust"
+   },
+   "maker": {
+    "company": "mfr_cmr_surgical",
+    "name": "CMR Surgical"
+   },
+   "robot_recorded": "CMR Surgical Versius",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": null
   },
   {
    "stage": "op",
@@ -2016,6 +2301,72 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_sjd_spain",
+    "name": "Orden Hospitalaria de San Juan de Dios"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Juande (local name)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_sjd_spain",
+    "name": "Orden Hospitalaria de San Juan de Dios"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Juande (NAO-type robot)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_pratt_whitney",
     "name": "Pratt & Whitney"
    },
@@ -2035,6 +2386,39 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_remeo",
+    "name": "Remeo"
+   },
+   "maker": {
+    "company": "mfr_zenrobotics",
+    "name": "ZenRobotics"
+   },
+   "robot_recorded": "ZenRobotics Heavy Picker",
+   "robot": null,
+   "level": null,
+   "sector": "recycling",
+   "countries": [
+    "Finland"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2022,
+    2022
    ]
   },
   {
@@ -2068,6 +2452,39 @@
    "years": [
     2025,
     2025
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_robyns_leipzig",
+    "name": "ROBYN'S Leipzig"
+   },
+   "maker": {
+    "company": "mfr_goodbytz",
+    "name": "goodBytz"
+   },
+   "robot_recorded": "goodBytz goodBytz robotic kitchen (revision not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "food_service",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -2530,6 +2947,39 @@
    "years": [
     2021,
     2021
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_tungs_taichung_metroharbor_hospital",
+    "name": "Tungs' Taichung MetroHarbor Hospital"
+   },
+   "maker": {
+    "company": "mfr_kawasaki_heavy_industries_foxconn",
+    "name": "Kawasaki Heavy Industries / Foxconn"
+   },
+   "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Taiwan"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -3094,6 +3544,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_aker_bp",
+    "name": "Aker BP"
+   },
+   "maker": {
+    "company": "mfr_taurob",
+    "name": "Taurob"
+   },
+   "robot_recorded": "Taurob Taurob inspection robot (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "energy",
+   "countries": [
+    "Norway"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 2,
     "ann": 0,
     "unc": 1
@@ -3336,6 +3819,39 @@
     "name": "Agile Robots"
    },
    "robot_recorded": "Agile Robots Mobile humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "automotive_manufacturing",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_audi",
+    "name": "Audi AG"
+   },
+   "maker": {
+    "company": "mfr_mimic_robotics",
+    "name": "Mimic Robotics"
+   },
+   "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
    "robot": null,
    "level": null,
    "sector": "automotive_manufacturing",
@@ -3913,14 +4429,14 @@
   {
    "stage": "pilot",
    "dated": true,
-   "tie": true,
+   "tie": false,
    "status": {
     "op": 0,
-    "pilot": 4,
+    "pilot": 7,
     "ann": 0,
     "unc": 1
    },
-   "records": 5,
+   "records": 8,
    "organisation": {
     "company": "org_china_post_hangzhou",
     "name": "China Post Hangzhou Postal District Center"
@@ -4040,6 +4556,72 @@
    "years": [
     2024,
     2024
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_clock_house_farm",
+    "name": "Clock House Farm"
+   },
+   "maker": {
+    "company": "mfr_saga_robotics",
+    "name": "Saga Robotics"
+   },
+   "robot_recorded": "Saga Robotics Thorvald",
+   "robot": null,
+   "level": null,
+   "sector": "agriculture",
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2021,
+    2021
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_colegio_gaudem",
+    "name": "Colegio Gaudem"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Robic (Inrobics platform)",
+   "robot": null,
+   "level": null,
+   "sector": "education",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -4674,6 +5256,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_gxo",
+    "name": "GXO Logistics"
+   },
+   "maker": {
+    "company": "mfr_dexory",
+    "name": "Dexory"
+   },
+   "robot_recorded": "Dexory Dexory inventory robot (generation not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "Netherlands"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 3,
     "ann": 0,
     "unc": 0
@@ -4872,11 +5487,77 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 4,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hospital_infantil_universitario_nino_jesus",
+    "name": "Hospital Infantil Universitario Niño Jesús"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Robic (Inrobics platform)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hospital_nacional_de_paraplejicos",
+    "name": "Hospital Nacional de Parapléjicos"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Robic (Inrobics platform)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 7,
     "ann": 2,
     "unc": 0
    },
-   "records": 6,
+   "records": 9,
    "organisation": {
     "company": "org_hyundai_motor_group",
     "name": "Hyundai Motor Group"
@@ -4930,6 +5611,39 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_ikea_switzerland",
+    "name": "IKEA Switzerland"
+   },
+   "maker": {
+    "company": "mfr_verity",
+    "name": "Verity"
+   },
+   "robot_recorded": "Verity Verity inventory drone (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "retail",
+   "countries": [
+    "Switzerland"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2021,
+    2021
    ]
   },
   {
@@ -5732,6 +6446,39 @@
     "name": "Meta"
    },
    "maker": {
+    "company": "mfr_circus_group",
+    "name": "Circus Group"
+   },
+   "robot_recorded": "Circus Group CA-1",
+   "robot": null,
+   "level": null,
+   "sector": "food_service",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_meta",
+    "name": "Meta"
+   },
+   "maker": {
     "company": "mfr_watney_robotics",
     "name": "Watney Robotics"
    },
@@ -5978,6 +6725,72 @@
    "years": [
     2025,
     2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "maker": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "robot_recorded": "NEURA Robotics 4NE1",
+   "robot": 58,
+   "level": "model",
+   "sector": "robotics_research",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "maker": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "robot_recorded": "NEURA Robotics MiPA",
+   "robot": null,
+   "level": null,
+   "sector": "robotics_research",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -6582,6 +7395,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_rohlik_group",
+    "name": "Rohlik Group"
+   },
+   "maker": {
+    "company": "mfr_brightpick",
+    "name": "Brightpick"
+   },
+   "robot_recorded": "Brightpick Brightpick robotic fulfilment solution (pilot configuration not fully specified)",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "Czech Republic"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2023,
+    2023
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 5,
     "ann": 0,
     "unc": 0
@@ -6607,6 +7453,39 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_raf_71_ir_squadron",
+    "name": "Royal Air Force, 71 (Inspect and Repair) Squadron"
+   },
+   "maker": {
+    "company": "mfr_rivelin_robotics",
+    "name": "Rivelin Robotics"
+   },
+   "robot_recorded": "Rivelin Robotics NetShape robotic finishing cell",
+   "robot": null,
+   "level": null,
+   "sector": "aerospace",
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
    ]
   },
   {
@@ -7050,6 +7929,72 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_state_grid_beijing",
+    "name": "State Grid Beijing Electric Power"
+   },
+   "maker": {
+    "company": "mfr_x_humanoid",
+    "name": "X-Humanoid"
+   },
+   "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_state_grid_mengdong",
+    "name": "State Grid Eastern Inner Mongolia Electric Power"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_hangzhou_grid",
     "name": "State Grid Hangzhou Power Supply"
    },
@@ -7069,6 +8014,39 @@
    "years": [
     2023,
     2023
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hangzhou_grid",
+    "name": "State Grid Hangzhou Power Supply"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -7129,6 +8107,39 @@
    "sector": "education",
    "countries": [
     "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_taipei_veterans_general_hospital",
+    "name": "Taipei Veterans General Hospital"
+   },
+   "maker": {
+    "company": "mfr_kawasaki_heavy_industries_foxconn",
+    "name": "Kawasaki Heavy Industries / Foxconn"
+   },
+   "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Taiwan"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -7495,6 +8506,72 @@
    "years": [
     2025,
     2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_univitis",
+    "name": "Univitis"
+   },
+   "maker": {
+    "company": "mfr_naio_technologies",
+    "name": "Naïo Technologies"
+   },
+   "robot_recorded": "Naïo Technologies Ted",
+   "robot": null,
+   "level": null,
+   "sector": "agriculture",
+   "countries": [
+    "France"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2018,
+    2018
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_uz_brussel",
+    "name": "UZ Brussel"
+   },
+   "maker": {
+    "company": "mfr_softbank_robotics",
+    "name": "SoftBank Robotics"
+   },
+   "robot_recorded": "SoftBank Robotics Pepper",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Belgium"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2020,
+    2020
    ]
   },
   {
@@ -8843,6 +9920,39 @@
     "op": 0,
     "pilot": 0,
     "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_decathlon",
+    "name": "Decathlon"
+   },
+   "maker": {
+    "company": "mfr_exotec",
+    "name": "Exotec"
+   },
+   "robot_recorded": "Exotec Skypod",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
     "unc": 4
    },
    "records": 4,
@@ -9164,6 +10274,36 @@
     2026,
     2026
    ]
+  },
+  {
+   "stage": "unc",
+   "dated": false,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_fischer_baubot_services",
+    "name": "fischer BauBot Services GmbH"
+   },
+   "maker": {
+    "company": "mfr_fischer_baubot",
+    "name": "fischer / BauBot"
+   },
+   "robot_recorded": "fischer / BauBot fischer BauBot (version not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "construction",
+   "countries": [
+    "Netherlands"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": null
   },
   {
    "stage": "unc",
@@ -9908,6 +11048,36 @@
     2026,
     2026
    ]
+  },
+  {
+   "stage": "unc",
+   "dated": false,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_linamar_valvetrain",
+    "name": "Linamar Valvetrain GmbH"
+   },
+   "maker": {
+    "company": "mfr_robco",
+    "name": "RobCo"
+   },
+   "robot_recorded": "RobCo RobCo modular production system (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "automotive",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": null
   },
   {
    "stage": "unc",
@@ -10976,6 +12146,39 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 6,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 7,
+   "organisation": {
+    "company": "org_taichung_veterans_general_hospital",
+    "name": "Taichung Veterans General Hospital"
+   },
+   "maker": {
+    "company": "mfr_kawasaki_heavy_industries_foxconn",
+    "name": "Kawasaki Heavy Industries / Foxconn"
+   },
+   "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Taiwan"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
    ]
   },
   {
@@ -12814,6 +14017,39 @@
    "status": {
     "op": 0,
     "pilot": 0,
+    "ann": 2,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_gaslini",
+    "name": "IRCCS Istituto Giannina Gaslini"
+   },
+   "maker": {
+    "company": "mfr_generative_bionics",
+    "name": "Generative Bionics"
+   },
+   "robot_recorded": "Generative Bionics",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Italy"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
     "ann": 1,
     "unc": 0
    },
@@ -12904,6 +14140,39 @@
    "years": [
     2024,
     2024
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_meta",
+    "name": "Meta"
+   },
+   "maker": {
+    "company": "mfr_circus_group",
+    "name": "Circus Group"
+   },
+   "robot_recorded": "Circus Group CA-1",
+   "robot": null,
+   "level": null,
+   "sector": "food_service",
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -13036,6 +14305,39 @@
    "years": [
     2023,
     2023
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 2,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_place_uk",
+    "name": "PLACE UK"
+   },
+   "maker": {
+    "company": "mfr_fieldwork_robotics",
+    "name": "Fieldwork Robotics"
+   },
+   "robot_recorded": "Fieldwork Robotics Fieldwork raspberry-harvesting robot (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "agriculture",
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -13208,10 +14510,10 @@
    "status": {
     "op": 0,
     "pilot": 0,
-    "ann": 1,
+    "ann": 3,
     "unc": 0
    },
-   "records": 1,
+   "records": 3,
    "organisation": {
     "company": "org_schaeffler",
     "name": "Schaeffler Group"
@@ -14773,7 +16075,7 @@
    "name": "Boston Dynamics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 72
+    "maker": 75
    },
    "countries": [],
    "robots": [
@@ -14782,10 +16084,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 72,
+    "records": 75,
     "status": {
      "op": 11,
-     "pilot": 14,
+     "pilot": 17,
      "ann": 12,
      "unc": 35
     },
@@ -14848,6 +16150,24 @@
       "records": 19
      },
      {
+      "name": "Hyundai Motor Group",
+      "company": "org_hyundai_motor_group",
+      "robot_recorded": "Boston Dynamics Atlas",
+      "robot": 16,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 7,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 9
+     },
+     {
       "name": "Commercial Stretch customers (aggregate cohort)",
       "company": "org_stretch_commercial_customer_cohort",
       "robot_recorded": "Boston Dynamics Stretch",
@@ -14864,24 +16184,6 @@
        2026
       ],
       "records": 7
-     },
-     {
-      "name": "Hyundai Motor Group",
-      "company": "org_hyundai_motor_group",
-      "robot_recorded": "Boston Dynamics Atlas",
-      "robot": 16,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 4,
-       "ann": 2,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 6
      },
      {
       "name": "GlobalFoundries",
@@ -16049,16 +17351,103 @@
    "slug": "engineered-arts",
    "name": "Engineered Arts",
    "identity": "catalogue_lab",
-   "roles": {},
+   "roles": {
+    "maker": 3
+   },
    "countries": [],
    "robots": [
     28
    ],
    "organization_ids": [],
    "entity": null,
-   "as_maker": null,
+   "as_maker": {
+    "records": 3,
+    "status": {
+     "op": 3,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "culture"
+    ],
+    "site_countries": [
+     "Germany",
+     "United States"
+    ],
+    "years": [
+     2024,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Computer History Museum",
+      "company": "org_computer_history_museum",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     },
+     {
+      "name": "Deutsches Museum",
+      "company": "org_deutsches_museum",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     },
+     {
+      "name": "Heinz Nixdorf MuseumsForum",
+      "company": "org_heinz_nixdorf_museumsforum",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
    "as_organisation": null,
-   "evidence": null
+   "evidence": {
+    "organization_name": "Heinz Nixdorf MuseumsForum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Heinz Nixdorf MuseumsForum",
+    "source_url": "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+    "publication_date": "2025-07-22",
+    "match_level": "model"
+   }
   },
   {
    "id": "mfr_estun_codroid",
@@ -16720,7 +18109,7 @@
    "name": "Generative Bionics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 1
+    "maker": 3
    },
    "countries": [],
    "robots": [
@@ -16729,14 +18118,15 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 1,
+    "records": 3,
     "status": {
      "op": 0,
      "pilot": 0,
-     "ann": 1,
+     "ann": 3,
      "unc": 0
     },
     "sectors": [
+     "healthcare",
      "shipbuilding"
     ],
     "site_countries": [
@@ -16747,6 +18137,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "IRCCS Istituto Giannina Gaslini",
+      "company": "org_gaslini",
+      "robot_recorded": "Generative Bionics",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     },
      {
       "name": "Fincantieri",
       "company": "org_fincantieri",
@@ -16769,14 +18177,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "Fincantieri",
+    "organization_name": "IRCCS Istituto Giannina Gaslini",
     "robot_recorded": "Generative Bionics",
     "country": "Italy",
     "status": "ann",
-    "verification_status": "customer_confirmed",
-    "source_publisher": "Fincantieri",
-    "source_url": "https://www.fincantieri.com/en/newsroom/press-releases/2026/fincantieri-and-generative-bionics-launch-an-industrial-partnership-to-develop-a-humanoid-welding-robot-for-shipyards",
-    "publication_date": "2026-02-11",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Generative Bionics",
+    "source_url": "https://news.gbionics.ai/?article=humanoid-robots-in-hospitals-generative-bionics-partners-with-gaslini-and-san-martino&lang=en",
+    "publication_date": "2026-12-16",
     "match_level": null
    }
   },
@@ -17644,20 +19052,25 @@
    "name": "NEURA Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 6
+    "maker": 8,
+    "manufacturer_operator": 2
    },
-   "countries": [],
+   "countries": [
+    "Germany"
+   ],
    "robots": [
     58,
     271
    ],
-   "organization_ids": [],
+   "organization_ids": [
+    "org_neura_robotics"
+   ],
    "entity": null,
    "as_maker": {
-    "records": 6,
+    "records": 8,
     "status": {
      "op": 0,
-     "pilot": 3,
+     "pilot": 5,
      "ann": 3,
      "unc": 0
     },
@@ -17742,6 +19155,42 @@
       "years": [
        2025,
        2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "NEURA Robotics",
+      "company": "mfr_neura",
+      "robot_recorded": "NEURA Robotics 4NE1",
+      "robot": 58,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "NEURA Robotics",
+      "company": "mfr_neura",
+      "robot_recorded": "NEURA Robotics MiPA",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      }
@@ -18324,7 +19773,7 @@
    "name": "Robotera (Robot Era)",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 16
+    "maker": 19
    },
    "countries": [],
    "robots": [
@@ -18336,10 +19785,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 16,
+    "records": 19,
     "status": {
      "op": 0,
-     "pilot": 5,
+     "pilot": 8,
      "ann": 0,
      "unc": 11
     },
@@ -18354,6 +19803,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "China Post Hangzhou Postal District Center",
+      "company": "org_china_post_hangzhou",
+      "robot_recorded": "Robotera",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 6,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 7
+     },
      {
       "name": "China Post; SF Express",
       "company": "org_china_post_sf_express",
@@ -18371,24 +19838,6 @@
        2026
       ],
       "records": 5
-     },
-     {
-      "name": "China Post Hangzhou Postal District Center",
-      "company": "org_china_post_hangzhou",
-      "robot_recorded": "Robotera",
-      "robot": null,
-      "level": null,
-      "status": {
-       "op": 0,
-       "pilot": 3,
-       "ann": 0,
-       "unc": 1
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 4
      },
      {
       "name": "China Post Group Guangdong Branch",
@@ -18470,10 +19919,10 @@
     "robot_recorded": "Robotera",
     "country": "China",
     "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "ROBOTERA (PR Newswire)",
-    "source_url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
-    "publication_date": "2026-11-26",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "China Post News (中国邮政报)",
+    "source_url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+    "publication_date": "2026-12-14",
     "match_level": null
    }
   },
@@ -19030,7 +20479,7 @@
    "name": "Humanoid (The Humanoid)",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 32
+    "maker": 34
    },
    "countries": [],
    "robots": [
@@ -19044,11 +20493,11 @@
     "reviewed_at": "2026-10-28"
    },
    "as_maker": {
-    "records": 32,
+    "records": 34,
     "status": {
      "op": 0,
      "pilot": 26,
-     "ann": 4,
+     "ann": 6,
      "unc": 2
     },
     "sectors": [
@@ -19122,6 +20571,24 @@
       "records": 7
      },
      {
+      "name": "Schaeffler Group",
+      "company": "org_schaeffler",
+      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
+      "robot": 88,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 3,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
       "name": "Bosch",
       "company": "org_bosch",
       "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
@@ -19179,24 +20646,6 @@
       "name": "Bosch",
       "company": "org_bosch",
       "robot_recorded": "Humanoid HMND 01",
-      "robot": 88,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 1,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
-     },
-     {
-      "name": "Schaeffler Group",
-      "company": "org_schaeffler",
-      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
       "robot": 88,
       "level": "model",
       "status": {
@@ -22124,7 +23573,7 @@
    "name": "X-Humanoid",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 12,
+    "maker": 13,
     "manufacturer_operator": 1
    },
    "countries": [
@@ -22142,10 +23591,10 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 12,
+    "records": 13,
     "status": {
      "op": 0,
-     "pilot": 8,
+     "pilot": 9,
      "ann": 2,
      "unc": 2
     },
@@ -22286,6 +23735,24 @@
       "years": [
        2025,
        2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "State Grid Beijing Electric Power",
+      "company": "org_state_grid_beijing",
+      "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      },
@@ -25885,16 +27352,16 @@
    "name": "Locus Robotics",
    "identity": "name_as_recorded",
    "roles": {
-    "maker": 3
+    "maker": 4
    },
    "countries": [],
    "robots": [],
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 3,
+    "records": 4,
     "status": {
-     "op": 2,
+     "op": 3,
      "pilot": 0,
      "ann": 1,
      "unc": 0
@@ -25927,6 +27394,24 @@
        2022
       ],
       "records": 2
+     },
+     {
+      "name": "DHL Supply Chain",
+      "company": "org_dhl_supply_chain",
+      "robot_recorded": "Locus Robotics Locus assisted-picking robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
      },
      {
       "name": "GXO Logistics",
@@ -27068,31 +28553,51 @@
    "name": "Starship Technologies",
    "identity": "name_as_recorded",
    "roles": {
-    "maker": 1
+    "maker": 2
    },
    "countries": [],
    "robots": [],
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 1,
+    "records": 2,
     "status": {
-     "op": 1,
+     "op": 2,
      "pilot": 0,
      "ann": 0,
      "unc": 0
     },
     "sectors": [
-     "logistics"
+     "logistics",
+     "retail"
     ],
     "site_countries": [
+     "United Kingdom",
      "United States"
     ],
     "years": [
-     2023,
+     2020,
      2023
     ],
     "counterparts": [
+     {
+      "name": "Co-op (UK)",
+      "company": "org_coop_uk",
+      "robot_recorded": "Starship Technologies Starship delivery robot (generation not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2020,
+       2020
+      ],
+      "records": 1
+     },
      {
       "name": "George Mason University",
       "company": "org_george_mason_university",
@@ -28879,12 +30384,1196 @@
    }
   },
   {
+   "id": "mfr_robco",
+   "slug": "robco",
+   "name": "RobCo",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "automotive"
+    ],
+    "site_countries": [],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "Linamar Valvetrain GmbH",
+      "company": "org_linamar_valvetrain",
+      "robot_recorded": "RobCo RobCo modular production system (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Linamar Valvetrain GmbH",
+    "robot_recorded": "RobCo RobCo modular production system (model not disclosed)",
+    "country": null,
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "RobCo",
+    "source_url": "https://www.rob.co/resources/references/success-story/linamar-valvetrain-gmbh",
+    "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_rivelin_robotics",
+   "slug": "rivelin-robotics",
+   "name": "Rivelin Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "aerospace"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "Royal Air Force, 71 (Inspect and Repair) Squadron",
+      "company": "org_raf_71_ir_squadron",
+      "robot_recorded": "Rivelin Robotics NetShape robotic finishing cell",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Royal Air Force, 71 (Inspect and Repair) Squadron",
+    "robot_recorded": "Rivelin Robotics NetShape robotic finishing cell",
+    "country": "United Kingdom",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Rivelin Robotics",
+    "source_url": "https://www.rivelinrobotics.com/resources/rivelin-netshape-robot-installation-raf",
+    "publication_date": "2024-02-13",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_dexory",
+   "slug": "dexory",
+   "name": "Dexory",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "Netherlands"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "GXO Logistics",
+      "company": "org_gxo",
+      "robot_recorded": "Dexory Dexory inventory robot (generation not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "GXO Logistics",
+    "robot_recorded": "Dexory Dexory inventory robot (generation not disclosed)",
+    "country": "Netherlands",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "GXO Logistics",
+    "source_url": "https://gxo.com/nl/news_article/gxo-optimizes-automated-inventory-management-with-ai-powered-robotics/",
+    "publication_date": "2025-03-03",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_brightpick",
+   "slug": "brightpick",
+   "name": "Brightpick",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "Czech Republic"
+    ],
+    "years": [
+     2023,
+     2023
+    ],
+    "counterparts": [
+     {
+      "name": "Rohlik Group",
+      "company": "org_rohlik_group",
+      "robot_recorded": "Brightpick Brightpick robotic fulfilment solution (pilot configuration not fully specified)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Rohlik Group",
+    "robot_recorded": "Brightpick Brightpick robotic fulfilment solution (pilot configuration not fully specified)",
+    "country": "Czech Republic",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Brightpick",
+    "source_url": "https://brightpick.ai/brightpick-rohlik-group-announcement/",
+    "publication_date": "2023-06-20",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_exotec",
+   "slug": "exotec",
+   "name": "Exotec",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Decathlon",
+      "company": "org_decathlon",
+      "robot_recorded": "Exotec Skypod",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Decathlon",
+    "robot_recorded": "Exotec Skypod",
+    "country": "United Kingdom",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Exotec",
+    "source_url": "https://www.exotec.com/events/visit-the-decathlon-warehouse-in-northampton/",
+    "publication_date": "2026-10-06",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_verity",
+   "slug": "verity",
+   "name": "Verity",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "retail"
+    ],
+    "site_countries": [
+     "Switzerland"
+    ],
+    "years": [
+     2021,
+     2021
+    ],
+    "counterparts": [
+     {
+      "name": "IKEA Switzerland",
+      "company": "org_ikea_switzerland",
+      "robot_recorded": "Verity Verity inventory drone (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2021,
+       2021
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "IKEA Switzerland",
+    "robot_recorded": "Verity Verity inventory drone (model not disclosed)",
+    "country": "Switzerland",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "IKEA Switzerland",
+    "source_url": "https://www.ikea.com/ch/de/newsroom/corporate-news/ikea-fuehrt-die-autonome-inventarpruefung-durch-drohnen-ein-pubb0e2f160/",
+    "publication_date": "2021-03-22",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_taurob",
+   "slug": "taurob",
+   "name": "Taurob",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "energy"
+    ],
+    "site_countries": [
+     "Norway"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Aker BP",
+      "company": "org_aker_bp",
+      "robot_recorded": "Taurob Taurob inspection robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Aker BP",
+    "robot_recorded": "Taurob Taurob inspection robot (model not disclosed)",
+    "country": "Norway",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Aker BP",
+    "source_url": "https://akerbp.com/en/robot-inspections-at-fenris-building-tomorrows-operations-step-by-step/",
+    "publication_date": "2026-05-27",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_saga_robotics",
+   "slug": "saga-robotics",
+   "name": "Saga Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "agriculture"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": [
+     2021,
+     2021
+    ],
+    "counterparts": [
+     {
+      "name": "Clock House Farm",
+      "company": "org_clock_house_farm",
+      "robot_recorded": "Saga Robotics Thorvald",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2021,
+       2021
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Clock House Farm",
+    "robot_recorded": "Saga Robotics Thorvald",
+    "country": "United Kingdom",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Saga Robotics",
+    "source_url": "https://www.sagarobotics.com/post/thorvald-delivers-first-ever-season-free-of-powdery-mildew-sprays",
+    "publication_date": "2021-12-13",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_fieldwork_robotics",
+   "slug": "fieldwork-robotics",
+   "name": "Fieldwork Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 2
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 2,
+     "unc": 0
+    },
+    "sectors": [
+     "agriculture"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "PLACE UK",
+      "company": "org_place_uk",
+      "robot_recorded": "Fieldwork Robotics Fieldwork raspberry-harvesting robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "PLACE UK",
+    "robot_recorded": "Fieldwork Robotics Fieldwork raspberry-harvesting robot (model not disclosed)",
+    "country": "United Kingdom",
+    "status": "ann",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Fieldwork Robotics",
+    "source_url": "https://fieldworkrobotics.com/new-investment-from-seed-innovations/",
+    "publication_date": "2026-06-22",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_naio_technologies",
+   "slug": "naio-technologies",
+   "name": "Naïo Technologies",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "agriculture"
+    ],
+    "site_countries": [
+     "France"
+    ],
+    "years": [
+     2018,
+     2018
+    ],
+    "counterparts": [
+     {
+      "name": "Univitis",
+      "company": "org_univitis",
+      "robot_recorded": "Naïo Technologies Ted",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2018,
+       2018
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Univitis",
+    "robot_recorded": "Naïo Technologies Ted",
+    "country": "France",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Naïo Technologies",
+    "source_url": "https://www.naio-technologies.com/en/news/univitis-installs-ted-at-chateau-les-vergnes/",
+    "publication_date": "2019-07-08",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_circus_group",
+   "slug": "circus-group",
+   "name": "Circus Group",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 2
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "food_service"
+    ],
+    "site_countries": [
+     "Germany",
+     "United Kingdom"
+    ],
+    "years": [
+     2025,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Meta",
+      "company": "org_meta",
+      "robot_recorded": "Circus Group CA-1",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Meta",
+    "robot_recorded": "Circus Group CA-1",
+    "country": "Germany",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Circus Group",
+    "source_url": "https://www.circus-group.com/articles/circus-group-launches-first-ca-1-robot-at-meta-munich",
+    "publication_date": "2025-10-06",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_goodbytz",
+   "slug": "goodbytz",
+   "name": "goodBytz",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "food_service"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "ROBYN'S Leipzig",
+      "company": "org_robyns_leipzig",
+      "robot_recorded": "goodBytz goodBytz robotic kitchen (revision not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "ROBYN'S Leipzig",
+    "robot_recorded": "goodBytz goodBytz robotic kitchen (revision not disclosed)",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "nomyblog",
+    "source_url": "https://www.nomyblog.de/nomyblog/gastronomie/robyns-in-leipzig-hier-kocht-roboter-emma/",
+    "publication_date": "2026-11-17",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_fischer_baubot",
+   "slug": "fischer-baubot",
+   "name": "fischer / BauBot",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "construction"
+    ],
+    "site_countries": [
+     "Netherlands"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "fischer BauBot Services GmbH",
+      "company": "org_fischer_baubot_services",
+      "robot_recorded": "fischer / BauBot fischer BauBot (version not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "fischer BauBot Services GmbH",
+    "robot_recorded": "fischer / BauBot fischer BauBot (version not disclosed)",
+    "country": "Netherlands",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "fischer",
+    "source_url": "https://www.fischer-international.com/en/references/25-06-11-utrecht-robotik",
+    "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_cmr_surgical",
+   "slug": "cmr-surgical",
+   "name": "CMR Surgical",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "Milton Keynes University Hospital NHS Foundation Trust",
+      "company": "org_milton_keynes_university_hospital",
+      "robot_recorded": "CMR Surgical Versius",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Milton Keynes University Hospital NHS Foundation Trust",
+    "robot_recorded": "CMR Surgical Versius",
+    "country": "United Kingdom",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Milton Keynes University Hospital NHS Foundation Trust",
+    "source_url": "https://www.mkuh.nhs.uk/wp-content/uploads/2025/09/0.0-MKUH-Audited-Annual-Report-Accounts-2024-25-Final.pdf#page=12",
+    "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_zenrobotics",
+   "slug": "zenrobotics",
+   "name": "ZenRobotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 2
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 2,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "recycling"
+    ],
+    "site_countries": [
+     "Finland"
+    ],
+    "years": [
+     2022,
+     2022
+    ],
+    "counterparts": [
+     {
+      "name": "Remeo",
+      "company": "org_remeo",
+      "robot_recorded": "ZenRobotics Heavy Picker",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     },
+     {
+      "name": "Remeo",
+      "company": "org_remeo",
+      "robot_recorded": "ZenRobotics ZenRobotics sorting robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Remeo",
+    "robot_recorded": "ZenRobotics ZenRobotics sorting robot (model not disclosed)",
+    "country": "Finland",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Remeo Oy",
+    "source_url": "https://remeo.fi/wp-content/uploads/2022/05/Tiedote-Elinkeinoministeri-Mika-Lintila-avasi-Remeon-kasittelylaitoksen-15.2.2022.pdf",
+    "publication_date": "2022-02-15",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_mimic_robotics",
+   "slug": "mimic-robotics",
+   "name": "Mimic Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "automotive_manufacturing"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Audi AG",
+      "company": "org_audi",
+      "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Audi AG",
+    "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
+    "country": "Germany",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Golem.de",
+    "source_url": "https://www.golem.de/news/mimic-robotics-black-forest-labs-schielt-auf-roboter-2612-216211.html",
+    "publication_date": "2026-12-10",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_softbank_robotics",
+   "slug": "softbank-robotics",
+   "name": "SoftBank Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Belgium"
+    ],
+    "years": [
+     2020,
+     2020
+    ],
+    "counterparts": [
+     {
+      "name": "UZ Brussel",
+      "company": "org_uz_brussel",
+      "robot_recorded": "SoftBank Robotics Pepper",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2020,
+       2020
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "UZ Brussel",
+    "robot_recorded": "SoftBank Robotics Pepper",
+    "country": "Belgium",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "UZ Brussel",
+    "source_url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+    "publication_date": "2020-05-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_kawasaki_heavy_industries_foxconn",
+   "slug": "kawasaki-heavy-industries-foxconn",
+   "name": "Kawasaki Heavy Industries / Foxconn",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 10
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 10,
+    "status": {
+     "op": 1,
+     "pilot": 7,
+     "ann": 1,
+     "unc": 1
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2025,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Taichung Veterans General Hospital",
+      "company": "org_taichung_veterans_general_hospital",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 6,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 7
+     },
+     {
+      "name": "Tungs' Taichung MetroHarbor Hospital",
+      "company": "org_tungs_taichung_metroharbor_hospital",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     },
+     {
+      "name": "Taipei Veterans General Hospital",
+      "company": "org_taipei_veterans_general_hospital",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Tungs' Taichung MetroHarbor Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Tungs' Taichung MetroHarbor Hospital",
+    "source_url": "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+    "publication_date": "2026-12-07",
+    "match_level": null
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 21
+    "customer_operator": 22
    },
    "countries": [
     "United States"
@@ -28901,10 +31590,10 @@
    },
    "as_maker": null,
    "as_organisation": {
-    "records": 21,
+    "records": 22,
     "status": {
      "op": 3,
-     "pilot": 10,
+     "pilot": 11,
      "ann": 3,
      "unc": 5
     },
@@ -28995,6 +31684,24 @@
       "records": 2
      },
      {
+      "name": "Dexory",
+      "company": "mfr_dexory",
+      "robot_recorded": "Dexory Dexory inventory robot (generation not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
       "name": "Locus Robotics",
       "company": "mfr_locus_robotics",
       "robot_recorded": "Locus Robotics Locus mobile robots (model not disclosed)",
@@ -29032,7 +31739,7 @@
    "name": "Schaeffler Group",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_investor": 6,
+    "customer_investor": 8,
     "customer_operator": 19
    },
    "countries": [
@@ -29045,11 +31752,11 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 25,
+    "records": 27,
     "status": {
      "op": 6,
      "pilot": 8,
-     "ann": 9,
+     "ann": 11,
      "unc": 2
     },
     "sectors": [
@@ -29120,6 +31827,24 @@
       "records": 5
      },
      {
+      "name": "Humanoid (The Humanoid)",
+      "company": "org_humanoid",
+      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
+      "robot": 88,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 3,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
       "name": "Multiple / not disclosed",
       "company": null,
       "robot_recorded": "Multiple / not disclosed Humanoid systems",
@@ -29172,24 +31897,6 @@
        2025
       ],
       "records": 2
-     },
-     {
-      "name": "Humanoid (The Humanoid)",
-      "company": "org_humanoid",
-      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
-      "robot": 88,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 1,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
      }
     ]
    },
@@ -31261,7 +33968,7 @@
    "name": "Hyundai Motor Group",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_investor": 7
+    "customer_investor": 10
    },
    "countries": [
     "South Korea"
@@ -31273,10 +33980,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 7,
+    "records": 10,
     "status": {
      "op": 0,
-     "pilot": 4,
+     "pilot": 7,
      "ann": 2,
      "unc": 1
     },
@@ -31300,7 +34007,7 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 4,
+       "pilot": 7,
        "ann": 2,
        "unc": 0
       },
@@ -31308,7 +34015,7 @@
        2026,
        2026
       ],
-      "records": 6
+      "records": 9
      },
      {
       "name": "Boston Dynamics",
@@ -31678,7 +34385,7 @@
    "name": "Audi AG",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "Germany"
@@ -31690,10 +34397,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 0
     },
@@ -31712,6 +34419,24 @@
       "name": "Agile Robots",
       "company": "mfr_agile",
       "robot_recorded": "Agile Robots Mobile humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Mimic Robotics",
+      "company": "mfr_mimic_robotics",
+      "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
       "robot": null,
       "level": null,
       "status": {
@@ -32392,7 +35117,7 @@
    "name": "China Post Group Guangdong Branch",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 4
+    "customer_operator": 7
    },
    "countries": [
     "China"
@@ -32404,10 +35129,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 4,
+    "records": 7,
     "status": {
-     "op": 0,
-     "pilot": 0,
+     "op": 2,
+     "pilot": 1,
      "ann": 0,
      "unc": 4
     },
@@ -32422,6 +35147,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": null,
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 2,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
      {
       "name": "Robotera (Robot Era)",
       "company": "mfr_robotera",
@@ -32462,13 +35205,13 @@
    },
    "evidence": {
     "organization_name": "China Post Group Guangdong Branch",
-    "robot_recorded": "Robotera",
+    "robot_recorded": null,
     "country": "China",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "ROBOTERA (PR Newswire)",
-    "source_url": "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html",
-    "publication_date": "2026-11-17",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "China Post News (中国邮政报)",
+    "source_url": "https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html",
+    "publication_date": "2026-11-23",
     "match_level": null
    }
   },
@@ -32478,7 +35221,7 @@
    "name": "China Post Hangzhou Postal District Center",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 5
+    "customer_operator": 8
    },
    "countries": [
     "China"
@@ -32490,10 +35233,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 5,
+    "records": 8,
     "status": {
      "op": 0,
-     "pilot": 4,
+     "pilot": 7,
      "ann": 0,
      "unc": 1
     },
@@ -32516,7 +35259,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 3,
+       "pilot": 6,
        "ann": 0,
        "unc": 1
       },
@@ -32524,7 +35267,7 @@
        2026,
        2026
       ],
-      "records": 4
+      "records": 7
      },
      {
       "name": "Robotera (Robot Era)",
@@ -32551,10 +35294,10 @@
     "robot_recorded": "Robotera",
     "country": "China",
     "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "ROBOTERA (PR Newswire)",
-    "source_url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
-    "publication_date": "2026-11-26",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "China Post News (中国邮政报)",
+    "source_url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+    "publication_date": "2026-12-14",
     "match_level": null
    }
   },
@@ -37327,7 +40070,7 @@
    "name": "Meta",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 2
+    "customer_operator": 4
    },
    "countries": [
     "United States"
@@ -37339,17 +40082,20 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 2,
+    "records": 4,
     "status": {
      "op": 0,
-     "pilot": 2,
-     "ann": 0,
+     "pilot": 3,
+     "ann": 1,
      "unc": 0
     },
     "sectors": [
-     "data centres"
+     "data centres",
+     "food_service"
     ],
     "site_countries": [
+     "Germany",
+     "United Kingdom",
      "United States"
     ],
     "years": [
@@ -37357,6 +40103,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "Circus Group",
+      "company": "mfr_circus_group",
+      "robot_recorded": "Circus Group CA-1",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2026
+      ],
+      "records": 2
+     },
      {
       "name": "ABB",
       "company": "mfr_abb",
@@ -37397,13 +40161,13 @@
    },
    "evidence": {
     "organization_name": "Meta",
-    "robot_recorded": "Watney Robotics Dual-arm robot (model not disclosed)",
-    "country": "United States",
+    "robot_recorded": "Circus Group CA-1",
+    "country": "Germany",
     "status": "pilot",
-    "verification_status": "media_reported",
-    "source_publisher": "WIRED",
-    "source_url": "https://www.wired.com/story/inside-metas-experiments-with-data-center-robots/",
-    "publication_date": "2026-08-28",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Circus Group",
+    "source_url": "https://www.circus-group.com/articles/circus-group-launches-first-ca-1-robot-at-meta-munich",
+    "publication_date": "2025-10-06",
     "match_level": null
    }
   },
@@ -39243,7 +42007,7 @@
    "name": "DHL Supply Chain",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 2
+    "customer_operator": 3
    },
    "countries": [
     "Germany"
@@ -39255,9 +42019,9 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 2,
+    "records": 3,
     "status": {
-     "op": 2,
+     "op": 3,
      "pilot": 0,
      "ann": 0,
      "unc": 0
@@ -39267,7 +42031,7 @@
     ],
     "site_countries": [],
     "years": [
-     2026,
+     2025,
      2026
     ],
     "counterparts": [
@@ -39286,6 +42050,24 @@
       "years": [
        2026,
        2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Locus Robotics",
+      "company": "mfr_locus_robotics",
+      "robot_recorded": "Locus Robotics Locus assisted-picking robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
       ],
       "records": 1
      },
@@ -46929,7 +49711,7 @@
    "name": "Aker BP",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "Norway"
@@ -46941,10 +49723,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 0
     },
@@ -46956,7 +49738,7 @@
     ],
     "years": [
      2023,
-     2023
+     2026
     ],
     "counterparts": [
      {
@@ -46976,18 +49758,36 @@
        2023
       ],
       "records": 1
+     },
+     {
+      "name": "Taurob",
+      "company": "mfr_taurob",
+      "robot_recorded": "Taurob Taurob inspection robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "evidence": {
     "organization_name": "Aker BP",
-    "robot_recorded": "ANYbotics ANYmal X",
+    "robot_recorded": "Taurob Taurob inspection robot (model not disclosed)",
     "country": "Norway",
     "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "ANYbotics",
-    "source_url": "https://www.anybotics.com/news/anymal-closes-the-remote-inspection-loop-with-aker-bp-and-cognite/",
-    "publication_date": "2023-11-15",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Aker BP",
+    "source_url": "https://akerbp.com/en/robot-inspections-at-fenris-building-tomorrows-operations-step-by-step/",
+    "publication_date": "2026-05-27",
     "match_level": null
    }
   },
@@ -49060,7 +51860,7 @@
    "name": "State Grid Hangzhou Power Supply",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "China"
@@ -49072,14 +51872,15 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 0
     },
     "sectors": [
+     "electricity_transmission",
      "energy"
     ],
     "site_countries": [
@@ -49087,7 +51888,7 @@
     ],
     "years": [
      2023,
-     2023
+     2026
     ],
     "counterparts": [
      {
@@ -49107,18 +51908,36 @@
        2023
       ],
       "records": 1
+     },
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "evidence": {
     "organization_name": "State Grid Hangzhou Power Supply",
-    "robot_recorded": "DEEP Robotics X20",
+    "robot_recorded": "Humanoid (model not disclosed)",
     "country": "China",
     "status": "pilot",
     "verification_status": "media_reported",
-    "source_publisher": "Jimu News",
-    "source_url": "https://www.ctdsb.net/c1673_202310/1936623.html",
-    "publication_date": "2023-10-29",
+    "source_publisher": "Guangming Daily via People.cn",
+    "source_url": "https://society.people.com.cn/n1/2026/0209/c1008-40662105.html",
+    "publication_date": "2026-02-09",
     "match_level": null
    }
   },
@@ -49665,6 +52484,1989 @@
     "publication_date": "2026-10-16",
     "match_level": null
    }
+  },
+  {
+   "id": "org_gaslini",
+   "slug": "gaslini",
+   "name": "IRCCS Istituto Giannina Gaslini",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Italy"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_gaslini"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 2,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Italy"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Generative Bionics",
+      "company": "mfr_generative_bionics",
+      "robot_recorded": "Generative Bionics",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "IRCCS Istituto Giannina Gaslini",
+    "robot_recorded": "Generative Bionics",
+    "country": "Italy",
+    "status": "ann",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Generative Bionics",
+    "source_url": "https://news.gbionics.ai/?article=humanoid-robots-in-hospitals-generative-bionics-partners-with-gaslini-and-san-martino&lang=en",
+    "publication_date": "2026-12-16",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_linamar_valvetrain",
+   "slug": "linamar-valvetrain",
+   "name": "Linamar Valvetrain GmbH",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_linamar_valvetrain"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "automotive"
+    ],
+    "site_countries": [],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "RobCo",
+      "company": "mfr_robco",
+      "robot_recorded": "RobCo RobCo modular production system (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Linamar Valvetrain GmbH",
+    "robot_recorded": "RobCo RobCo modular production system (model not disclosed)",
+    "country": null,
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "RobCo",
+    "source_url": "https://www.rob.co/resources/references/success-story/linamar-valvetrain-gmbh",
+    "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_raf_71_ir_squadron",
+   "slug": "raf-71-ir-squadron",
+   "name": "Royal Air Force, 71 (Inspect and Repair) Squadron",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United Kingdom"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_raf_71_ir_squadron"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "aerospace"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "Rivelin Robotics",
+      "company": "mfr_rivelin_robotics",
+      "robot_recorded": "Rivelin Robotics NetShape robotic finishing cell",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Royal Air Force, 71 (Inspect and Repair) Squadron",
+    "robot_recorded": "Rivelin Robotics NetShape robotic finishing cell",
+    "country": "United Kingdom",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Rivelin Robotics",
+    "source_url": "https://www.rivelinrobotics.com/resources/rivelin-netshape-robot-installation-raf",
+    "publication_date": "2024-02-13",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_rohlik_group",
+   "slug": "rohlik-group",
+   "name": "Rohlik Group",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Czech Republic"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_rohlik_group"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "Czech Republic"
+    ],
+    "years": [
+     2023,
+     2023
+    ],
+    "counterparts": [
+     {
+      "name": "Brightpick",
+      "company": "mfr_brightpick",
+      "robot_recorded": "Brightpick Brightpick robotic fulfilment solution (pilot configuration not fully specified)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Rohlik Group",
+    "robot_recorded": "Brightpick Brightpick robotic fulfilment solution (pilot configuration not fully specified)",
+    "country": "Czech Republic",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Brightpick",
+    "source_url": "https://brightpick.ai/brightpick-rohlik-group-announcement/",
+    "publication_date": "2023-06-20",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_decathlon",
+   "slug": "decathlon",
+   "name": "Decathlon",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "France"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_decathlon"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Exotec",
+      "company": "mfr_exotec",
+      "robot_recorded": "Exotec Skypod",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Decathlon",
+    "robot_recorded": "Exotec Skypod",
+    "country": "United Kingdom",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Exotec",
+    "source_url": "https://www.exotec.com/events/visit-the-decathlon-warehouse-in-northampton/",
+    "publication_date": "2026-10-06",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_ikea_switzerland",
+   "slug": "ikea-switzerland",
+   "name": "IKEA Switzerland",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Switzerland"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_ikea_switzerland"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "retail"
+    ],
+    "site_countries": [
+     "Switzerland"
+    ],
+    "years": [
+     2021,
+     2021
+    ],
+    "counterparts": [
+     {
+      "name": "Verity",
+      "company": "mfr_verity",
+      "robot_recorded": "Verity Verity inventory drone (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2021,
+       2021
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "IKEA Switzerland",
+    "robot_recorded": "Verity Verity inventory drone (model not disclosed)",
+    "country": "Switzerland",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "IKEA Switzerland",
+    "source_url": "https://www.ikea.com/ch/de/newsroom/corporate-news/ikea-fuehrt-die-autonome-inventarpruefung-durch-drohnen-ein-pubb0e2f160/",
+    "publication_date": "2021-03-22",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_coop_uk",
+   "slug": "coop-uk",
+   "name": "Co-op (UK)",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United Kingdom"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_coop_uk"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "retail"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": [
+     2020,
+     2020
+    ],
+    "counterparts": [
+     {
+      "name": "Starship Technologies",
+      "company": "mfr_starship_technologies",
+      "robot_recorded": "Starship Technologies Starship delivery robot (generation not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2020,
+       2020
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Co-op (UK)",
+    "robot_recorded": "Starship Technologies Starship delivery robot (generation not disclosed)",
+    "country": "United Kingdom",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Co-op",
+    "source_url": "https://www.co-operative.coop/media/news-releases/co-op-expands-robot-roll-out",
+    "publication_date": "2020-06-01",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_clock_house_farm",
+   "slug": "clock-house-farm",
+   "name": "Clock House Farm",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United Kingdom"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_clock_house_farm"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "agriculture"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": [
+     2021,
+     2021
+    ],
+    "counterparts": [
+     {
+      "name": "Saga Robotics",
+      "company": "mfr_saga_robotics",
+      "robot_recorded": "Saga Robotics Thorvald",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2021,
+       2021
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Clock House Farm",
+    "robot_recorded": "Saga Robotics Thorvald",
+    "country": "United Kingdom",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Saga Robotics",
+    "source_url": "https://www.sagarobotics.com/post/thorvald-delivers-first-ever-season-free-of-powdery-mildew-sprays",
+    "publication_date": "2021-12-13",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_place_uk",
+   "slug": "place-uk",
+   "name": "PLACE UK",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "United Kingdom"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_place_uk"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 2,
+     "unc": 0
+    },
+    "sectors": [
+     "agriculture"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Fieldwork Robotics",
+      "company": "mfr_fieldwork_robotics",
+      "robot_recorded": "Fieldwork Robotics Fieldwork raspberry-harvesting robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "PLACE UK",
+    "robot_recorded": "Fieldwork Robotics Fieldwork raspberry-harvesting robot (model not disclosed)",
+    "country": "United Kingdom",
+    "status": "ann",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Fieldwork Robotics",
+    "source_url": "https://fieldworkrobotics.com/new-investment-from-seed-innovations/",
+    "publication_date": "2026-06-22",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_univitis",
+   "slug": "univitis",
+   "name": "Univitis",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "France"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_univitis"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "agriculture"
+    ],
+    "site_countries": [
+     "France"
+    ],
+    "years": [
+     2018,
+     2018
+    ],
+    "counterparts": [
+     {
+      "name": "Naïo Technologies",
+      "company": "mfr_naio_technologies",
+      "robot_recorded": "Naïo Technologies Ted",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2018,
+       2018
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Univitis",
+    "robot_recorded": "Naïo Technologies Ted",
+    "country": "France",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Naïo Technologies",
+    "source_url": "https://www.naio-technologies.com/en/news/univitis-installs-ted-at-chateau-les-vergnes/",
+    "publication_date": "2019-07-08",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_robyns_leipzig",
+   "slug": "robyns-leipzig",
+   "name": "ROBYN'S Leipzig",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_robyns_leipzig"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "food_service"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "goodBytz",
+      "company": "mfr_goodbytz",
+      "robot_recorded": "goodBytz goodBytz robotic kitchen (revision not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "ROBYN'S Leipzig",
+    "robot_recorded": "goodBytz goodBytz robotic kitchen (revision not disclosed)",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "nomyblog",
+    "source_url": "https://www.nomyblog.de/nomyblog/gastronomie/robyns-in-leipzig-hier-kocht-roboter-emma/",
+    "publication_date": "2026-11-17",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_fischer_baubot_services",
+   "slug": "fischer-baubot-services",
+   "name": "fischer BauBot Services GmbH",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "technology_partner": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [
+    "org_fischer_baubot_services"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "construction"
+    ],
+    "site_countries": [
+     "Netherlands"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "fischer / BauBot",
+      "company": "mfr_fischer_baubot",
+      "robot_recorded": "fischer / BauBot fischer BauBot (version not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "fischer BauBot Services GmbH",
+    "robot_recorded": "fischer / BauBot fischer BauBot (version not disclosed)",
+    "country": "Netherlands",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "fischer",
+    "source_url": "https://www.fischer-international.com/en/references/25-06-11-utrecht-robotik",
+    "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_milton_keynes_university_hospital",
+   "slug": "milton-keynes-university-hospital",
+   "name": "Milton Keynes University Hospital NHS Foundation Trust",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United Kingdom"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_milton_keynes_university_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "CMR Surgical",
+      "company": "mfr_cmr_surgical",
+      "robot_recorded": "CMR Surgical Versius",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Milton Keynes University Hospital NHS Foundation Trust",
+    "robot_recorded": "CMR Surgical Versius",
+    "country": "United Kingdom",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Milton Keynes University Hospital NHS Foundation Trust",
+    "source_url": "https://www.mkuh.nhs.uk/wp-content/uploads/2025/09/0.0-MKUH-Audited-Annual-Report-Accounts-2024-25-Final.pdf#page=12",
+    "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_remeo",
+   "slug": "remeo",
+   "name": "Remeo",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Finland"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_remeo"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "recycling"
+    ],
+    "site_countries": [
+     "Finland"
+    ],
+    "years": [
+     2022,
+     2022
+    ],
+    "counterparts": [
+     {
+      "name": "ZenRobotics",
+      "company": "mfr_zenrobotics",
+      "robot_recorded": "ZenRobotics Heavy Picker",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     },
+     {
+      "name": "ZenRobotics",
+      "company": "mfr_zenrobotics",
+      "robot_recorded": "ZenRobotics ZenRobotics sorting robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Remeo",
+    "robot_recorded": "ZenRobotics ZenRobotics sorting robot (model not disclosed)",
+    "country": "Finland",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Remeo Oy",
+    "source_url": "https://remeo.fi/wp-content/uploads/2022/05/Tiedote-Elinkeinoministeri-Mika-Lintila-avasi-Remeon-kasittelylaitoksen-15.2.2022.pdf",
+    "publication_date": "2022-02-15",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_state_grid_mengdong",
+   "slug": "state-grid-mengdong",
+   "name": "State Grid Eastern Inner Mongolia Electric Power",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_state_grid_mengdong"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "electricity_transmission"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Eastern Inner Mongolia Electric Power",
+    "robot_recorded": "Humanoid (model not disclosed)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Zhengbeifang via Ifeng",
+    "source_url": "https://news.ifeng.com/c/8yvhyYcgws4",
+    "publication_date": "2026-12-17",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_state_grid_beijing",
+   "slug": "state-grid-beijing",
+   "name": "State Grid Beijing Electric Power",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_state_grid_beijing"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "electricity_transmission"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "X-Humanoid",
+      "company": "mfr_x_humanoid",
+      "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Beijing Electric Power",
+    "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Beijing Municipal Bureau of Economy and Information Technology",
+    "source_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202607/t20260714_4761361.html",
+    "publication_date": "2026-07-14",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_hospital_nacional_de_paraplejicos",
+   "slug": "hospital-nacional-de-paraplejicos",
+   "name": "Hospital Nacional de Parapléjicos",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hospital_nacional_de_paraplejicos"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Robic (Inrobics platform)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hospital Nacional de Parapléjicos",
+    "robot_recorded": "Robic (Inrobics platform)",
+    "country": "Spain",
+    "status": "pilot",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Agencia Estatal de Investigación",
+    "source_url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+    "publication_date": "2026-05-25",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_hospital_infantil_universitario_nino_jesus",
+   "slug": "hospital-infantil-universitario-nino-jesus",
+   "name": "Hospital Infantil Universitario Niño Jesús",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hospital_infantil_universitario_nino_jesus"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Robic (Inrobics platform)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hospital Infantil Universitario Niño Jesús",
+    "robot_recorded": "Robic (Inrobics platform)",
+    "country": "Spain",
+    "status": "pilot",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Agencia Estatal de Investigación",
+    "source_url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+    "publication_date": "2026-05-25",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_colegio_gaudem",
+   "slug": "colegio-gaudem",
+   "name": "Colegio Gaudem",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_colegio_gaudem"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "education"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Robic (Inrobics platform)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Colegio Gaudem",
+    "robot_recorded": "Robic (Inrobics platform)",
+    "country": "Spain",
+    "status": "pilot",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Comunidad de Madrid",
+    "source_url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+    "publication_date": "2026-08-17",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_sjd_spain",
+   "slug": "sjd-spain",
+   "name": "Orden Hospitalaria de San Juan de Dios",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_sjd_spain"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 2,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Juande (NAO-type robot)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     },
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Juande (local name)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Orden Hospitalaria de San Juan de Dios",
+    "robot_recorded": "Juande (NAO-type robot)",
+    "country": "Spain",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Hospital San Juan de Dios de Córdoba",
+    "source_url": "https://hsjdcordoba.es/el-cait-del-hospital-san-juan-de-dios-de-cordoba-incorpora-un-robot-como-apoyo-a-sus-terapias-para-ninos-con-dificultades-neuromotoras/",
+    "publication_date": "2024-06-27",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_hospital_universitario_virgen_del_rocio",
+   "slug": "hospital-universitario-virgen-del-rocio",
+   "name": "Hospital Universitario Virgen del Rocío",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Spain"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hospital_universitario_virgen_del_rocio"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2023,
+     2023
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Curro (historical use)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hospital Universitario Virgen del Rocío",
+    "robot_recorded": "Curro (historical use)",
+    "country": "Spain",
+    "status": "op",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Servicio Andaluz de Salud",
+    "source_url": "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/todas-noticia/el-robot-curro-da-paso-haru-en-el-virgen-del-rocio-para-detectar-senales-sociales-y-emocionales-en",
+    "publication_date": "2023-11-15",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_heinz_nixdorf_museumsforum",
+   "slug": "heinz-nixdorf-museumsforum",
+   "name": "Heinz Nixdorf MuseumsForum",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_heinz_nixdorf_museumsforum"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "culture"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Engineered Arts",
+      "company": "mfr_engineered_arts",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Heinz Nixdorf MuseumsForum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Heinz Nixdorf MuseumsForum",
+    "source_url": "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+    "publication_date": "2025-07-22",
+    "match_level": "model"
+   }
+  },
+  {
+   "id": "org_deutsches_museum",
+   "slug": "deutsches-museum",
+   "name": "Deutsches Museum",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_deutsches_museum"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "culture"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "Engineered Arts",
+      "company": "mfr_engineered_arts",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Deutsches Museum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Deutsches Museum",
+    "source_url": "https://www.deutsches-museum.de/en/nuernberg/news?cHash=f56cce393fe14c0729c4501cb9ea5b46&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=491",
+    "publication_date": "2024-07-09",
+    "match_level": "model"
+   }
+  },
+  {
+   "id": "org_computer_history_museum",
+   "slug": "computer-history-museum",
+   "name": "Computer History Museum",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_computer_history_museum"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "culture"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "Engineered Arts",
+      "company": "mfr_engineered_arts",
+      "robot_recorded": "Engineered Arts Ameca",
+      "robot": 28,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Computer History Museum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Computer History Museum",
+    "source_url": "https://computerhistory.org/press-releases/computer-history-museum-unveils-chatbots-decoded-exploring-ai-exhibit/",
+    "publication_date": "2024-11-20",
+    "match_level": "model"
+   }
+  },
+  {
+   "id": "org_uz_brussel",
+   "slug": "uz-brussel",
+   "name": "UZ Brussel",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Belgium"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_uz_brussel"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Belgium"
+    ],
+    "years": [
+     2020,
+     2020
+    ],
+    "counterparts": [
+     {
+      "name": "SoftBank Robotics",
+      "company": "mfr_softbank_robotics",
+      "robot_recorded": "SoftBank Robotics Pepper",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2020,
+       2020
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "UZ Brussel",
+    "robot_recorded": "SoftBank Robotics Pepper",
+    "country": "Belgium",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "UZ Brussel",
+    "source_url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+    "publication_date": "2020-05-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_changzhou_first_peoples_hospital",
+   "slug": "changzhou-first-peoples-hospital",
+   "name": "Changzhou First People’s Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_changzhou_first_peoples_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Zhenzhen and Ruru (local names)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Changzhou First People’s Hospital",
+    "robot_recorded": "Zhenzhen and Ruru (local names)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Soochow University hospital administration",
+    "source_url": "https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm",
+    "publication_date": "2026-03-04",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_taichung_veterans_general_hospital",
+   "slug": "taichung-veterans-general-hospital",
+   "name": "Taichung Veterans General Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 7
+   },
+   "countries": [
+    "Taiwan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_taichung_veterans_general_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 7,
+    "status": {
+     "op": 0,
+     "pilot": 6,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Kawasaki Heavy Industries / Foxconn",
+      "company": "mfr_kawasaki_heavy_industries_foxconn",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 6,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 7
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Taichung Veterans General Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "pilot",
+    "verification_status": "partner_reported",
+    "source_publisher": "NVIDIA",
+    "source_url": "https://blogs.nvidia.com/blog/foxconn-smart-hospital-robot/",
+    "publication_date": "2025-05-18",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_taipei_veterans_general_hospital",
+   "slug": "taipei-veterans-general-hospital",
+   "name": "Taipei Veterans General Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Taiwan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_taipei_veterans_general_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Kawasaki Heavy Industries / Foxconn",
+      "company": "mfr_kawasaki_heavy_industries_foxconn",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Taipei Veterans General Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Taipei Veterans General Hospital",
+    "source_url": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+    "publication_date": "2026-11-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_tungs_taichung_metroharbor_hospital",
+   "slug": "tungs-taichung-metroharbor-hospital",
+   "name": "Tungs' Taichung MetroHarbor Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Taiwan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_tungs_taichung_metroharbor_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Kawasaki Heavy Industries / Foxconn",
+      "company": "mfr_kawasaki_heavy_industries_foxconn",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Tungs' Taichung MetroHarbor Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Tungs' Taichung MetroHarbor Hospital",
+    "source_url": "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+    "publication_date": "2026-12-07",
+    "match_level": null
+   }
   }
  ],
  "robots": {
@@ -50060,10 +54862,10 @@
    }
   },
   "16": {
-   "records": 9,
+   "records": 12,
    "status": {
     "op": 0,
-    "pilot": 4,
+    "pilot": 7,
     "ann": 5,
     "unc": 0
    },
@@ -50087,7 +54889,7 @@
      "level": "model",
      "status": {
       "op": 0,
-      "pilot": 4,
+      "pilot": 7,
       "ann": 2,
       "unc": 0
      },
@@ -50095,7 +54897,7 @@
       2026,
       2026
      ],
-     "records": 6
+     "records": 9
     },
     {
      "name": "GlobalFoundries",
@@ -50395,6 +55197,94 @@
     "source_publisher": "Enchanted Tools",
     "source_url": "https://enchanted.tools/events/adl/",
     "publication_date": null,
+    "match_level": "model"
+   }
+  },
+  "28": {
+   "records": 3,
+   "status": {
+    "op": 3,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "sectors": [
+    "culture"
+   ],
+   "site_countries": [
+    "Germany",
+    "United States"
+   ],
+   "years": [
+    2024,
+    2025
+   ],
+   "counterparts": [
+    {
+     "name": "Computer History Museum",
+     "company": "org_computer_history_museum",
+     "robot_recorded": "Engineered Arts Ameca",
+     "robot": 28,
+     "level": "model",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2024,
+      2024
+     ],
+     "records": 1
+    },
+    {
+     "name": "Deutsches Museum",
+     "company": "org_deutsches_museum",
+     "robot_recorded": "Engineered Arts Ameca",
+     "robot": 28,
+     "level": "model",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2024,
+      2024
+     ],
+     "records": 1
+    },
+    {
+     "name": "Heinz Nixdorf MuseumsForum",
+     "company": "org_heinz_nixdorf_museumsforum",
+     "robot_recorded": "Engineered Arts Ameca",
+     "robot": 28,
+     "level": "model",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2025,
+      2025
+     ],
+     "records": 1
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "Heinz Nixdorf MuseumsForum",
+    "robot_recorded": "Engineered Arts Ameca",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Heinz Nixdorf MuseumsForum",
+    "source_url": "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+    "publication_date": "2025-07-22",
     "match_level": "model"
    }
   },
@@ -51024,10 +55914,10 @@
    }
   },
   "58": {
-   "records": 6,
+   "records": 7,
    "status": {
     "op": 0,
-    "pilot": 3,
+    "pilot": 4,
     "ann": 3,
     "unc": 0
    },
@@ -51112,6 +56002,24 @@
      "years": [
       2025,
       2025
+     ],
+     "records": 1
+    },
+    {
+     "name": "NEURA Robotics",
+     "company": "mfr_neura",
+     "robot_recorded": "NEURA Robotics 4NE1",
+     "robot": 58,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
      ],
      "records": 1
     }
@@ -51546,11 +56454,11 @@
    }
   },
   "88": {
-   "records": 30,
+   "records": 32,
    "status": {
     "op": 0,
     "pilot": 24,
-    "ann": 4,
+    "ann": 6,
     "unc": 2
    },
    "sectors": [
@@ -51624,6 +56532,24 @@
      "records": 7
     },
     {
+     "name": "Schaeffler Group",
+     "company": "org_schaeffler",
+     "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
+     "robot": 88,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 3,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 3
+    },
+    {
      "name": "Bosch",
      "company": "org_bosch",
      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
@@ -51663,24 +56589,6 @@
      "name": "Bosch",
      "company": "org_bosch",
      "robot_recorded": "Humanoid HMND 01",
-     "robot": 88,
-     "level": "model",
-     "status": {
-      "op": 0,
-      "pilot": 0,
-      "ann": 1,
-      "unc": 0
-     },
-     "years": [
-      2026,
-      2026
-     ],
-     "records": 1
-    },
-    {
-     "name": "Schaeffler Group",
-     "company": "org_schaeffler",
-     "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
      "robot": 88,
      "level": "model",
      "status": {

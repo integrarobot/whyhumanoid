@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261230-1618-reparto-y-automovil",
+  "tarea": "Comparar la protección de un robot de reparto y un automóvil en un contrato real",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-30T16:18:14+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Contrato de reparto de Uber y Serve. Diferencia entre responsabilidad por la operación del robot, responsabilidad de los vehículos de apoyo y el seguro de producto declarado por la empresa.",
+    "Gráfico trimestral de Serve, cinco observaciones descargables y comprobación de las medias acumuladas. El panel reúne 73 referencias y nueve ejemplos de adopción."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Contrato y flota",
+      "url": "https://whyhumanoid.com/insurance/#motor-robots"
+    },
+    {
+      "etiqueta": "Cobertura",
+      "url": "https://whyhumanoid.com/insurance/#serve-product"
+    },
+    {
+      "etiqueta": "Estudio mundial",
+      "url": "https://whyhumanoid.com/insurance/#market-size"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/insurance/#market-data"
+    }
+  ],
+  "despliegue": [
+    "PR 1254, versión 0a6806fb45, CI 52769822376 y Pages 52777147278 correctos."
+  ],
+  "verificaciones": [
+    "47 pruebas y control de seguridad. Nueve anchos en navegador, incluida la lectura sin JavaScript.",
+    "Verificadas las doce descargas, 1.135 filas de once CSV y el modelo JSON. El caso no modifica las hipótesis de las cinco proyecciones sectoriales."
+  ],
+  "pendientes": [
+    "Faltan la prima incremental y los días cubiertos. Las medias acumuladas de actividad no coinciden en todos los casos con la ponderación por días naturales."
+  ],
+  "siguiente_accion": "Contrastar con los operadores las primas, los calendarios de actividad y el coste de cobertura de una misma flota."
+}

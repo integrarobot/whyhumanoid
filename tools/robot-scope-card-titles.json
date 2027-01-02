@@ -160,6 +160,27 @@
         "Taishan Cultural Tourism",
         "Unitree Quadruped"
       ]
+    },
+    "/deployments/dhl-cobot-network/": {
+      "title": "DHL Supply Chain · Collaborative robots",
+      "excerpts": [
+        "DHL Supply Chain",
+        "Collaborative robots"
+      ]
+    },
+    "/deployments/rivelin-raf-wittering/": {
+      "title": "Royal Air Force · Rivelin Robotics NetShape",
+      "excerpts": [
+        "Royal Air Force",
+        "Rivelin Robotics NetShape"
+      ]
+    },
+    "/deployments/brightpick-rohlik-prague/": {
+      "title": "Rohlik Group · Brightpick robotic fulfilment",
+      "excerpts": [
+        "Rohlik Group",
+        "Brightpick robotic fulfilment"
+      ]
     }
   }
 }

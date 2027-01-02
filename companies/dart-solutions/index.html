@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/integrators.css?v=db6d4746e2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://whyhumanoid.com/companies/"},{"@type":"ListItem","position":3,"name":"DART Solutions"}]}</script>
 </head>
@@ -38,6 +40,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/companies/">Companies</a> <span aria-hidden="true">/</span> <span aria-current="page">DART Solutions</span></nav>
 <article class="entity">
@@ -58,6 +71,13 @@
 <p class="ip-ev"><span class="ip-g ip-g-humanoid">Humanoid-specific provider</span> <span class="ip-g ip-g-humanoid">Named project, provider-reported</span></p>
 <p class="note">Explicit humanoid work or offering in reviewed sources. Not a validation of production results. A named project or operated robot described by the provider itself, without customer or partner corroboration in the reviewed sources. Evidence stage as recorded: “Provider-confirmed named humanoid event demonstration; separate quadruped projects in delivery”.</p>
 <p>DART Solutions integrates Unitree humanoids and quadrupeds with application software, custom sensors, commissioning and maintenance. It reports an Anima voice-interaction demonstration on Wallia&#39;s G1 in Belgium. Two anonymous security-sector A2-W and Go2-W projects in France are in delivery, not yet in operation. DART also reports representatives in Belgium, Luxembourg and Morocco; representation does not establish installation or maintenance coverage there.</p>
+<section aria-labelledby="team-evidence"><h3 id="team-evidence">People and delivery experience</h3>
+<p class="dim">Sources checked 2026-12-29. Roles reflect the cited material. Confirm who would work at your site.</p>
+<h4>Team and contributors</h4><dl class="kv"><dt>Damien Blanc</dt><dd>Represents Delta Bravo Corporation, the corporate president of DART Solutions. Also listed as publication director.<br><a href="https://dartsolutions.tech/mentions-legales/" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h4>Company background and delivery scope</h4><dl class="kv"><dt>Custom sensor integration</dt><dd>DART describes sensor installation and application work for mobile platforms. Include access to sensor data, calibration and revalidation after repairs in the acceptance test. <a href="https://dartsolutions.tech/en/custom-robotics-integration/" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h3 id="operator-accounts">Customer and user accounts</h3>
+<p>No customer or user accounts have been added here yet.</p>
+<p class="key">These public accounts are separate from verified client reviews. <a href="/contact/">Suggest a public source or correction</a>. Include the company, project, date and public link. Omit private records and personal contact details.</p></section>
 <h3>Who they are</h3><dl class="kv"><dt>Canonical name</dt><dd>DART Solutions</dd><dt>Roles</dt><dd>System integrator; distributor; fleet software; maintenance<ul class="ip-tags "><li>Distribution and supply</li><li>System integration</li><li>Software and AI</li><li>Maintenance and support</li></ul></dd><dt>Evidenced location</dt><dd>Marseille, France</dd><dt>Service coverage</dt><dd>France (explicit company scope)<p class="dim">Territory stated: France. A headquarters or project location is not a service territory.</p></dd></dl><h3>What they deliver</h3><dl class="kv"><dt>Services</dt><dd>Anima voice interaction and voice-triggered limb movement; live-video operator cockpit; fleet supervision; remote updates; custom sensors; commissioning; maintenance<ul class="ip-tags "><li>Integration and commissioning</li><li>Teleoperation</li><li>Maintenance and support</li></ul></dd><dt>Humanoid platforms</dt><dd>Unitree G1; R1; H2<p class="dim">Robot pages: <a href="/humanoids/unitree-g1-138/">Unitree G1</a></p><p class="dim">Maker pages: <a href="/companies/unitree/">Unitree</a></p></dd><dt>Sectors</dt><dd>Security; inspection; conversational event demonstrations<ul class="ip-tags "><li>Events and demonstrations</li><li>Inspection, infrastructure and security</li></ul></dd><dt>Software stack</dt><dd>DART Anima assistant; robot-control interface; live-video cockpit; fleet supervision and remote updates</dd><dt>Teleoperation and data</dt><dd>For Wallia&#39;s G1, DART says spoken requests trigger the corresponding limb movement, rather than automatic sequences or operator teleoperation. The separate quadruped projects use operator cockpits; their delivery is not evidence of operation.</dd><dt>Support</dt><dd>Follow-up; software updates; maintenance; insurance package advertised</dd><dt>Delivery model</dt><dd>Project integration; optional hardware/software/maintenance/insurance lease</dd><dt>Pricing</dt><dd><span class="na" title="Not established in the reviewed sources">Humanoid integration project price not published in reviewed sources</span></dd></dl><h3>Humanoid evidence</h3><dl class="kv"><dt>Humanoid claim status</dt><dd>Explicit humanoid platforms in integration scope</dd><dt>Evidence stage</dt><dd>Provider-confirmed named humanoid event demonstration; separate quadruped projects in delivery</dd><dt>Humanoid project</dt><dd>Wallia G1 with Anima; public demonstration at DevDay, Mons, Belgium, 2026-12-03</dd><dt>Verification</dt><dd>DART supplied and approved the case descriptions for publication. The DevDay identity is cross-referenced to Wallia&#39;s announcement. Technical functions and project stages remain provider-reported. DART also approved publication of its geographic representation, kept separate from field-service coverage.</dd><dt>Limitations</dt><dd>Wallia is an event demonstration, not evidence of continuous operation, autonomous locomotion or measured performance. The two French quadruped projects are in delivery, not in operation; clients and project dates remain confidential. Representatives in Belgium, Luxembourg and Morocco do not establish installation or maintenance availability in those countries.</dd></dl><h3>Record</h3><dl class="kv"><dt>Catalogue status</dt><dd>Humanoid-specific provider</dd><dt>Selection basis</dt><dd>Explicit humanoid platforms and a named G1 event demonstration; independent operating performance not established</dd><dt>Source dates</dt><dd>Provider statement approved for publication in December 2026; public product pages undated</dd><dt>Reviewed</dt><dd>2026-12-08</dd><dt>Provider id</dt><dd>int_dart</dd></dl>
 <h3 id="capabilities">Capabilities from linked sources</h3>
 <p class="dim">1 statement, each from one source with its locator and check date. Offered is not delivered; a statement is not verified performance or a verified service territory. Delivery role stated: Lead or system integration, Specialist (in done project work: Lead or system integration). Tasks offered only: Inspection, Research and education.</p>
@@ -99,7 +119,7 @@
 
 
 <section id="company-sources"><h2>Sources</h2><ul class="sources"><li><a href="https://dartsolutions.tech/en/" rel="noopener noreferrer">https://dartsolutions.tech/en/</a></li><li><a href="https://dartsolutions.tech/en/custom-robotics-integration/" rel="noopener noreferrer">https://dartsolutions.tech/en/custom-robotics-integration/</a></li><li><a href="https://dartsolutions.tech/dart-anima/" rel="noopener noreferrer">https://dartsolutions.tech/dart-anima/</a></li></ul></section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-23T16:20:25.939Z), the public summary of every deployment case (snapshot 2026-12-23T18:17:46.708Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-15). No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-31T13:44:03.000Z), the public summary of every deployment case (snapshot 2026-12-30T12:05:18.779Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-31). No corporate data is added.</p>
 </article>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>

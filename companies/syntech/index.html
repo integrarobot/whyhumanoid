@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/integrators.css?v=db6d4746e2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://whyhumanoid.com/companies/"},{"@type":"ListItem","position":3,"name":"Synergy Tech"}]}</script>
 </head>
@@ -38,6 +40,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/companies/">Companies</a> <span aria-hidden="true">/</span> <span aria-current="page">Synergy Tech</span></nav>
 <article class="entity">
@@ -58,6 +71,13 @@
 <p class="ip-ev"><span class="ip-g ip-g-humanoid">Humanoid-specific provider</span> <span class="ip-g ip-g-humanoid">Published technical or research work</span></p>
 <p class="note">Explicit humanoid work or offering in reviewed sources. Not a validation of production results. Published documentation, code, lab engineering or a university-confirmed collaboration. Not a customer deployment. Evidence stage as recorded: “Offering and university-confirmed collaboration; no production deployment established”.</p>
 <p>Synergy Tech (legacy record: Syntech) distributes Unitree R1, G1 and G1 EDU in Spain and Portugal with technical support and warranty. UPV documents humanoid demonstrations and a research chair covering humanoid platforms.</p>
+<section aria-labelledby="team-evidence"><h3 id="team-evidence">People and delivery experience</h3>
+<p class="dim">Sources checked 2026-12-29. Roles reflect the cited material. Confirm who would work at your site.</p>
+<h4>Management</h4><dl class="kv"><dt>Darío Samaniego</dt><dd>CEO of Synergy Tech and Unitree Spain in the conference programme · T3chFest 2026<br><a href="https://t3chfest.es/2026/programa/desafios-nueva-robotica/" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h4>Company background and delivery scope</h4><dl class="kv"><dt>Commissioning a development unit</dt><dd>Synergy Tech links to Unitree development guides for G1 and H1. Before ordering, match the controller and software access to the exact edition covered by the local warranty. <a href="https://synergytech.es/en/support" target="_blank" rel="noopener noreferrer">Source ↗</a></dd><dt>University collaboration</dt><dd>UPV describes an agreement for research and teaching with Unitree Go2 and G1 platforms. The university identifies learning and experimentation as the purpose. <a href="https://www.upv.es/noticias-upv/noticia-15786-robotica-movil-en.html" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h3 id="operator-accounts">Customer and user accounts</h3>
+<p>No customer or user accounts have been added here yet.</p>
+<p class="key">These public accounts are separate from verified client reviews. <a href="/contact/">Suggest a public source or correction</a>. Include the company, project, date and public link. Omit private records and personal contact details.</p></section>
 <h3>Who they are</h3><dl class="kv"><dt>Canonical name</dt><dd>Synergy Tech (Syn-Tech; legacy Syntech)</dd><dt>Roles</dt><dd>Distributor; technical support; research collaboration<ul class="ip-tags "><li>Distribution and supply</li><li>Engineering and R&amp;D</li><li>Maintenance and support</li></ul></dd><dt>Evidenced location</dt><dd>La Nucia, Alicante, Spain</dd><dt>Service coverage</dt><dd>Spain; Portugal<p class="dim">Territory stated: Spain, Portugal. A headquarters or project location is not a service territory.</p></dd></dl><h3>What they deliver</h3><dl class="kv"><dt>Services</dt><dd>Platform advice; humanoid supply; technical support; warranty; university research collaboration<ul class="ip-tags "><li>Assessment and selection</li><li>Teleoperation</li><li>Maintenance and support</li></ul></dd><dt>Humanoid platforms</dt><dd>Unitree R1; G1; G1 EDU<p class="dim">Robot pages: <a href="/humanoids/unitree-g1-138/">Unitree G1</a></p><p class="dim">Maker pages: <a href="/companies/unitree/">Unitree</a></p></dd><dt>Sectors</dt><dd>Research; education; HRI; demonstrations<ul class="ip-tags "><li>Research and education</li><li>Events and demonstrations</li></ul></dd><dt>Software stack</dt><dd>Support page links the Unitree G1 and H1 SDK development guides, unitree_ros2, unitree_mujoco and reinforcement-learning motion control; own software not established</dd><dt>Teleoperation and data</dt><dd>Teleoperation listed as an application; specific data-collection service not established; Support page links Unitree teleoperation and LeRobot imitation-learning repositories and manipulation datasets</dd><dt>Support</dt><dd>Technical support and warranty advertised</dd><dt>Delivery model</dt><dd>Robot sales and support; research collaboration</dd><dt>Pricing</dt><dd><span class="na" title="Not established in the reviewed sources">Humanoid integration project price not published in reviewed sources</span></dd></dl><h3>Humanoid evidence</h3><dl class="kv"><dt>Humanoid claim status</dt><dd>Explicit humanoid catalogue and research collaboration</dd><dt>Evidence stage</dt><dd>Offering and university-confirmed collaboration; no production deployment established</dd><dt>Humanoid project</dt><dd>UPV HumanTech humanoid demonstration (2025); Synergy Tech UPV Chair (2026)</dd><dt>Verification</dt><dd>Company catalogue checked; humanoid work corroborated by UPV; deployment outcomes not independently verified</dd><dt>Limitations</dt><dd>Replaces inaccessible unitreespain.com/es with current company catalogue. Name in NAME preserved for identity continuity. University chair is not a customer deployment; Gold distributor status is not a humanoid integration performance metric.</dd></dl><h3>Record</h3><dl class="kv"><dt>Catalogue status</dt><dd>Humanoid-specific provider</dd><dt>Selection basis</dt><dd>Existing record; identity and dead URL corrected; institutional corroboration added</dd><dt>Source dates</dt><dd>UPV demonstration: 2025-04-03; chair announcement: 2026-04-30; catalogue undated</dd><dt>Reviewed</dt><dd>2026-12-15</dd><dt>Provider id</dt><dd>int_syntech</dd></dl>
 <h3 id="capabilities">Capabilities from linked sources</h3>
 <p class="dim">1 statement, each from one source with its locator and check date. Offered is not delivered; a statement is not verified performance or a verified service territory. Tasks offered only: Data collection and teleoperation, Research and education.</p>
@@ -84,7 +104,7 @@
 
 
 <section id="company-sources"><h2>Sources</h2><ul class="sources"><li><a href="https://synergytech.es/en/humanoids" rel="noopener noreferrer">https://synergytech.es/en/humanoids</a></li><li><a href="https://innovacion.upv.es/noticias/la-upv-presenta-soluciones-innovadoras-en-robotica-humanoide-para-unitree-robotics/" rel="noopener noreferrer">https://innovacion.upv.es/noticias/la-upv-presenta-soluciones-innovadoras-en-robotica-humanoide-para-unitree-robotics/</a></li><li><a href="https://www.upv.es/noticias-upv/noticia-15786-robotica-movil-en.html" rel="noopener noreferrer">https://www.upv.es/noticias-upv/noticia-15786-robotica-movil-en.html</a></li><li><a href="https://synergytech.es/en/support" rel="noopener noreferrer">https://synergytech.es/en/support</a></li></ul></section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-23T16:20:25.939Z), the public summary of every deployment case (snapshot 2026-12-23T18:17:46.708Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-15). No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-31T13:44:03.000Z), the public summary of every deployment case (snapshot 2026-12-30T12:05:18.779Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-31). No corporate data is added.</p>
 </article>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/donut-robotics-cinnamon-1-173/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -47,7 +47,8 @@ Specifications not published. The base body comes from a Chinese maker that the 
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Cinnamon 1 humanoid, donutrobotics.com accessed 2026-11-19; Cinnamon 2 announced for autumn unveiling
 - 2026-12-03 | Introduction-date review | 2026-01-21 | Donut Robotics | Cinnamon 1 public announcement | https://prtimes.jp/main/html/rd/p/000000041.000057944.html | Scope: Company release; production later in the year is a separate milestone.

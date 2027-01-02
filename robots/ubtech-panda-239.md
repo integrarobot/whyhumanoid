@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-panda-239/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -37,7 +37,8 @@ Built as a custom robot for the China Pavilion at Expo 2020 Dubai: ask whether a
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Panda; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2023-12-29 | UBTECH Robotics | Panda Youyou public appearance | https://www.linkedin.com/posts/ubtech-robotics\_on-29-december-ubtech-robotics-9880hk-activity-7151483046372773890-Je-P | Scope: Issuer's listing-ceremony account explicitly documents Panda Youyou on stage at 29 December 2023 listing; later 2025 international shows are not first public year.

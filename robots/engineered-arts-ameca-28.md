@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/engineered-arts-ameca-28/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -47,9 +47,16 @@ confirm cloud connectivity and privacy. Maker wiki requires a first install by i
 - [LinkedIn](<https://www.linkedin.com/company/engineered-arts-ltd/>)
 - [YouTube](<https://www.youtube.com/watch?v=oN3Y_iKmgZA>)
 
+## Public deployment cases
+
+- [Heinz Nixdorf MuseumsForum](https://whyhumanoid.com/deployments/ameca-hnf-paderborn/)
+- [Deutsches Museum](https://whyhumanoid.com/deployments/ameca-nuremberg/)
+- [Computer History Museum](https://whyhumanoid.com/deployments/ameca-chm-mountain-view/)
+
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Full-body Ameca; not Desktop
 - 2026-12-03 | Introduction-date review | 2021-12-01 | Engineered Arts | Ameca public unveiling | https://www.youtube.com/watch?v=IPukuYb9xWw | Scope: Official first public video; CES 2022 attendance came later.

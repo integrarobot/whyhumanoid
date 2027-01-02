@@ -26,7 +26,7 @@ export const TOPIC_IDS = TOPICS.map(([id]) => id);
 export const topicTitle = (id) => TOPICS.find(([k]) => k === id)?.[1];
 
 const TOP_KEYS = ['format', 'version', 'edition_id', 'date', 'subject', 'preheader', 'review', 'lead', 'stories'];
-const TOP_OPTIONAL = ['intro', 'glance', 'product_update', 'lead_media'];
+const TOP_OPTIONAL = ['intro', 'glance', 'editorial_note', 'product_update', 'lead_media'];
 const REVIEW_KEYS = ['status', 'reviewer', 'reviewed_at'];
 const LEAD_KEYS = ['id', 'title', 'summary', 'sources'];
 const STORY_KEYS = ['id', 'topic', 'title', 'summary', 'sources'];
@@ -257,6 +257,22 @@ export function editionProblems(e, { now, allowFuture = false, sampleUrls = [] }
   if ('glance' in e) {
     if (!Array.isArray(e.glance) || !e.glance.length || e.glance.length > LIMITS.glance) out.push(`glance: when present, a list of 1 to ${LIMITS.glance} lines`);
     else e.glance.forEach((g, i) => out.push(...textProblems(`glance[${i}]`, g, LIMITS.glanceLine)));
+  }
+  // One reviewed first-party editorial announcement, separate from sector news.
+  if ('editorial_note' in e) {
+    const n = e.editorial_note;
+    if (!isObj(n)) out.push('editorial_note: must be an object');
+    else {
+      out.push(...keysProblem('editorial_note', n, ['title', 'summary', 'url', 'link_label']));
+      out.push(...textProblems('editorial_note.title', n.title, LIMITS.title));
+      out.push(...textProblems('editorial_note.summary', n.summary, 1000));
+      out.push(...textProblems('editorial_note.link_label', n.link_label, 80));
+      out.push(...urlProblems('editorial_note.url', n.url));
+      try {
+        const url = new URL(n.url);
+        if ([...url.searchParams.keys()].some(k => /^(?:token|access_token|api_key|key|password|secret|signature|sig|x-amz-.+)$/i.test(k))) out.push('editorial_note.url: must not contain credentials or signed access parameters');
+      } catch {} // urlProblems reports malformed URLs.
+    }
   }
   // Our own shipped product update is separate from the six news topics and their intake identities.
   if ('product_update' in e) {

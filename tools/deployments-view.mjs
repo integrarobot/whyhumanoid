@@ -41,6 +41,8 @@ const statusBadge = (c) => `<span class="st ${esc(c.status.key)}">${esc(c.status
 // The tie-break, said next to the status (Codex review, 25 Nov 2026): the latest sources disagree, or their dates
 // overlap, and the most advanced of their statuses is shown. Not new evidence of operation.
 export const tieNote = (c) => (!c.status.dated ? 'Every source of this case is undated: its status is the most advanced one recorded, not a current status by date.'
+  : c.status.tie && c.slug === 'chinapost-jianggao' && c.sources?.length === 1 && c.status.as_of === '2026-11-23'
+    ? 'China Post describes both the pilot and routine operation in the same report. Of the two reported stages, the most advanced is shown. Only some of the robots entered routine use.'
   : c.status.tie ? `The latest sources disagree (${c.status.latest.map((x) => `${x.date}: ${STATUS_LABELS[x.key].toLowerCase()}`).join('; ')})${c.status.order === 'ambiguous' ? ' and their dates overlap, so their order is not known' : ''}; the most advanced is shown. This is a reading rule, not new evidence.`
     : c.status.order === 'ambiguous' ? 'The latest sources\' dates overlap (a year or month and a day inside it), so their order is not known; they agree on this status.' : null);
 const countryText = (c) => [...c.countries, ...(c.country_multiple ? ['several countries, not named'] : [])].join(', ') || 'not disclosed or not confirmed';
@@ -53,26 +55,27 @@ const robotHtml = (c, links) => {
   return `${esc(robotText(c))}${own.length ? ` · ${own.map((r) => `<a href="${r.path}">${esc(r.name)}${r.family ? ' (model line)' : ''}</a>`).join(', ')}` : ''}`;
 };
 const sourcesHtml = (c) => `<ul class="dc-src">${c.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.publisher || host(s.url))} ↗</a>` : esc(s.publisher || 'Source without a link')}${s.title ? ` <span class="dim">${esc(s.title)}</span>` : ''} <span class="dim">· ${esc(s.date ? dayText(s.date) : 'date not recorded')}</span></li>`).join('')}</ul>`;
+export const reporterLabel = (record) => REVIEW_LABELS[record.verification_status];
 export const recordsHtml = (c) => `<details class="dc-records"><summary>${c.records} evidence record${c.records === 1 ? '' : 's'}</summary><ol>${c.public_records.map((r, i) => `<li><details><summary>Record ${i + 1} · ${esc(dayText(r.publication_date))} · ${esc(STATUS_DETAIL[r.operational_status] ?? 'Status not established')}</summary><dl class="dc-kv">${[
   ['Organisation', r.organization_name], ['Robot', [r.manufacturer, r.robot_model, r.robot_version].filter(Boolean).join(' ')],
   ['Sector', r.sector], ['Country', r.country], ['Task category', r.task_category],
-  ['Reported status', STATUS_DETAIL[r.operational_status]], ['Reported by', REVIEW_LABELS[r.verification_status]],
+  ['Reported status', STATUS_DETAIL[r.operational_status]], ['Reported by', reporterLabel(r)],
   ['Source title', r.source_title], ['Publisher', r.source_publisher], ['Publication date', r.publication_date],
 ].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || 'Not documented')}</dd></div>`).join('')}<div><dt>Source</dt><dd>${r.source_url && /^https?:\/\//.test(r.source_url) ? `<a href="${esc(r.source_url)}" rel="noopener noreferrer">Open source</a>` : 'Link not available'}</dd></div></dl><p><a href="${esc(casePath(c))}#full-detail">Open the full case record</a></p></details></li>`).join('')}</ol></details>`;
 
 // One case as a card: the public summary in full, with its sources and its review state.
 export function caseCard(c, links, { level = 3, directory = false, chart = false, title = null } = {}) {
-  const text = [c.organisations.map((o) => o.name).join(' '), robotText(c), c.sectors.map(sectorLabel).join(' '), c.countries.join(' '), c.tasks.join(' ')].join(' ').toLowerCase();
+  const text = [c.organisations.map((o) => o.name).join(' '), robotText(c), c.sectors.map(sectorLabel).join(' '), c.countries.join(' '), displayedTasks(c).join(' ')].join(' ').toLowerCase();
   return `<li class="dc" id="${esc(c.slug)}" data-status="${esc(c.status.dated ? c.status.key : 'undated')}" data-sector="${esc(c.sectors.join('|'))}" data-country="${esc([...c.countries, ...(c.country_multiple ? ['Multiple countries (not named)'] : []), ...(c.country_unknown && !c.country_multiple ? ['Not disclosed or not confirmed'] : [])].join('|'))}" data-review="${esc(c.review.key ?? '')}" data-text="${esc(text)}">
 <h${level} class="dc-h"><a href="${casePath(c)}">${title ? esc(title) : `${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} · ${esc(robotText(c))}`}</a></h${level}>
 <p class="dc-s">${statusBadge(c)} <span class="dim">${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : 'source date unknown'}</span> · <span class="rv rv-${esc(c.review.key ?? 'none')}">${esc(c.review.label)}</span></p>${tieNote(c) ? `<p class="dim dc-tie">${esc(tieNote(c))}</p>` : ''}
-${directory ? `<p class="dc-task">${esc(c.tasks.join(' · '))} <span>· ${esc(countryText(c))}</span></p>
+${directory ? `<p class="dc-task">${esc(displayedTasks(c).join(' · '))} <span>· ${esc(countryText(c))}</span></p>
 <details class="dc-info"><summary>Names, versions and sources (${c.sources.length})</summary>` : ''}<dl class="dc-kv">
 <div><dt>Organisation</dt><dd>${c.organisations.map((o) => orgHtml(o, links)).join('<br>')}</dd></div>
 <div><dt>Robot as recorded</dt><dd>${robotHtml(c, links)}</dd></div>
 <div><dt>Sector</dt><dd>${esc(c.sectors.map(sectorLabel).join(', ') || 'Not recorded')}</dd></div>
 <div><dt>Country</dt><dd>${esc(countryText(c))}${c.country_notes.length ? ` <span class="dim">(as recorded: ${esc(c.country_notes.join('; '))})</span>` : ''}</dd></div>
-<div><dt>Task</dt><dd>${esc(c.tasks.join('; '))}</dd></div>
+<div><dt>Task</dt><dd>${esc(displayedTasks(c).join('; '))}</dd></div>
 <div><dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)} · ${c.records} record${c.records === 1 ? '' : 's'}</dd></div>
 </dl>
 <details class="dc-more"><summary>${c.sources.length} source${c.sources.length === 1 ? '' : 's'}</summary>${sourcesHtml(c)}</details>
@@ -266,17 +269,209 @@ ${drawer('What changed', 'Recent reports and updates to existing cases', whatCha
 
 // historyLine: the public latest-update line and coverage label (tools/deployment-updates-view.mjs), or '' without the
 // public history snapshot.
+// Historical field reports keyed by slug, original source, publication date and reported status.
+const fieldReports = new Map(Object.entries({
+  "robic-hnp-toledo": [
+    "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+    "2026-05-25",
+    "Pilot",
+    "Supervised rehabilitation exercises",
+    "The Toledo hospital evaluated a physical robot in a paediatric study. The programme also included home exercises with a virtual avatar."
+  ],
+  "robic-nino-jesus": [
+    "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+    "2026-05-25",
+    "Pilot",
+    "Supervised rehabilitation exercises",
+    "Niño Jesús evaluated Robic in a separate patient group within the same research programme as Toledo."
+  ],
+  "robic-gaudem": [
+    "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+    "2026-08-17",
+    "Pilot",
+    "School activities with teachers and therapists",
+    "Madrid reported an eight-month pilot at Colegio Gaudem. Its announcement identified nine more schools for a future expansion."
+  ],
+  "juande-cordoba": [
+    "https://hsjdcordoba.es/el-cait-del-hospital-san-juan-de-dios-de-cordoba-incorpora-un-robot-como-apoyo-a-sus-terapias-para-ninos-con-dificultades-neuromotoras/",
+    "2024-06-27",
+    "In operation",
+    "Therapist-led motor exercises",
+    "The Córdoba centre reported that 20 children had interacted with Juande in therapist-led activities."
+  ],
+  "juande-sevilla": [
+    "https://www.sspa.juntadeandalucia.es/agenciadecalidadsanitaria/cait-sjd-sevilla/",
+    "2024-09-23",
+    "In operation",
+    "Motor and cognitive rehabilitation support",
+    "Andalusia’s quality agency documented Juande at the San Juan de Dios early intervention centre in Seville."
+  ],
+  "curro-virgen-rocio": [
+    "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/todas-noticia/el-robot-curro-da-paso-haru-en-el-virgen-del-rocio-para-detectar-senales-sociales-y-emocionales-en",
+    "2023-11-15",
+    "In operation",
+    "Paediatric activity support",
+    "Historical use only. In 2023 the Andalusian Health Service described Curro’s earlier work and announced a planned transition to Haru."
+  ],
+  "ameca-hnf-paderborn": [
+    "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+    "2025-07-22",
+    "In operation",
+    "Visitor conversations",
+    "The Heinz Nixdorf MuseumsForum reported a stationary Ameca that could converse with visitors using ChatGPT."
+  ],
+  "ameca-nuremberg": [
+    "https://www.deutsches-museum.de/en/nuernberg/news?cHash=f56cce393fe14c0729c4501cb9ea5b46&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=491",
+    "2024-07-09",
+    "In operation",
+    "Visitor interaction",
+    "The Deutsches Museum described Ameca joining the Nuremberg exhibition after a guest appearance in 2022."
+  ],
+  "ameca-chm-mountain-view": [
+    "https://computerhistory.org/press-releases/computer-history-museum-unveils-chatbots-decoded-exploring-ai-exhibit/",
+    "2024-11-20",
+    "In operation",
+    "Multilingual visitor interaction",
+    "The Computer History Museum introduced Ameca as part of Chatbots Decoded in Mountain View."
+  ],
+  "neura-founders-forum-palletizing-2026": [
+    "https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/",
+    "2026-12-17",
+    "Testing or demonstration",
+    "Joint palletizing with MAiRA",
+    "NEURA presented this logistics demonstration at the Founders Forum in Leinfelden-Echterdingen. MiPA prepared shopping baskets in a separate cell at the same event. The demonstration leaves open how often the robots can repeat the task without help."
+  ],
+  "neura-founders-forum-baskets-2026": [
+    "https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/",
+    "2026-12-17",
+    "Testing or demonstration",
+    "Preparing click-and-collect baskets",
+    "NEURA showed MiPA preparing shopping baskets for a simulated click-and-collect order at its Founders Forum in Leinfelden-Echterdingen. The company gave no order accuracy figures or evidence of routine use by a retailer. A separate cell at the same event demonstrated palletizing."
+  ],
+  "pepper-uz-brussel": [
+    "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+    "2020-05-26",
+    "Pilot",
+    "Patient reception",
+    "UZ Brussel tested one Pepper robot under supervision to explain precautions to patients in Dutch and French."
+  ],
+  "changzhou-first-guidance": [
+    "https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm",
+    "2026-03-04",
+    "In operation",
+    "Outpatient guidance",
+    "Changzhou First People’s Hospital described two humanoids guiding visitors. Its earlier interaction count belongs to the underlying digital system."
+  ]
+}));
+// Hospital reports apply only while the recorded sources and status still match.
+const nursingReports = new Map(Object.entries({
+  "nurabot-tc-vgh-taichung": {
+    "status": "Operation claimed by the vendor, unconfirmed",
+    "sources": [
+      [
+        "https://global.kawasaki.com/en/corp/newsroom/news/detail/?f=20250704_7252",
+        "2025-07-04"
+      ],
+      [
+        "https://blogs.nvidia.com/blog/foxconn-smart-hospital-robot/",
+        "2025-05-18"
+      ],
+      [
+        "https://www.foxconn.com/en-us/press-center/events/industry-events/1794",
+        "2025-07-22"
+      ],
+      [
+        "https://inews.setn.com/news/1741578",
+        "2025-10-27"
+      ],
+      [
+        "https://www.honhai.com/zh-tw/press-center/events/csr-events/1924",
+        "2025-12-04"
+      ]
+    ],
+    "task": "Ward deliveries and patient guidance",
+    "note": "During the trial, the hospital’s deputy nursing director described bedside deliveries of wound care kits and patient education materials. Other reports describe medicine and specimen transport, patient guidance and night patrols. Foxconn reported entry into service in December 2025. We found no hospital confirmation of routine use."
+  },
+  "nurabot-tpe-vgh-chemotherapy": {
+    "status": "Testing or demonstration",
+    "sources": [
+      [
+        "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+        "2026-11-26"
+      ]
+    ],
+    "task": "Chemotherapy medication handoff",
+    "note": "Taipei Veterans General Hospital demonstrated how Nurabot linked patient identity and the medication order to a nurse’s confirmation at handoff. A separate FARobot vehicle transported the medicine. The demonstration did not establish routine use or autonomous drug administration."
+  },
+  "nurabot-tungs-taichung": {
+    "status": "In operation",
+    "sources": [
+      [
+        "https://www.foxconn.com/en-us/press-center/events/csr-events/2045",
+        "2026-06-01"
+      ],
+      [
+        "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+        "2026-12-07"
+      ]
+    ],
+    "task": "Nursing support on hospital wards",
+    "note": "Tungs’ Taichung MetroHarbor Hospital confirmed in December 2026 that Nurabot assists nurses on the wards. The hospital assigned deliveries of supplies, medicines and specimens to a separate FARobot mobile robot. The start date of Nurabot’s service remains unknown."
+  }
+}));
+function nursingReport(c) {
+  const report = nursingReports.get(c.slug);
+  if (!report || report.status !== c.status.detail || report.sources.length !== c.sources?.length) return null;
+  return report.sources.every(([url, date]) => c.sources.some((s) => s.url === url && s.date === date)) ? report : null;
+}
+// Source-specific context. A later source or change of status requires a fresh reading.
+const sourceContext = (c) => {
+  const nursing = nursingReport(c);
+  if (nursing) return nursing.note;
+  if (c.sources?.length !== 1) return '';
+  const [source] = c.sources;
+  const report = fieldReports.get(c.slug);
+  if (report && source.url === report[0] && source.date === report[1] && c.status.detail === report[2]) return report[4];
+  switch (c.slug) {
+    case 'mimic-audi-ingolstadt-doors':
+      return source.date === '2026-12-10' && source.url?.endsWith('/mimic-robotics-black-forest-labs-schielt-auf-roboter-2612-216211.html') && c.status.detail === 'Pilot'
+        ? 'Golem describes a pilot with robot arms handling door seals. The report leaves regular production use unconfirmed.' : '';
+    case 'state-grid-ordos-inspection':
+      return source.date === '2026-12-17' && source.url?.endsWith('/c/8yvhyYcgws4') && c.status.detail === 'Testing or demonstration'
+        ? 'The report covers one inspection trial on 14 December. It does not establish how often the robot ran after the test.' : '';
+    case 'state-grid-beijing-cigezhuang':
+      return source.date === '2026-07-14' && source.url?.endsWith('/t20260714_4761361.html') && c.status.detail === 'Testing or demonstration'
+        ? 'The municipal notice lists TianGong among the robots admitted to a validation and training programme. It gives no individual test result for TianGong.' : '';
+    case 'state-grid-hangzhou-vr-training':
+      return source.date === '2026-02-09' && source.url?.endsWith('/c1008-40662105.html') && c.status.detail === 'Testing or demonstration'
+        ? 'Staff used VR headsets and controllers to guide humanoids through switching exercises. The training session provides no evidence of autonomous switching on a live grid.' : '';
+    default: return '';
+  }
+};
+
+function displayedTasks(c) {
+  const nursing = nursingReport(c);
+  if (nursing) return [nursing.task];
+  if (c.slug.startsWith('neura-founders-forum-') && fieldReports.has(c.slug) && sourceContext(c)) return [fieldReports.get(c.slug)[3]];
+  if (c.sources?.length === 1 && c.tasks.length === 1 && c.tasks[0] === 'Task not specified in the sources' && sourceContext(c)) {
+    if (fieldReports.has(c.slug)) return [fieldReports.get(c.slug)[3]];
+    if (c.slug === 'state-grid-beijing-cigezhuang') return ['Validation and training programme'];
+    if (c.slug === 'state-grid-hangzhou-vr-training') return ['Teleoperated switching practice'];
+  }
+  return c.tasks;
+}
+
 export function renderCasePage(c, links, { historyLine = '', graphic = '' } = {}) {
   // Dated editorial findings and the historical catalogue state are different layers.
   // Keep the full original identities, versions and status in the public summary.
   const review = graphic && (fieldNotes[c.slug] || pilots[c.slug]);
   const intro = review ? `<h1 class="deployment-case-title">${esc(review.org)} <em>· ${esc(review.model)}</em></h1>
-<p class="lede">${esc(review.finding)}</p>` : `<h1 class="deployment-case-title">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
+<p class="lede">${esc(review.finding)}</p>` : `<h1 class="deployment-case-title">${partnerOnly(c) ? 'Technology partner · ' : ''}${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
 <p class="lede">${statusBadge(c)} ${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : '(source date unknown)'}. ${esc(c.review.label)}.</p>${tieNote(c) ? `<p class="caveat">${esc(tieNote(c))}</p>` : ''}
 <p class="caveat">The records are claims from named sources, not facts verified by whyhumanoid. Status reflects the latest dated reports. It does not establish current service or prove that a target was met.</p>`;
   const scope = review ? `<p class="caveat">The catalogue records claims from named sources. They are not facts verified by whyhumanoid. The status reflects the latest dated entries${c.status.tie ? ', which carry different stages. The most advanced stage is displayed below' : ''}. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>` : '';
   return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
-${intro}
+${intro}${sourceContext(c) ? `<p class="caveat">${esc(sourceContext(c))}</p>` : ''}
 ${outcomeSection(c.slug)}
 ${graphic}<section><h2>Public summary</h2>${scope}
 <dl class="kv">
@@ -284,7 +479,7 @@ ${graphic}<section><h2>Public summary</h2>${scope}
 <dt>Robot as recorded</dt><dd>${robotHtml(c, links)}${c.robots.some((r) => !r.version) ? '<br><span class="dim">Version not disclosed in the sources where it is missing.</span>' : ''}</dd>
 <dt>Sector</dt><dd>${esc(c.sectors.map(sectorLabel).join(', ') || 'Not recorded')}</dd>
 <dt>Country</dt><dd>${esc(countryText(c))}${c.country_notes.length ? ` <span class="dim">(as recorded: ${esc(c.country_notes.join('; '))})</span>` : ''}</dd>
-<dt>Task</dt><dd>${esc(c.tasks.join('; '))}</dd>
+<dt>Task</dt><dd>${esc(displayedTasks(c).join('; '))}</dd>
 <dt>Latest status</dt><dd>${esc(c.status.detail)} (${esc(c.status.label)}), as of ${esc(dayText(c.status.as_of))}</dd>
 <dt>Reported by</dt><dd>${esc(c.review.label)}</dd>
 <dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)}</dd>
@@ -316,8 +511,10 @@ export const caseRobotShort = (c) => {
 const yearsText = (c) => { const ys = [...new Set([c.first_date, c.last_date].filter(Boolean).map((d) => String(d).slice(0, 4)))]; return ys.length ? `reported ${ys.join(' to ')}` : 'source dates not recorded'; };
 const countryTitle = (c) => (c.countries.length ? listText(c.countries) : c.country_multiple ? 'several countries' : 'country not disclosed');
 const TITLE_KEYS = [countryTitle, yearsText, (c) => c.tasks.map((t) => t.charAt(0).toLowerCase() + t.slice(1)).join(' and ')];
+// The operator is not named in the public record of the Cartesius project.
+const partnerOnly = (c) => c.slug === 'baubot-cartesius-utrecht' && c.organisations.length === 1 && c.organisations[0].role === 'technology_partner';
 export function caseTitles(cases) {
-  const base = (c) => `${caseRobotShort(c) ? `${caseRobotShort(c)} at ${caseOrgText(c)}` : `Robot deployment at ${caseOrgText(c)}`}: ${TITLE_STATUS[c.status.detail] ?? c.status.detail.toLowerCase()}`;
+  const base = (c) => `${caseRobotShort(c) ? `${caseRobotShort(c)}${partnerOnly(c) ? ' · technology partner ' : ' at '}${caseOrgText(c)}` : `Robot deployment at ${caseOrgText(c)}`}: ${TITLE_STATUS[c.status.detail] ?? c.status.detail.toLowerCase()}`;
   const titles = new Map(cases.map((c) => [c, base(c)]));
   const clashes = () => { const g = new Map(); for (const [c, t] of titles) g.set(t, [...(g.get(t) ?? []), c]); return [...g.values()].filter((x) => x.length > 1); };
   // Each step only adds a value that differs inside the clashing group, so no title carries a value that tells nothing.

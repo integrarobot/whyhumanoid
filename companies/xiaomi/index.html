@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/companies.css?v=be06618c78">
 <link rel="stylesheet" href="/assets/component-manufacturing.css?v=93eaa3dff4">
 <link rel="stylesheet" href="/assets/manufacturing.css?v=c9c9f27ef3">
@@ -46,6 +48,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/companies/">Companies</a> <span aria-hidden="true">/</span> <span aria-current="page">Xiaomi</span></nav>
 <article class="entity">
@@ -54,13 +67,21 @@
 <h1>Xiaomi</h1>
 <p class="meta">In <a href="/humanoids/">Humanoids</a> · <a href="/deployments/">Deployments</a> · <a href="/components/">Components</a> · <a href="/investment/">Investment</a></p>
 <p class="lede">Xiaomi makes Cyber One, a humanoid robot in the Why Humanoid? catalogue; company country as recorded: China. 5 deployment records name Xiaomi as the maker; status as recorded: 5 pilot or trial. Xiaomi is listed as 1810 on HKG (China). Xiaomi is recorded for CyberGear Micromotor (manufacturer) in the Components category.</p>
-<p class="co-news-jump"><a href="#components">Components: 1</a></p><p class="co-news-jump"><a href="#news">Integrarobot news: 4 items</a></p><p class="co-news-jump"><a href="#other-robots-from-this-maker">Other robots: 2</a></p><p><a href="#manufacturing">Manufacturing capacity ↓</a></p></div><div class="co-facts">
+<p class="co-news-jump"><a href="#components">Components: 1</a></p><p class="co-news-jump"><a href="#news">Integrarobot news: 5 items</a></p><p class="co-news-jump"><a href="#other-robots-from-this-maker">Other robots: 2</a></p><p><a href="#manufacturing">Manufacturing capacity ↓</a></p></div><div class="co-facts">
 <section><h2>Key facts</h2><dl class="kv"><dt>Robots in the catalogue</dt><dd><a href="/humanoids/xiaomi-cyber-one-102/">Cyber One</a></dd><dt>Roles in the records</dt><dd>Maker (5 records); Operator or customer (3 records); manufacturer operator (2 records)</dd><dt>Company country</dt><dd>China</dd><dt>Listing</dt><dd>HKG:1810</dd><dt>Stock listing</dt><dd>1810 · HKG</dd><dt>Business segment</dt><dd>Robotics / AI (BOTZ)</dd><dt>Component catalogue</dt><dd><a href="#components">1 linked product</a> · roles as recorded: Manufacturer</dd></dl><p class="links"><a href="https://x.com/Xiaomi" rel="noopener noreferrer">X ↗</a> <a href="https://www.youtube.com/watch?v=I28Q9czUx2Q" rel="noopener noreferrer">YouTube ↗</a> <a href="https://www.mi.com/global/discover/article?id=2754" rel="noopener noreferrer">Website ↗</a> <a href="https://www.mi.com/global/" rel="noopener noreferrer">Website ↗</a> <a href="#company-sources">Sources ↓</a></p></section>
 </div></div>
 <section id="roles" class="co-roles"><h2>Roles and evidence</h2><dl class="kv"><dt>Robot maker</dt><dd><a href="#robots">1 humanoid record in the catalogue</a><br><a href="#other-robots-from-this-maker">2 documented models in Other Robots</a><br><a href="#deployment-records">Named as the robot’s maker in 5 deployment records</a></dd><dt>Component maker</dt><dd><a href="#components">1 product record</a></dd><dt>Robot operator or customer</dt><dd><a href="#deployment-records">3 deployment records</a></dd><dt>Operates its own robots</dt><dd><a href="#deployment-records">2 deployment records</a></dd></dl><p class="key">Each role rests on the record linked beside it. A role that is not listed has not been established here.</p></section>
 <section id="manufacturing"><h2>Manufacturing capacity</h2><p>No sourced manufacturing figures have been added to this profile yet. This does not mean the company has no capacity.</p></section>
 <section id="news" class="co-news"><h2>Integrarobot news</h2>
-<p class="key">Xiaomi in 4 Integrarobot News items, latest published on <time datetime="2026-07-15">15 July 2026</time>. Each item is shown in full as published, with its sources; the label says how it relates to Xiaomi. Links are reviewed item by item; an item that does not name this company is not linked.</p>
+<p class="key">Xiaomi in 5 Integrarobot News items, latest published on <time datetime="2026-12-30">30 December 2026</time>. Each item is shown in full as published, with its sources; the label says how it relates to Xiaomi. Links are reviewed item by item; an item that does not name this company is not linked.</p>
+<article class="co-news-item">
+<h3><a href="/news/roundup-2026-12-30-why-humanoid-daily/04/">Xiaomi reports 3,294 boxes folded by two robots in 20 hours</a></h3>
+<p class="meta">Published on <time datetime="2026-12-30">30 December 2026</time> in the roundup Unitree opens its hand tools; Xiaomi reports a 20-hour factory run · <span class="co-news-rel">About this company</span></p>
+<div class="ed-body">
+<p>Xiaomi introduced Xiaomi-Robotics-2 on December 30. The company says two robots using the model folded a combined 3,294 boxes during a continuous 20-hour run at its EV factory. It separately reports that one set of model weights handled more than 200 tasks in unfamiliar environments without additional fine-tuning. In a distinct evaluation across 48 tasks, success was 54.2% over 96 trials. The factory total and the broader task evaluation measure different things. Xiaomi says it plans to release the model and offer API services; its announcement does not provide a public model release yet.</p>
+<p><a href="https://robotics.xiaomi.com/xiaomi-robotics-2.html" rel="noopener noreferrer">Source 1</a></p>
+</div>
+</article>
 <article class="co-news-item">
 <h3><a href="/news/nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/08/">Xiaomi presents U0, a 38-billion-parameter model for embodied synthesis</a></h3>
 <p class="meta">Published on <time datetime="2026-07-15">15 July 2026</time> in the newsletter edition <a href="/blog/nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/">Why has Anthropic started experimenting with robots?</a> (first published in Spanish) · <span class="co-news-rel">About this company</span></p>
@@ -167,7 +188,7 @@
 </li></ol><p class="key">Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case&#39;s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown. <a href="/deployments/">All cases</a>.</p></section>
 <p class="cta"><a href="https://whyhumanoid.com/app/#company/mfr_xiaomi">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) is free →</a></p>
 <section id="company-sources"><h2>Sources</h2><ul class="sources"><li><a href="https://www.mi.com/global/" rel="noopener noreferrer">https://www.mi.com/global/</a></li><li><a href="https://www.mi.com/" rel="noopener noreferrer">https://www.mi.com/</a></li><li><a href="https://www.mi.com/global/discover/article?id=2754" rel="noopener noreferrer">https://www.mi.com/global/discover/article?id=2754</a></li><li><a href="https://prtimes.jp/main/html/rd/p/000000013.000098799.html" rel="noopener noreferrer">https://prtimes.jp/main/html/rd/p/000000013.000098799.html</a></li><li><a href="https://www.mi.com/tr/product/xiaomi-cyberone/" rel="noopener noreferrer">https://www.mi.com/tr/product/xiaomi-cyberone/</a></li><li><a href="https://www.chinatalk.media/p/xiaomis-hard-tech-balancing-act" rel="noopener noreferrer">https://www.chinatalk.media/p/xiaomis-hard-tech-balancing-act</a></li><li><a href="https://electrek.co/2026/11/04/xiaomi-humanoid-robot-8-hour-shift-ev-factory/" rel="noopener noreferrer">https://electrek.co/2026/11/04/xiaomi-humanoid-robot-8-hour-shift-ev-factory/</a></li><li><a href="https://finance.eastmoney.com/a/202607143805683760.html" rel="noopener noreferrer">https://finance.eastmoney.com/a/202607143805683760.html</a></li><li><a href="https://www.sfccn.com/2026/7-14/0NMDE1MjJfMjE4MjE0NA.html" rel="noopener noreferrer">https://www.sfccn.com/2026/7-14/0NMDE1MjJfMjE4MjE0NA.html</a></li><li><a href="https://www.ithome.com/0/925/002.htm" rel="noopener noreferrer">https://www.ithome.com/0/925/002.htm</a></li><li><a href="https://www.globalxetfs.com/funds/botz/" rel="noopener noreferrer">https://www.globalxetfs.com/funds/botz/</a></li><li><a href="https://www.roboglobaletfs.com/robo/" rel="noopener noreferrer">https://www.roboglobaletfs.com/robo/</a></li></ul></section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-23T16:20:25.939Z), the public summary of every deployment case (snapshot 2026-12-23T18:17:46.708Z), the public identity register and the free Investment and Integrators categories. No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-31T13:44:03.000Z), the public summary of every deployment case (snapshot 2026-12-30T12:05:18.779Z), the public identity register and the free Investment and Integrators categories. No corporate data is added.</p>
 </article>
 </main>
 <script src="/assets/market.js?v=3018cebedf" defer></script>

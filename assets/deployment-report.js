@@ -28,6 +28,7 @@
   calculate();
   section.hidden = false;
   const form = document.getElementById('deployment-enquiry');
+  if (!form) return;
   const button = form.querySelector('button');
   const result = document.getElementById('enquiry-result');
   form.addEventListener('submit',async e=>{

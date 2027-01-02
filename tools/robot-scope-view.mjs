@@ -23,7 +23,7 @@ export function renderRobotScopeEntries(s, { current = null } = {}) {
   const c = s.counts;
   const card = (view, n, text) => `<li${current === view ? ' class="rs-on"' : ''}><a href="${robotScopePath(view)}"${current === view ? ' aria-current="page"' : ''}><b>${esc(SCOPE_VIEWS[view])}</b> <span class="rs-n">${n}</span><span class="rs-t">${esc(text)}</span></a></li>`;
   return `<nav class="rs-entries" aria-label="Deployments by robot type"><ul>
-${card('all', c.all, `Every case once: ${c.deployment_cases} Deployments cases and ${c.other_robots_cases} cases from the Other Robots atlas`)}
+${card('all', c.all, `Expanded atlas · ${c.deployment_cases} distinct Deployments cases plus ${c.other_robots_cases} found only in Other Robots. Already linked cases are counted once.`)}
 ${card('humanoid', c.humanoid, 'Cases with a humanoid robot')}
 ${card('other', c.other, 'Cases with specialised robots, mobile manipulators, quadrupeds, drones and other systems')}
 </ul><p class="dim rs-note">${plural(c.both, 'case is', 'cases are')} in both Humanoids and Other robots and counted once in All robots. ${plural(c.not_established, 'case has', 'cases have')} no documented robot type yet: ${c.not_established === 1 ? 'it is' : 'they are'} counted in All robots only. ${plural(c.linked_other_robots_cases, 'Other Robots case names', 'Other Robots cases name')} an existing Deployments case and ${c.linked_other_robots_cases === 1 ? 'is' : 'are'} shown as that case.</p></nav>`;

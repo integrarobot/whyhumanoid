@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/darwin-darwin-0-134/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -44,7 +44,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-17
+- **Initial review**: 2026-11-17
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (company announcement 2026-11-05); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Darwin-0; name only in the website image text, no specification sheet published
 - 2026-12-03 | Introduction-date review pending | Reservation or future deployment target is not a dated public robot unveiling. | Reviewed manufacturer route: https://darwinrobotics.ai/

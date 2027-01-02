@@ -1,0 +1,60 @@
+{
+  "id": "WH-20261229-1738-universal-robots-publicacion",
+  "tarea": "Publicar y comprobar la primera edición de Inside Universal Robots en whyhumanoid",
+  "origen": "Javier",
+  "fecha": "2026-12-29T17:38:23+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex / GPT-6",
+  "cambios": [
+    "14 capítulos en inglés, seis accesos y mapa del sitio. 252 observaciones de 36 tareas en 30 organizaciones, 22 configuraciones y 33 registros de contratación.",
+    "Tres fotografías y dos figuras con licencia, doce vídeos enlazados, guía de compra, comparación de capacidad y costes por pieza y análisis de Teradyne."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Estudio",
+      "url": "https://whyhumanoid.com/research/universal-robots/"
+    },
+    {
+      "etiqueta": "Comparación CNC",
+      "url": "https://whyhumanoid.com/research/universal-robots/cnc/"
+    },
+    {
+      "etiqueta": "Cálculo de costes y capacidad",
+      "url": "https://whyhumanoid.com/research/universal-robots/costs/"
+    },
+    {
+      "etiqueta": "Fotos y vídeos",
+      "url": "https://whyhumanoid.com/research/universal-robots/media/"
+    },
+    {
+      "etiqueta": "Observaciones por tarea",
+      "url": "https://whyhumanoid.com/research/universal-robots/data/tasks.csv"
+    },
+    {
+      "etiqueta": "Propuesta de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1199"
+    },
+    {
+      "etiqueta": "Pruebas de la propuesta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52558950991"
+    },
+    {
+      "etiqueta": "Publicación de Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52565078990"
+    }
+  ],
+  "despliegue": [
+    "PR 1199, revisión inicial c16260ad4f y corrección de generación 67ec1b0544 aprobadas por Claude. CI 52558950991. Fusión 8fb62b630e.",
+    "Pages 52565078990 publicó 8fb62b630e. Los 49 archivos públicos coinciden con la edición autorizada."
+  ],
+  "verificaciones": [
+    "145 destinos públicos verificados, incluidos los 91 archivos de Intuitive sin cambios. Al comparar el HTML se identificaron las cuatro etiquetas de metadatos que añade el servidor.",
+    "56 vistas, 24 entradas y 68 comprobaciones de interacción en 320, 375, 390 y 1280 píxeles. Diez vistas adicionales sin JavaScript y dos intercambios sin pérdidas con la herramienta de Intuitive.",
+    "El primer CI detectó una diferencia de precisión en el ejemplo descargable. La corrección afecta solo a la generación y sus pruebas. Node 22 y 24 reproducen los mismos archivos."
+  ],
+  "pendientes": [
+    "Seis tareas están identificadas por la organización usuaria y treinta tienen fuentes indirectas. No se conoce el parque activo. Los vídeos externos y sus subtítulos dependen de sus editores."
+  ],
+  "siguiente_accion": "Mantener separadas las ventas acumuladas, las instalaciones y la producción documentada al ampliar el estudio."
+}

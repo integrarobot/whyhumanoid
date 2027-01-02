@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/vanar-generation-1-95/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -39,7 +39,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Generation 1 | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review | 2025-02-21 | Vanar Robotics supplier profile | Vanar Generation 1 public introduction | https://vanarrobotics.roboind.com/introduce/ | Scope: Supplier-authored company introduction explicitly records first-generation prototype unveiling 21 February 2025; no technical measurements adopted.

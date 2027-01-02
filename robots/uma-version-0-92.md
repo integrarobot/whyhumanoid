@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/uma-version-0-92/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -45,7 +45,8 @@ Northstar design claims are not Version Zero capabilities: Version Zero is a tel
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-27
+- **Initial review**: 2026-11-27
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated; Prototype identity checked against UMA's MACHINA Summit announcement
 - **Model identity**: Version 0 is UMA's first physical humanoid prototype, designed and assembled in Paris. Northstar is the separate robot design shown in the same announcement. Former catalogue label: Undisclosed model.
 - 2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured

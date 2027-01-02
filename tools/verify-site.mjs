@@ -13,7 +13,7 @@
 
 import { remainingSoftware, simulatorsAtlas } from './simulators-view.mjs';
 import { readSoftwareAtlas } from './software-view.mjs';
-import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
+import { PUBLIC_REPORT_TERMS, REPORTS_LIVE_OPEN } from './offer-view.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { JSDOM, VirtualConsole, requestInterceptor } from 'jsdom';
 
@@ -29,7 +29,7 @@ virtualConsole.on('error', (e) => errors.push(String(e)));
 
 const localResources = { interceptors: [requestInterceptor((request) => {
   const url = new URL(request.url);
-  if (url.origin === 'https://whyhumanoid.com' && ['/assets/home-catalogue.js', '/assets/database-browser.js'].includes(url.pathname)) {
+  if (url.origin === 'https://whyhumanoid.com' && ['/assets/home-catalogue.js', '/assets/database-browser.js', '/assets/catalogue-search.js'].includes(url.pathname)) {
     try { return new Response(readFileSync(new URL(url.pathname.slice(1), root)), { headers: { 'Content-Type': 'text/javascript' } }); } catch { return new Response('', { status: 404 }); }
   }
   return new Response('', { headers: { 'Content-Type': url.pathname.endsWith('.css') ? 'text/css' : 'text/javascript' } });
@@ -258,7 +258,7 @@ for (const a of eco.filter((x) => x.getAttribute('href').startsWith('#db-'))) {
   expect(linksIn('#paths')==='/robot-deployment-report/,/industrial-diversification/,/planner/','#paths lacks a service');
   expect(Boolean(document.querySelector('.service-nav a[href="/planner/"]')),'navigation lacks Planner');
   const terms=text('#paths');
-  expect(terms.includes(BEFORE_PAYMENT)&&/Robot integration diagnostic/.test(terms)&&/Industrial diversification report/.test(terms),'retain both services and terms');
+  expect(terms.includes(PUBLIC_REPORT_TERMS)&&/Robot integration diagnostic/.test(terms)&&/Industrial diversification report/.test(terms),'retain both services and terms');
   expect(!document.querySelector('a[href="/subscribe/"]')&&!/billed annually/.test(terms),'no subscription sale');
 }
 expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements still on the page');

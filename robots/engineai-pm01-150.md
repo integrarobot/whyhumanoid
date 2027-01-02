@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/engineai-pm01-150/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -45,7 +45,8 @@ Max torque 164 N·m is peak. Speed is "hardware supported". Price: Shenzhen Dail
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: EngineAI PM01, 2026 Education and Navigation editions, en.engineai.com.cn/product-pm01 accessed 2026-11-19
 - 2026-11-19 | Added: Careers, LinkedIn | https://en.engineai.com.cn/; LinkedIn company page found via web search (slug and company description match official site)

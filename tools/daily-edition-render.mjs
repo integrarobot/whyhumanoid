@@ -42,7 +42,7 @@ export const shortDate = (date) => fmt(date, { day: 'numeric', month: 'short', y
 // The count and reading time of the edition heading: every story once, about 200 words a minute.
 export const developments = (e) => 1 + e.stories.length;
 export function readingMinutes(e) {
-  const words = [e.subject, e.intro, ...(e.glance ?? []), e.lead.title, e.lead.summary, ...e.stories.flatMap((s) => [s.title, s.summary]), ...(e.product_update ? [e.product_update.title, e.product_update.summary] : [])].filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
+  const words = [e.subject, e.intro, ...(e.glance ?? []), ...(e.editorial_note ? [e.editorial_note.title, e.editorial_note.summary] : []), e.lead.title, e.lead.summary, ...e.stories.flatMap((s) => [s.title, s.summary]), ...(e.product_update ? [e.product_update.title, e.product_update.summary] : [])].filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 200));
 }
 const countLine = (e) => { const n = developments(e); return `${n} ${n === 1 ? 'development' : 'developments'}`; };
@@ -97,6 +97,10 @@ export function renderHtml(e) {
 <h1 style="margin:6px 0 12px 0;${SERIF}font-size:31px;line-height:36px;font-weight:400;color:${C.bone};${WRAP}">${esc(e.subject)}</h1>
 <p style="margin:0;${MONO}font-size:11px;line-height:18px;letter-spacing:1.5px;text-transform:uppercase;color:${C.bone3};">${esc(longDate(e.date))} <span style="color:${C.amber};">&middot;</span> ${countLine(e)} <span style="color:${C.amber};">&middot;</span> ${readLine(e)}</p>
 ${e.intro ? `${spacer(14)}${para(e.intro)}` : ''}`, '22px 24px 14px 24px'),
+    e.editorial_note ? row(`${sectionRule}${spacer(14)}${label('From whyhumanoid', C.amber)}
+<h2 style="margin:4px 0 8px;${SERIF}font-size:23px;line-height:28px;font-weight:400;color:${C.bone};${WRAP}">${esc(e.editorial_note.title)}</h2>
+${para(e.editorial_note.summary)}
+<p style="margin:12px 0 0;${SANS}font-size:15px;line-height:23px;"><a href="${esc(e.editorial_note.url)}" style="color:${C.amberHi};text-decoration:underline;">${esc(e.editorial_note.link_label)} &rarr;</a></p>`, '4px 24px 14px 24px') : '',
     Array.isArray(e.glance) && e.glance.length ? row(glanceHtml(e.glance), '4px 24px 8px 24px') : '',
     // The lead: neon rule on the left, neon label, serif heading.
     row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:2px 0 2px 16px;border-left:3px solid ${C.neon};">
@@ -178,6 +182,7 @@ export function renderText(e) {
     '',
     wrap(e.subject),
     ...(e.intro ? ['', wrap(e.intro)] : []),
+    ...(e.editorial_note ? ['', 'FROM WHYHUMANOID', '', e.editorial_note.title, '', wrap(e.editorial_note.summary), '', `${e.editorial_note.link_label}: ${e.editorial_note.url}`] : []),
     ...(Array.isArray(e.glance) && e.glance.length ? ['', 'TODAY AT A GLANCE', ...e.glance.map((g) => wrap(`- ${g}`))] : []),
     '',
     '',

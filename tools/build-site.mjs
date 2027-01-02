@@ -24,8 +24,8 @@ import { pageLinks, publicModel } from './build-pages.mjs';
 import { simulatorsAtlas, remainingSoftware } from './simulators-view.mjs';
 import { readSoftwareAtlas, softwareAtlasExists } from './software-view.mjs';
 import { CATEGORIES, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
-import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
+import { catalogueSearch, searchScript } from './catalogue-search-view.mjs';
 import { applyBrand } from './brand-view.mjs';
 import { jsonLdScript, websiteNode } from './structured-data.mjs';
 import { applySocialImage } from './social-view.mjs';
@@ -40,7 +40,7 @@ import { homeTasks } from './other-robots-view.mjs';
 import { categoryIcon, taskIcon } from './icons.mjs';
 import { publication, humanoidSummary } from './publication.mjs';
 import { renderDailySignup } from './daily-signup-view.mjs';
-import { subscriptionBenefitsHtml, SUBSCRIPTION_NOTE, reportPriceText, DIVERSIFICATION_NOTE } from './offer-view.mjs';
+import { PUBLIC_REPORT_TERMS, REPORTS_LIVE_OPEN, subscriptionBenefitsHtml, SUBSCRIPTION_NOTE, reportPriceText, DIVERSIFICATION_NOTE } from './offer-view.mjs';
 import { PRICE as DV_PRICE } from './diversification/offer.mjs';
 const DV_PRICE_EN = DV_PRICE.display.en;
 import { applyHomeLayout, homeFeatured } from './home-layout-view.mjs';
@@ -87,6 +87,21 @@ function splitClauses(text) {
   return out.map((c) => c.trim()).filter(Boolean);
 }
 
+// A dated header or explicit checked stamp can date a source note. Dates inside the text
+// (launches, events or URLs) do not date a review.
+function sourceDate(line) {
+  const explicit = /^(?:https?:\/\/[^;\s]+;\s*)*checked\s+(\d{4}-\d{2}-\d{2})\.?$/i.exec(line.trim());
+  const match = explicit ? [line, explicit[1], 'Checked'] : /^\s*(\d{4}-\d{2}-\d{2})\s*\|\s*(\S.*)$/.exec(line);
+  if (!match || /^(?:(?:event|launch|announcement|publication)(?: date)?|date of event)\s*(?:[|:]|$)/i.test(match[2])) return null;
+  const day = new Date(match[1] + 'T00:00:00Z');
+  return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === match[1] ? match[1] : null;
+}
+
+function sourceReview(v) {
+  const lines = (v ?? '').split('\n');
+  return { date: sourceDate(lines[0]), latestNote: lines.map(sourceDate).filter(Boolean).sort().at(-1) ?? null };
+}
+
 export const RULES = {
   lab: (v) => v ?? '',
   robot: (v) => v || 'Unnamed',
@@ -126,8 +141,9 @@ export const RULES = {
     if (/^[A-Z]+:[A-Z0-9.-]+/.test(v)) return 'Listed';
     return 'No data';
   },
-  chk: (v) => {
-    const [first = ''] = (v ?? '').split('\n');
+  chk: (v, { legacy = false } = {}) => {
+    const lines = (v ?? '').split('\n');
+    const [first] = lines;
     const sourceUrl = (candidate) => {
       let url = candidate.replace(/\.+$/, '');
       // Remove prose wrappers while preserving balanced URL characters, such as Wikipedia_(robot).
@@ -137,14 +153,15 @@ export const RULES = {
       return url;
     };
     const parts = first.split(' | ');
-    const date = /^\d{4}-\d{2}-\d{2}$/.test(parts[0] ?? '') ? parts[0] : null;
+    // Preserve the existing embedded data contract. New display dates are rendered separately.
+    const review = legacy ? { date: /^\d{4}-\d{2}-\d{2}$/.test(parts[0] ?? '') ? parts[0] : null } : sourceReview(v);
     const statements = parts[1] ? splitClauses(parts[1]) : [];
     const funding = statements.find((s) => /funding/i.test(s)) ?? '';
     const specs = statements.find((s) => /specification/i.test(s)) ?? '';
     return {
-      date,
+      ...review,
       statements,
-      notes: String(v ?? '').split('\n').slice(1).map((line) => line.trim()).filter((line) => line && !/^https?:\/\/\S+$/.test(line)),
+      notes: lines.slice(1).map((line) => line.trim()).filter((line) => line && !/^https?:\/\/\S+$/.test(line)),
       website: parts[2] ?? '',
       funding: /checked/i.test(funding) ? 'checked' : /pending/i.test(funding) ? 'pending' : 'unknown',
       specs: /reviewed/i.test(specs) ? 'reviewed' : /inherited/i.test(specs) ? 'inherited' : /not published/i.test(specs) ? 'unpublished' : 'unknown',
@@ -159,7 +176,7 @@ export const RULES = {
   },
 };
 
-export function buildData(exported, overrides, access) {
+export function buildData(exported, overrides, access, { legacy = false } = {}) {
   const { fields } = exported;
   const models = exported.records.map((record) => {
     const model = { id: record.id, row: record.sheet_row };
@@ -172,8 +189,11 @@ export function buildData(exported, overrides, access) {
         // A reviewed label quotes its evidence: the excerpt must still be in the record (PokeBot: "Wheeled", 25 Nov 2026).
         if (pinned.excerpt && !String(record[field] ?? '').includes(pinned.excerpt)) throw new Error(`Override of record ${record.id} facet ${facet}: "${field}" no longer contains "${pinned.excerpt}"`);
         // A reviewed legacy check label must not suppress the source field's appended scope notes.
-        model[facet] = facet === 'chk' ? { ...pinned.value, notes: RULES.chk(record[field]).notes } : pinned.value;
-      } else model[facet] = RULES[facet](record[field]);
+        if (facet === 'chk') {
+          const { notes, latestNote } = RULES.chk(record[field], { legacy });
+          model[facet] = { ...pinned.value, notes, ...(legacy ? {} : { latestNote }) };
+        } else model[facet] = pinned.value;
+      } else model[facet] = facet === 'chk' ? RULES.chk(record[field], { legacy }) : RULES[facet](record[field]);
     }
     model.f = fields.map((f) => record[f] ?? '');
     return model;
@@ -304,20 +324,19 @@ const NAV_CSS = `<style>
 @media (max-width:599px){.navstrip a{padding:8px 0 12px;gap:4px}.navstrip .nav-ico{width:36px;height:36px;margin-bottom:2px}.navstrip .ns-t{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.navstrip .nav-ico,.navdir .nav-ico{transition:none}}
 </style>`;
-export function renderCategories(data) {
+export function renderCategories(data, checked) {
   const tabs = new Map((data.database?.tabs ?? []).map((t) => [t.id, t]));
   const reportsAtlas = JSON.parse(readFileSync(new URL('data/reports/atlas.json', root), 'utf8'));
   const count = (c) => publication().counts[c.id];
-  const unit = { humanoids: `humanoid robot models${data.uncertain?.length ? ` · ${data.uncertain.length} of uncertain scope` : ''}${data.not_robots?.length ? ` · ${data.not_robots.length} software models listed apart` : ''}`, deployments: 'cases', components: 'products', integrators: 'providers', software: 'entries', simulators: 'profiles', datasets: 'data resources', benchmarks: 'benchmarks in the catalogue', investment: 'listed companies', 'other-robots': 'entries', reports: 'external report editions in the Research library · 1 Why Humanoid? analysis listed separately' };
+  const unit = { humanoids: `identified humanoid models from ${data.models.length} records${data.uncertain?.length ? ` · ${data.uncertain.length} of uncertain scope` : ''}${data.not_robots?.length ? ` · ${data.not_robots.length} software models listed apart` : ''}`, deployments: 'cases', components: 'products', integrators: 'providers', software: 'entries', simulators: 'profiles', datasets: 'data resources', benchmarks: 'benchmarks in the catalogue', investment: 'listed companies', 'other-robots': 'entries', reports: 'external report editions in the Research library · 1 Why Humanoid? analysis listed separately' };
   // Freshness per module (25 Nov 2026): the date each category's public data says something about, by kind. A source
   // check (Humanoids records, report originals) is not a workbook copy, and neither is the date this page was built.
   const dmy = (iso) => { const d = new Date(String(iso ?? '').length === 10 ? `${iso}T00:00:00Z` : iso); return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
-  const checked = data.models.map((m) => m.chk?.date).filter(Boolean).sort().at(-1);
   const copyOf = (id) => dmy(tabs.get(id)?.snapshot ?? data.database?.snapshot);
   const benchAtlas = JSON.parse(readFileSync(new URL('data/benchmarks/atlas.json', root), 'utf8')).snapshot;
   const dataAtlasSnap = JSON.parse(readFileSync(new URL('data/datasets/atlas.json', root), 'utf8')).snapshot;
   const fresh = {
-    humanoids: checked ? `records checked up to ${dmy(checked)}` : null,
+    humanoids: checked ? `latest source note ${dmy(checked)}` : null,
     deployments: `data snapshot of ${copyOf('deployments')}`,
     components: `data snapshot of ${copyOf('hardware')}`,
     integrators: `data snapshot of ${copyOf('integrators')}`,
@@ -333,7 +352,7 @@ export function renderCategories(data) {
   return `<!-- categories:start -->
     ${PATHS_CSS}
     ${NAV_CSS}
-    <section id="paths"><h2 class="h2">Research for your business</h2>${serviceLinks}<p>${escHtml(BEFORE_PAYMENT)}</p><ul>${reportsList}</ul><p>${DIVERSIFICATION_NOTE}</p></section>
+    <section id="paths"><h2 class="h2">Research for your business</h2>${serviceLinks}<p>${escHtml(PUBLIC_REPORT_TERMS)}</p><ul>${reportsList}</ul><p>${DIVERSIFICATION_NOTE}</p></section>
 ${renderExploreByTask()}
     <section class="cats-sec" id="categories" aria-labelledby="cats-h">
       <div class="cats-head"><h2 class="h2" id="cats-h">Browse <em>the catalogue</em></h2><p class="lbl">All catalogue records are free, including deployment details</p></div>
@@ -353,56 +372,42 @@ export function renderPathsMini() {
 export function renderFooterHelp() {
   return `<!-- footer-help:start --><style>${FOOTER_CSS}.foot .site-foot{margin:0;flex-basis:100%}</style>${renderSiteFooterNav()}<!-- footer-help:end -->`;
 }
-// Non-catalogue figures retain their source and reporting date. Newsletter
-// subscribers are not paying subscribers (Javier, 14 December 2026).
-const homeMetricSources = JSON.parse(readFileSync(new URL('tools/home-metrics.json', root), 'utf8'));
+// Only reproducible catalogue metrics are listed here.
 const countText = (value) => value.toLocaleString('en-US');
 
-// Cloudflare Web Analytics for the two public hostnames, used if the live lookup is unavailable.
-const visitSnapshot = homeMetricSources.visits;
 const throughText = (date) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 });
-const visitTitle = `Cloudflare Web Analytics · 30 days through ${throughText(visitSnapshot.through)} (UTC)`;
 
 function homeMetrics() {
   const counts = publication().counts;
   return [
-    ['humanoids', 'Humanoid robot models', counts.humanoids, '#humanoids'],
+    ['humanoids', 'Identified humanoid models', counts.humanoids, '#humanoids'],
     ['deployments', 'Deployment cases', counts.deployments, '/deployments/'],
     ['other-robots', 'Other robot catalogue entries', counts['other-robots'], '/other-robots/'],
-    ['software', 'Software entries', counts.software, '/software/'],
+    ['software', 'Distinct software entries', counts.software, '/software/'],
     ['simulators', 'Simulator profiles', counts.simulators, '/simulators/'],
     ['components', 'Components', counts.components, '/components/'],
     ['datasets', 'Data resources', counts.datasets, '/datasets/'],
     ['investment', 'Listed companies', counts.investment, '/investment/'],
-    ['integrators', 'Integrator directory entries', counts.integrators, '/integrators/'],
+    ['integrators', 'Integration directory providers', counts.integrators, '/integrators/'],
     ['benchmarks', 'Benchmarks', counts.benchmarks, '/benchmarks/'],
     ['reports', 'External research reports', counts.reports, '/research/'],
-    ['visits', 'Website visits (30 days)', visitSnapshot.visits],
-    ['subscribers', 'Newsletter subscribers', homeMetricSources.newsletter_subscribers.value, null, homeMetricSources.newsletter_subscribers.reported_at],
-    ['completed-reports', 'Client reports completed', homeMetricSources.completed_reports.value, null, homeMetricSources.completed_reports.reported_at],
   ];
 }
 
-function renderStatistics(metrics, visitsScript, evidenceSummaries) {
-  const cells = metrics.map(([key, label, value, href, reportedAt]) => {
-    const number = `<b${key === 'humanoids' ? ' id="h-n"' : ''}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b>`;
-    const asOf = key === 'visits'
-      ? `<small>Through <time data-visit-through datetime="${visitSnapshot.through}">${throughText(visitSnapshot.through)}</time></small>`
-      : reportedAt ? `<small>Reported <time datetime="${reportedAt}">${throughText(reportedAt)}</time></small>` : '';
-    const content = `${number}<span>${label}</span>${asOf}`;
-    return `<li data-metric="${key}"${href ? '' : ' class="metric-white"'}>${href ? `<a href="${href}">${content}</a>` : `<div>${content}</div>`}</li>`;
-  }).join('');
+function renderStatistics(metrics, evidenceSummaries) {
+  const cells = metrics.map(([key, label, value, href]) =>
+    `<li data-metric="${key}"><a href="${href}"><b${key === 'humanoids' ? ' id="h-n"' : ''}>${countText(value)}</b><span>${label}</span></a></li>`
+  ).join('');
   return `<!-- statistics:start -->
     <ul class="eco" id="eco" aria-label="whyhumanoid statistics">${cells}</ul>
     ${evidenceSummaries}
-    ${visitsScript}
     <!-- statistics:end -->`;
 }
 
 function renderFooterStatistics(metrics) {
-  return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="whyhumanoid statistics">${metrics.map(([key, label, value, href, reportedAt]) => `<li data-public-metric="${key}"><b${href ? '' : ' class="metric-white"'}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b> ${label}${key === 'visits' ? ` <small>through <time data-visit-through datetime="${visitSnapshot.through}">${throughText(visitSnapshot.through)}</time></small>` : reportedAt ? ` <small>reported <time datetime="${reportedAt}">${throughText(reportedAt)}</time></small>` : ''}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
+  return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="whyhumanoid statistics">${metrics.map(([key, label, value]) => `<li data-public-metric="${key}"><b>${countText(value)}</b> ${label}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
 }
 
 // The site's WebSite node with its publisher (tools/structured-data.mjs): on the home page only, replaced on every build.
@@ -422,14 +427,20 @@ export function removeHomeCategoryMenu(html) {
 
 export function renderIndex(html, data) {
   html = applyWebsiteLd(applySocialImage(applyBrand(html)));
+  const search = /<form class="search" id="home-search"[^>]*>[\s\S]*?<\/form>(?:\s*<script src="\/assets\/catalogue-search\.js[^"]*" defer><\/script>)?/;
+  if (!search.test(html)) throw new Error('index.html has no home search block');
+  html = html.replace(search, () => (catalogueSearch({ home: true }) + '\n' + searchScript).replaceAll('\n', '\n        '));
   data.humanoidSummary = humanoidSummary(data);
   data.homeFeatured = homeFeatured(data);
   for (const [id, key] of Object.entries({ 'r-n': 'records', 'r-c': 'countries', 'r-hw': 'height_mass', 'r-f': 'funding', 'r-s': 'specs' })) {
     html = html.replace(new RegExp(`(<span class="v" id="${id}">)[\\s\\S]*?(</span>)`), (_, open, close) => open + data.humanoidSummary[key] + (['r-hw', 'r-f', 'r-s'].includes(id) ? `<small> of ${data.humanoidSummary.records}</small>` : '') + close);
   }
-  const checkedDate = data.humanoidSummary.checked_up_to;
-  // The date of the latest source review of a humanoid record, never the build date.
-  if (checkedDate) html = html.replace(/(<span class="age" id="age"[^>]*>)[\s\S]*?(<\/span>)/, (_, open, close) => `${open}Updated <time datetime="${checkedDate}">${throughText(checkedDate)}</time>${close}`);
+  const column = data.cols.indexOf(FACET_SOURCE.chk);
+  const reviews = Object.fromEntries(data.models.map(m => [m.id, sourceReview(m.f[column])]));
+  const lastNote = Object.values(reviews).map(r => r.latestNote).filter(Boolean).sort().at(-1);
+  const age = lastNote ? `Source note <time datetime="${lastNote}">${throughText(lastNote)}</time>` : 'No dated source note';
+  html = html.replace(/<span class="age" id="age"[^>]*>[\s\S]*?<\/span>/,
+    `<span class="age" id="age" title="Latest dated note in the humanoid catalogue source logs. Individual fields may have earlier reviews.">${age}</span>`);
   const purpose = /(<p class="rf-purpose">)[^<]*(<\/p>)/;
   if (!purpose.test(html)) throw new Error('index.html has no hero subtitle');
   html = html.replace(purpose, (_, open, close) => `${open}${countText(data.humanoidSummary.records)} humanoid models and ${countText(publication().counts.deployments)} deployment cases across robot types, sourced and separated by status.${close}`);
@@ -483,15 +494,14 @@ export function renderIndex(html, data) {
   const counts = /<!-- statistics:start -->[\s\S]*?<!-- statistics:end -->/;
   const footer = /<!-- footer-statistics:start -->[\s\S]*?<!-- footer-statistics:end -->/;
   const adoptionStyles = `<link rel="stylesheet" href="/assets/adoption-summary.css?v=${ver('assets/adoption-summary.css')}">`;
-  const visitsScript = `<script src="/assets/site-visits.js?v=${ver('assets/site-visits.js')}" defer></script>`;
-  const rendered = html.replace(cats, () => renderCategories(data))
+  const rendered = html.replace(cats, () => renderCategories(data, lastNote))
     .replace(adoption, () => carousel)
     .replace(signup, () => signupBlock)
     .replace(explorer, () => `<!-- adoption-explorer:start -->\n${adoptionStyles}\n${renderHomeAdoption(cases, projection.companies, String(deploymentData.snapshot).slice(0, 10))}\n<!-- adoption-explorer:end -->`)
-    .replace(counts, () => renderStatistics(metrics, visitsScript, evidenceSummaries))
+    .replace(counts, () => renderStatistics(metrics, evidenceSummaries))
     .replace(footer, () => renderFooterStatistics(metrics))
     .replace(block, (_, open, close) => `${open}${json}${close}`);
-  const built=applyHomeLayout(rendered,data,ver('assets/home-layout.css'));
+  const built=applyHomeLayout(rendered,{ ...data, reviews },ver('assets/home-layout.css'));
   return built.replace(/<!-- robot-first:start -->[\s\S]*?<!-- robot-first:end -->/,()=>`<!-- robot-first:start --><link rel="stylesheet" href="/assets/robot-first.css?v=${ver('assets/robot-first.css')}"><script defer src="/assets/robot-first.js?v=${ver('assets/robot-first.js')}"></script>${storefront(publicModel())}<!-- robot-first:end -->`);
 }
 
@@ -503,7 +513,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
 
   if (process.argv.includes('--write-overrides')) {
     const fresh = {};
-    const rulesOnly = buildData(exported, {}, null);
+    const rulesOnly = buildData(exported, {}, null, { legacy: true });
     const legacyById = new Map(legacy.models.map((m) => [m.id, m]));
     const cleaned = changedFields(manifest);
     const records = new Map(exported.records.map((r) => [r.id, r]));
@@ -536,7 +546,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     app_url: PREMIUM_APP_URL,
     checkout_open: CHECKOUT_OPEN,
   };
-  const data = buildData(exported, overrides, access);
+  const data = buildData(exported, overrides, access, { legacy: true });
   // The page embeds the index of the 12 other tabs (counts, field names and public fields) and loads each tab's public
   // rows from data/preview/<tab>.json: free tabs in full, Deployments and Components at their public fields (24 Nov
   // 2026). Full rows of those two never reach the site or Git.

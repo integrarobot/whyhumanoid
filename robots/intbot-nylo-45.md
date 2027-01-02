@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/intbot-nylo-45/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -47,7 +47,8 @@ IntBot also sells partner bodies from AgiBot and Unitree with its software: conf
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: IntBot Nylo (Nylo / Kai / Nemi family), intbot.ai accessed 2026-11-19
 - 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Price / availability, Autonomy / supervision, Buyer checks | https://intbot.ai/

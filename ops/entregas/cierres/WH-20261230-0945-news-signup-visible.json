@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261230-0945-news-signup-visible",
+  "tarea": "Mostrar arriba de News el formulario compacto de suscripción de portada",
+  "origen": "Javier, petición del30 de diciembre de2026; encargo de Codex",
+  "fecha": "2026-12-30T09:45:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex; revisión de Claude limitada al diff público",
+  "cambios": [
+    "El generador permanente coloca una sola instancia de la variante compacta de portada inmediatamente después del título/subtítulo y antes de Latest briefing.",
+    "Se conserva la guíaPDF, CTA, consentimiento, honeypot, confirmación y destino actuales, sin cambios de portada, backend, listas, emisor o catálogo.",
+    "Se actualizan dos expectativas de posición/variante; el HTML completo de News fuera del formulario se conserva."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News publicado",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "PR1219",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1219"
+    },
+    {
+      "etiqueta": "CI del head revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52709133700"
+    },
+    {
+      "etiqueta": "Pages del commit fusionado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52713823410"
+    }
+  ],
+  "despliegue": [
+    "PR1219, head554d77712426f268a43ce3910884c3a600d2e043, CI52709133700 correcto; fusión32fa435afe1c8e86f50a31b4158d38d45ab04fcc yPages52713823410 correcto. Producción contrastada el30dic a las09:44 de Madrid."
+  ],
+  "verificaciones": [
+    "62 pruebas editoriales yDaily correctas; guardas pública/CSP y generador de portada correctos.",
+    "Navegador anónimo320/390/1280 con y sinJavaScript: posición inmediata, formulario único, IDs, teclado, contraste de controles/nota, consentimiento yPOST nativo sinJS.",
+    "Éxito y duplicado202 y rechazo429 simulados; todas las peticionesAPI interceptadas. Cero altas y correos reales.",
+    "Ocho noticias y todos los textos, titulares y enlaces del archivo conservados: igualdad del HTML fuera del formulario; portada y recursos compartidos intactos por hash.",
+    "Claude revisó solo diff público sin acceso a archivos oMCP: sin defecto bloqueante. Codex comprobó el código completo y navegador.",
+    "El verificador antiguo obtiene161 aciertos y ocho fallos de disposición del hero de portada, idéntica por hash. Sus supuestos anteriores quedan documentados sin ampliar este cambio."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar el formulario arriba al generar próximas ediciones. No requiere acción de Javier; sin cambios de horario13:00/14:00."
+}

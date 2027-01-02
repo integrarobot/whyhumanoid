@@ -144,7 +144,7 @@ export function renderRegulationsPage(model) {
   const reviewed = model.records.filter((r) => r.status !== PENDING_STATUS).length;
   const html = `<header class="reg-head"><h1>Regulations and CE</h1>
 <p class="lede">How CE marking, EU declarations and site assessments fit together for humanoid robots, the CE evidence found for each model, and the references to screen a robot for its market and use.</p>
-<p class="reg-meta">${model.records.length} models listed, ${reviewed} screened. Not legal advice or a certification.</p>
+<p class="reg-meta">${model.records.length} catalogue records, ${reviewed} screened. Not legal advice or a certification.</p>
 <nav class="reg-jump" aria-label="On this page"><a href="#ce-explained">CE explained</a><a href="#deployment-checks">Deployment checks</a><a href="#models">By model</a><a href="#references">References</a><a href="${SAFETY_LINK}">Safety &amp; Standards</a></nav></header>
 ${explainer()}
 <section class="reg-section" id="deployment-checks">

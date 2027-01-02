@@ -2,18 +2,18 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-dfa26ecc8412",
+ "snapshot_id": "answers-16b5fb8ef665",
  "inputs": [
   {
    "id": "humanoids",
    "label": "Humanoids catalogue",
-   "date": "2026-12-23",
+   "date": "2026-12-31",
    "meaning": "catalogue export (snapshot) date"
   },
   {
    "id": "deployments",
    "label": "Deployments public records",
-   "date": "2026-12-23",
+   "date": "2026-12-30",
    "meaning": "public preview export date"
   },
   {
@@ -32,7 +32,7 @@
   {
    "id": "integrators",
    "label": "Integrators",
-   "date": "2026-12-15",
+   "date": "2026-12-31",
    "meaning": "snapshot date"
   },
   {
@@ -62,7 +62,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -531,7 +531,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -550,7 +550,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-15",
+     "date": "2026-12-31",
      "meaning": "snapshot date"
     }
    ],
@@ -2097,30 +2097,30 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {
      "id": "deployments",
      "label": "Deployments public records",
-     "date": "2026-12-23",
+     "date": "2026-12-30",
      "meaning": "public preview export date"
     }
    ],
    "counts": {
-    "cases_total": 410,
-    "records_total": 857,
-    "customer_records_all": 217,
-    "customer_cases_all": 149,
-    "humanoid_cases": 53,
-    "humanoid_cases_exact": 32,
+    "cases_total": 449,
+    "records_total": 917,
+    "customer_records_all": 238,
+    "customer_cases_all": 165,
+    "humanoid_cases": 56,
+    "humanoid_cases_exact": 35,
     "humanoid_cases_family": 21,
-    "humanoid_customer_records": 80,
-    "humanoid_records_publisher_is_org": 49,
-    "unresolved_cases": 96,
-    "unresolved_records": 133,
+    "humanoid_customer_records": 83,
+    "humanoid_records_publisher_is_org": 52,
+    "unresolved_cases": 109,
+    "unresolved_records": 151,
     "humanoid_status": {
-     "op": 5,
+     "op": 8,
      "pilot": 31,
      "ann": 10,
      "unc": 7
@@ -5443,6 +5443,74 @@
      "latest_customer_date": "2025-09-17"
     },
     {
+     "id": "dep_ameca_hnf_paderborn",
+     "path": "/deployments/ameca-hnf-paderborn/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Heinz Nixdorf MuseumsForum",
+       "role": "customer_operator",
+       "path": "/companies/heinz-nixdorf-museumsforum/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2025-07-22",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-07-22",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 28,
+       "name": "Ameca by Engineered Arts",
+       "path": "/humanoids/engineered-arts-ameca-28/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Engineered Arts",
+       "model": "Ameca",
+       "version": "Not disclosed",
+       "text": "Engineered Arts Ameca",
+       "catalogue_reference": {
+        "id": 28,
+        "name": "Ameca by Engineered Arts",
+        "path": "/humanoids/engineered-arts-ameca-28/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ameca_hnf_paderborn_001",
+       "publisher": "Heinz Nixdorf MuseumsForum",
+       "title": "HNF - Neue Attraktion im HNF: Humanoider Roboter Ameca",
+       "url": "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+       "date": "2025-07-22",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Heinz Nixdorf MuseumsForum",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-07-22"
+    },
+    {
      "id": "dep_ubtech_walker_s1_dongfeng_liuzhou",
      "path": "/deployments/ubtech-walker-s1-dongfeng-liuzhou/",
      "records": 2,
@@ -5807,6 +5875,74 @@
      "latest_customer_date": "2024-12-15"
     },
     {
+     "id": "dep_ameca_chm_mountain_view",
+     "path": "/deployments/ameca-chm-mountain-view/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Computer History Museum",
+       "role": "customer_operator",
+       "path": "/companies/computer-history-museum/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2024-11-20",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-11-20",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 28,
+       "name": "Ameca by Engineered Arts",
+       "path": "/humanoids/engineered-arts-ameca-28/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Engineered Arts",
+       "model": "Ameca",
+       "version": "Not disclosed",
+       "text": "Engineered Arts Ameca",
+       "catalogue_reference": {
+        "id": 28,
+        "name": "Ameca by Engineered Arts",
+        "path": "/humanoids/engineered-arts-ameca-28/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ameca_chm_mountain_view_001",
+       "publisher": "Computer History Museum",
+       "title": "Computer History Museum Unveils “Chatbots Decoded: Exploring AI” Exhibit - CHM",
+       "url": "https://computerhistory.org/press-releases/computer-history-museum-unveils-chatbots-decoded-exploring-ai-exhibit/",
+       "date": "2024-11-20",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Computer History Museum",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2024-11-20"
+    },
+    {
      "id": "dep_reflex_gxo_raas_pilot",
      "path": "/deployments/reflex-gxo-raas-pilot/",
      "records": 2,
@@ -5878,6 +6014,74 @@
       ]
      ],
      "latest_customer_date": "2024-09-18"
+    },
+    {
+     "id": "dep_ameca_nuremberg",
+     "path": "/deployments/ameca-nuremberg/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Deutsches Museum",
+       "role": "customer_operator",
+       "path": "/companies/deutsches-museum/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2024-07-09",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-07-09",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 28,
+       "name": "Ameca by Engineered Arts",
+       "path": "/humanoids/engineered-arts-ameca-28/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Engineered Arts",
+       "model": "Ameca",
+       "version": "Not disclosed",
+       "text": "Engineered Arts Ameca",
+       "catalogue_reference": {
+        "id": 28,
+        "name": "Ameca by Engineered Arts",
+        "path": "/humanoids/engineered-arts-ameca-28/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ameca_nuremberg_001",
+       "publisher": "Deutsches Museum",
+       "title": "Roboter AMECA im Zukunftsmuseum - Deutsches Museum",
+       "url": "https://www.deutsches-museum.de/en/nuernberg/news?cHash=f56cce393fe14c0729c4501cb9ea5b46&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=491",
+       "date": "2024-07-09",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Deutsches Museum",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2024-07-09"
     },
     {
      "id": "dep_apptronik_gxo_lab_2024",
@@ -6582,6 +6786,103 @@
      "latest_customer_date": "2026-12-16"
     },
     {
+     "id": "dep_robotera_chinapost_hangzhou",
+     "path": "/deployments/robotera-chinapost-hangzhou/",
+     "records": 8,
+     "records_customer": 3,
+     "organisations": [
+      {
+       "name": "China Post Hangzhou Postal District Center",
+       "role": "customer_operator",
+       "path": "/companies/china-post-hangzhou/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-12-14",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-14",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-14",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-14",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Robotera",
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Robotera",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_robotera_chinapost_hz_006",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "浙江邮政：强网络提能力 答好“提速”必答题",
+       "url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+       "date": "2026-12-14",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Hangzhou Postal District Center",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_robotera_chinapost_hz_007",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "浙江邮政：强网络提能力 答好“提速”必答题",
+       "url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+       "date": "2026-12-14",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Hangzhou Postal District Center",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_robotera_chinapost_hz_008",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "浙江邮政：强网络提能力 答好“提速”必答题",
+       "url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+       "date": "2026-12-14",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Hangzhou Postal District Center",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       2
+      ],
+      [
+       "vendor_reported",
+       3
+      ]
+     ],
+     "latest_customer_date": "2026-12-14"
+    },
+    {
      "id": "dep_ocado_kroger_frederick",
      "path": "/deployments/ocado-kroger-frederick/",
      "records": 2,
@@ -6851,6 +7152,69 @@
       [
        "media_reported",
        2
+      ]
+     ],
+     "latest_customer_date": "2026-12-07"
+    },
+    {
+     "id": "dep_nurabot_tungs_taichung",
+     "path": "/deployments/nurabot-tungs-taichung/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Tungs' Taichung MetroHarbor Hospital",
+       "role": "customer_operator",
+       "path": "/companies/tungs-taichung-metroharbor-hospital/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-07",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-07",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Kawasaki Heavy Industries / Foxconn",
+       "model": "Nurabot",
+       "version": "Not disclosed",
+       "text": "Kawasaki Heavy Industries / Foxconn Nurabot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_nurabot_tungs_ward_001",
+       "publisher": "Tungs' Taichung MetroHarbor Hospital",
+       "title": "AI賦能醫療、智慧創新接軌國際 童綜合醫院入選2027全球最佳智慧醫院",
+       "url": "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+       "date": "2026-12-07",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Tungs' Taichung MetroHarbor Hospital",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
       ]
      ],
      "latest_customer_date": "2026-12-07"
@@ -7262,6 +7626,64 @@
      "latest_customer_date": "2026-12-03"
     },
     {
+     "id": "dep_nurabot_tpe_vgh_chemotherapy",
+     "path": "/deployments/nurabot-tpe-vgh-chemotherapy/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Taipei Veterans General Hospital",
+       "role": "customer_operator",
+       "path": "/companies/taipei-veterans-general-hospital/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-11-26",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-26",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Kawasaki Heavy Industries / Foxconn",
+       "model": "Nurabot",
+       "version": "Not disclosed",
+       "text": "Kawasaki Heavy Industries / Foxconn Nurabot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_nurabot_tpe_handoff_001",
+       "publisher": "Taipei Veterans General Hospital",
+       "title": "臺北榮總攜手鴻海打造智慧醫療新場域 AI 化療自動化系統正式亮相",
+       "url": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+       "date": "2026-11-26",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Taipei Veterans General Hospital",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-11-26"
+    },
+    {
      "id": "dep_bleckmann_europe_humanoid_training_plan",
      "path": "/deployments/bleckmann-europe-humanoid-training-plan/",
      "records": 1,
@@ -7318,6 +7740,94 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2026-11-24"
+    },
+    {
+     "id": "dep_chinapost_jianggao",
+     "path": "/deployments/chinapost-jianggao/",
+     "records": 3,
+     "records_customer": 3,
+     "organisations": [
+      {
+       "name": "China Post Group Guangdong Branch",
+       "role": "customer_operator",
+       "path": "/companies/china-post-guangdong/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-11-23",
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2026-11-23",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-23",
+        "key": "op"
+       },
+       {
+        "date": "2026-11-23",
+        "key": "op"
+       }
+      ],
+      "caveat": "China Post describes both the pilot and routine operation in the same report. Of the two reported stages, the most advanced is shown. Only some of the robots entered routine use."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Robot not recorded",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_chinapost_jianggao_001",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "分拣提智：智能“工友”显身手",
+       "url": "https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html",
+       "date": "2026-11-23",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Group Guangdong Branch",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_chinapost_jianggao_002",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "分拣提智：智能“工友”显身手",
+       "url": "https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html",
+       "date": "2026-11-23",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Group Guangdong Branch",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_chinapost_jianggao_003",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "分拣提智：智能“工友”显身手",
+       "url": "https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html",
+       "date": "2026-11-23",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Group Guangdong Branch",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-11-23"
     },
     {
      "id": "dep_aitu_peacebird_ningbo",
@@ -9319,6 +9829,64 @@
      "latest_customer_date": "2026-05-27"
     },
     {
+     "id": "dep_taurob_aker_bp_fenris",
+     "path": "/deployments/taurob-aker-bp-fenris/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Aker BP",
+       "role": "customer_operator",
+       "path": "/companies/aker-bp/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-05-27",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-05-27",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Taurob",
+       "model": "Taurob inspection robot (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Taurob Taurob inspection robot (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_taurob_aker_bp_fenris_001",
+       "publisher": "Aker BP",
+       "title": "Robot inspections at Fenris: building tomorrow's operations step by step",
+       "url": "https://akerbp.com/en/robot-inspections-at-fenris-building-tomorrows-operations-step-by-step/",
+       "date": "2026-05-27",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Aker BP",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-05-27"
+    },
+    {
      "id": "dep_figure_catalyst_reno",
      "path": "/deployments/figure-catalyst-reno/",
      "records": 1,
@@ -9985,8 +10553,8 @@
     {
      "id": "dep_dhl_cobot_network",
      "path": "/deployments/dhl-cobot-network/",
-     "records": 1,
-     "records_customer": 1,
+     "records": 2,
+     "records_customer": 2,
      "organisations": [
       {
        "name": "DHL Supply Chain",
@@ -10019,10 +10587,18 @@
        "version": "Not disclosed",
        "text": "Multiple Collaborative robots",
        "catalogue_reference": null
+      },
+      {
+       "manufacturer": "Locus Robotics",
+       "model": "Locus assisted-picking robot (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Locus Robotics Locus assisted-picking robot (model not disclosed)",
+       "catalogue_reference": null
       }
      ],
      "unresolved_reasons": [
-      "several_makers"
+      "several_makers",
+      "maker_not_in_catalogue"
      ],
      "customer_sources": [
       {
@@ -10035,10 +10611,79 @@
        "publisher_is_organisation": true,
        "organisation": "DHL Supply Chain",
        "robot_level": null
+      },
+      {
+       "record_id": "rec_locus_dhl_regional_picking_001",
+       "publisher": "DHL Group",
+       "title": "DHL to deploy 1,000 additional robots across UK operations",
+       "url": "https://group.dhl.com/en/media-relations/press-releases/2025/dhl-to-deploy-1000-additional-robots-across-uk-operations.html",
+       "date": "2025-07-09",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "DHL Supply Chain",
+       "robot_level": null
       }
      ],
      "other_classifications": [],
      "latest_customer_date": "2026-03-16"
+    },
+    {
+     "id": "dep_changzhou_first_guidance",
+     "path": "/deployments/changzhou-first-guidance/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Changzhou First People’s Hospital",
+       "role": "customer_operator",
+       "path": "/companies/changzhou-first-peoples-hospital/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-03-04",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-03-04",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Zhenzhen and Ruru (local names)",
+       "version": "Not disclosed",
+       "text": "Zhenzhen and Ruru (local names)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_changzhou_first_guidance_001",
+       "publisher": "Soochow University hospital administration",
+       "title": "附三院人形导诊机器人“上岗”， 门诊服务“智”造新高度",
+       "url": "https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm",
+       "date": "2026-03-04",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Changzhou First People’s Hospital",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-03-04"
     },
     {
      "id": "dep_on_lightspray_busan",
@@ -11075,6 +11720,64 @@
      "latest_customer_date": "2025-03-11"
     },
     {
+     "id": "dep_dexory_gxo_oosterhout",
+     "path": "/deployments/dexory-gxo-oosterhout/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "GXO Logistics",
+       "role": "customer_operator",
+       "path": "/companies/gxo/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2025-03-03",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-03-03",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Dexory",
+       "model": "Dexory inventory robot (generation not disclosed)",
+       "version": "Not disclosed",
+       "text": "Dexory Dexory inventory robot (generation not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_dexory_gxo_oosterhout_001",
+       "publisher": "GXO Logistics",
+       "title": "GXO optimizes automated inventory management with AI-powered robotics",
+       "url": "https://gxo.com/nl/news_article/gxo-optimizes-automated-inventory-management-with-ai-powered-robotics/",
+       "date": "2025-03-03",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "GXO Logistics",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-03-03"
+    },
+    {
      "id": "dep_stretch_arvato_louisville_001",
      "path": "/deployments/stretch-arvato-louisville-001/",
      "records": 2,
@@ -11329,6 +12032,64 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2024-08-07"
+    },
+    {
+     "id": "dep_juande_cordoba",
+     "path": "/deployments/juande-cordoba/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Orden Hospitalaria de San Juan de Dios",
+       "role": "customer_operator",
+       "path": "/companies/sjd-spain/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2024-06-27",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-06-27",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Juande (NAO-type robot)",
+       "version": "Not disclosed",
+       "text": "Juande (NAO-type robot)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_juande_cordoba_001",
+       "publisher": "Hospital San Juan de Dios de Córdoba",
+       "title": "El CAIT del Hospital San Juan de Dios de Córdoba incorpora un robot como apoyo a sus terapias para niños con dificultades neuromotoras » Hospital San Juan de Dios",
+       "url": "https://hsjdcordoba.es/el-cait-del-hospital-san-juan-de-dios-de-cordoba-incorpora-un-robot-como-apoyo-a-sus-terapias-para-ninos-con-dificultades-neuromotoras/",
+       "date": "2024-06-27",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Orden Hospitalaria de San Juan de Dios",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2024-06-27"
     },
     {
      "id": "dep_stretch_nfi_savannah_001",
@@ -11893,6 +12654,69 @@
      "latest_customer_date": "2022-08-25"
     },
     {
+     "id": "dep_zenrobotics_remeo_vantaa",
+     "path": "/deployments/zenrobotics-remeo-vantaa/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Remeo",
+       "role": "customer_operator",
+       "path": "/companies/remeo/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2022-02-15",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2022-02-15",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "ZenRobotics",
+       "model": "ZenRobotics sorting robot (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "ZenRobotics ZenRobotics sorting robot (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_zenrobotics_remeo_vantaa_002",
+       "publisher": "Remeo Oy",
+       "title": "Remeo recycling facility inaugurated in Vantaa",
+       "url": "https://remeo.fi/wp-content/uploads/2022/05/Tiedote-Elinkeinoministeri-Mika-Lintila-avasi-Remeon-kasittelylaitoksen-15.2.2022.pdf",
+       "date": "2022-02-15",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Remeo",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2022-02-15"
+    },
+    {
      "id": "dep_nuro_7eleven_mountain_view",
      "path": "/deployments/nuro-7eleven-mountain-view/",
      "records": 1,
@@ -12304,6 +13128,64 @@
      "latest_customer_date": "2021-04-12"
     },
     {
+     "id": "dep_verity_ikea_spreitenbach",
+     "path": "/deployments/verity-ikea-spreitenbach/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "IKEA Switzerland",
+       "role": "customer_operator",
+       "path": "/companies/ikea-switzerland/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2021-03-22",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2021-03-22",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Verity",
+       "model": "Verity inventory drone (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Verity Verity inventory drone (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_verity_ikea_spreitenbach_001",
+       "publisher": "IKEA Switzerland",
+       "title": "IKEA introduces autonomous inventory checking with drones",
+       "url": "https://www.ikea.com/ch/de/newsroom/corporate-news/ikea-fuehrt-die-autonome-inventarpruefung-durch-drohnen-ein-pubb0e2f160/",
+       "date": "2021-03-22",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "IKEA Switzerland",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2021-03-22"
+    },
+    {
      "id": "dep_target_auto_rebin_network",
      "path": "/deployments/target-auto-rebin-network/",
      "records": 1,
@@ -12360,6 +13242,122 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2021-03-02"
+    },
+    {
+     "id": "dep_starship_coop_milton_keynes",
+     "path": "/deployments/starship-coop-milton-keynes/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Co-op (UK)",
+       "role": "customer_operator",
+       "path": "/companies/coop-uk/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2020-06-01",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2020-06-01",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Starship Technologies",
+       "model": "Starship delivery robot (generation not disclosed)",
+       "version": "Not disclosed",
+       "text": "Starship Technologies Starship delivery robot (generation not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_starship_coop_milton_keynes_001",
+       "publisher": "Co-op",
+       "title": "Co-op expands robot roll-out",
+       "url": "https://www.co-operative.coop/media/news-releases/co-op-expands-robot-roll-out",
+       "date": "2020-06-01",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Co-op (UK)",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2020-06-01"
+    },
+    {
+     "id": "dep_pepper_uz_brussel",
+     "path": "/deployments/pepper-uz-brussel/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "UZ Brussel",
+       "role": "customer_operator",
+       "path": "/companies/uz-brussel/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2020-05-26",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2020-05-26",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "SoftBank Robotics",
+       "model": "Pepper",
+       "version": "Not disclosed",
+       "text": "SoftBank Robotics Pepper",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_pepper_uz_brussel_001",
+       "publisher": "UZ Brussel",
+       "title": "UZ Brussel test sociale robot uit in de strijd tegen COVID-19",
+       "url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+       "date": "2020-05-26",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "UZ Brussel",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2020-05-26"
     },
     {
      "id": "dep_alphabot_walmart_salem",
@@ -12476,6 +13474,59 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2018-12-18"
+    },
+    {
+     "id": "dep_cmr_milton_keynes_versius",
+     "path": "/deployments/cmr-milton-keynes-versius/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Milton Keynes University Hospital NHS Foundation Trust",
+       "role": "customer_operator",
+       "path": "/companies/milton-keynes-university-hospital/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": null,
+      "dated": false,
+      "order": "undated",
+      "tie": false,
+      "latest": [],
+      "caveat": "Every source of this case is undated: its status is the most advanced one recorded, not a current status by date."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "CMR Surgical",
+       "model": "Versius",
+       "version": "Not disclosed",
+       "text": "CMR Surgical Versius",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_cmr_milton_keynes_versius_001",
+       "publisher": "Milton Keynes University Hospital NHS Foundation Trust",
+       "title": "Annual Report and Accounts 2024/25",
+       "url": "https://www.mkuh.nhs.uk/wp-content/uploads/2025/09/0.0-MKUH-Audited-Annual-Report-Accounts-2024-25-Final.pdf#page=12",
+       "date": null,
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Milton Keynes University Hospital NHS Foundation Trust",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": null
     },
     {
      "id": "dep_henn_na_haneda",
@@ -12774,9 +13825,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 96 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "56 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 35 to an exact model and 21 to a model line only. Their current status as recorded: 8 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 109 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 857 public Deployments records in 410 cases (one case per deployment id). 217 records in 149 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 917 public Deployments records in 449 cases (one case per deployment id). 238 records in 165 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
@@ -12804,7 +13855,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -12816,7 +13867,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-15",
+     "date": "2026-12-31",
      "meaning": "snapshot date"
     },
     {
@@ -14437,6 +15488,45 @@
       "distribution"
      ],
      "platforms_text": "Unitree G1+, R1, H1/H1-2; Robotis AI Worker, as shop listings"
+    },
+    {
+     "id": "int_invelon",
+     "name": "INVELON",
+     "status": "humanoid",
+     "path": "/companies/invelon/",
+     "roles": [],
+     "platforms_text": "Unitree G1 for teleoperation. Separate wheeled UBTECH Cruzr S2 for navigation"
+    },
+    {
+     "id": "int_umotion",
+     "name": "Umotion",
+     "status": "humanoid",
+     "path": "/companies/umotion/",
+     "roles": [
+      "support"
+     ],
+     "platforms_text": "Unitree G1 EDU and G1"
+    },
+    {
+     "id": "int_alisys_robotics",
+     "name": "Alisys Robotics",
+     "status": "humanoid",
+     "path": "/companies/alisys-robotics/",
+     "roles": [
+      "integration",
+      "software"
+     ],
+     "platforms_text": "Unitree G1"
+    },
+    {
+     "id": "int_integra_tecnologia",
+     "name": "Integra Tecnología",
+     "status": "humanoid",
+     "path": "/companies/integra-tecnologia/",
+     "roles": [
+      "software"
+     ],
+     "platforms_text": "Unitree G1"
     }
    ],
    "counts": {
@@ -14452,7 +15542,7 @@
     "quote_routes": 1,
     "software_relations": 4,
     "software_profiles": 3,
-    "integrators_humanoid": 23,
+    "integrators_humanoid": 27,
     "verification_current": 2,
     "verification_history": 0,
     "hardware_facts": 4,
@@ -14495,7 +15585,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-23",
+     "date": "2026-12-31",
      "meaning": "catalogue export (snapshot) date"
     },
     {

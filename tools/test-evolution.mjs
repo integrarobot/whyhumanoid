@@ -135,7 +135,10 @@ test('Integrators: dated events quote their source dates; Novares counted once; 
   const atlas = src.integrators;
   for (const e of src.review.integrators.events) {
     const cells = e.providers.map((id) => atlas.providers.find((p) => p.id === id).fields.source_dates).join(' | ');
-    assert.ok(cells.includes(e.date.slice(0, 7)) || cells.includes('August 2026'), `${e.id}: date in the cell`);
+    const writtenDate = new Date(e.date + 'T00:00:00Z').toLocaleDateString('en-GB', {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+    });
+    assert.ok(cells.includes(e.date.slice(0, 7)) || cells.includes(writtenDate) || cells.includes('August 2026'), `${e.id}: date in the cell`);
   }
   assert.equal(c.points.filter((p) => /Novares/.test(p.label)).length, 1);
   assert.deepEqual(c.points.filter((p) => p.row === 'simulation').map((p) => p.id), ['ca3-arm', 'ca3-home']);

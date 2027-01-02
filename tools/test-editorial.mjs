@@ -697,7 +697,10 @@ test('a new News item can be added without changing any count; a newsletter item
   const today = nextDate.toISOString().slice(0, 10);
   const id = `roundup-${today}-humanoid-robots`;
   const roundup = { id, title: 'Humanoid robots radar', publication: 'Integrarobot', published_on: today, language: 'en', review: { status: 'reviewed', by: 'Synthetic reviewer', evidence: 'SYNTHETIC FIXTURE' }, items: [{ position: 1, headline: 'Synthetic maker pilots a humanoid at a test plant', body_markdown: 'SYNTHETIC FIXTURE: a maker [reports](https://example.com/pilot) a pilot.' }] };
-  const grown = { ...store, roundups: new Map([...store.roundups, [id, roundup]]) };
+  // The in-memory fixture needs the next archive year too, as planRoundup adds at a year boundary.
+  const years = [...new Set([...yearsOf(store.config), Number(today.slice(0, 4))])].sort((a, b) => a - b);
+  const config = { ...store.config, scope: { ...store.config.scope, years } };
+  const grown = { ...store, config, roundups: new Map([...store.roundups, [id, roundup]]) };
   assert.deepEqual(headlineProblems(grown, { today }), [], 'a roundup item brings its own reviewed headline');
   const before = readyNewsGroups(store, readyEditions(store), today).reduce((n, g) => n + g.items.length, 0);
   const pages = editorialPages(grown, { page, crumbs, assetVersion: () => 'test', today });

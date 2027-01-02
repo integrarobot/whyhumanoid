@@ -1,0 +1,31 @@
+{
+  "id": "WH-20261228-2208-atlas-hmgma-publicado",
+  "tarea": "Publicar los resultados del piloto de Atlas en HMGMA",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-28T22:08:46+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Tres métricas de Boston Dynamics y un hito de resultados en el piloto de Atlas en HMGMA. Se mantienen los 411 casos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Piloto de Atlas",
+      "url": "https://whyhumanoid.com/deployments/bd-atlas-hmgma-rmac-2026/#evidence-chart"
+    },
+    {
+      "etiqueta": "Fuente",
+      "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/"
+    }
+  ],
+  "despliegue": [
+    "PR 1170 y 1171, CI 52381799677, Pages 52385454105. Importaciones 52381169936 y 52381515617."
+  ],
+  "verificaciones": [
+    "158 celdas comprobadas sin diferencias. Se conservan las seis evidencias y seis hitos previos.",
+    "Ficha, API REST y MCP verificados con nueve evidencias y siete hitos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener la clasificación de piloto. La versión y el porcentaje sin ayuda siguen sin acreditarse."
+}

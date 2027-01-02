@@ -649,3 +649,17 @@ test('model coverage describes recorded fields and does not treat an unknown rel
   assert.match(html, /2 of /);
   assert.doesNotMatch(html, /verified model|verified robot|overall score/i);
 });
+
+test('Saga Robotics retains its maker address and Thorvald deployment on one page', async () => {
+  const { publicModel, pageLinks } = await import('./build-pages.mjs');
+  const model = publicModel();
+  const links = pageLinks(model).companies;
+  const path = '/companies/saga-robotics/';
+  assert.equal(links.orm_saga_robotics, path);
+  assert.equal(links.mfr_saga_robotics, path);
+  assert.equal(model.companies.filter((c) => c.path === path).length, 1);
+  const company = model.companyById.get('orm_saga_robotics');
+  assert.equal(company, model.companyById.get('mfr_saga_robotics'));
+  assert.ok(company.orMaker.models.some((m) => /Thorvald/i.test(m)));
+  assert.ok(company.asMaker.length > 0);
+});

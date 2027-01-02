@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.2.0",
+  "studyId": "illustrative-pallet-cell",
+  "asOf": "2026-12-29",
+  "sources": [
+    {
+      "id": "example-brief",
+      "url": "https://example.org/",
+      "publisher": "Fictional teaching example",
+      "role": "other",
+      "published": null,
+      "checked": "2026-12-29",
+      "locator": "Illustration only",
+      "interest": "No real equipment, offer or operator."
+    }
+  ],
+  "claims": [
+    {
+      "id": "example-one",
+      "scope": {
+        "entity": "Fictional facility",
+        "level": "site",
+        "country": null,
+        "facility": "Cell A",
+        "manufacturer": "Illustrative supplier",
+        "product": "Palletising cell",
+        "version": null,
+        "configuration": null,
+        "task": "Stack cartons on the requested pallet pattern",
+        "alternative": "Current staffed cell",
+        "acceptedUnit": "One intact carton in the correct pallet position"
+      },
+      "stage": "evaluation",
+      "kind": "requirement",
+      "assertion": "The example buyer requires 400 accepted cartons during a scheduled hour.",
+      "status": "hypothetical",
+      "observedPeriod": null,
+      "asOf": "2026-12-29",
+      "sourceIds": [
+        "example-brief"
+      ],
+      "metrics": [
+        {
+          "measure": "Target throughput",
+          "value": 400,
+          "unit": "accepted cartons per scheduled hour",
+          "numerator": 400,
+          "denominator": 1,
+          "period": "one test hour",
+          "currency": null,
+          "tax": null,
+          "costScope": null
+        }
+      ],
+      "limitations": "Illustrative target only. No observation or purchase.",
+      "decision": "Define a protocol before a trial.",
+      "nextEvidence": "Witnessed shift with varied cartons, damage log and all interventions.",
+      "nextReview": "After the proposed trial",
+      "supersedes": [],
+      "contradicts": []
+    }
+  ]
+}

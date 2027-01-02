@@ -6,6 +6,248 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-31-why-humanoid-daily/01": {
+      "content_sha256": "edcd39c63bbc62238ec324aea091927f7c99d8c1f64dd88a624b1491b87fe7aa",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-31",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "WUJI Technology"
+      ],
+      "note": "WUJI is the research author and hand maker. No canonical WUJI company profile resolves in current candidates. NVIDIA identifies the GPU used, not a party to the experiment; no corporate relationship is inferred."
+    },
+    "roundup-2026-12-31-why-humanoid-daily/02": {
+      "content_sha256": "eb3d71d0ffad4f1b2507c946bcdd9338ca71ad276759162ae4e6b83f74e270b3",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-31",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Meta Reality Labs Research",
+        "Technical University of Munich",
+        "Franka"
+      ],
+      "note": "Primary Kinvas paper and project credit the research affiliations; no matching company profile was returned. Franka identifies the experimental robot. Do not infer identity or ownership from the GitHub Pages host."
+    },
+    "roundup-2026-12-31-why-humanoid-daily/03": {
+      "content_sha256": "d9459568ac4772c1652a335790db96a63b54582473107522163b65f656993d9a",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-31",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ti5robot",
+          "company_path": "/companies/ti5robot/",
+          "relation": "subject",
+          "note": "Chinese identity 钛虎机器人 and official ti5robot.com source match the catalogue company. This item is its financing update; the older factory cadence remains attributed."
+        }
+      ]
+    },
+    "roundup-2026-12-31-why-humanoid-daily/04": {
+      "content_sha256": "cfdc8b185c081127ad07da4acdfd3f7e7ffaa50808430b15e489fbb364488c8b",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-31",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "ShadowAI"
+      ],
+      "note": "ShadowAI/影身智能 is identified by the original Cyzone article; no matching canonical company profile returned. The unnamed shoe factories cannot receive invented company relations."
+    },
+    "roundup-2026-12-31-why-humanoid-daily/05": {
+      "content_sha256": "4455512f5a79037de33562c9396f2fb0f69712b9415cc18d657a3b090efb99cb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-31",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Manifold AI"
+      ],
+      "note": "Manifold AI/流形空间 is the financing subject. References to its models in benchmark rows do not resolve a company profile or establish the new funding fact. Unnamed listed investor remains unnamed."
+    },
+    "roundup-2026-12-30-why-humanoid-daily/01": {
+      "content_sha256": "c1d66ac4e0e54a23b12afb368ab8c3085e6fc21f750b19a64f214f9c7c6c24cc",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "subject",
+          "note": "Official Unitree repositories and announcement identify the hand toolkits. No humanoid model is named."
+        }
+      ]
+    },
+    "roundup-2026-12-30-why-humanoid-daily/02": {
+      "content_sha256": "6af3d63a66451c11c4df0d972913791220cf10de05b6f3e9030e88d207a63ac7",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ai2_robotics",
+          "company_path": "/companies/ai2-robotics/",
+          "relation": "subject",
+          "note": "AI² Robotics XLab is the AI2 Robotics research team named by the paper and official AlphaBrain repository; superscript ² is the same brand identity."
+        }
+      ]
+    },
+    "roundup-2026-12-30-why-humanoid-daily/03": {
+      "content_sha256": "262eb220a54e092ce65d76bd571dc198265dd904655e02e2aecea60873e4a1f5",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "AMAP"
+      ],
+      "note": "Reviewed current public company identities. No canonical AMAP company profile is available; no inferred relation to a parent company."
+    },
+    "roundup-2026-12-30-why-humanoid-daily/04": {
+      "content_sha256": "c85fce86700ea1abf1afb56bbe6761d6950951b5ce0398d12fe46f6b76e7c4b0",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_xiaomi",
+          "company_path": "/companies/xiaomi/",
+          "relation": "subject",
+          "note": "Official Xiaomi Robotics model announcement. Unnamed factory robots are not identified as Cyber One."
+        }
+      ]
+    },
+    "roundup-2026-12-30-why-humanoid-daily/05": {
+      "content_sha256": "929cde9eb5a2e17a3d9e3adca087068b7f6f284377a8634402409e59966b5e15",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "SiMa.ai",
+        "Seeing Machines"
+      ],
+      "note": "Named companies are the subjects of the planned CES demonstration; neither has a canonical company profile in the current public model."
+    },
+    "roundup-2026-12-30-why-humanoid-daily/06": {
+      "content_sha256": "f1498ecf1ae3c8535cff5b372739bfa9cce04df400fe4d6f2a3226189abec69d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Youibot"
+      ],
+      "note": "Exact issuer Hefei Youibot Robotics is named in the HKEX filing; no canonical company profile is available in this static model."
+    },
+    "roundup-2026-12-30-why-humanoid-daily/07": {
+      "content_sha256": "0165ad53e949956141c240de0c8c0dc52b794f04f57b4f0d92a9ab21c53cbfb3",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "not_company_specific",
+      "note": "Shanghai government policy. The word target is not a reference to Target Corporation."
+    },
+    "roundup-2026-12-29-why-humanoid-daily/01": {
+      "content_sha256": "256c10f04369da91780ebf3ae2b45805b8bc9fcdef3d4a7129dc1abb741c81da",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Maximo Robotics",
+        "EDP",
+        "Comau"
+      ],
+      "note": "Named construction robot company and historic AutoPV participants are not canonical companies in the current public model. No substitute company is inferred."
+    },
+    "roundup-2026-12-29-why-humanoid-daily/02": {
+      "content_sha256": "1f39ad00b998390b850a44a74f73f698c0134681e299eb870c700fb922edba6d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "MIT Media Lab Critical Matter"
+      ],
+      "note": "Academic group named in the research source; no matching commercial company."
+    },
+    "roundup-2026-12-29-why-humanoid-daily/03": {
+      "content_sha256": "57161ee415b31233467331dea4b84df0b0351af459db91c509534c6b7fc6cc09",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "robot": 138,
+          "note": "Research explicitly uses a Unitree G1; ATLAS is the research method, not Boston Dynamics Atlas."
+        }
+      ]
+    },
+    "roundup-2026-12-29-why-humanoid-daily/04": {
+      "content_sha256": "931ce1cd787b916add1a5f4d6e81cf331e7765e93c576d7d6856060b1af7dc64",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_agibot",
+          "company_path": "/companies/agibot/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "NORA"
+      ],
+      "note": "NORA is a concept robot; no existing model or delivered fleet is inferred."
+    },
+    "roundup-2026-12-29-why-humanoid-daily/05": {
+      "content_sha256": "b855f0af6bfcc341b959bf55d9ad1dfab50744cf1211ce64369a8bd344c0c708",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-30",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ant_group",
+          "company_path": "/companies/ant-group/",
+          "relation": "participant",
+          "note": "Named founder/parent of RobbyAnt, which remains a separate funding subject."
+        }
+      ],
+      "unmatched_names": [
+        "RobbyAnt"
+      ],
+      "note": "The ECB conversion changes no company relations. Series A is the round type, not the unrelated company Series; that candidate is rejected."
+    },
+    "roundup-2026-12-29-why-humanoid-daily/06": {
+      "content_sha256": "d3defc85a55098f81f72300da1877e94fc02f8d9359b7a802afc1ee496a8751f",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_intuitive-surgical",
+          "company_path": "/companies/intuitive-surgical/",
+          "relation": "subject",
+          "note": "Intuitive’s official Ion product page establishes the maker identity, despite the abbreviated name in this profile."
+        }
+      ],
+      "unmatched_names": [
+        "El Camino Health"
+      ]
+    },
+    "roundup-2026-12-29-why-humanoid-daily/07": {
+      "content_sha256": "44cd2d349be911aed5bba4396decce43ae0d3f1f8b7e2b6340518fd9eeb19009",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Moore Threads"
+      ],
+      "note": "No canonical company match. Anchor 1 is a controller named in the demonstration, not a second announcement or an inferred robot maker."
+    },
+    "roundup-2026-12-29-why-humanoid-daily/08": {
+      "content_sha256": "2339a877fb75886a7f53791c691502c1c2256a656ed75822004f0586fff23d0f",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "not_company_specific",
+      "note": "Joint government workplace safety guidance, not a company-specific article."
+    },
     "roundup-2026-12-28-why-humanoid-daily/01": {
       "content_sha256": "e1358a4f19541f3349130ce38c1e71acf9c8cb6b56ac9816b41451779b97e446",
       "reviewer": "Codex",
@@ -1250,14 +1492,21 @@
     },
     "nl-2026-12-16-los-robots-humanoides-van-a-disparar/16": {
       "content_sha256": "6c0b3d7d1030fba4703384c92b0c8824425d3c273d7a53b4f3a7547e2def4ab0",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-16",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Black Forest Labs",
-        "mimic robotics"
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_mimic_robotics",
+          "company_path": "/companies/mimic-robotics/",
+          "relation": "subject",
+          "note": "Previously unmatched named organisation now has a canonical public company page; historical text and dates unchanged."
+        }
       ],
-      "note": "The Not disclosed candidates come from 'was not disclosed' and belong to unrelated deployment records; rejected."
+      "unmatched_names": [
+        "Black Forest Labs"
+      ],
+      "note": "Retain all prior reviewed relations. Reject incidental Not disclosed/Physical candidates; no company identity is inferred from those words."
     },
     "nl-2026-12-16-los-robots-humanoides-van-a-disparar/17": {
       "content_sha256": "898fcb30501d7e6fb53f99a085dc1d1a288a4ea860ad9204799c196e20e1b7f1",
@@ -1858,12 +2107,20 @@
     "roundup-2026-12-10-why-humanoid-daily/01": {
       "content_sha256": "886ff8d7428b720b10fa9ae39f284d7ffd8c4c50322bba9b095ba69cf51f3aab",
       "reviewer": "Codex",
-      "reviewed_on": "2026-12-10",
-      "disposition": "no_catalogue_match",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_mimic_robotics",
+          "company_path": "/companies/mimic-robotics/",
+          "relation": "subject",
+          "note": "Previously unmatched named organisation now has a canonical public company page; historical text and dates unchanged."
+        }
+      ],
       "unmatched_names": [
-        "Black Forest Labs",
-        "mimic robotics"
-      ]
+        "Black Forest Labs"
+      ],
+      "note": "Retain all prior reviewed relations. Reject incidental Not disclosed/Physical candidates; no company identity is inferred from those words."
     },
     "roundup-2026-12-10-why-humanoid-daily/02": {
       "content_sha256": "00f8c5a1b92eceb3b8b697c26e2a7e322e1e6d20a0188ec588b550b8e6305746",
@@ -3680,8 +3937,8 @@
     },
     "nl-2026-11-18-si-aun-no-usas-agentes-de-ia-mejor/05": {
       "content_sha256": "88b361f3cd7fa13592329891a3ee0c1b73e69faa2834f6db0cec5a8162dd4009",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
       "disposition": "matched",
       "relations": [
         {
@@ -3689,12 +3946,18 @@
           "company_path": "/companies/bmw-group/",
           "relation": "participant",
           "note": "Co-presenter of FLUX-mimic"
+        },
+        {
+          "company": "mfr_mimic_robotics",
+          "company_path": "/companies/mimic-robotics/",
+          "relation": "subject",
+          "note": "Previously unmatched named organisation now has a canonical public company page; historical text and dates unchanged."
         }
       ],
       "unmatched_names": [
-        "Mimic Robotics",
         "Franka"
-      ]
+      ],
+      "note": "Retain all prior reviewed relations. Reject incidental Not disclosed/Physical candidates; no company identity is inferred from those words."
     },
     "nl-2026-11-18-si-aun-no-usas-agentes-de-ia-mejor/06": {
       "content_sha256": "c28001a631c4eff22a77d8ce8050e4ac63e5ca60d29455d5076224c2ea71a6c6",
@@ -4752,12 +5015,18 @@
     },
     "nl-2026-10-07-que-es-la-fabricacion-por-vibraciones/03": {
       "content_sha256": "14db72881beb84c36633051f4963e88551b0d7304e9056470b97cd29a53843d8",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "RobCo"
-      ]
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_robco",
+          "company_path": "/companies/robco/",
+          "relation": "subject",
+          "note": "Previously unmatched named organisation now has a canonical public company page; historical text and dates unchanged."
+        }
+      ],
+      "note": "Retain all prior reviewed relations. Reject incidental Not disclosed/Physical candidates; no company identity is inferred from those words."
     },
     "nl-2026-10-07-que-es-la-fabricacion-por-vibraciones/04": {
       "content_sha256": "1e207a8a4ed2b0fd4fb2e15532315721246a5962d9e9aef20825c5c4e8e38ec8",
@@ -8669,12 +8938,18 @@
     },
     "nl-2026-03-04-como-subirse-a-la-ola-de-la-ia-fisica/11": {
       "content_sha256": "82f7100fd484d55935ba086c52a3fd9fd1718faf6eddcbd3211cad11ceaa6716",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Lenovo"
-      ]
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_lenovo",
+          "company_path": "/companies/lenovo/",
+          "relation": "subject",
+          "note": "Previously unmatched named organisation now has a canonical public company page; historical text and dates unchanged."
+        }
+      ],
+      "note": "Retain all prior reviewed relations. Reject incidental Not disclosed/Physical candidates; no company identity is inferred from those words."
     },
     "nl-2026-03-04-como-subirse-a-la-ola-de-la-ia-fisica/12": {
       "content_sha256": "966eb576ba3d501a53d98080a481cb7a3b10ff46a78e92868c87ab1b0eaf40d5",
@@ -9084,12 +9359,18 @@
     },
     "nl-2026-02-11-tesla-dejara-de-fabricar-coches-para/05": {
       "content_sha256": "841542498ae8a1f3c62a316f0498a8e84d8d451423ce57ed76bd7d9b8a506f4a",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "RobCo"
-      ]
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_robco",
+          "company_path": "/companies/robco/",
+          "relation": "subject",
+          "note": "Previously unmatched named organisation now has a canonical public company page; historical text and dates unchanged."
+        }
+      ],
+      "note": "Retain all prior reviewed relations. Reject incidental Not disclosed/Physical candidates; no company identity is inferred from those words."
     },
     "nl-2026-02-11-tesla-dejara-de-fabricar-coches-para/06": {
       "content_sha256": "39b23df59f6d08362e2c87aa0cc50e4d20e4005d0edd7a76e548fd8f7b72b898",
@@ -9148,15 +9429,23 @@
     },
     "nl-2026-02-04-openclaw-quiere-entrar-en-los-robots/03": {
       "content_sha256": "8c1390c567f3f27da5146a8453d39910478c1d48ccd44c21b9e54d8d704c619d",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_robco",
+          "company_path": "/companies/robco/",
+          "relation": "subject",
+          "note": "Previously unmatched named organisation now has a canonical public company page; historical text and dates unchanged."
+        }
+      ],
       "unmatched_names": [
-        "RobCo",
         "Lightspeed Venture Partners",
         "Lingotto Innovation",
         "Sequoia Capital"
-      ]
+      ],
+      "note": "Retain all prior reviewed relations. Reject incidental Not disclosed/Physical candidates; no company identity is inferred from those words."
     },
     "nl-2026-02-04-openclaw-quiere-entrar-en-los-robots/04": {
       "content_sha256": "af61d8da73953e4d6f8251de1e681913f353e6898ef807ed11293afe45376c76",
@@ -12245,12 +12534,18 @@
     },
     "nl-2025-04-09-por-que-es-tan-importante-la-mano/01": {
       "content_sha256": "5fc3c6dc6bd14a9e66317100e790ad054129cde145ca6447fdead9cbd7ced44a",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "CMR Surgical"
-      ]
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-29",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_cmr_surgical",
+          "company_path": "/companies/cmr-surgical/",
+          "relation": "subject",
+          "note": "Previously unmatched named organisation now has a canonical public company page; historical text and dates unchanged."
+        }
+      ],
+      "note": "Retain all prior reviewed relations. Reject incidental Not disclosed/Physical candidates; no company identity is inferred from those words."
     },
     "nl-2025-04-09-por-que-es-tan-importante-la-mano/02": {
       "content_sha256": "13317d4e84370b2511c2b43b781789a5b5a4b2f245dc26dc6f6bb4d89603431b",

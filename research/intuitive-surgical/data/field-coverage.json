@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-12-29",
+  "assertions": 496,
+  "countries": 67,
+  "sources": 448,
+  "entities": 312,
+  "facilities": 252,
+  "metrics": 606,
+  "leads": 436,
+  "markets": 13,
+  "studies": 323,
+  "terms": 418,
+  "results": 25,
+  "locations": 806,
+  "programmeHistories": 110,
+  "linkedObservations": 344,
+  "teachingHospitalRecords": 7522,
+  "cmsCertificationNumbers": 298
+}

@@ -127,7 +127,7 @@ export function renderCompanyDirectory(dir, data, { otherIntegrators = [], cm, W
   }).join('');
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   return `<h1>Companies</h1>
-<p class="lede">${n} companies, one profile each. Find who makes robots, who makes their components and who integrates them, with the record behind every role.</p>
+<p class="lede">${n} companies, one profile each. Robot makers here span the robot catalogues and deployment records. The maker count in Status covers only companies in the deployment data. Integrators here explicitly list integration as a role.</p>
 <ul class="co-counts">${FILTER_ROLES.map((r) => `<li><a href="/companies/?role=${r.key}"><b>${dir.count[r.key]}</b> ${esc(r.label.toLowerCase())}s</a>${r.key === 'component_maker' && dir.former ? ` <span class="dim">(${dir.former} historical)</span>` : ''}</li>`).join('')}<li><b>${dir.several}</b> with more than one of these roles</li></ul>
 <p class="links"><a href="/components/">Components catalogue</a> <a href="/integrators/">Integrators directory</a> <a href="#manufacturing-coverage">Robot manufacturing evidence</a> <a href="#reading">How roles are assigned</a></p>
 <form class="co-filter" id="co-filter" hidden aria-label="Filter companies">

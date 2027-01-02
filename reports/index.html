@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/services.css?v=02180d691e">
 <link rel="stylesheet" href="/assets/diversification-report.css?v=33a7a26792">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Reports"}]}</script>
@@ -39,6 +41,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <span aria-current="page">Reports</span></nav><article class="svc-page">
 <header class="svc-hero"><div><p class="kicker">Reports · Research prepared for your company</p><h1>Your question.<br>Our analysis.</h1><p class="lede">Tell us what your company needs to decide. We research the options, check the sources and turn the findings into a report with practical next steps.</p><p>You provide the context. We prepare the analysis, with the evidence, assumptions and gaps made clear.</p><div class="svc-actions"><a class="svc-button" href="#report-options">Choose your report</a><a class="svc-button secondary" href="/app/#reports">Open your reports</a></div><p class="svc-small">Already ordered? Sign in to view your delivery.</p><p class="report-campaign"><a href="/robot-deployment-report/">Robot deployment report and ten case studies →</a> · <a href="/es/despliegue-de-robots/" lang="es" hreflang="es">Informe de despliegue de robots en español</a></p></div><aside class="svc-price"><p class="kicker">Company reports</p><p class="svc-amount">EUR 1,000</p><p>Plus VAT per company · robot deployment report · bank transfer</p><p><b>EUR 1,000</b> · industrial diversification package, per company, excluding applicable taxes</p><ul><li>Company-specific scope</li><li>Source-linked conclusions</li><li>Actions and questions to validate</li></ul><p class="svc-small">No subscription required. Read the scope and payment conditions for the report you choose before ordering.</p><a href="#process">How the service works ↓</a></aside></header>
@@ -50,7 +63,7 @@
 <p class="svc-report-price">EUR 1,000 <span>plus VAT per company · bank transfer · no subscription required</span></p>
 <ul><li>Private PDF and populated Planner for the same project</li><li>Business, technical or mixed audience</li><li>Questionnaire by email, invoice on receipt of your answers</li></ul>
 <p>We deliver within 7 days of receiving your completed questionnaire.</p>
-<div class="svc-actions"><a class="svc-button" href="/robot-deployment-report/">Robot deployment report</a><a class="svc-button secondary" href="/es/despliegue-de-robots/" lang="es" hreflang="es">Informe de despliegue de robots</a></div><p class="svc-small">Use the form for tax addresses in mainland Spain or the Balearic Islands. Based elsewhere? You can also order. <a href="/contact/">Contact us to discuss your case.</a></p>
+<div class="svc-actions"><a class="svc-button" href="/robot-deployment-report/">Robot deployment report</a><a class="svc-button secondary" href="/es/despliegue-de-robots/" lang="es" hreflang="es">Informe de despliegue de robots</a></div><p class="svc-small">Before accepting an order, we confirm the recipient’s right to access the editable, populated Planner project and the email they will use. CAD and digital twin prototypes are optional and outside the quoted scope. <a href="/contact/">Contact us to discuss your case.</a></p>
 <details class="svc-report-details" open><summary>What the integration diagnostic covers</summary><table class="report-contents" aria-label="What the integration diagnostic covers">
 <thead><tr><th scope="col">Decision</th><th scope="col">What you receive</th></tr></thead>
 <tbody>
@@ -68,7 +81,7 @@
 <h3>Industrial diversification report</h3>
 <p>A map of your capabilities, prioritised opportunities in the robotics supply chain, potential buyers or partners where the evidence supports them, qualification gaps, scenarios based on your inputs, and a roadmap to validate them.</p>
 <p class="svc-report-price">EUR 1,000 <span>per company · excluding applicable taxes · one-off · no subscription required</span></p>
-<ul><li>Personalised report</li><li>General sector opportunity report and decision AI agent</li><li>Questionnaire by email, invoice on receipt of your answers</li></ul>
+<ul><li>Personalised report</li><li>Sector analysis within your report and a 90-day plan</li><li>Questionnaire by email, invoice on receipt of your answers</li></ul>
 <p>We deliver the report within 7 days of receiving your completed questionnaire.</p>
 
 <details class="svc-report-details" open><summary>What the diversification report covers</summary><p>Find out where your company could supply the robotics industry. We match your processes, materials, equipment and quality systems to the requirements of specific robot components, subsystems and manufacturing services.</p>
@@ -88,7 +101,7 @@
 <p><a href="/components/suppliers/">Explore component suppliers and their stated capabilities</a></p></details>
 <p class="report-example"><strong>Example.</strong> A precision machining supplier could prototype robot joint housings. The report would identify the tolerances, inspection requirements and order volumes to confirm before investing in dedicated tooling.</p>
 <p class="report-campaign"><a href="/industrial-diversification/">Explore the competitor map by component and ten European cases →</a> · <a href="/es/diversificacion-industrial/" hreflang="es" lang="es">Leer en español</a></p></details>
-<a class="svc-button" href="/industrial-diversification/">See the package and ten case studies</a><p class="svc-small">Available to businesses in mainland Spain and the Balearic Islands.</p>
+<a class="svc-button" href="/industrial-diversification/">See the package and ten case studies</a><p class="svc-small">The request form is in Spanish. A standalone sector report and an AI agent are under validation and are not included.</p>
 </article></div></section>
 <section id="deliverables"><p class="kicker">A decision you can work with</p><h2>Understand the options and the next step.</h2><div class="svc-grid"><div><h3>A company-specific answer</h3><p>Research shaped around your tasks, capabilities, constraints and the decision agreed in your brief.</p></div><div><h3>Evidence and its limits</h3><p>Sources behind the conclusions, alternatives worth considering and explicit gaps where information is missing.</p></div><div><h3>A practical way forward</h3><p>Priorities, preparation, responsibilities and what to validate before committing to a deployment or new industrial activity.</p></div><div><h3>A private delivery</h3><p>A PDF you can share with your team. The integration diagnostic also delivers a populated Planner so you can continue the project.</p></div></div><div class="report-samples" role="group" aria-labelledby="report-samples-title">
 <p id="report-samples-title"><strong>Palletising sample reports</strong></p>
@@ -98,7 +111,7 @@
 <li><a href="/assets/palletising-report-technical.pdf?v=24f1f01050">Technical sample (PDF)</a> · site conditions, integration and pilot acceptance.</li>
 </ul>
 </div></section>
-<section id="process"><p class="kicker">From your brief to the report</p><h2>Provide the context. We do the research.</h2><ol class="svc-steps"><li><b>Choose a report.</b> Send us your company details. We email you the questionnaire for your report.</li><li><b>Complete the questionnaire.</b> Describe your operations and the decision you need to make. Return your answers by email.</li><li><b>Pay by bank transfer.</b> When we receive the completed questionnaire, we start work and invoice you for EUR 1,000 plus VAT per company.</li><li><b>Receive your analysis.</b> We deliver within 7 days of receiving your completed questionnaire. The deployment report includes a populated Planner.</li></ol><p class="svc-small">The integration diagnostic uses AI for the assessment, research, report and source checks. No subscription required.</p></section>
+<section id="process"><p class="kicker">From your brief to the report</p><h2>Provide the context. We do the research.</h2><ol class="svc-steps"><li><b>Choose a report.</b> Your initial enquiry carries no charge and does not start the delivery period. We clarify any special tax arrangements by email and send you a questionnaire.</li><li><b>Complete the questionnaire.</b> Describe your operations and the decision you need to make. Return your answers by email.</li><li><b>Make a single bank transfer.</b> When we receive the completed questionnaire, we start work and invoice you for EUR 1,000 plus VAT per company.</li><li><b>Receive your analysis.</b> We deliver within 7 days of receiving your completed questionnaire. The deployment report includes a populated Planner.</li></ol><p class="svc-small">The integration diagnostic uses AI for the assessment, research, report and source checks. No subscription required.</p></section>
 <section id="report-questions" class="svc-faq"><h2>Before you order</h2><details><summary>Do I need a subscription?</summary><p>No. Reports are separate one-off purchases, and the catalogue, including complete Deployments, is free. The integration diagnostic includes its populated Planner for the delivered case.</p></details><details><summary>Can I see an example?</summary><p>The fictional palletising samples above show business and technical versions of the same case. They illustrate the deliverable rather than promising the same outcome for another company.</p></details><details><summary>Does the report include buying or installing a robot?</summary><p>The report supports the decision and planning work. Equipment, integration, site work, trials and deployment are separate activities to agree with suppliers and your team.</p></details><details><summary>How do I return to a request or a delivery?</summary><p>Use <a href="/app/#reports">Open your reports</a> and sign in with the email used for your request. Your integration report and its populated Planner remain connected to the same case.</p></details></section>
 <section class="svc-finish"><div><h2>Bring us the decision you need to make.</h2><p>Choose your report and request the questionnaire by email.</p></div><div class="svc-actions"><a class="svc-button" href="#report-options">Choose your report</a><a class="svc-button secondary" href="/app/#reports">Open your reports</a></div></section>
 <aside class="svc-cross"><h3>Prefer to do the research yourself?</h3><p>The whole catalogue, including complete <a href="/deployments/">Deployments</a>, is free, and the <a href="/planner/">Planner</a> keeps a private case for your project. For public publications and findings, visit <a href="/research/">Research</a>.</p></aside>

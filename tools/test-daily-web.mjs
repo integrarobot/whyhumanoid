@@ -94,6 +94,21 @@ test('a sent product update survives public projection without becoming another 
   const scheduled = structuredClone(p); scheduled.receipt.stage = 'scheduled'; assert.throws(() => publish(scheduled));
 });
 
+test('a sent editorial note retains its exact public copy and link without becoming a news or catalogue item', () => {
+  const note = { title: 'Launching on Product Hunt', summary: 'A reviewed first-party editorial announcement.', url: 'https://www.producthunt.com/products/whyhumanoid?launch=whyhumanoid', link_label: 'Explore whyhumanoid on Product Hunt' };
+  const p = packet('2026-12-29', e => { e.editorial_note = note; });
+  const record = publish(p); assert.deepEqual(record.edition.editorial_note, note);
+  const html = renderDailyWeb(record);
+  assert.equal(dailyNewsGroup(record).items.length, 2);
+  assert.equal((html.match(/data-daily-story=/g) ?? []).length, 2);
+  assert.equal(html.split(note.summary).length - 1, 1);
+  assert.ok(html.includes('href="' + note.url + '"'));
+  assert.ok(html.indexOf('id="editorial-note"') < html.indexOf('class="dp-lead"'));
+  assert.ok(html.indexOf('id="product-update"') > html.indexOf('class="dp-lead"'));
+  const changed = structuredClone(p); changed.e.editorial_note.summary += ' Changed'; assert.throws(() => publish(changed));
+  const scheduled = structuredClone(p); scheduled.receipt.stage = 'scheduled'; assert.throws(() => publish(scheduled));
+});
+
 test('sent lead media is projected exactly, shown once in the lead as a linked still, and is not another story', () => {
   const media = { type: 'video', image_url: 'https://pbs.twimg.com/amplify_video_thumb/1234567890/img/SyntheticPoster_1.jpg', url: 'https://x.com/synthetic/status/1234567890', alt: 'Synthetic "bench" view.', credit: 'Synthetic Lab', credit_url: 'https://x.com/synthetic', width: 2000, height: 720 };
   const p = packet('2026-12-22', (e) => { e.lead_media = { ...media }; });
@@ -117,4 +132,28 @@ test('sent lead media is projected exactly, shown once in the lead as a linked s
   const scheduled = structuredClone(p); scheduled.receipt.stage = 'scheduled'; assert.throws(() => publish(scheduled));
   const tampered = structuredClone(record); tampered.edition.lead_media.image_url = 'https://cdn.evil.org/a.jpg';
   assert.ok(dailyWebProblems(tampered).some((x) => x.startsWith('lead_media.image_url:')));
+});
+
+test('Daily currency clarification stays separate and fails closed on identity or source changes', async () => {
+  const { dailyCorrections, readStore, itemCorrection, readyNewsGroups } = await import('./editorial-model.mjs');
+  const { correctionNote } = await import('./editorial-view.mjs');
+  const store = readStore(root);
+  const record = store.daily.find(r => r.edition.date === '2026-12-29');
+  const note = JSON.parse(readFileSync(new URL('editorial/daily-corrections.json', root)))[0];
+  const group = readyNewsGroups(store, [], '2026-12-30').find(g => g.id === dailyGroupId(record.edition.date));
+  const correction = itemCorrection(store, group, group.items[4]);
+  assert.match(correction.text, /US\$899 million/);
+  assert.equal(itemCorrection(store, group, group.items[3]), null);
+  const before = JSON.stringify(record);
+  for (const latest of [true, false]) {
+    const html = renderDailyWeb(record, {latest, corrections: store.corrections, renderCorrection: correctionNote});
+    assert.equal(html.split(correctionNote(correction)).length, 2);
+    assert.ok(html.includes('about $840 million'));
+  }
+  assert.equal(JSON.stringify(record), before);
+  for (const bad of [{date:'2026-02-31'}, {story_id:'daily-2026-12-29-04'}, {original_sha256:'a'.repeat(64)},
+    {source_digest:'b'.repeat(64)}, {sources:['http://example.org']}, {sources:['https://user@example.org']}, {private:true}])
+    assert.throws(() => dailyCorrections([record], [{...note, ...bad}]), /Invalid Daily correction/);
+  assert.throws(() => dailyCorrections([record], [note, note]), /Duplicate/);
+  assert.ok(!correctionNote({...note, text:'<script>'}).includes('<script>'));
 });

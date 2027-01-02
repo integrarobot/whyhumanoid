@@ -25,6 +25,7 @@ export function homeFeatured(data) {
 
 function renderHumanoids(data) {
   const total = data.humanoidSummary.records;
+  const reviews = Object.fromEntries(HOME_FEATURED.map(({ id }) => [id, data.reviews[id]]));
   return `<section class="bench" id="humanoids">
       <div class="ledger">
         <div class="sec-head">
@@ -44,7 +45,7 @@ function renderHumanoids(data) {
           </div>
         </div>
         <div class="thead grid-cols" aria-hidden="true"><span class="lbl">Robot</span><span class="lbl">Country</span><span class="lbl">Platform</span><span class="lbl r">Height cm</span><span class="lbl r">Mass kg</span><span class="lbl r">Payload kg</span><span class="lbl r">Status</span></div>
-        <div class="rows" id="rows" role="list" aria-label="Ten selected humanoid robots"></div>
+        <div class="rows" id="rows" data-reviews='${esc(JSON.stringify(reviews))}' role="list" aria-label="Ten selected humanoid robots"></div>
         <p class="featured-more"><a href="/humanoids/">View all ${total} humanoid robots <span aria-hidden="true">→</span></a><span>${total - HOME_FEATURED.length} more in the full catalogue</span></p>
         <p class="preview-note" id="preview-note"></p>
         <p class="empty" id="empty" hidden>No selected robots match. <button type="button" id="empty-reset">Clear filters</button> or <a href="/humanoids/">browse the full catalogue</a>.</p>
@@ -78,7 +79,7 @@ function renderAtlas(data) {
         <div class="platform-chart">
           <div class="panel-head"><h2 class="h2">How they <em>move</em></h2><span class="lbl">All catalogue models by platform</span></div>
           <ul class="platform-bars">${counts.map(([label, n]) => `<li data-platform="${esc(label)}"><span>${esc(label === 'No data' ? 'Platform not recorded' : label)}</span><span class="platform-track" aria-hidden="true"><i style="width:${(100 * n / max).toFixed(2)}%"></i></span><b>${n}</b></li>`).join('')}</ul>
-          <p class="panel-note">All ${data.humanoidSummary.records} catalogue models, each counted once. Missing platforms remain unknown. <a href="/humanoids/">Explore the catalogue →</a></p>
+          <p class="panel-note">The catalogue has ${data.models.length} records. This chart counts ${data.humanoidSummary.records} identified models, each once. Missing platforms remain unknown. <a href="/humanoids/">Explore the catalogue →</a></p>
         </div>
       </div>
     </section>`;
@@ -94,7 +95,7 @@ function renderDatabase(data) {
           <p class="db-intro" id="db-intro">Compare robot models, explore the software and data behind them, or investigate the companies and evidence around a deployment. Each category links to its full directory, with sources and the limits of what is known.</p>
           <p class="db-intro">All public catalogue records are free, including full deployment details.</p>
           <p class="lbl db-note" id="db-note">Missing information stays marked as unknown. Deployment records describe sourced claims; a listing is not independent confirmation.</p>
-          <div class="db-links"><a href="/agents/">Use the catalogue with your agents →</a><a href="/method/">Understand the evidence →</a></div>
+          <div class="db-links"><a href="/insurance/">Explore robot insurance →</a><a href="/agents/">Use the catalogue with your agents →</a><a href="/method/">Understand the evidence →</a></div>
         </div>
       </div>
       <div class="db-panel" id="db-panel" role="tabpanel" aria-live="polite"></div>

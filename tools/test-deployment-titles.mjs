@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { DEPLOYMENTS_PUBLIC } from '../server/src/access/fields.js';
 import { publicCases } from '../server/src/public/cases.js';
-import { caseTitles, casePath } from './deployments-view.mjs';
+import { caseTitles, casePath, reporterLabel } from './deployments-view.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -127,4 +127,41 @@ test('synthetic: clashes are separated by public values only', () => {
   assert.equal(u.get('fx-case-beta'), 'Example Robotics Strider at Example Org: pilot, France, reported 2025');
   assert.equal(u.get('fx-case-iota'), 'Example Robotics Strider at Example Org: pilot, France, reported 2026');
   assert.equal(u.get('fx-case-alpha'), 'Example Robotics Strider at Example Org: pilot, Germany');
+});
+
+test('BauBot names the partner and Jianggao distinguishes the phases reported by a single source', () => {
+  const title = pages.get('baubot-cartesius-utrecht').title;
+  assert.match(title, /technology partner fischer BauBot Services/);
+  assert.doesNotMatch(title, / at fischer/i);
+  const page = readFileSync(new URL('deployments/chinapost-jianggao/index.html', root), 'utf8');
+  assert.match(page, /pilot and routine operation in the same report/);
+  assert.doesNotMatch(page, /latest sources disagree/);
+});
+
+test('the Cigezhuang municipal notice keeps the same attribution on the case and company pages', () => {
+  for (const path of ['deployments/state-grid-beijing-cigezhuang', 'companies/state-grid-beijing', 'companies/x-humanoid']) {
+    const html = read(path + '/index.html');
+    assert.match(html, /Reported by<\/dt><dd>Regulator reported<\/dd>/);
+    assert.match(html, /t20260714_4761361\.html/);
+  }
+  assert.match(pages.get('state-grid-beijing-cigezhuang').html, /no individual test result/);
+  assert.match(pages.get('state-grid-hangzhou-vr-training').html, /Teleoperated switching practice/);
+});
+
+test('regulator attribution follows the evidence status, independently of the source URL', () => {
+  const status = 'regulator_reported';
+  const label = 'Regulator reported';
+  assert.equal(reporterLabel({ verification_status: status }), label);
+  assert.equal(reporterLabel({ verification_status: null }), undefined);
+  const directory = read('deployments/index.html');
+  const marker = '<dt>Reported by</dt><dd>' + label + '</dd></div>';
+  const total = preview.rows.filter((r) => r.verification_status === status).length;
+  assert.ok(total > 0);
+  assert.equal(directory.split(marker).length - 1, total);
+  for (const c of cases) {
+    const records = c.public_records.filter((r) => r.verification_status === status);
+    if (!records.length) continue;
+    assert.equal(pages.get(c.slug).html.split(marker).length - 1, records.length, c.slug);
+    for (const r of records) assert.equal(publicCases([r])[0].review.label, label);
+  }
 });

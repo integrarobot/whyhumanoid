@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/integrators.css?v=db6d4746e2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://whyhumanoid.com/companies/"},{"@type":"ListItem","position":3,"name":"E3R Automation Systems S.L."}]}</script>
 </head>
@@ -38,6 +40,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/companies/">Companies</a> <span aria-hidden="true">/</span> <span aria-current="page">E3R Automation Systems S.L.</span></nav>
 <article class="entity">
@@ -58,6 +71,13 @@
 <p class="ip-ev"><span class="ip-g ip-g-humanoid">Humanoid-specific provider</span> <span class="ip-g ip-g-humanoid">Commercial offering</span></p>
 <p class="note">Explicit humanoid work or offering in reviewed sources. Not a validation of production results. A described humanoid product or service offering, sometimes with a demonstrator or a proposed protocol. No named completed humanoid project. Evidence stage as recorded: “Provider-described offering and experimentation; delivered humanoid project not established”.</p>
 <p>Spanish intralogistics systems integrator offering hardware/software orchestration and explicitly working on humanoid robotics and Physical AI. Its reviewed materials describe a transition from experimentation toward industrial use; they do not establish a named delivered humanoid installation.</p>
+<section aria-labelledby="team-evidence"><h3 id="team-evidence">People and delivery experience</h3>
+<p class="dim">Sources checked 2026-12-29. Roles reflect the cited material. Confirm who would work at your site.</p>
+<h4>Management</h4><dl class="kv"><dt>Iker Vigo</dt><dd>CEO identified by the company<br><a href="https://es.linkedin.com/company/e3r-automation" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl><h4>Team and contributors</h4><dl class="kv"><dt>Johan Guillen</dt><dd>Company team listing · Role and dates not stated<br><a href="https://es.linkedin.com/company/e3r-automation" target="_blank" rel="noopener noreferrer">Source ↗</a></dd><dt>Manel Díaz Riera</dt><dd>Company team listing · Role and dates not stated<br><a href="https://es.linkedin.com/company/e3r-automation" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h4>Company background and delivery scope</h4><dl class="kv"><dt>Intralogistics</dt><dd>E3R describes a software layer for coordinating multiple robot technologies. Ask for the exact fleet, warehouse system and recovery procedures demonstrated at a customer site. <a href="https://es.linkedin.com/company/e3r-automation" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h3 id="operator-accounts">Customer and user accounts</h3>
+<p>No customer or user accounts have been added here yet.</p>
+<p class="key">These public accounts are separate from verified client reviews. <a href="/contact/">Suggest a public source or correction</a>. Include the company, project, date and public link. Omit private records and personal contact details.</p></section>
 <h3>Who they are</h3><dl class="kv"><dt>Canonical name</dt><dd>E3R Automation Systems S.L.</dd><dt>Roles</dt><dd>Independent systems integrator; intralogistics engineering; software orchestration provider<ul class="ip-tags "><li>System integration</li><li>Software and AI</li><li>Engineering and R&amp;D</li></ul></dd><dt>Evidenced location</dt><dd>Vitoria-Gasteiz, Araba, Spain (provider contact address)</dd><dt>Service coverage</dt><dd><span class="na" title="Not established in the reviewed sources">Not established in reviewed sources</span></dd></dl><h3>What they deliver</h3><dl class="kv"><dt>Services</dt><dd>End-to-end intralogistics engineering; integration of storage, AMR/AGV and robots; WMS/WES software; humanoid application development and experimentation<ul class="ip-tags "><li>Integration and commissioning</li><li>Software and AI development</li><li>Maintenance and support</li></ul></dd><dt>Humanoid platforms</dt><dd><span class="na" title="Not established in the reviewed sources">Not established in reviewed sources</span></dd><dt>Sectors</dt><dd>Manufacturing; logistics; distribution and retail; e-commerce; food and beverage; automotive; pharmaceutical; 3PL<ul class="ip-tags "><li>Manufacturing and industry</li><li>Warehousing and logistics</li><li>Retail, hospitality and reception</li></ul></dd><dt>Software stack</dt><dd>Own intralogistics management, execution and orchestration software; WMS/WES</dd><dt>Teleoperation and data</dt><dd><span class="na" title="Not established in the reviewed sources">Not established in reviewed sources</span></dd><dt>Support</dt><dd>Real-time monitoring and predictive maintenance listed for industrial IoT systems; humanoid-specific support not published</dd><dt>Delivery model</dt><dd>Turnkey integration offering; humanoid project delivery terms not published</dd><dt>Pricing</dt><dd><span class="na" title="Not established in the reviewed sources">Humanoid integration project price not published in reviewed sources</span></dd></dl><h3>Humanoid evidence</h3><dl class="kv"><dt>Humanoid claim status</dt><dd>Explicit humanoid and Physical AI application work</dd><dt>Evidence stage</dt><dd>Provider-described offering and experimentation; delivered humanoid project not established</dd><dt>Humanoid project</dt><dd><span class="na" title="Not established in the reviewed sources">Not established in reviewed sources</span></dd><dt>Verification</dt><dd>Provider offering and association profile reviewed; service capability and project outcomes not independently validated</dd><dt>Limitations</dt><dd>Existing intralogistics expertise does not demonstrate a completed humanoid deployment, a supported humanoid model, service territory or performance result. Industrial humanoid work remains at the evidence stage stated by the provider.</dd></dl><h3>Record</h3><dl class="kv"><dt>Catalogue status</dt><dd>Humanoid-specific provider</dd><dt>Selection basis</dt><dd>Explicit humanoid offering or development work in primary provider sources; association membership used for discovery only</dd><dt>Source dates</dt><dd>Undated provider pages and association profile; reviewed 2026-12-14</dd><dt>Reviewed</dt><dd>2026-12-15</dd><dt>Provider id</dt><dd>int_e3r_automation</dd></dl>
 <h3 id="capabilities">Capabilities from linked sources</h3>
 <p class="dim">1 statement, each from one source with its locator and check date. Offered is not delivered; a statement is not verified performance or a verified service territory. Delivery role stated: Lead or system integration (none in done project work).</p>
@@ -83,7 +103,7 @@
 
 
 <section id="company-sources"><h2>Sources</h2><ul class="sources"><li><a href="https://e3rautomation.com/" rel="noopener noreferrer">https://e3rautomation.com/</a></li><li><a href="https://anima-humanoides.es/asociados/e3r-automation-systems" rel="noopener noreferrer">https://anima-humanoides.es/asociados/e3r-automation-systems</a></li><li><a href="https://e3rautomation.com/tecnologia" rel="noopener noreferrer">https://e3rautomation.com/tecnologia</a></li></ul></section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-23T16:20:25.939Z), the public summary of every deployment case (snapshot 2026-12-23T18:17:46.708Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-15). No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-31T13:44:03.000Z), the public summary of every deployment case (snapshot 2026-12-30T12:05:18.779Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-31). No corporate data is added.</p>
 </article>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>

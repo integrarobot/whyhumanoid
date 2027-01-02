@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-23T16:20:25.939Z (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-23T16:20:25.939Z",
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-31T13:44:03.000Z (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-31T13:44:03.000Z",
   "record_count": 273,
   "verified_import": {
-    "environment": "workbook export",
-    "snapshot": "2026-12-23T16:20:25.939Z",
-    "import_run": "workbook export of 2026-12-23T16:20:25.939Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
+    "environment": "production",
+    "snapshot": "2026-12-31T13:44:03.000Z",
+    "import_run": "https://github.com/integrarobot/whyhumanoid/actions/runs/52975301419",
     "updated": [
       {
         "id": 1,
@@ -4973,6 +4973,26 @@
       {
         "id": 133,
         "field": "Sources / checked"
+      },
+      {
+        "id": 1,
+        "field": "Software"
+      },
+      {
+        "id": 1,
+        "field": "Model checked"
+      },
+      {
+        "id": 1,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 1,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 1,
+        "field": "Buyer checks"
       }
     ],
     "inserted": [
@@ -5666,12 +5686,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "3582a3357081845caa4e1b3841ca17959f9430598302b1750d1b3aaf33ed2d06",
-      "bytes": 775320
+      "sha256": "9939e31f16ceb5b9317153651c9ca295610393c286dade521c6d7421dc3c4062",
+      "bytes": 777182
     },
     "humanoids-catalogue.csv": {
-      "sha256": "3d0f8aef17e529228514c5c43d23be931a6351de9b220b5b3905624fc34260ba",
-      "bytes": 581121
+      "sha256": "533b4ebf7056f94e5374b969161b8127525949321756cf452bc9e17b6125cc2f",
+      "bytes": 582990
     }
   }
 }

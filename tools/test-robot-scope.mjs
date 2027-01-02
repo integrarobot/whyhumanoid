@@ -36,6 +36,19 @@ test('a customer-assistance source term uses the existing interaction filter wit
   assert.equal(entry.status.key, 'unc');
   assert(entry.robots.every((r) => r.page === null && r.other_robots_model_id === null));
   assert.deepEqual(cases[0].tasks, ['Customer assistance']);
+  for (const [task, expected] of [
+    ['Production automation', []], ['Inventory scanning', ['inspect']], ['Industrial inspection', ['inspect']],
+    ['Last mile delivery', ['deliver']], ['Crop treatment', ['cultivate']], ['Vineyard weeding', ['cultivate']],
+    ...['Metal finishing', 'Fruit harvesting', 'Meal preparation', 'Overhead drilling', 'Surgical assistance'].map((t) => [t, ['manipulate']]),
+  ]) {
+    const sample = { ...options, cases: structuredClone(cases) };
+    sample.cases[0].tasks = [task];
+    const snapshot = buildRobotScope(sample);
+    assert.deepEqual(robotScopeProblems(snapshot), []);
+    const found = snapshot.entries.find((e) => e.entry_id === 'fx_dep_assistance');
+    assert.deepEqual(found.tasks.map((t) => t.key), expected);
+    assert.deepEqual(sample.cases[0].tasks, [task]);
+  }
   const unknown = { ...options, cases: structuredClone(cases) };
   unknown.cases[0].tasks = ['Unmapped fictional task'];
   assert(robotScopeProblems(buildRobotScope(unknown)).some((message) => message.includes('Invalid task')));

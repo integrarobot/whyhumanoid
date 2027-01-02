@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>All robots deployments: 438 cases by task, family, sector, country and status · whyhumanoid</title>
-<meta name="description" content="All 438 deployment cases once, humanoid or not, from Deployments and the Other Robots atlas, filterable by task, family, sector, country and status. Free.">
+<title>All robots deployments: 477 cases by task, family, sector, country and status · whyhumanoid</title>
+<meta name="description" content="All 477 deployment cases once, humanoid or not, from Deployments and the Other Robots atlas, filterable by task, family, sector, country and status. Free.">
 <link rel="canonical" href="https://whyhumanoid.com/deployments/all-robots/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="whyhumanoid">
 <meta property="og:url" content="https://whyhumanoid.com/deployments/all-robots/">
-<meta property="og:title" content="All robots deployments: 438 cases by task, family, sector, country and status · whyhumanoid">
-<meta property="og:description" content="All 438 deployment cases once, humanoid or not, from Deployments and the Other Robots atlas, filterable by task, family, sector, country and status. Free.">
+<meta property="og:title" content="All robots deployments: 477 cases by task, family, sector, country and status · whyhumanoid">
+<meta property="og:description" content="All 477 deployment cases once, humanoid or not, from Deployments and the Other Robots atlas, filterable by task, family, sector, country and status. Free.">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=188a1df99a">
 <link rel="stylesheet" href="/assets/robot-scope.css?v=01f6fab29e">
@@ -41,26 +43,37 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/deployments/">Deployments</a> <span aria-hidden="true">/</span> <span aria-current="page">All robots</span></nav>
 <article class="entity">
 <p class="kicker">Deployments · by robot type</p>
-<h1>All robots <em>· 438 cases</em></h1>
+<h1>All robots <em>· 477 cases</em></h1>
 <p class="lede">Every deployment case once, humanoid or not: the Deployments cases and the cases of the Other Robots atlas that are not already a Deployments case.</p>
 <nav class="rs-entries" aria-label="Deployments by robot type"><ul>
-<li class="rs-on"><a href="/deployments/all-robots/" aria-current="page"><b>All robots</b> <span class="rs-n">438</span><span class="rs-t">Every case once: 410 Deployments cases and 28 cases from the Other Robots atlas</span></a></li>
-<li><a href="/deployments/humanoids/"><b>Humanoids</b> <span class="rs-n">158</span><span class="rs-t">Cases with a humanoid robot</span></a></li>
-<li><a href="/deployments/other-robots/"><b>Other robots</b> <span class="rs-n">154</span><span class="rs-t">Cases with specialised robots, mobile manipulators, quadrupeds, drones and other systems</span></a></li>
-</ul><p class="dim rs-note">3 cases are in both Humanoids and Other robots and counted once in All robots. 129 cases have no documented robot type yet: they are counted in All robots only. 2 Other Robots cases name an existing Deployments case and are shown as that case.</p></nav>
+<li class="rs-on"><a href="/deployments/all-robots/" aria-current="page"><b>All robots</b> <span class="rs-n">477</span><span class="rs-t">Expanded atlas · 449 distinct Deployments cases plus 28 found only in Other Robots. Already linked cases are counted once.</span></a></li>
+<li><a href="/deployments/humanoids/"><b>Humanoids</b> <span class="rs-n">173</span><span class="rs-t">Cases with a humanoid robot</span></a></li>
+<li><a href="/deployments/other-robots/"><b>Other robots</b> <span class="rs-n">177</span><span class="rs-t">Cases with specialised robots, mobile manipulators, quadrupeds, drones and other systems</span></a></li>
+</ul><p class="dim rs-note">3 cases are in both Humanoids and Other robots and counted once in All robots. 130 cases have no documented robot type yet: they are counted in All robots only. 2 Other Robots cases name an existing Deployments case and are shown as that case.</p></nav>
 <p class="caveat">Records are claims as their sources state them, not facts verified by whyhumanoid. Each case says why it has its robot type: <b>documented</b> (a catalogue relation, a reviewed programme or an Other Robots case) or a <b>reading</b> of the robot name as recorded. A case without either is not given a type. Status and task keep each source's own words. The full detail of every Deployments case and every Other Robots case is free.</p>
-<section class="dc-sec" id="cases" aria-labelledby="rs-cases-h"><h2 id="rs-cases-h">All robots: <span id="rs-total">438</span> cases</h2>
+<section class="dc-sec" id="cases" aria-labelledby="rs-cases-h"><h2 id="rs-cases-h">All robots: <span id="rs-total">477</span> cases</h2>
 <form class="dc-filters" id="rs-filters" hidden role="search" aria-label="Filter the cases">
 <label class="dcf dcf-q"><span>Company or robot</span><input type="search" name="q" autocomplete="off" placeholder="e.g. Spot, GXO, Digit"></label>
-<label class="dcf"><span>Task</span><select name="task"><option value="">Any task</option><option value="transport">Transport (35)</option><option value="manipulate">Manipulate (53)</option><option value="clean">Clean (2)</option><option value="inspect">Inspect (6)</option><option value="deliver">Deliver (3)</option><option value="interact">Guide and interact (1)</option><option value="material_handling">Material handling (143)</option><option value="machine_tending">Machine tending (24)</option><option value="internal_transport">Internal transport (29)</option><option value="assembly">Assembly (16)</option><option value="grinding">Grinding (2)</option><option value="not_specified">Task not specified in the sources (202)</option></select></label>
-<label class="dcf"><span>Family</span><select name="family"><option value="">Any family</option><option value="humanoid">Humanoids (158)</option><option value="transport-logistics">Transport &amp; Logistics Robots (15)</option><option value="arms-workcells">Robot Arms &amp; Workcells (21)</option><option value="mobile-manipulators">Mobile Manipulators (24)</option><option value="service-robots">Service Robots (7)</option><option value="legged-inspection">Legged &amp; Inspection Robots (72)</option><option value="drones-delivery">Drones &amp; Delivery Robots (5)</option><option value="underwater-robots">Underwater robots (3)</option><option value="industrial-robot">Industrial robots (4)</option><option value="construction-machinery">Construction machinery (4)</option></select></label>
-<label class="dcf"><span>Sector</span><select name="sector"><option value="">Any sector</option><option value="aerospace">Aerospace (1)</option><option value="aerospace_defense">Aerospace defense (2)</option><option value="aerospace_manufacturing">Aerospace manufacturing (1)</option><option value="agriculture">Agriculture (5)</option><option value="air_cargo">Air cargo (1)</option><option value="apparel_manufacturing">Apparel manufacturing (7)</option><option value="appliance_manufacturing">Appliance manufacturing (1)</option><option value="automotive">Automotive (3)</option><option value="automotive_components">Automotive components (8)</option><option value="automotive_manufacturing">Automotive manufacturing (36)</option><option value="battery_manufacturing">Battery manufacturing (3)</option><option value="chemicals">Chemicals (1)</option><option value="cleaning">Cleaning (2)</option><option value="commercial_services">Commercial services (1)</option><option value="construction">Construction (7)</option><option value="consumer_electronics_manufacturing">Consumer electronics manufacturing (2)</option><option value="contract_logistics">Contract logistics (1)</option><option value="data_centres">Data centres (2)</option><option value="domestic">Domestic (1)</option><option value="domestic_services">Domestic services (1)</option><option value="ecommerce_logistics">Ecommerce logistics (2)</option><option value="education">Education (3)</option><option value="electricity_transmission">Electricity transmission (3)</option><option value="electronics_manufacturing">Electronics manufacturing (7)</option><option value="emergency_services">Emergency services (3)</option><option value="energy">Energy (15)</option><option value="energy_utilities">Energy utilities (3)</option><option value="environment">Environment (1)</option><option value="events">Events (1)</option><option value="facilities_management">Facilities management (1)</option><option value="financial_services">Financial services (1)</option><option value="food_and_beverage">Food and beverage (3)</option><option value="food_manufacturing">Food manufacturing (1)</option><option value="food_processing">Food processing (1)</option><option value="food_service">Food service (8)</option><option value="foodservice_packaging_manufacturing">Foodservice packaging manufacturing (1)</option><option value="footwear_manufacturing">Footwear manufacturing (3)</option><option value="forestry">Forestry (3)</option><option value="healthcare">Healthcare (17)</option><option value="home">Home (1)</option><option value="hospitality">Hospitality (6)</option><option value="hospitality_and_entertainment">Hospitality and entertainment (1)</option><option value="hospitality_and_property">Hospitality and property (1)</option><option value="hospitality_foodservice">Hospitality foodservice (1)</option><option value="industrial_inspection">Industrial inspection (4)</option><option value="infrastructure">Infrastructure (2)</option><option value="logistics">Logistics (89)</option><option value="logistics_technology">Logistics technology (1)</option><option value="manufacturing">Manufacturing (55)</option><option value="maritime">Maritime (2)</option><option value="marketing">Marketing (1)</option><option value="metal_casting">Metal casting (2)</option><option value="mining">Mining (2)</option><option value="multiple">Multiple (6)</option><option value="nuclear">Nuclear (3)</option><option value="pharmaceuticals">Pharmaceuticals (1)</option><option value="pharmacy_retail">Pharmacy retail (7)</option><option value="postal_logistics">Postal logistics (1)</option><option value="poultry_farming">Poultry farming (1)</option><option value="promotional_products">Promotional products (1)</option><option value="property_management">Property management (2)</option><option value="public_safety">Public safety (1)</option><option value="public_services">Public services (4)</option><option value="railway">Railway (2)</option><option value="research">Research (13)</option><option value="retail">Retail (23)</option><option value="retail_logistics">Retail logistics (9)</option><option value="robot_manufacturing">Robot manufacturing (2)</option><option value="robotics_manufacturing">Robotics manufacturing (1)</option><option value="robotics_research">Robotics research (2)</option><option value="semiconductor_manufacturing">Semiconductor manufacturing (8)</option><option value="semiconductors">Semiconductors (1)</option><option value="shipbuilding">Shipbuilding (3)</option><option value="social_assistance">Social assistance (6)</option><option value="sports">Sports (1)</option><option value="steel">Steel (1)</option><option value="technical_textiles">Technical textiles (1)</option><option value="textile_distribution">Textile distribution (1)</option><option value="tourism">Tourism (1)</option><option value="transport">Transport (1)</option></select></label>
-<label class="dcf"><span>Country</span><select name="country"><option value="">Any country</option><option value="Australia">Australia (2)</option><option value="Austria">Austria (3)</option><option value="Belgium">Belgium (2)</option><option value="Brazil">Brazil (2)</option><option value="Canada">Canada (3)</option><option value="China">China (102)</option><option value="Czechia">Czechia (2)</option><option value="Finland">Finland (1)</option><option value="France">France (10)</option><option value="Germany">Germany (32)</option><option value="Hungary">Hungary (1)</option><option value="Indonesia">Indonesia (1)</option><option value="Ireland">Ireland (1)</option><option value="Italy">Italy (5)</option><option value="Japan">Japan (12)</option><option value="Malaysia">Malaysia (3)</option><option value="Malta">Malta (1)</option><option value="Multiple countries (not named)">Multiple countries (not named) (15)</option><option value="Netherlands">Netherlands (3)</option><option value="Norway">Norway (3)</option><option value="Not disclosed or not confirmed">Not disclosed or not confirmed (70)</option><option value="Poland">Poland (3)</option><option value="Singapore">Singapore (3)</option><option value="South Africa">South Africa (1)</option><option value="South Korea">South Korea (12)</option><option value="Spain">Spain (5)</option><option value="Sweden">Sweden (3)</option><option value="Switzerland">Switzerland (3)</option><option value="Tunisia">Tunisia (1)</option><option value="United Arab Emirates">United Arab Emirates (1)</option><option value="United Kingdom">United Kingdom (6)</option><option value="United States">United States (131)</option><option value="Uruguay">Uruguay (1)</option></select></label>
-<label class="dcf"><span>Status</span><select name="status"><option value="">Any status</option><option value="op">In operation (95)</option><option value="pilot">Pilot or trial (150)</option><option value="ann">Announced (59)</option><option value="unc">Unconfirmed (98)</option><option value="research">Research (1)</option><option value="undated">Source date unknown (35)</option></select></label>
+<label class="dcf"><span>Task</span><select name="task"><option value="">Any task</option><option value="transport">Transport (37)</option><option value="manipulate">Manipulate (61)</option><option value="clean">Clean (2)</option><option value="inspect">Inspect (10)</option><option value="deliver">Deliver (4)</option><option value="interact">Guide and interact (4)</option><option value="cultivate">Seed, weed and treat crops (2)</option><option value="material_handling">Material handling (149)</option><option value="machine_tending">Machine tending (24)</option><option value="internal_transport">Internal transport (31)</option><option value="assembly">Assembly (17)</option><option value="grinding">Grinding (2)</option><option value="not_specified">Task not specified in the sources (215)</option></select></label>
+<label class="dcf"><span>Family</span><select name="family"><option value="">Any family</option><option value="humanoid">Humanoids (173)</option><option value="transport-logistics">Transport &amp; Logistics Robots (18)</option><option value="arms-workcells">Robot Arms &amp; Workcells (29)</option><option value="mobile-manipulators">Mobile Manipulators (30)</option><option value="service-robots">Service Robots (9)</option><option value="legged-inspection">Legged &amp; Inspection Robots (73)</option><option value="drones-delivery">Drones &amp; Delivery Robots (7)</option><option value="underwater-robots">Underwater robots (3)</option><option value="industrial-robot">Industrial robots (4)</option><option value="construction-machinery">Construction machinery (5)</option></select></label>
+<label class="dcf"><span>Sector</span><select name="sector"><option value="">Any sector</option><option value="aerospace">Aerospace (2)</option><option value="aerospace_defense">Aerospace defense (2)</option><option value="aerospace_manufacturing">Aerospace manufacturing (1)</option><option value="agriculture">Agriculture (8)</option><option value="air_cargo">Air cargo (1)</option><option value="apparel_manufacturing">Apparel manufacturing (7)</option><option value="appliance_manufacturing">Appliance manufacturing (1)</option><option value="automotive">Automotive (4)</option><option value="automotive_components">Automotive components (8)</option><option value="automotive_manufacturing">Automotive manufacturing (37)</option><option value="battery_manufacturing">Battery manufacturing (3)</option><option value="chemicals">Chemicals (1)</option><option value="cleaning">Cleaning (2)</option><option value="commercial_services">Commercial services (1)</option><option value="construction">Construction (8)</option><option value="consumer_electronics_manufacturing">Consumer electronics manufacturing (2)</option><option value="contract_logistics">Contract logistics (1)</option><option value="culture">Culture (3)</option><option value="data_centres">Data centres (2)</option><option value="domestic">Domestic (1)</option><option value="domestic_services">Domestic services (1)</option><option value="ecommerce_logistics">Ecommerce logistics (2)</option><option value="education">Education (4)</option><option value="electricity_transmission">Electricity transmission (6)</option><option value="electronics_manufacturing">Electronics manufacturing (7)</option><option value="emergency_services">Emergency services (3)</option><option value="energy">Energy (16)</option><option value="energy_utilities">Energy utilities (3)</option><option value="environment">Environment (1)</option><option value="events">Events (1)</option><option value="facilities_management">Facilities management (1)</option><option value="financial_services">Financial services (1)</option><option value="food_and_beverage">Food and beverage (3)</option><option value="food_manufacturing">Food manufacturing (1)</option><option value="food_processing">Food processing (1)</option><option value="food_service">Food service (11)</option><option value="foodservice_packaging_manufacturing">Foodservice packaging manufacturing (1)</option><option value="footwear_manufacturing">Footwear manufacturing (3)</option><option value="forestry">Forestry (3)</option><option value="healthcare">Healthcare (29)</option><option value="home">Home (1)</option><option value="hospitality">Hospitality (6)</option><option value="hospitality_and_entertainment">Hospitality and entertainment (1)</option><option value="hospitality_and_property">Hospitality and property (1)</option><option value="hospitality_foodservice">Hospitality foodservice (1)</option><option value="industrial_inspection">Industrial inspection (4)</option><option value="infrastructure">Infrastructure (2)</option><option value="logistics">Logistics (93)</option><option value="logistics_technology">Logistics technology (1)</option><option value="manufacturing">Manufacturing (55)</option><option value="maritime">Maritime (2)</option><option value="marketing">Marketing (1)</option><option value="metal_casting">Metal casting (2)</option><option value="mining">Mining (2)</option><option value="multiple">Multiple (6)</option><option value="nuclear">Nuclear (3)</option><option value="pharmaceuticals">Pharmaceuticals (1)</option><option value="pharmacy_retail">Pharmacy retail (7)</option><option value="postal_logistics">Postal logistics (1)</option><option value="poultry_farming">Poultry farming (1)</option><option value="promotional_products">Promotional products (1)</option><option value="property_management">Property management (2)</option><option value="public_safety">Public safety (1)</option><option value="public_services">Public services (4)</option><option value="railway">Railway (2)</option><option value="recycling">Recycling (1)</option><option value="research">Research (13)</option><option value="retail">Retail (25)</option><option value="retail_logistics">Retail logistics (9)</option><option value="robot_manufacturing">Robot manufacturing (2)</option><option value="robotics_manufacturing">Robotics manufacturing (1)</option><option value="robotics_research">Robotics research (4)</option><option value="semiconductor_manufacturing">Semiconductor manufacturing (8)</option><option value="semiconductors">Semiconductors (1)</option><option value="shipbuilding">Shipbuilding (3)</option><option value="social_assistance">Social assistance (6)</option><option value="sports">Sports (1)</option><option value="steel">Steel (1)</option><option value="technical_textiles">Technical textiles (1)</option><option value="textile_distribution">Textile distribution (1)</option><option value="tourism">Tourism (1)</option><option value="transport">Transport (1)</option></select></label>
+<label class="dcf"><span>Country</span><select name="country"><option value="">Any country</option><option value="Australia">Australia (2)</option><option value="Austria">Austria (3)</option><option value="Belgium">Belgium (3)</option><option value="Brazil">Brazil (2)</option><option value="Canada">Canada (3)</option><option value="China">China (107)</option><option value="Czech Republic">Czech Republic (1)</option><option value="Czechia">Czechia (2)</option><option value="Finland">Finland (2)</option><option value="France">France (11)</option><option value="Germany">Germany (39)</option><option value="Hungary">Hungary (1)</option><option value="Indonesia">Indonesia (1)</option><option value="Ireland">Ireland (1)</option><option value="Italy">Italy (6)</option><option value="Japan">Japan (12)</option><option value="Malaysia">Malaysia (3)</option><option value="Malta">Malta (1)</option><option value="Multiple countries (not named)">Multiple countries (not named) (15)</option><option value="Netherlands">Netherlands (5)</option><option value="Norway">Norway (4)</option><option value="Not disclosed or not confirmed">Not disclosed or not confirmed (71)</option><option value="Poland">Poland (3)</option><option value="Singapore">Singapore (3)</option><option value="South Africa">South Africa (1)</option><option value="South Korea">South Korea (12)</option><option value="Spain">Spain (11)</option><option value="Sweden">Sweden (3)</option><option value="Switzerland">Switzerland (4)</option><option value="Taiwan">Taiwan (3)</option><option value="Tunisia">Tunisia (1)</option><option value="United Arab Emirates">United Arab Emirates (1)</option><option value="United Kingdom">United Kingdom (13)</option><option value="United States">United States (132)</option><option value="Uruguay">Uruguay (1)</option></select></label>
+<label class="dcf"><span>Status</span><select name="status"><option value="">Any status</option><option value="op">In operation (107)</option><option value="pilot">Pilot or trial (169)</option><option value="ann">Announced (62)</option><option value="unc">Unconfirmed (100)</option><option value="research">Research (1)</option><option value="undated">Source date unknown (38)</option></select></label>
 <button type="reset" class="dcf-clear">Clear</button>
 <p class="dcf-count" id="rs-count" role="status" aria-live="polite"></p>
 </form>
@@ -266,7 +279,7 @@
 <p class="rs-links"><a href="/deployments/humanoid-siemens-erlangen-2026/">Deployments case</a> <span class="dim">(10 records, 4 sources, reported by the customer or operator)</span> · <a href="/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/">HMND 01 (Alpha Wheeled / Bipedal) by The Humanoid</a></p>
 </li><li class="dc rs-item" id="humanoid-schaeffler-global-2026" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="manufacturing" data-country="Multiple countries (not named)" data-status="ann" data-text="schaeffler group · humanoid hmnd 01 alpha wheeled schaeffler group humanoid hmnd 01 alpha wheeled hmnd 01 (alpha wheeled / bipedal) by the humanoid humanoid hmnd 01 alpha wheeled not disclosed">
 <h3 class="dc-h rs-h"><a href="/deployments/humanoid-schaeffler-global-2026/">Schaeffler Group · Humanoid HMND 01 Alpha Wheeled</a></h3>
-<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st ann">Announced (planned or agreed)</span> <span class="dim">as of 13 May 2026 · Deployments</span></p>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st ann">Announced (planned or agreed)</span> <span class="dim">as of 23 Dec 2026 · Deployments</span></p>
 <div class="rs-body">
 <div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Humanoid HMND 01 Alpha Wheeled</li></ul></div>
 <dl class="dc-kv rs-facts">
@@ -277,13 +290,13 @@
 </dl>
 </div>
 <p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(documented)</span>.</p>
-<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (3 records)</summary>
 <p><span class="rs-lbl">Organisations as recorded</span> Schaeffler Group</p>
 <p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>HMND 01 Alpha Wheeled</b> <span class="dim">by</span> Humanoid<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Announced (planned or agreed)</li><li><b><a href="/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/">HMND 01 (Alpha Wheeled / Bipedal) by The Humanoid</a></b><br><span class="dim">Type:</span> Humanoid (documented) · <span class="dim">Family:</span> Humanoids · catalogue robot linked to the case</li></ul>
 <p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Case type documented by a relation to a Humanoids catalogue robot. Family: Humanoids.</p>
-<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>HMND 01 Alpha Wheeled</b> <span class="dim">by</span> Humanoid<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/" rel="noopener">Humanoid Secures Landmark Deal with Schaeffler to Deploy Thousands of Humanoid Robots</a>, Humanoid (13 May 2026)</li></ol>
-<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li></ul></details><a class="ev-mini" href="/deployments/humanoid-schaeffler-global-2026/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
-<p class="rs-links"><a href="/deployments/humanoid-schaeffler-global-2026/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span> · <a href="/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/">HMND 01 (Alpha Wheeled / Bipedal) by The Humanoid</a></p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>HMND 01 Alpha Wheeled</b> <span class="dim">by</span> Humanoid<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/" rel="noopener">Humanoid Secures Landmark Deal with Schaeffler to Deploy Thousands of Humanoid Robots</a>, Humanoid (13 May 2026)</li><li><b>HMND 01 Alpha Wheeled</b> <span class="dim">by</span> Humanoid<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/" rel="noopener">Europe bets on factory know-how in AI robot race against US, China</a>, Reuters (23 Dec 2026)</li><li><b>HMND 01 Alpha Wheeled</b> <span class="dim">by</span> Humanoid<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/" rel="noopener">Europe bets on factory know-how in AI robot race against US, China</a>, Reuters (23 Dec 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li></ul></details><a class="ev-mini" href="/deployments/humanoid-schaeffler-global-2026/#evidence-chart"><svg class="ev-dots" width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/><circle cx="18" cy="7" r="3.8" class="ev-fill"/></svg><span>2 sources · 3 records</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/humanoid-schaeffler-global-2026/">Deployments case</a> <span class="dim">(3 records, 2 sources, reported by the media)</span> · <a href="/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/">HMND 01 (Alpha Wheeled / Bipedal) by The Humanoid</a></p>
 </li><li class="dc rs-item" id="schaeffler-multi-oem-factories" data-scopes="humanoid" data-tasks="material_handling" data-families="humanoid" data-sector="manufacturing" data-country="Germany|Multiple countries (not named)" data-status="ann" data-text="schaeffler group · multiple / not disclosed humanoid systems schaeffler group multiple / not disclosed humanoid systems multiple / not disclosed humanoid systems not disclosed">
 <h3 class="dc-h rs-h"><a href="/deployments/schaeffler-multi-oem-factories/">Schaeffler Group · Multiple / not disclosed Humanoid systems</a></h3>
 <p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st ann">Announced (planned or agreed)</span> <span class="dim">as of 28 Jul 2026 · Deployments</span></p>
@@ -982,13 +995,13 @@
 </dl>
 </div>
 <p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(documented)</span>. <span class="rs-note2">Records cover different stages.</span></p>
-<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (6 records)</summary>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (9 records)</summary>
 <p><span class="rs-lbl">Organisations as recorded</span> Hyundai Motor Group</p>
 <p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Testing or demonstration; Announced (planned or agreed); Pilot</li><li><b><a href="/humanoids/boston-dynamics-atlas-industrial-electric-16/">Atlas (industrial electric) by Boston Dynamics</a></b><br><span class="dim">Type:</span> Humanoid (documented) · <span class="dim">Family:</span> Humanoids · catalogue robot linked to the case</li></ul>
 <p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Case type documented by a relation to a Humanoids catalogue robot; a Humanoids catalogue family, generation not stated; a reviewed programme family. Family: Humanoids.</p>
-<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Production version (CES 2026) · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.therobotreport.com/boston-dynamics-opens-metaplant-application-center-train-atlas-humanoid-robots/" rel="noopener">Boston Dynamics opens Metaplant Application Center to train Atlas humanoid robots</a>, The Robot Report (21 Sep 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Production version (CES 2026) · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://www.automotiveworld.com/news/boston-dynamics-opens-atlas-training-hub-at-hyundai-plant/" rel="noopener">Boston Dynamics opens Atlas training hub at Hyundai plant</a>, Automotive World (Sep 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Production version (CES 2026) · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/" rel="noopener">Boston Dynamics Opens Robotics Metaplant Application Center to Train Humanoid Robots for Manufacturing Tasks</a>, Boston Dynamics (21 Sep 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Production version (CES 2026) · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://biz.heraldcorp.com/article/10889831" rel="noopener">Atlas lifts tires, walks factory floor in Boston Dynamics training video</a>, The Herald Business (1 Oct 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://x.com/BostonDynamics/status/2133216674631303508" rel="noopener">Boston Dynamics on X: Atlas end-to-end sequencing proof of concept at HMGMA</a>, Boston Dynamics (16 Dec 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://bostondynamics.com/webinars/end-to-end-sequencing-at-the-hyundai-metaplant/" rel="noopener">End-to-End Sequencing at HMGMA</a>, Boston Dynamics</li></ol>
-<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record names a Humanoids catalogue robot family, generation not stated</li><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: Reviewed programme family (Deployment Programs)</li></ul></details><a class="ev-mini" href="/deployments/bd-atlas-hmgma-rmac-2026/#evidence-chart"><svg class="ev-dots" width="72" height="14" viewBox="0 0 72 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/><circle cx="18" cy="7" r="3.8" class="ev-fill"/><circle cx="30" cy="7" r="3.8" class="ev-fill"/><circle cx="42" cy="7" r="3.8" class="ev-fill"/><circle cx="54" cy="7" r="3.8" class="ev-fill"/><circle cx="66" cy="7" r="3.8" class="ev-open"/></svg><span>6 sources · 6 records</span><b>View chart ↗</b></a>
-<p class="rs-links"><a href="/deployments/bd-atlas-hmgma-rmac-2026/">Deployments case</a> <span class="dim">(6 records, 6 sources, reported by the vendor)</span> · <a href="/humanoids/boston-dynamics-atlas-industrial-electric-16/">Atlas (industrial electric) by Boston Dynamics</a></p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Production version (CES 2026) · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.therobotreport.com/boston-dynamics-opens-metaplant-application-center-train-atlas-humanoid-robots/" rel="noopener">Boston Dynamics opens Metaplant Application Center to train Atlas humanoid robots</a>, The Robot Report (21 Sep 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Production version (CES 2026) · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://www.automotiveworld.com/news/boston-dynamics-opens-atlas-training-hub-at-hyundai-plant/" rel="noopener">Boston Dynamics opens Atlas training hub at Hyundai plant</a>, Automotive World (Sep 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Production version (CES 2026) · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/" rel="noopener">Boston Dynamics Opens Robotics Metaplant Application Center to Train Humanoid Robots for Manufacturing Tasks</a>, Boston Dynamics (21 Sep 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Production version (CES 2026) · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://biz.heraldcorp.com/article/10889831" rel="noopener">Atlas lifts tires, walks factory floor in Boston Dynamics training video</a>, The Herald Business (1 Oct 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://x.com/BostonDynamics/status/2133216674631303508" rel="noopener">Boston Dynamics on X: Atlas end-to-end sequencing proof of concept at HMGMA</a>, Boston Dynamics (16 Dec 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://bostondynamics.com/webinars/end-to-end-sequencing-at-the-hyundai-metaplant/" rel="noopener">End-to-End Sequencing at HMGMA</a>, Boston Dynamics</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/" rel="noopener">Actions and Agents for Long-Horizon Work</a>, Boston Dynamics (16 Dec 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/" rel="noopener">Actions and Agents for Long-Horizon Work</a>, Boston Dynamics (16 Dec 2026)</li><li><b>Atlas</b> <span class="dim">by</span> Boston Dynamics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/" rel="noopener">Actions and Agents for Long-Horizon Work</a>, Boston Dynamics (16 Dec 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record names a Humanoids catalogue robot family, generation not stated</li><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: Reviewed programme family (Deployment Programs)</li></ul></details><a class="ev-mini" href="/deployments/bd-atlas-hmgma-rmac-2026/#evidence-chart"><svg class="ev-dots" width="84" height="14" viewBox="0 0 84 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/><circle cx="18" cy="7" r="3.8" class="ev-fill"/><circle cx="30" cy="7" r="3.8" class="ev-fill"/><circle cx="42" cy="7" r="3.8" class="ev-fill"/><circle cx="54" cy="7" r="3.8" class="ev-fill"/><circle cx="66" cy="7" r="3.8" class="ev-fill"/><circle cx="78" cy="7" r="3.8" class="ev-open"/></svg><span>7 sources · 9 records</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/bd-atlas-hmgma-rmac-2026/">Deployments case</a> <span class="dim">(9 records, 7 sources, reported by the vendor)</span> · <a href="/humanoids/boston-dynamics-atlas-industrial-electric-16/">Atlas (industrial electric) by Boston Dynamics</a></p>
 </li><li class="dc rs-item" id="ubtech-walker-s2-airbus-2026" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="aerospace_manufacturing" data-country="Not disclosed or not confirmed" data-status="pilot" data-text="airbus · ubtech walker s2 airbus ubtech walker s2 walker s2 by ubtech ubtech walker s2 not disclosed">
 <h3 class="dc-h rs-h"><a href="/deployments/ubtech-walker-s2-airbus-2026/">Airbus · UBTech Walker S2</a></h3>
 <p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 21 Jan 2026 · Deployments</span></p>
@@ -1594,7 +1607,7 @@
 <p class="rs-links"><a href="/deployments/robotera-chinapost-guangdong-2026/">Deployments case</a> <span class="dim">(4 records, 4 sources, reported by the media)</span> · <a href="/humanoids/robotera-m7-237/">M7 by Robotera</a></p>
 </li><li class="dc rs-item" id="robotera-chinapost-hangzhou" data-scopes="humanoid" data-tasks="material_handling" data-families="humanoid" data-sector="logistics" data-country="China" data-status="pilot" data-text="china post hangzhou postal district center · robotera; robotera star m7 (星动m7) china post hangzhou postal district center robotera robotera star m7 (星动m7) m7 by robotera not disclosed star m7 (星动m7)">
 <h3 class="dc-h rs-h"><a href="/deployments/robotera-chinapost-hangzhou/">China Post Hangzhou Postal District Center · Robotera; Robotera Star M7 (星动M7)</a></h3>
-<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 26 Nov 2026 · Deployments</span></p>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 14 Dec 2026 · Deployments</span></p>
 <div class="rs-body">
 <div class="rs-robots"><p class="rs-lbl">Robots</p><ul class="rs-names"><li>Not disclosed</li><li>Star M7 (星动M7)</li></ul></div>
 <dl class="dc-kv rs-facts">
@@ -1605,13 +1618,13 @@
 </dl>
 </div>
 <p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(documented)</span>. <span class="rs-note2">Records cover different stages.</span></p>
-<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (5 records)</summary>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (8 records)</summary>
 <p><span class="rs-lbl">Organisations as recorded</span> China Post Hangzhou Postal District Center</p>
 <p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Operation claimed by the vendor, unconfirmed; Testing or demonstration</li><li><b>Star M7 (星动M7)</b> <span class="dim">by</span> Robotera<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Testing or demonstration</li><li><b>Robotera</b><br><span class="dim">Type:</span> none of its own · model linked to the case</li><li><b><a href="/humanoids/robotera-m7-237/">M7 by Robotera</a></b><br><span class="dim">Type:</span> Humanoid (documented) · <span class="dim">Family:</span> Humanoids · catalogue robot linked to the case</li></ul>
 <p><span class="rs-lbl">By name as recorded</span> 2 names: no type of its own for 2 names. Case type documented by a relation to a Humanoids catalogue robot. Family: Humanoids.</p>
-<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Operation claimed by the vendor, unconfirmed<br><span class="dim">Source:</span> <a href="http://materialflow.com.cn/zixun/6194.html" rel="noopener">中国邮政供包效率变革观察：物流具身智能产业落地路径与实践探析</a>, 现代物流 (Modern Logistics magazine) (Nov 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html" rel="noopener">ROBOTERA Puts 45 Humanoid Robots into Large-Scale Fleet Operations at China Post</a>, ROBOTERA (PR Newswire) (26 Nov 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html" rel="noopener">ROBOTERA Puts 45 Humanoid Robots into Large-Scale Fleet Operations at China Post</a>, ROBOTERA (PR Newswire) (26 Nov 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html" rel="noopener">ROBOTERA Puts 45 Humanoid Robots into Large-Scale Fleet Operations at China Post</a>, ROBOTERA (PR Newswire) (26 Nov 2026)</li><li><b>Star M7 (星动M7)</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://m.rccaijing.com/news-7531236756546057378.html" rel="noopener">45 Robotera robots at the Hangzhou postal district, above 1,500 parcels per hour (Chinese)</a>, Rui Caijing (25 Nov 2026)</li></ol>
-<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li></ul></details><a class="ev-mini" href="/deployments/robotera-chinapost-hangzhou/#evidence-chart"><svg class="ev-dots" width="36" height="14" viewBox="0 0 36 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/><circle cx="18" cy="7" r="3.8" class="ev-fill"/><circle cx="30" cy="7" r="3.8" class="ev-fill"/></svg><span>3 sources · 5 records</span><b>View chart ↗</b></a>
-<p class="rs-links"><a href="/deployments/robotera-chinapost-hangzhou/">Deployments case</a> <span class="dim">(5 records, 3 sources, reported by the vendor)</span> · <a href="/humanoids/robotera-m7-237/">M7 by Robotera</a></p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Operation claimed by the vendor, unconfirmed<br><span class="dim">Source:</span> <a href="http://materialflow.com.cn/zixun/6194.html" rel="noopener">中国邮政供包效率变革观察：物流具身智能产业落地路径与实践探析</a>, 现代物流 (Modern Logistics magazine) (Nov 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html" rel="noopener">ROBOTERA Puts 45 Humanoid Robots into Large-Scale Fleet Operations at China Post</a>, ROBOTERA (PR Newswire) (26 Nov 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html" rel="noopener">ROBOTERA Puts 45 Humanoid Robots into Large-Scale Fleet Operations at China Post</a>, ROBOTERA (PR Newswire) (26 Nov 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html" rel="noopener">ROBOTERA Puts 45 Humanoid Robots into Large-Scale Fleet Operations at China Post</a>, ROBOTERA (PR Newswire) (26 Nov 2026)</li><li><b>Star M7 (星动M7)</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://m.rccaijing.com/news-7531236756546057378.html" rel="noopener">45 Robotera robots at the Hangzhou postal district, above 1,500 parcels per hour (Chinese)</a>, Rui Caijing (25 Nov 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://cped.chinapost.com.cn/cn/report/2612/4230-1.html" rel="noopener">浙江邮政：强网络提能力 答好“提速”必答题</a>, China Post News (中国邮政报) (14 Dec 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://cped.chinapost.com.cn/cn/report/2612/4230-1.html" rel="noopener">浙江邮政：强网络提能力 答好“提速”必答题</a>, China Post News (中国邮政报) (14 Dec 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Robotera<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://cped.chinapost.com.cn/cn/report/2612/4230-1.html" rel="noopener">浙江邮政：强网络提能力 答好“提速”必答题</a>, China Post News (中国邮政报) (14 Dec 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li></ul></details><a class="ev-mini" href="/deployments/robotera-chinapost-hangzhou/#evidence-chart"><svg class="ev-dots" width="48" height="14" viewBox="0 0 48 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/><circle cx="18" cy="7" r="3.8" class="ev-fill"/><circle cx="30" cy="7" r="3.8" class="ev-fill"/><circle cx="42" cy="7" r="3.8" class="ev-fill"/></svg><span>4 sources · 8 records</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/robotera-chinapost-hangzhou/">Deployments case</a> <span class="dim">(8 records, 4 sources, reported by the customer or operator)</span> · <a href="/humanoids/robotera-m7-237/">M7 by Robotera</a></p>
 </li><li class="dc rs-item" id="robotera-sf-chengdu" data-scopes="" data-tasks="material_handling" data-families="" data-sector="logistics" data-country="China" data-status="pilot" data-text="sf express · robotera sf express robotera not disclosed">
 <h3 class="dc-h rs-h"><a href="/deployments/robotera-sf-chengdu/">SF Express · Robotera</a></h3>
 <p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of Nov 2026 · Deployments</span></p>
@@ -4160,26 +4173,27 @@
 <p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>FieldAI-enabled inspection robots</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://www.caterpillar.com/en/news/corporate-press-releases/h/caterpillar-and-fieldai-advance-ai-powered-industrial-innovation.html" rel="noopener">Caterpillar | Caterpillar and FieldAI Advance AI-Powered Industrial Innovation</a>, Caterpillar (2 Sep 2026)</li></ol>
 <p class="rs-lbl">Why this robot type</p><p class="dim">No documented basis for a robot type yet.</p></details>
 <p class="rs-links"><a href="/deployments/caterpillar-fieldai-inspection/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
-</li><li class="dc rs-item" id="dhl-cobot-network" data-scopes="" data-tasks="material_handling" data-families="" data-sector="logistics" data-country="Multiple countries (not named)" data-status="op" data-text="dhl supply chain · multiple collaborative robots dhl supply chain multiple collaborative robots multiple collaborative robots not disclosed">
-<h3 class="dc-h rs-h"><a href="/deployments/dhl-cobot-network/">DHL Supply Chain · Multiple Collaborative robots</a></h3>
+</li><li class="dc rs-item" id="dhl-cobot-network" data-scopes="other" data-tasks="material_handling" data-families="transport-logistics" data-sector="logistics" data-country="Multiple countries (not named)" data-status="op" data-text="dhl supply chain · multiple collaborative robots; locus robotics locus assisted-picking robot (model not disclosed) dhl supply chain · collaborative robots dhl supply chain multiple collaborative robots locus robotics locus assisted-picking robot (model not disclosed) multiple collaborative robots not disclosed locus robotics locus assisted-picking robot (model not disclosed)">
+<h3 class="dc-h rs-h"><a href="/deployments/dhl-cobot-network/">DHL Supply Chain · Collaborative robots</a></h3>
+<p class="rs-org">DHL Supply Chain</p>
 <p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 16 Mar 2026 · Deployments</span></p>
 <div class="rs-body">
-<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Multiple Collaborative robots</li></ul></div>
+<div class="rs-robots"><p class="rs-lbl">Robots</p><ul class="rs-names"><li>Multiple Collaborative robots</li><li>Locus Robotics Locus assisted-picking robot (model not disclosed)</li></ul></div>
 <dl class="dc-kv rs-facts">
 <div><dt>Task</dt><dd>Material handling</dd></div>
 <div><dt>Sector</dt><dd>Logistics</dd></div>
 <div><dt>Country</dt><dd>Multiple countries (not named)</dd></div>
-<div><dt>Known families</dt><dd>Not established</dd></div>
+<div><dt>Known families</dt><dd>Transport &amp; Logistics Robots</dd></div>
 </dl>
 </div>
-<p class="rs-class"><span class="rs-lbl">Robot type</span> Not established from the records.</p>
-<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (2 records)</summary>
 <p><span class="rs-lbl">Organisations as recorded</span> DHL Supply Chain</p>
-<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Collaborative robots</b> <span class="dim">by</span> Multiple<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> In operation</li></ul>
-<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family not established.</p>
-<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Collaborative robots</b> <span class="dim">by</span> Multiple<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://www.dhl.com/us-en/home/press/press-archive/2026/dhl-supply-chain-accelerates-automation-deployments-with-svt-robotics-softbot-platform.html" rel="noopener">DHL Supply Chain Accelerates Automation Deployments With SVT Robotics Softbot® Platform - DHL - United States of America</a>, DHL Supply Chain (16 Mar 2026)</li></ol>
-<p class="rs-lbl">Why this robot type</p><p class="dim">No documented basis for a robot type yet.</p></details>
-<p class="rs-links"><a href="/deployments/dhl-cobot-network/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Collaborative robots</b> <span class="dim">by</span> Multiple<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> In operation</li><li><b>Locus assisted-picking robot (model not disclosed)</b> <span class="dim">by</span> Locus Robotics<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Transport &amp; Logistics Robots · <span class="dim">Status in its records:</span> In operation</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 2 names: Other robot for 1 name, no type of its own for 1 name. Family: Transport &amp; Logistics Robots.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Collaborative robots</b> <span class="dim">by</span> Multiple<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://www.dhl.com/us-en/home/press/press-archive/2026/dhl-supply-chain-accelerates-automation-deployments-with-svt-robotics-softbot-platform.html" rel="noopener">DHL Supply Chain Accelerates Automation Deployments With SVT Robotics Softbot® Platform - DHL - United States of America</a>, DHL Supply Chain (16 Mar 2026)</li><li><b>Locus assisted-picking robot (model not disclosed)</b> <span class="dim">by</span> Locus Robotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://group.dhl.com/en/media-relations/press-releases/2025/dhl-to-deploy-1000-additional-robots-across-uk-operations.html" rel="noopener">DHL to deploy 1,000 additional robots across UK operations</a>, DHL Group (9 Jul 2025)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Locus assisted-picking robot (model not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/dhl-cobot-network/">Deployments case</a> <span class="dim">(2 records, 2 sources, reported by the customer or operator)</span></p>
 </li><li class="dc rs-item" id="shipbob-midwest-amr" data-scopes="" data-tasks="internal_transport|transport" data-families="" data-sector="logistics" data-country="United States" data-status="pilot" data-text="shipbob · autonomous mobile robots shipbob autonomous mobile robots not disclosed">
 <h3 class="dc-h rs-h"><a href="/deployments/shipbob-midwest-amr/">ShipBob · Autonomous mobile robots</a></h3>
 <p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 4 Aug 2026 · Deployments</span></p>
@@ -8284,6 +8298,788 @@
 <p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>BabyAlpha</b> <span class="dim">by</span> WEILAN<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://edu.people.com.cn/BIG5/n1/2026/1016/c1006-40815852.html" rel="noopener">當AI叩響課堂的門--教育--人民網</a>, People&#39;s Daily (16 Oct 2026)</li></ol>
 <p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(BabyAlpha)</span></li></ul></details>
 <p class="rs-links"><a href="/deployments/cn-dog-nanjing-ai/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the media)</span></p>
+</li><li class="dc rs-item" id="gb-gaslini-genoa" data-scopes="" data-tasks="internal_transport|transport" data-families="" data-sector="healthcare" data-country="Italy" data-status="ann" data-text="irccs istituto giannina gaslini · generative bionics irccs istituto giannina gaslini generative bionics not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/gb-gaslini-genoa/">IRCCS Istituto Giannina Gaslini · Generative Bionics</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st ann">Announced (planned or agreed)</span> <span class="dim">as of 16 Dec 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Generative Bionics Not disclosed</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Internal transport <span class="dim">(also under Transport)</span></dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Italy</dd></div>
+<div><dt>Known families</dt><dd>Not established</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Not established from the records.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (2 records)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> IRCCS Istituto Giannina Gaslini</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Not disclosed</b> <span class="dim">by</span> Generative Bionics<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Announced (planned or agreed)</li><li><b>Generative Bionics</b><br><span class="dim">Type:</span> none of its own · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family not established.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Not disclosed</b> <span class="dim">by</span> Generative Bionics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://news.gbionics.ai/?article=humanoid-robots-in-hospitals-generative-bionics-partners-with-gaslini-and-san-martino&amp;lang=en" rel="noopener">Humanoid Robots in Hospitals: Generative Bionics Partners with Gaslini and San Martino</a>, Generative Bionics (16 Dec 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Generative Bionics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://news.gbionics.ai/?article=humanoid-robots-in-hospitals-generative-bionics-partners-with-gaslini-and-san-martino&amp;lang=en" rel="noopener">Humanoid Robots in Hospitals: Generative Bionics Partners with Gaslini and San Martino</a>, Generative Bionics (16 Dec 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><p class="dim">No documented basis for a robot type yet.</p></details>
+<p class="rs-links"><a href="/deployments/gb-gaslini-genoa/">Deployments case</a> <span class="dim">(2 records, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="chinapost-jianggao" data-scopes="" data-tasks="material_handling" data-families="" data-sector="logistics" data-country="China" data-status="op" data-text="china post group guangdong branch · robot not recorded china post group guangdong branch robot not recorded not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/chinapost-jianggao/">China Post Group Guangdong Branch · Robot not recorded</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 23 Nov 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Material handling</dd></div>
+<div><dt>Sector</dt><dd>Logistics</dd></div>
+<div><dt>Country</dt><dd>China</dd></div>
+<div><dt>Known families</dt><dd>Not established</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Not established from the records. <span class="rs-note2">Records cover different stages.</span></p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (3 records)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> China Post Group Guangdong Branch</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Not disclosed</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Pilot; In operation</li><li><b>Robot not recorded</b><br><span class="dim">Type:</span> none of its own · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family not established.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Not disclosed</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html" rel="noopener">分拣提智：智能“工友”显身手</a>, China Post News (中国邮政报) (23 Nov 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html" rel="noopener">分拣提智：智能“工友”显身手</a>, China Post News (中国邮政报) (23 Nov 2026)</li><li><b>Not disclosed</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html" rel="noopener">分拣提智：智能“工友”显身手</a>, China Post News (中国邮政报) (23 Nov 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><p class="dim">No documented basis for a robot type yet.</p></details>
+<p class="rs-links"><a href="/deployments/chinapost-jianggao/">Deployments case</a> <span class="dim">(3 records, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="robco-linamar-valvetrain" data-scopes="other" data-tasks="" data-families="arms-workcells" data-sector="automotive" data-country="Not disclosed or not confirmed" data-status="undated" data-text="linamar valvetrain gmbh · robco modular production system (model not disclosed) linamar valvetrain gmbh robco modular production system (model not disclosed) robco not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/robco-linamar-valvetrain/">Linamar Valvetrain GmbH · RobCo modular production system (model not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st undated">Operation claimed by the vendor, unconfirmed</span> <span class="dim">source date unknown · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>RobCo modular production system (model not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd></dd></div>
+<div><dt>Sector</dt><dd>Automotive</dd></div>
+<div><dt>Country</dt><dd>Not disclosed or not confirmed</dd></div>
+<div><dt>Known families</dt><dd>Robot Arms &amp; Workcells</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Linamar Valvetrain GmbH</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>RobCo modular production system (model not disclosed)</b> <span class="dim">by</span> RobCo<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Robot Arms &amp; Workcells · <span class="dim">Status in its records:</span> Operation claimed by the vendor, unconfirmed</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Robot Arms &amp; Workcells.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>RobCo modular production system (model not disclosed)</b> <span class="dim">by</span> RobCo<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Operation claimed by the vendor, unconfirmed<br><span class="dim">Source:</span> <a href="https://www.rob.co/resources/references/success-story/linamar-valvetrain-gmbh" rel="noopener">Linamar Valvetrain: scalable production automation through RaaS</a>, RobCo</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(RobCo modular production system (model not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/robco-linamar-valvetrain/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="rivelin-raf-wittering" data-scopes="other" data-tasks="manipulate" data-families="arms-workcells" data-sector="aerospace" data-country="United Kingdom" data-status="pilot" data-text="royal air force, 71 (inspect and repair) squadron · rivelin robotics netshape robotic finishing cell royal air force · rivelin robotics netshape royal air force, 71 (inspect and repair) squadron rivelin robotics netshape robotic finishing cell rivelin robotics netshape robotic finishing cell not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/rivelin-raf-wittering/">Royal Air Force · Rivelin Robotics NetShape</a></h3>
+<p class="rs-org">Royal Air Force, 71 (Inspect and Repair) Squadron</p>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 13 Feb 2024 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Rivelin Robotics NetShape robotic finishing cell</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Manipulate)</span></dd></div>
+<div><dt>Sector</dt><dd>Aerospace</dd></div>
+<div><dt>Country</dt><dd>United Kingdom</dd></div>
+<div><dt>Known families</dt><dd>Robot Arms &amp; Workcells</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Royal Air Force, 71 (Inspect and Repair) Squadron</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>NetShape robotic finishing cell</b> <span class="dim">by</span> Rivelin Robotics<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Robot Arms &amp; Workcells · <span class="dim">Status in its records:</span> Testing or demonstration</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Robot Arms &amp; Workcells.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>NetShape robotic finishing cell</b> <span class="dim">by</span> Rivelin Robotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.rivelinrobotics.com/resources/rivelin-netshape-robot-installation-raf" rel="noopener">NetShape Robot Installation at RAF</a>, Rivelin Robotics (13 Feb 2024)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(NetShape robotic finishing cell)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/rivelin-raf-wittering/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="dexory-gxo-oosterhout" data-scopes="other" data-tasks="inspect" data-families="transport-logistics" data-sector="logistics" data-country="Netherlands" data-status="pilot" data-text="gxo logistics · dexory inventory robot (generation not disclosed) gxo logistics dexory inventory robot (generation not disclosed) dexory not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/dexory-gxo-oosterhout/">GXO Logistics · Dexory inventory robot (generation not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 3 Mar 2025 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Dexory inventory robot (generation not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Inspect)</span></dd></div>
+<div><dt>Sector</dt><dd>Logistics</dd></div>
+<div><dt>Country</dt><dd>Netherlands</dd></div>
+<div><dt>Known families</dt><dd>Transport &amp; Logistics Robots</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> GXO Logistics</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Dexory inventory robot (generation not disclosed)</b> <span class="dim">by</span> Dexory<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Transport &amp; Logistics Robots · <span class="dim">Status in its records:</span> Pilot</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Transport &amp; Logistics Robots.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Dexory inventory robot (generation not disclosed)</b> <span class="dim">by</span> Dexory<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://gxo.com/nl/news_article/gxo-optimizes-automated-inventory-management-with-ai-powered-robotics/" rel="noopener">GXO optimizes automated inventory management with AI-powered robotics</a>, GXO Logistics (3 Mar 2025)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Dexory inventory robot (generation not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/dexory-gxo-oosterhout/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="brightpick-rohlik-prague" data-scopes="other" data-tasks="material_handling" data-families="mobile-manipulators" data-sector="logistics" data-country="Czech Republic" data-status="pilot" data-text="rohlik group · brightpick robotic fulfilment solution (pilot configuration not fully specified) rohlik group · brightpick robotic fulfilment rohlik group brightpick robotic fulfilment solution (pilot configuration not fully specified) brightpick not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/brightpick-rohlik-prague/">Rohlik Group · Brightpick robotic fulfilment</a></h3>
+<p class="rs-org">Rohlik Group</p>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 20 Jun 2023 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Brightpick robotic fulfilment solution (pilot configuration not fully specified)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Material handling</dd></div>
+<div><dt>Sector</dt><dd>Logistics</dd></div>
+<div><dt>Country</dt><dd>Czech Republic</dd></div>
+<div><dt>Known families</dt><dd>Mobile Manipulators</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Rohlik Group</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Brightpick robotic fulfilment solution (pilot configuration not fully specified)</b> <span class="dim">by</span> Brightpick<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Mobile Manipulators · <span class="dim">Status in its records:</span> Pilot</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Mobile Manipulators.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Brightpick robotic fulfilment solution (pilot configuration not fully specified)</b> <span class="dim">by</span> Brightpick<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://brightpick.ai/brightpick-rohlik-group-announcement/" rel="noopener">Brightpick robots to automate order picking, consolidation and dispatch for Rohlik Group</a>, Brightpick (20 Jun 2023)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Brightpick robotic fulfilment solution (pilot configuration not fully specified))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/brightpick-rohlik-prague/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="exotec-decathlon-northampton" data-scopes="other" data-tasks="material_handling" data-families="transport-logistics" data-sector="logistics" data-country="United Kingdom" data-status="unc" data-text="decathlon · exotec skypod decathlon exotec skypod exotec skypod not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/exotec-decathlon-northampton/">Decathlon · Exotec Skypod</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st unc">Operation claimed by the vendor, unconfirmed</span> <span class="dim">as of 6 Oct 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Exotec Skypod</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Material handling</dd></div>
+<div><dt>Sector</dt><dd>Logistics</dd></div>
+<div><dt>Country</dt><dd>United Kingdom</dd></div>
+<div><dt>Known families</dt><dd>Transport &amp; Logistics Robots</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Decathlon</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Skypod</b> <span class="dim">by</span> Exotec<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Transport &amp; Logistics Robots · <span class="dim">Status in its records:</span> Operation claimed by the vendor, unconfirmed</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Transport &amp; Logistics Robots.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Skypod</b> <span class="dim">by</span> Exotec<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Operation claimed by the vendor, unconfirmed<br><span class="dim">Source:</span> <a href="https://www.exotec.com/events/visit-the-decathlon-warehouse-in-northampton/" rel="noopener">Visit the Decathlon warehouse in Northampton</a>, Exotec (6 Oct 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Skypod)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/exotec-decathlon-northampton/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="verity-ikea-spreitenbach" data-scopes="other" data-tasks="inspect" data-families="drones-delivery" data-sector="retail" data-country="Switzerland" data-status="pilot" data-text="ikea switzerland · verity inventory drone (model not disclosed) ikea switzerland verity inventory drone (model not disclosed) verity not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/verity-ikea-spreitenbach/">IKEA Switzerland · Verity inventory drone (model not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 22 Mar 2021 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Verity inventory drone (model not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Inspect)</span></dd></div>
+<div><dt>Sector</dt><dd>Retail</dd></div>
+<div><dt>Country</dt><dd>Switzerland</dd></div>
+<div><dt>Known families</dt><dd>Drones &amp; Delivery Robots</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> IKEA Switzerland</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Verity inventory drone (model not disclosed)</b> <span class="dim">by</span> Verity<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Drones &amp; Delivery Robots · <span class="dim">Status in its records:</span> Pilot</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Drones &amp; Delivery Robots.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Verity inventory drone (model not disclosed)</b> <span class="dim">by</span> Verity<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.ikea.com/ch/de/newsroom/corporate-news/ikea-fuehrt-die-autonome-inventarpruefung-durch-drohnen-ein-pubb0e2f160/" rel="noopener">IKEA introduces autonomous inventory checking with drones</a>, IKEA Switzerland (22 Mar 2021)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Verity inventory drone (model not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/verity-ikea-spreitenbach/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="starship-coop-milton-keynes" data-scopes="other" data-tasks="deliver" data-families="drones-delivery" data-sector="retail" data-country="United Kingdom" data-status="op" data-text="co-op (uk) · starship technologies starship delivery robot (generation not disclosed) co-op (uk) starship technologies starship delivery robot (generation not disclosed) starship technologies starship delivery robot (generation not disclosed) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/starship-coop-milton-keynes/">Co-op (UK) · Starship Technologies Starship delivery robot (generation not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 1 Jun 2020 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Starship Technologies Starship delivery robot (generation not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Deliver)</span></dd></div>
+<div><dt>Sector</dt><dd>Retail</dd></div>
+<div><dt>Country</dt><dd>United Kingdom</dd></div>
+<div><dt>Known families</dt><dd>Drones &amp; Delivery Robots</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Co-op (UK)</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Starship delivery robot (generation not disclosed)</b> <span class="dim">by</span> Starship Technologies<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Drones &amp; Delivery Robots · <span class="dim">Status in its records:</span> In operation</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Drones &amp; Delivery Robots.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Starship delivery robot (generation not disclosed)</b> <span class="dim">by</span> Starship Technologies<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://www.co-operative.coop/media/news-releases/co-op-expands-robot-roll-out" rel="noopener">Co-op expands robot roll-out</a>, Co-op (1 Jun 2020)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Starship delivery robot (generation not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/starship-coop-milton-keynes/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="taurob-aker-bp-fenris" data-scopes="other" data-tasks="inspect" data-families="legged-inspection" data-sector="energy" data-country="Norway" data-status="pilot" data-text="aker bp · taurob inspection robot (model not disclosed) aker bp taurob inspection robot (model not disclosed) taurob not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/taurob-aker-bp-fenris/">Aker BP · Taurob inspection robot (model not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 27 May 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Taurob inspection robot (model not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Inspect)</span></dd></div>
+<div><dt>Sector</dt><dd>Energy</dd></div>
+<div><dt>Country</dt><dd>Norway</dd></div>
+<div><dt>Known families</dt><dd>Legged &amp; Inspection Robots</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Aker BP</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Taurob inspection robot (model not disclosed)</b> <span class="dim">by</span> Taurob<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Legged &amp; Inspection Robots · <span class="dim">Status in its records:</span> Pilot</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Legged &amp; Inspection Robots.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Taurob inspection robot (model not disclosed)</b> <span class="dim">by</span> Taurob<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://akerbp.com/en/robot-inspections-at-fenris-building-tomorrows-operations-step-by-step/" rel="noopener">Robot inspections at Fenris: building tomorrow&#39;s operations step by step</a>, Aker BP (27 May 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Taurob inspection robot (model not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/taurob-aker-bp-fenris/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="saga-clockhouse-kent-2021" data-scopes="other" data-tasks="cultivate" data-families="service-robots" data-sector="agriculture" data-country="United Kingdom" data-status="pilot" data-text="clock house farm · saga robotics thorvald clock house farm saga robotics thorvald saga robotics thorvald not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/saga-clockhouse-kent-2021/">Clock House Farm · Saga Robotics Thorvald</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 13 Dec 2021 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li><a href="/other-robots/models/saga-thorvald/">Saga Robotics Thorvald</a></li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Seed, weed and treat crops)</span></dd></div>
+<div><dt>Sector</dt><dd>Agriculture</dd></div>
+<div><dt>Country</dt><dd>United Kingdom</dd></div>
+<div><dt>Known families</dt><dd>Service Robots</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Clock House Farm</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b><a href="/other-robots/models/saga-thorvald/">Thorvald</a></b> <span class="dim">by</span> Saga Robotics<br><span class="dim">Type:</span> Other robot (documented) · <span class="dim">Family:</span> Service Robots · <span class="dim">Status in its records:</span> Pilot</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Service Robots.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Thorvald</b> <span class="dim">by</span> Saga Robotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.sagarobotics.com/post/thorvald-delivers-first-ever-season-free-of-powdery-mildew-sprays" rel="noopener">Thorvald delivers first-ever season free of powdery mildew sprays</a>, Saga Robotics (13 Dec 2021)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Thorvald)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/saga-clockhouse-kent-2021/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="fieldwork-place-uk-norfolk" data-scopes="other" data-tasks="manipulate" data-families="mobile-manipulators" data-sector="agriculture" data-country="United Kingdom" data-status="ann" data-text="place uk · fieldwork robotics fieldwork raspberry-harvesting robot (model not disclosed) place uk fieldwork robotics fieldwork raspberry-harvesting robot (model not disclosed) fieldwork robotics fieldwork raspberry-harvesting robot (model not disclosed) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/fieldwork-place-uk-norfolk/">PLACE UK · Fieldwork Robotics Fieldwork raspberry-harvesting robot (model not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st ann">Announced (planned or agreed)</span> <span class="dim">as of 22 Jun 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Fieldwork Robotics Fieldwork raspberry-harvesting robot (model not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Manipulate)</span></dd></div>
+<div><dt>Sector</dt><dd>Agriculture</dd></div>
+<div><dt>Country</dt><dd>United Kingdom</dd></div>
+<div><dt>Known families</dt><dd>Mobile Manipulators</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (2 records)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> PLACE UK</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Fieldwork raspberry-harvesting robot (model not disclosed)</b> <span class="dim">by</span> Fieldwork Robotics<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Mobile Manipulators · <span class="dim">Status in its records:</span> Announced (planned or agreed)</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Mobile Manipulators.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Fieldwork raspberry-harvesting robot (model not disclosed)</b> <span class="dim">by</span> Fieldwork Robotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://fieldworkrobotics.com/fieldwork-enters-scale-up-phase-with-3-million-funding/" rel="noopener">Fieldwork enters scale-up phase with GBP 3 million funding</a>, Fieldwork Robotics (7 Apr 2026)</li><li><b>Fieldwork raspberry-harvesting robot (model not disclosed)</b> <span class="dim">by</span> Fieldwork Robotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://fieldworkrobotics.com/new-investment-from-seed-innovations/" rel="noopener">New investment from SEED Innovations</a>, Fieldwork Robotics (22 Jun 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Fieldwork raspberry-harvesting robot (model not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/fieldwork-place-uk-norfolk/">Deployments case</a> <span class="dim">(2 records, 2 sources, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="naio-univitis-chateau-vergnes" data-scopes="other" data-tasks="cultivate" data-families="service-robots" data-sector="agriculture" data-country="France" data-status="pilot" data-text="univitis · naïo technologies ted univitis naïo technologies ted naïo technologies ted not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/naio-univitis-chateau-vergnes/">Univitis · Naïo Technologies Ted</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 8 Jul 2019 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Naïo Technologies Ted</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Seed, weed and treat crops)</span></dd></div>
+<div><dt>Sector</dt><dd>Agriculture</dd></div>
+<div><dt>Country</dt><dd>France</dd></div>
+<div><dt>Known families</dt><dd>Service Robots</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Univitis</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Ted</b> <span class="dim">by</span> Naïo Technologies<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Service Robots · <span class="dim">Status in its records:</span> Pilot</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Service Robots.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Ted</b> <span class="dim">by</span> Naïo Technologies<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.naio-technologies.com/en/news/univitis-installs-ted-at-chateau-les-vergnes/" rel="noopener">Univitis installs Ted at Château Les Vergnes</a>, Naïo Technologies (8 Jul 2019)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Ted)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/naio-univitis-chateau-vergnes/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="circus-meta-munich" data-scopes="other" data-tasks="manipulate" data-families="arms-workcells" data-sector="food_service" data-country="Germany" data-status="pilot" data-text="meta · circus group ca-1 meta circus group ca-1 circus group ca-1 not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/circus-meta-munich/">Meta · Circus Group CA-1</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 6 Oct 2025 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Circus Group CA-1</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Manipulate)</span></dd></div>
+<div><dt>Sector</dt><dd>Food service</dd></div>
+<div><dt>Country</dt><dd>Germany</dd></div>
+<div><dt>Known families</dt><dd>Robot Arms &amp; Workcells</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Meta</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>CA-1</b> <span class="dim">by</span> Circus Group<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Robot Arms &amp; Workcells · <span class="dim">Status in its records:</span> Testing or demonstration</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Robot Arms &amp; Workcells.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>CA-1</b> <span class="dim">by</span> Circus Group<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.circus-group.com/articles/circus-group-launches-first-ca-1-robot-at-meta-munich" rel="noopener">Circus Group launches first CA-1 robot at Meta Munich</a>, Circus Group (6 Oct 2025)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(CA-1)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/circus-meta-munich/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="circus-meta-london" data-scopes="other" data-tasks="manipulate" data-families="arms-workcells" data-sector="food_service" data-country="United Kingdom" data-status="ann" data-text="meta · circus group ca-1 meta circus group ca-1 circus group ca-1 not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/circus-meta-london/">Meta · Circus Group CA-1</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st ann">Announced (planned or agreed)</span> <span class="dim">as of 25 Nov 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Circus Group CA-1</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Manipulate)</span></dd></div>
+<div><dt>Sector</dt><dd>Food service</dd></div>
+<div><dt>Country</dt><dd>United Kingdom</dd></div>
+<div><dt>Known families</dt><dd>Robot Arms &amp; Workcells</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Meta</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>CA-1</b> <span class="dim">by</span> Circus Group<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Robot Arms &amp; Workcells · <span class="dim">Status in its records:</span> Announced (planned or agreed)</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Robot Arms &amp; Workcells.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>CA-1</b> <span class="dim">by</span> Circus Group<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://www.circus-group.com/articles/circus-enters-the-uk-meta-launches-ca-1-in-london" rel="noopener">Circus enters the UK; Meta launches CA-1 in London</a>, Circus Group (25 Nov 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(CA-1)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/circus-meta-london/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="goodbytz-robyns-leipzig" data-scopes="other" data-tasks="manipulate" data-families="arms-workcells" data-sector="food_service" data-country="Germany" data-status="op" data-text="robyn&#39;s leipzig · goodbytz robotic kitchen (revision not disclosed) robyn&#39;s leipzig goodbytz robotic kitchen (revision not disclosed) goodbytz not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/goodbytz-robyns-leipzig/">ROBYN&#39;S Leipzig · goodBytz robotic kitchen (revision not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 17 Nov 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>goodBytz robotic kitchen (revision not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Manipulate)</span></dd></div>
+<div><dt>Sector</dt><dd>Food service</dd></div>
+<div><dt>Country</dt><dd>Germany</dd></div>
+<div><dt>Known families</dt><dd>Robot Arms &amp; Workcells</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> ROBYN&#39;S Leipzig</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>goodBytz robotic kitchen (revision not disclosed)</b> <span class="dim">by</span> goodBytz<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Robot Arms &amp; Workcells · <span class="dim">Status in its records:</span> In operation</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Robot Arms &amp; Workcells.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>goodBytz robotic kitchen (revision not disclosed)</b> <span class="dim">by</span> goodBytz<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://www.nomyblog.de/nomyblog/gastronomie/robyns-in-leipzig-hier-kocht-roboter-emma/" rel="noopener">ROBYN&#39;S in Leipzig: robot Emma cooks here</a>, nomyblog (17 Nov 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(goodBytz robotic kitchen (revision not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/goodbytz-robyns-leipzig/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the media)</span></p>
+</li><li class="dc rs-item" id="baubot-cartesius-utrecht" data-scopes="other" data-tasks="manipulate" data-families="construction-machinery" data-sector="construction" data-country="Netherlands" data-status="undated" data-text="fischer baubot services gmbh · fischer / baubot fischer baubot (version not disclosed) fischer baubot services gmbh fischer / baubot fischer baubot (version not disclosed) fischer / baubot fischer baubot (version not disclosed) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/baubot-cartesius-utrecht/">fischer BauBot Services GmbH · fischer / BauBot fischer BauBot (version not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st undated">Operation claimed by the vendor, unconfirmed</span> <span class="dim">source date unknown · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>fischer / BauBot fischer BauBot (version not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Manipulate)</span></dd></div>
+<div><dt>Sector</dt><dd>Construction</dd></div>
+<div><dt>Country</dt><dd>Netherlands</dd></div>
+<div><dt>Known families</dt><dd>Construction machinery</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> fischer BauBot Services GmbH</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>fischer BauBot (version not disclosed)</b> <span class="dim">by</span> fischer / BauBot<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Construction machinery · <span class="dim">Status in its records:</span> Operation claimed by the vendor, unconfirmed</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Construction machinery.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>fischer BauBot (version not disclosed)</b> <span class="dim">by</span> fischer / BauBot<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Operation claimed by the vendor, unconfirmed<br><span class="dim">Source:</span> <a href="https://www.fischer-international.com/en/references/25-06-11-utrecht-robotik" rel="noopener">Construction robotics at Cartesius Utrecht</a>, fischer</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(fischer BauBot (version not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/baubot-cartesius-utrecht/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="cmr-milton-keynes-versius" data-scopes="other" data-tasks="manipulate" data-families="arms-workcells" data-sector="healthcare" data-country="United Kingdom" data-status="undated" data-text="milton keynes university hospital nhs foundation trust · cmr surgical versius milton keynes university hospital nhs foundation trust cmr surgical versius cmr surgical versius not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/cmr-milton-keynes-versius/">Milton Keynes University Hospital NHS Foundation Trust · CMR Surgical Versius</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st undated">In operation</span> <span class="dim">source date unknown · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>CMR Surgical Versius</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Manipulate)</span></dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>United Kingdom</dd></div>
+<div><dt>Known families</dt><dd>Robot Arms &amp; Workcells</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Milton Keynes University Hospital NHS Foundation Trust</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Versius</b> <span class="dim">by</span> CMR Surgical<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Robot Arms &amp; Workcells · <span class="dim">Status in its records:</span> In operation</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Robot Arms &amp; Workcells.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Versius</b> <span class="dim">by</span> CMR Surgical<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://www.mkuh.nhs.uk/wp-content/uploads/2025/09/0.0-MKUH-Audited-Annual-Report-Accounts-2024-25-Final.pdf#page=12" rel="noopener">Annual Report and Accounts 2024/25</a>, Milton Keynes University Hospital NHS Foundation Trust</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Versius)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/cmr-milton-keynes-versius/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="zenrobotics-remeo-vantaa" data-scopes="other" data-tasks="material_handling" data-families="arms-workcells" data-sector="recycling" data-country="Finland" data-status="op" data-text="remeo · zenrobotics heavy picker; zenrobotics sorting robot (model not disclosed) remeo zenrobotics heavy picker zenrobotics sorting robot (model not disclosed) zenrobotics heavy picker not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/zenrobotics-remeo-vantaa/">Remeo · ZenRobotics Heavy Picker; ZenRobotics sorting robot (model not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 15 Feb 2022 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robots</p><ul class="rs-names"><li>Heavy Picker</li><li>ZenRobotics sorting robot (model not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Material handling</dd></div>
+<div><dt>Sector</dt><dd>Recycling</dd></div>
+<div><dt>Country</dt><dd>Finland</dd></div>
+<div><dt>Known families</dt><dd>Robot Arms &amp; Workcells</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>. <span class="rs-note2">Records cover different stages.</span></p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (2 records)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Remeo</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Heavy Picker</b> <span class="dim">by</span> ZenRobotics<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Robot Arms &amp; Workcells · <span class="dim">Status in its records:</span> Operation claimed by the vendor, unconfirmed</li><li><b>ZenRobotics sorting robot (model not disclosed)</b> <span class="dim">by</span> ZenRobotics<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Robot Arms &amp; Workcells · <span class="dim">Status in its records:</span> In operation</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 2 names: Other robot for 2 names. Family: Robot Arms &amp; Workcells.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Heavy Picker</b> <span class="dim">by</span> ZenRobotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Operation claimed by the vendor, unconfirmed<br><span class="dim">Source:</span> <a href="https://www.terex.com/zenrobotics/case-studies/remeo" rel="noopener">Remeo material recovery facility case study</a>, Terex / ZenRobotics</li><li><b>ZenRobotics sorting robot (model not disclosed)</b> <span class="dim">by</span> ZenRobotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://remeo.fi/wp-content/uploads/2022/05/Tiedote-Elinkeinoministeri-Mika-Lintila-avasi-Remeon-kasittelylaitoksen-15.2.2022.pdf" rel="noopener">Remeo recycling facility inaugurated in Vantaa</a>, Remeo Oy (15 Feb 2022)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Heavy Picker)</span></li><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(ZenRobotics sorting robot (model not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/zenrobotics-remeo-vantaa/">Deployments case</a> <span class="dim">(2 records, 2 sources, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="mimic-audi-ingolstadt-doors" data-scopes="other" data-tasks="assembly|manipulate" data-families="arms-workcells" data-sector="automotive_manufacturing" data-country="Germany" data-status="pilot" data-text="audi ag · mimic robotics robot arm (model not disclosed) audi ag mimic robotics robot arm (model not disclosed) mimic robotics robot arm (model not disclosed) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/mimic-audi-ingolstadt-doors/">Audi AG · Mimic Robotics Robot arm (model not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 10 Dec 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Mimic Robotics Robot arm (model not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Assembly <span class="dim">(also under Manipulate)</span></dd></div>
+<div><dt>Sector</dt><dd>Automotive manufacturing</dd></div>
+<div><dt>Country</dt><dd>Germany</dd></div>
+<div><dt>Known families</dt><dd>Robot Arms &amp; Workcells</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Audi AG</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Robot arm (model not disclosed)</b> <span class="dim">by</span> Mimic Robotics<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Robot Arms &amp; Workcells · <span class="dim">Status in its records:</span> Pilot</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Robot Arms &amp; Workcells.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Robot arm (model not disclosed)</b> <span class="dim">by</span> Mimic Robotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.golem.de/news/mimic-robotics-black-forest-labs-schielt-auf-roboter-2612-216211.html" rel="noopener">Mimic Robotics and Black Forest Labs (German)</a>, Golem.de (10 Dec 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Robot arm (model not disclosed))</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/mimic-audi-ingolstadt-doors/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the media)</span></p>
+</li><li class="dc rs-item" id="state-grid-ordos-inspection" data-scopes="humanoid" data-tasks="inspect" data-families="humanoid" data-sector="electricity_transmission" data-country="China" data-status="pilot" data-text="state grid eastern inner mongolia electric power · humanoid (model not disclosed) state grid eastern inner mongolia electric power humanoid (model not disclosed) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/state-grid-ordos-inspection/">State Grid Eastern Inner Mongolia Electric Power · Humanoid (model not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 17 Dec 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed Humanoid (model not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Inspect)</span></dd></div>
+<div><dt>Sector</dt><dd>Electricity transmission</dd></div>
+<div><dt>Country</dt><dd>China</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> State Grid Eastern Inner Mongolia Electric Power</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Humanoid (model not disclosed)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Testing or demonstration</li><li><b>Humanoid (model not disclosed)</b><br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Humanoid (model not disclosed)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://news.ifeng.com/c/8yvhyYcgws4" rel="noopener">Humanoid inspection test at an ultra-high-voltage substation (Chinese)</a>, Zhengbeifang via Ifeng (17 Dec 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Humanoid (model not disclosed))</span></li></ul></details><a class="ev-mini" href="/deployments/state-grid-ordos-inspection/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/state-grid-ordos-inspection/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the media)</span></p>
+</li><li class="dc rs-item" id="state-grid-beijing-cigezhuang" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="electricity_transmission" data-country="China" data-status="pilot" data-text="state grid beijing electric power · x-humanoid tiangong (variant not disclosed) state grid beijing electric power x-humanoid tiangong (variant not disclosed) x-humanoid tiangong (variant not disclosed) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/state-grid-beijing-cigezhuang/">State Grid Beijing Electric Power · X-Humanoid TianGong (variant not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 14 Jul 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>X-Humanoid TianGong (variant not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Electricity transmission</dd></div>
+<div><dt>Country</dt><dd>China</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> State Grid Beijing Electric Power</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>TianGong (variant not disclosed)</b> <span class="dim">by</span> X-Humanoid<br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · <span class="dim">Status in its records:</span> Testing or demonstration</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Humanoid for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>TianGong (variant not disclosed)</b> <span class="dim">by</span> X-Humanoid<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.beijing.gov.cn/fuwu/lqfw/gggs/202607/t20260714_4761361.html" rel="noopener">Beijing opens its power robotics validation facility (Chinese)</a>, Beijing Municipal Bureau of Economy and Information Technology (14 Jul 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(TianGong (variant not disclosed))</span></li></ul></details><a class="ev-mini" href="/deployments/state-grid-beijing-cigezhuang/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/state-grid-beijing-cigezhuang/">Deployments case</a> <span class="dim">(1 record, 1 source, regulator reported)</span></p>
+</li><li class="dc rs-item" id="state-grid-hangzhou-vr-training" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="electricity_transmission" data-country="China" data-status="pilot" data-text="state grid hangzhou power supply · humanoid (model not disclosed) state grid hangzhou power supply humanoid (model not disclosed) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/state-grid-hangzhou-vr-training/">State Grid Hangzhou Power Supply · Humanoid (model not disclosed)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 9 Feb 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed Humanoid (model not disclosed)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Electricity transmission</dd></div>
+<div><dt>Country</dt><dd>China</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> State Grid Hangzhou Power Supply</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Humanoid (model not disclosed)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Testing or demonstration</li><li><b>Humanoid (model not disclosed)</b><br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Humanoid (model not disclosed)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://society.people.com.cn/n1/2026/0209/c1008-40662105.html" rel="noopener">Robots support holiday power supply in Hangzhou (Chinese)</a>, Guangming Daily via People.cn (9 Feb 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Humanoid (model not disclosed))</span></li></ul></details><a class="ev-mini" href="/deployments/state-grid-hangzhou-vr-training/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/state-grid-hangzhou-vr-training/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the media)</span></p>
+</li><li class="dc rs-item" id="robic-hnp-toledo" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="healthcare" data-country="Spain" data-status="pilot" data-text="hospital nacional de parapléjicos · robic (inrobics platform) hospital nacional de parapléjicos robic (inrobics platform) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/robic-hnp-toledo/">Hospital Nacional de Parapléjicos · Robic (Inrobics platform)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 25 May 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed Robic (Inrobics platform)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Spain</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Hospital Nacional de Parapléjicos</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Robic (Inrobics platform)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Pilot</li><li><b>Robic (Inrobics platform)</b><br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Robic (Inrobics platform)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil" rel="noopener">Robic, un robot social al servicio de la rehabilitación infantil | Agencia Estatal de Investigación</a>, Agencia Estatal de Investigación (25 May 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Robic (Inrobics platform))</span></li></ul></details><a class="ev-mini" href="/deployments/robic-hnp-toledo/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/robic-hnp-toledo/">Deployments case</a> <span class="dim">(1 record, 1 source, regulator reported)</span></p>
+</li><li class="dc rs-item" id="robic-nino-jesus" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="healthcare" data-country="Spain" data-status="pilot" data-text="hospital infantil universitario niño jesús · robic (inrobics platform) hospital infantil universitario niño jesús robic (inrobics platform) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/robic-nino-jesus/">Hospital Infantil Universitario Niño Jesús · Robic (Inrobics platform)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 25 May 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed Robic (Inrobics platform)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Spain</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Hospital Infantil Universitario Niño Jesús</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Robic (Inrobics platform)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Pilot</li><li><b>Robic (Inrobics platform)</b><br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Robic (Inrobics platform)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil" rel="noopener">Robic, un robot social al servicio de la rehabilitación infantil | Agencia Estatal de Investigación</a>, Agencia Estatal de Investigación (25 May 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Robic (Inrobics platform))</span></li></ul></details><a class="ev-mini" href="/deployments/robic-nino-jesus/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/robic-nino-jesus/">Deployments case</a> <span class="dim">(1 record, 1 source, regulator reported)</span></p>
+</li><li class="dc rs-item" id="robic-gaudem" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="education" data-country="Spain" data-status="pilot" data-text="colegio gaudem · robic (inrobics platform) colegio gaudem robic (inrobics platform) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/robic-gaudem/">Colegio Gaudem · Robic (Inrobics platform)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 17 Aug 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed Robic (Inrobics platform)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Education</dd></div>
+<div><dt>Country</dt><dd>Spain</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Colegio Gaudem</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Robic (Inrobics platform)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Pilot</li><li><b>Robic (Inrobics platform)</b><br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Robic (Inrobics platform)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales" rel="noopener">La Comunidad de Madrid amplía a diez centros educativos la robótica e IA para reforzar la atención temprana de alumnos con necesidades especiales | Comunidad de Madrid</a>, Comunidad de Madrid (17 Aug 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Robic (Inrobics platform))</span></li></ul></details><a class="ev-mini" href="/deployments/robic-gaudem/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/robic-gaudem/">Deployments case</a> <span class="dim">(1 record, 1 source, regulator reported)</span></p>
+</li><li class="dc rs-item" id="juande-cordoba" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="healthcare" data-country="Spain" data-status="op" data-text="orden hospitalaria de san juan de dios · juande (nao-type robot) orden hospitalaria de san juan de dios juande (nao-type robot) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/juande-cordoba/">Orden Hospitalaria de San Juan de Dios · Juande (NAO-type robot)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 27 Jun 2024 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed Juande (NAO-type robot)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Spain</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Orden Hospitalaria de San Juan de Dios</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Juande (NAO-type robot)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> In operation</li><li><b>Juande (NAO-type robot)</b><br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Juande (NAO-type robot)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://hsjdcordoba.es/el-cait-del-hospital-san-juan-de-dios-de-cordoba-incorpora-un-robot-como-apoyo-a-sus-terapias-para-ninos-con-dificultades-neuromotoras/" rel="noopener">El CAIT del Hospital San Juan de Dios de Córdoba incorpora un robot como apoyo a sus terapias para niños con dificultades neuromotoras » Hospital San Juan de Dios</a>, Hospital San Juan de Dios de Córdoba (27 Jun 2024)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Juande (NAO-type robot))</span></li></ul></details><a class="ev-mini" href="/deployments/juande-cordoba/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/juande-cordoba/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="juande-sevilla" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="healthcare" data-country="Spain" data-status="op" data-text="orden hospitalaria de san juan de dios · juande (local name) orden hospitalaria de san juan de dios juande (local name) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/juande-sevilla/">Orden Hospitalaria de San Juan de Dios · Juande (local name)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 23 Sep 2024 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed Juande (local name)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Spain</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Orden Hospitalaria de San Juan de Dios</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Juande (local name)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> In operation</li><li><b>Juande (local name)</b><br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Juande (local name)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://www.sspa.juntadeandalucia.es/agenciadecalidadsanitaria/cait-sjd-sevilla/" rel="noopener">El Centro de Atención Infantil Temprana San Juan de Dios Sevilla obtiene el nivel Óptimo de la ACSA</a>, Agencia de Calidad Sanitaria de Andalucía (23 Sep 2024)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Juande (local name))</span></li></ul></details><a class="ev-mini" href="/deployments/juande-sevilla/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/juande-sevilla/">Deployments case</a> <span class="dim">(1 record, 1 source, regulator reported)</span></p>
+</li><li class="dc rs-item" id="curro-virgen-rocio" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="healthcare" data-country="Spain" data-status="op" data-text="hospital universitario virgen del rocío · curro (historical use) hospital universitario virgen del rocío curro (historical use) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/curro-virgen-rocio/">Hospital Universitario Virgen del Rocío · Curro (historical use)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 15 Nov 2023 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed Curro (historical use)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Spain</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Hospital Universitario Virgen del Rocío</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Curro (historical use)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> In operation</li><li><b>Curro (historical use)</b><br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Curro (historical use)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/todas-noticia/el-robot-curro-da-paso-haru-en-el-virgen-del-rocio-para-detectar-senales-sociales-y-emocionales-en" rel="noopener">El robot Curro da paso a Haru en el Virgen del Rocío para detectar señales sociales y emocionales en los niños que padecen cáncer|Servicio Andaluz de Salud</a>, Servicio Andaluz de Salud (15 Nov 2023)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Curro (historical use))</span></li></ul></details><a class="ev-mini" href="/deployments/curro-virgen-rocio/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/curro-virgen-rocio/">Deployments case</a> <span class="dim">(1 record, 1 source, regulator reported)</span></p>
+</li><li class="dc rs-item" id="ameca-hnf-paderborn" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="culture" data-country="Germany" data-status="op" data-text="heinz nixdorf museumsforum · engineered arts ameca heinz nixdorf museumsforum engineered arts ameca ameca by engineered arts engineered arts ameca not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/ameca-hnf-paderborn/">Heinz Nixdorf MuseumsForum · Engineered Arts Ameca</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 22 Jul 2025 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Engineered Arts Ameca</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Culture</dd></div>
+<div><dt>Country</dt><dd>Germany</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(documented)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Heinz Nixdorf MuseumsForum</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Ameca</b> <span class="dim">by</span> Engineered Arts<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> In operation</li><li><b><a href="/humanoids/engineered-arts-ameca-28/">Ameca by Engineered Arts</a></b><br><span class="dim">Type:</span> Humanoid (documented) · <span class="dim">Family:</span> Humanoids · catalogue robot linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Case type documented by a relation to a Humanoids catalogue robot. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Ameca</b> <span class="dim">by</span> Engineered Arts<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html" rel="noopener">HNF - Neue Attraktion im HNF: Humanoider Roboter Ameca</a>, Heinz Nixdorf MuseumsForum (22 Jul 2025)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li></ul></details><a class="ev-mini" href="/deployments/ameca-hnf-paderborn/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/ameca-hnf-paderborn/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span> · <a href="/humanoids/engineered-arts-ameca-28/">Ameca by Engineered Arts</a></p>
+</li><li class="dc rs-item" id="ameca-nuremberg" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="culture" data-country="Germany" data-status="op" data-text="deutsches museum · engineered arts ameca deutsches museum engineered arts ameca ameca by engineered arts engineered arts ameca not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/ameca-nuremberg/">Deutsches Museum · Engineered Arts Ameca</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 9 Jul 2024 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Engineered Arts Ameca</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Culture</dd></div>
+<div><dt>Country</dt><dd>Germany</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(documented)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Deutsches Museum</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Ameca</b> <span class="dim">by</span> Engineered Arts<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> In operation</li><li><b><a href="/humanoids/engineered-arts-ameca-28/">Ameca by Engineered Arts</a></b><br><span class="dim">Type:</span> Humanoid (documented) · <span class="dim">Family:</span> Humanoids · catalogue robot linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Case type documented by a relation to a Humanoids catalogue robot. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Ameca</b> <span class="dim">by</span> Engineered Arts<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://www.deutsches-museum.de/en/nuernberg/news?cHash=f56cce393fe14c0729c4501cb9ea5b46&amp;tx_news_pi1%5Baction%5D=detail&amp;tx_news_pi1%5Bcontroller%5D=News&amp;tx_news_pi1%5Bnews%5D=491" rel="noopener">Roboter AMECA im Zukunftsmuseum - Deutsches Museum</a>, Deutsches Museum (9 Jul 2024)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li></ul></details><a class="ev-mini" href="/deployments/ameca-nuremberg/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/ameca-nuremberg/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span> · <a href="/humanoids/engineered-arts-ameca-28/">Ameca by Engineered Arts</a></p>
+</li><li class="dc rs-item" id="ameca-chm-mountain-view" data-scopes="humanoid" data-tasks="not_specified" data-families="humanoid" data-sector="culture" data-country="United States" data-status="op" data-text="computer history museum · engineered arts ameca computer history museum engineered arts ameca ameca by engineered arts engineered arts ameca not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/ameca-chm-mountain-view/">Computer History Museum · Engineered Arts Ameca</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 20 Nov 2024 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Engineered Arts Ameca</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Culture</dd></div>
+<div><dt>Country</dt><dd>United States</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(documented)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Computer History Museum</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Ameca</b> <span class="dim">by</span> Engineered Arts<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> In operation</li><li><b><a href="/humanoids/engineered-arts-ameca-28/">Ameca by Engineered Arts</a></b><br><span class="dim">Type:</span> Humanoid (documented) · <span class="dim">Family:</span> Humanoids · catalogue robot linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Case type documented by a relation to a Humanoids catalogue robot. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Ameca</b> <span class="dim">by</span> Engineered Arts<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://computerhistory.org/press-releases/computer-history-museum-unveils-chatbots-decoded-exploring-ai-exhibit/" rel="noopener">Computer History Museum Unveils “Chatbots Decoded: Exploring AI” Exhibit - CHM</a>, Computer History Museum (20 Nov 2024)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li></ul></details><a class="ev-mini" href="/deployments/ameca-chm-mountain-view/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/ameca-chm-mountain-view/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span> · <a href="/humanoids/engineered-arts-ameca-28/">Ameca by Engineered Arts</a></p>
+</li><li class="dc rs-item" id="pepper-uz-brussel" data-scopes="humanoid" data-tasks="interact" data-families="humanoid" data-sector="healthcare" data-country="Belgium" data-status="pilot" data-text="uz brussel · softbank robotics pepper uz brussel softbank robotics pepper softbank robotics pepper not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/pepper-uz-brussel/">UZ Brussel · SoftBank Robotics Pepper</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Pilot</span> <span class="dim">as of 26 May 2020 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>SoftBank Robotics Pepper</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Guide and interact)</span></dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Belgium</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> UZ Brussel</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Pepper</b> <span class="dim">by</span> SoftBank Robotics<br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · <span class="dim">Status in its records:</span> Pilot</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Humanoid for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Pepper</b> <span class="dim">by</span> SoftBank Robotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19" rel="noopener">UZ Brussel test sociale robot uit in de strijd tegen COVID-19</a>, UZ Brussel (26 May 2020)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Pepper)</span></li></ul></details><a class="ev-mini" href="/deployments/pepper-uz-brussel/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/pepper-uz-brussel/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="changzhou-first-guidance" data-scopes="humanoid" data-tasks="interact" data-families="humanoid" data-sector="healthcare" data-country="China" data-status="op" data-text="changzhou first people’s hospital · zhenzhen and ruru (local names) changzhou first people’s hospital zhenzhen and ruru (local names) not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/changzhou-first-guidance/">Changzhou First People’s Hospital · Zhenzhen and Ruru (local names)</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 4 Mar 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Not disclosed Zhenzhen and Ruru (local names)</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd> <span class="dim">(also under Guide and interact)</span></dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>China</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Changzhou First People’s Hospital</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Zhenzhen and Ruru (local names)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> In operation</li><li><b>Zhenzhen and Ruru (local names)</b><br><span class="dim">Type:</span> Humanoid (reading) · <span class="dim">Family:</span> Humanoids · model linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Zhenzhen and Ruru (local names)</b> <span class="dim">by</span> Not disclosed<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm" rel="noopener">附三院人形导诊机器人“上岗”， 门诊服务“智”造新高度</a>, Soochow University hospital administration (4 Mar 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Humanoid: Reviewed reading of the robot as recorded <span class="dim">(Zhenzhen and Ruru (local names))</span></li></ul></details><a class="ev-mini" href="/deployments/changzhou-first-guidance/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/changzhou-first-guidance/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="nurabot-tc-vgh-taichung" data-scopes="other" data-tasks="internal_transport|transport|interact" data-families="mobile-manipulators" data-sector="healthcare" data-country="Taiwan" data-status="unc" data-text="taichung veterans general hospital · kawasaki heavy industries / foxconn nurabot taichung veterans general hospital kawasaki heavy industries / foxconn nurabot kawasaki heavy industries / foxconn nurabot not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/nurabot-tc-vgh-taichung/">Taichung Veterans General Hospital · Kawasaki Heavy Industries / Foxconn Nurabot</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st unc">Operation claimed by the vendor, unconfirmed</span> <span class="dim">as of 4 Dec 2025 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Kawasaki Heavy Industries / Foxconn Nurabot</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Internal transport <span class="dim">(also under Transport, Guide and interact)</span></dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Taiwan</dd></div>
+<div><dt>Known families</dt><dd>Mobile Manipulators</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>. <span class="rs-note2">Records cover different stages.</span></p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (7 records)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Taichung Veterans General Hospital</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Mobile Manipulators · <span class="dim">Status in its records:</span> Pilot; Operation claimed by the vendor, unconfirmed</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Mobile Manipulators.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://global.kawasaki.com/en/corp/newsroom/news/detail/?f=20250704_7252" rel="noopener">Kawasaki Develops Nurse Assistant Robot with Foxconn | Kawasaki Heavy Industries, Ltd.</a>, Kawasaki Heavy Industries (4 Jul 2025)</li><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://blogs.nvidia.com/blog/foxconn-smart-hospital-robot/" rel="noopener">Foxconn Accelerates Robotics for Global Healthcare Industry | NVIDIA Blog</a>, NVIDIA (18 May 2025)</li><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.foxconn.com/en-us/press-center/events/industry-events/1794" rel="noopener">Interview mit Alice Lin: was einer der weltweit fortschrittlichsten Versorgungsroboter im Dienste der Pflege derzeit kann – und was nicht - 鴻海科技集團</a>, Foxconn (22 Jul 2025)</li><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.foxconn.com/en-us/press-center/events/industry-events/1794" rel="noopener">Interview mit Alice Lin: was einer der weltweit fortschrittlichsten Versorgungsroboter im Dienste der Pflege derzeit kann – und was nicht - 鴻海科技集團</a>, Foxconn (22 Jul 2025)</li><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://www.foxconn.com/en-us/press-center/events/industry-events/1794" rel="noopener">Interview mit Alice Lin: was einer der weltweit fortschrittlichsten Versorgungsroboter im Dienste der Pflege derzeit kann – und was nicht - 鴻海科技集團</a>, Foxconn (22 Jul 2025)</li><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Pilot<br><span class="dim">Source:</span> <a href="https://inews.setn.com/news/1741578" rel="noopener">請支援護理！NVIDIA超強 心臟掃描0.4秒完成、大腸鏡息肉辨識精準率95% | 三立iNEWS | 三立新聞網 SETN.COM</a>, SET iNEWS (27 Oct 2025)</li><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Operation claimed by the vendor, unconfirmed<br><span class="dim">Source:</span> <a href="https://www.honhai.com/zh-tw/press-center/events/csr-events/1924" rel="noopener">台灣醫療科技展盛大開幕 鴻海攜跨域夥伴發佈次世代HIS - 鴻海科技集團</a>, Hon Hai Technology Group (Foxconn) (4 Dec 2025)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Nurabot)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/nurabot-tc-vgh-taichung/">Deployments case</a> <span class="dim">(7 records, 5 sources, reported by the vendor)</span></p>
+</li><li class="dc rs-item" id="nurabot-tpe-vgh-chemotherapy" data-scopes="other" data-tasks="not_specified" data-families="mobile-manipulators" data-sector="healthcare" data-country="Taiwan" data-status="pilot" data-text="taipei veterans general hospital · kawasaki heavy industries / foxconn nurabot taipei veterans general hospital kawasaki heavy industries / foxconn nurabot kawasaki heavy industries / foxconn nurabot not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/nurabot-tpe-vgh-chemotherapy/">Taipei Veterans General Hospital · Kawasaki Heavy Industries / Foxconn Nurabot</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 26 Nov 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Kawasaki Heavy Industries / Foxconn Nurabot</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Taiwan</dd></div>
+<div><dt>Known families</dt><dd>Mobile Manipulators</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Taipei Veterans General Hospital</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Mobile Manipulators · <span class="dim">Status in its records:</span> Testing or demonstration</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Mobile Manipulators.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749" rel="noopener">臺北榮總攜手鴻海打造智慧醫療新場域 AI 化療自動化系統正式亮相</a>, Taipei Veterans General Hospital (26 Nov 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Nurabot)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/nurabot-tpe-vgh-chemotherapy/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="nurabot-tungs-taichung" data-scopes="other" data-tasks="not_specified" data-families="mobile-manipulators" data-sector="healthcare" data-country="Taiwan" data-status="op" data-text="tungs&#39; taichung metroharbor hospital · kawasaki heavy industries / foxconn nurabot tungs&#39; taichung metroharbor hospital kawasaki heavy industries / foxconn nurabot kawasaki heavy industries / foxconn nurabot not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/nurabot-tungs-taichung/">Tungs&#39; Taichung MetroHarbor Hospital · Kawasaki Heavy Industries / Foxconn Nurabot</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">In operation</span> <span class="dim">as of 7 Dec 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>Kawasaki Heavy Industries / Foxconn Nurabot</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Task not specified in the sources</dd></div>
+<div><dt>Sector</dt><dd>Healthcare</dd></div>
+<div><dt>Country</dt><dd>Taiwan</dd></div>
+<div><dt>Known families</dt><dd>Mobile Manipulators</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>. <span class="rs-note2">Records cover different stages.</span></p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (2 records)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> Tungs&#39; Taichung MetroHarbor Hospital</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Mobile Manipulators · <span class="dim">Status in its records:</span> Announced (planned or agreed); In operation</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Mobile Manipulators.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Announced (planned or agreed)<br><span class="dim">Source:</span> <a href="https://www.foxconn.com/en-us/press-center/events/csr-events/2045" rel="noopener">Foxconn Unveils Physical AI Vision for Next-Generation Smart Hospitals at NVIDIA GTC Taipei at COMPUTEX 2026</a>, Hon Hai Technology Group (Foxconn) (1 Jun 2026)</li><li><b>Nurabot</b> <span class="dim">by</span> Kawasaki Heavy Industries / Foxconn<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> In operation<br><span class="dim">Source:</span> <a href="https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005" rel="noopener">AI賦能醫療、智慧創新接軌國際 童綜合醫院入選2027全球最佳智慧醫院</a>, Tungs&#39; Taichung MetroHarbor Hospital (7 Dec 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(Nurabot)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/nurabot-tungs-taichung/">Deployments case</a> <span class="dim">(2 records, 2 sources, reported by the customer or operator)</span></p>
+</li><li class="dc rs-item" id="neura-founders-forum-palletizing-2026" data-scopes="humanoid" data-tasks="material_handling" data-families="humanoid" data-sector="robotics_research" data-country="Germany" data-status="pilot" data-text="neura robotics · neura robotics 4ne1 neura robotics neura robotics 4ne1 4ne1 (gen 4 announced) by neura 4ne1 gen 4">
+<h3 class="dc-h rs-h"><a href="/deployments/neura-founders-forum-palletizing-2026/">NEURA Robotics · NEURA Robotics 4NE1</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 17 Dec 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>NEURA Robotics 4NE1</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Material handling</dd></div>
+<div><dt>Sector</dt><dd>Robotics research</dd></div>
+<div><dt>Country</dt><dd>Germany</dd></div>
+<div><dt>Known families</dt><dd>Humanoids</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Humanoid <span class="dim">(documented)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> NEURA Robotics</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>4NE1</b> <span class="dim">by</span> NEURA Robotics<br><span class="dim">Type:</span> none of its own · <span class="dim">Status in its records:</span> Testing or demonstration</li><li><b><a href="/humanoids/neura-4ne1-gen-4-announced-58/">4NE1 (Gen 4 announced) by Neura</a></b><br><span class="dim">Type:</span> Humanoid (documented) · <span class="dim">Family:</span> Humanoids · catalogue robot linked to the case</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: no type of its own for 1 name. Case type documented by a relation to a Humanoids catalogue robot. Family: Humanoids.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>4NE1</b> <span class="dim">by</span> NEURA Robotics<br><span class="dim">Version:</span> Gen 4 · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/" rel="noopener">NEURA Robotics Expands Physical AI Training Infrastructure with Flagship NEURA Gym in Stuttgart</a>, NEURA Robotics (17 Dec 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-documented">Documented</span> Humanoid: A record resolves to a Humanoids catalogue robot</li></ul></details><a class="ev-mini" href="/deployments/neura-founders-forum-palletizing-2026/#evidence-chart"><svg class="ev-dots" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="7" r="3.8" class="ev-fill"/></svg><span>1 source · 1 record</span><b>View chart ↗</b></a>
+<p class="rs-links"><a href="/deployments/neura-founders-forum-palletizing-2026/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span> · <a href="/humanoids/neura-4ne1-gen-4-announced-58/">4NE1 (Gen 4 announced) by Neura</a></p>
+</li><li class="dc rs-item" id="neura-founders-forum-baskets-2026" data-scopes="other" data-tasks="material_handling" data-families="mobile-manipulators" data-sector="robotics_research" data-country="Germany" data-status="pilot" data-text="neura robotics · neura robotics mipa neura robotics neura robotics mipa mipa not disclosed">
+<h3 class="dc-h rs-h"><a href="/deployments/neura-founders-forum-baskets-2026/">NEURA Robotics · NEURA Robotics MiPA</a></h3>
+<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st pilot">Testing or demonstration</span> <span class="dim">as of 17 Dec 2026 · Deployments</span></p>
+<div class="rs-body">
+<div class="rs-robots"><p class="rs-lbl">Robot</p><ul class="rs-names"><li>NEURA Robotics MiPA</li></ul></div>
+<dl class="dc-kv rs-facts">
+<div><dt>Task</dt><dd>Material handling</dd></div>
+<div><dt>Sector</dt><dd>Robotics research</dd></div>
+<div><dt>Country</dt><dd>Germany</dd></div>
+<div><dt>Known families</dt><dd>Mobile Manipulators</dd></div>
+</dl>
+</div>
+<p class="rs-class"><span class="rs-lbl">Robot type</span> Other robot <span class="dim">(inferred from recorded names)</span>.</p>
+<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type (1 record)</summary>
+<p><span class="rs-lbl">Organisations as recorded</span> NEURA Robotics</p>
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname"><li><b>MiPA</b> <span class="dim">by</span> NEURA Robotics<br><span class="dim">Type:</span> Other robot (reading) · <span class="dim">Family:</span> Mobile Manipulators · <span class="dim">Status in its records:</span> Testing or demonstration</li></ul>
+<p><span class="rs-lbl">By name as recorded</span> 1 name: Other robot for 1 name. Family: Mobile Manipulators.</p>
+<p class="rs-lbl">Records</p><ol class="rs-recs"><li><b>MiPA</b> <span class="dim">by</span> NEURA Robotics<br><span class="dim">Version:</span> Not disclosed · <span class="dim">Status as recorded:</span> Testing or demonstration<br><span class="dim">Source:</span> <a href="https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/" rel="noopener">NEURA Robotics Expands Physical AI Training Infrastructure with Flagship NEURA Gym in Stuttgart</a>, NEURA Robotics (17 Dec 2026)</li></ol>
+<p class="rs-lbl">Why this robot type</p><ul class="rs-basis"><li><span class="rs-ev rs-ev-reading">Reading</span> Other robot: Reviewed reading of the robot as recorded <span class="dim">(MiPA)</span></li></ul></details>
+<p class="rs-links"><a href="/deployments/neura-founders-forum-baskets-2026/">Deployments case</a> <span class="dim">(1 record, 1 source, reported by the vendor)</span></p>
 </li><li class="dc rs-item" id="OR-C-FERMATOR-FALSET-MIR1200" data-scopes="other" data-tasks="transport" data-families="transport-logistics" data-sector="manufacturing" data-country="Spain" data-status="op" data-text="fermator falset plant: mir1200 pallet jack automates internal pallet transport fermator mobile industrial robots (mir) mir1200 pallet jack">
 <h3 class="dc-h rs-h"><a href="/other-robots/cases/#OR-C-FERMATOR-FALSET-MIR1200">Fermator Falset plant: MiR1200 Pallet Jack automates internal pallet transport</a></h3>
 <p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st op">Operation reported</span> <span class="dim">as of 28 May 2026 · Other Robots atlas</span></p>
@@ -8847,11 +9643,11 @@
 </li></ol>
 <p class="empty" id="rs-empty" hidden>No case matches every filter. Clear a filter to see more.</p>
 </section>
-<section id="by-task" aria-labelledby="rs-task-h"><h2 id="rs-task-h">Compare by task</h2><div class="adopt-scroll"><table class="rs-tasks"><caption>Cases per task and robot type</caption><thead><tr><th scope="col">Task</th><th scope="col">Humanoids</th><th scope="col">Other robots</th><th scope="col">Type not established</th></tr></thead><tbody><tr><th scope="row">Transport</th><td>13</td><td>15</td><td>8</td></tr><tr><th scope="row">Manipulate</th><td>23</td><td>22</td><td>8</td></tr><tr><th scope="row">Clean</th><td>0</td><td>2</td><td>0</td></tr><tr><th scope="row">Inspect</th><td>0</td><td>6</td><td>0</td></tr><tr><th scope="row">Deliver</th><td>0</td><td>3</td><td>0</td></tr><tr><th scope="row">Guide and interact</th><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">Material handling</th><td>65</td><td>24</td><td>55</td></tr><tr><th scope="row">Machine tending</th><td>15</td><td>5</td><td>4</td></tr><tr><th scope="row">Internal transport</th><td>12</td><td>9</td><td>8</td></tr><tr><th scope="row">Assembly</th><td>10</td><td>2</td><td>4</td></tr><tr><th scope="row">Grinding</th><td>0</td><td>2</td><td>0</td></tr><tr><th scope="row">Task not specified in the sources</th><td>60</td><td>85</td><td>59</td></tr></tbody></table></div>
+<section id="by-task" aria-labelledby="rs-task-h"><h2 id="rs-task-h">Compare by task</h2><div class="adopt-scroll"><table class="rs-tasks"><caption>Cases per task and robot type</caption><thead><tr><th scope="col">Task</th><th scope="col">Humanoids</th><th scope="col">Other robots</th><th scope="col">Type not established</th></tr></thead><tbody><tr><th scope="row">Transport</th><td>13</td><td>16</td><td>9</td></tr><tr><th scope="row">Manipulate</th><td>23</td><td>30</td><td>8</td></tr><tr><th scope="row">Clean</th><td>0</td><td>2</td><td>0</td></tr><tr><th scope="row">Inspect</th><td>1</td><td>9</td><td>0</td></tr><tr><th scope="row">Deliver</th><td>0</td><td>4</td><td>0</td></tr><tr><th scope="row">Guide and interact</th><td>3</td><td>1</td><td>0</td></tr><tr><th scope="row">Seed, weed and treat crops</th><td>0</td><td>2</td><td>0</td></tr><tr><th scope="row">Material handling</th><td>66</td><td>29</td><td>55</td></tr><tr><th scope="row">Machine tending</th><td>15</td><td>5</td><td>4</td></tr><tr><th scope="row">Internal transport</th><td>12</td><td>10</td><td>9</td></tr><tr><th scope="row">Assembly</th><td>10</td><td>3</td><td>4</td></tr><tr><th scope="row">Grinding</th><td>0</td><td>2</td><td>0</td></tr><tr><th scope="row">Task not specified in the sources</th><td>71</td><td>87</td><td>59</td></tr></tbody></table></div>
 <p class="key">A case can count under more than one task and both robot types. The Deployments task categories and the Other Robots tasks are kept as recorded; machine tending, assembly and grinding are also listed under Manipulate, and internal transport under Transport. Material handling is not split. Counts show where evidence exists, not which robot performs better.</p></section>
 <section id="for-reports" aria-labelledby="rs-rep-h"><h2 id="rs-rep-h">How to read this evidence</h2>
 <p>For a task, compare the humanoid cases with the cases of other robots that already do it. Each case says whether its robot type is documented or a reading. A conceptual workflow or an announced partnership is not a deployment, a pilot is not general availability, and a case is evidence only for the model it names, in that case.</p></section>
-<section id="sources-scope" aria-labelledby="rs-src-h"><h2 id="rs-src-h">Where these cases come from</h2><ul><li><b>Deployments cases</b> <span class="dim">(2026-12-23)</span>: Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases.</li><li><b>Other Robots atlas cases</b> <span class="dim">(2026-12-18)</span>: Published cases of the Other Robot Cases tab. A case that names an existing Deployments case is shown as that case and counted once; the others are added here only and are not part of any Deployments aggregate.</li><li><b>Reviewed programme families</b> <span class="dim">(2026-12-03)</span>: Robot family of a reviewed programme (Deployment Programs tab), used as a documented class basis for its member cases. A programme groups cases; it is not a site.</li><li><b>Reviewed readings of the robot as recorded</b> <span class="dim">(2026-12-16)</span>: Editorial reading of the manufacturer and model cells of Deployments records (tools/deployment-robot-classes.json), used only without a documented basis and labelled reading.</li></ul></section>
+<section id="sources-scope" aria-labelledby="rs-src-h"><h2 id="rs-src-h">Where these cases come from</h2><ul><li><b>Deployments cases</b> <span class="dim">(2026-12-30)</span>: Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases.</li><li><b>Other Robots atlas cases</b> <span class="dim">(2026-12-18)</span>: Published cases of the Other Robot Cases tab. A case that names an existing Deployments case is shown as that case and counted once; the others are added here only and are not part of any Deployments aggregate.</li><li><b>Reviewed programme families</b> <span class="dim">(2026-12-03)</span>: Robot family of a reviewed programme (Deployment Programs tab), used as a documented class basis for its member cases. A programme groups cases; it is not a site.</li><li><b>Reviewed readings of the robot as recorded</b> <span class="dim">(2026-12-16)</span>: Editorial reading of the manufacturer and model cells of Deployments records (tools/deployment-robot-classes.json), used only without a documented basis and labelled reading.</li></ul></section>
 </article>
 </main>
 <script src="/assets/robot-scope.js?v=762dac0523" defer></script>

@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261230-1353-reuters-schaeffler-neura",
+  "tarea": "Incorporar y verificar el lote Reuters de 273 celdas en whyhumanoid",
+  "origen": "Javier",
+  "fecha": "2026-12-30T13:53:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Cuatro evidencias y cinco hitos históricos. El catálogo pasa de 447 a 449 casos.",
+    "Schaeffler mantiene un único programa previsto. Las 16 horas diarias son un objetivo. NEURA mostró dos tareas en el mismo foro."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Schaeffler",
+      "url": "https://whyhumanoid.com/deployments/humanoid-schaeffler-global-2026/"
+    },
+    {
+      "etiqueta": "Paletización con 4NE1 y MAiRA",
+      "url": "https://whyhumanoid.com/deployments/neura-founders-forum-palletizing-2026/"
+    },
+    {
+      "etiqueta": "Cestas con MiPA",
+      "url": "https://whyhumanoid.com/deployments/neura-founders-forum-baskets-2026/"
+    }
+  ],
+  "despliegue": [
+    "PR 1241 y 1244 con CI correcta. Pages 52753433006 publicó dc177236eed295d314e42cb20d28e063091447e4."
+  ],
+  "verificaciones": [
+    "El maestro, la API y MCP coinciden en los 273 valores. Sin bajas. Tres fichas verificadas en móvil y escritorio y cinco hitos en la aplicación."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El equipo editorial comprobará el inicio y los resultados si las plantas publican datos de operación."
+}

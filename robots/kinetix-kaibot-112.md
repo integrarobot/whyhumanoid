@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/kinetix-kaibot-112/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -48,7 +48,8 @@ The 115 DoF count includes passive compliant joints in the hands. Walking speed 
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Kaibot | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review | 2026-04-26 | Embodied Global | KAI / KaiBot public launch | https://embodiedglobal.com/en/article/kinetix-ai-kai-humanoid-robot-unveiled-2026 | Scope: Contemporaneous 28 April report explicitly dates first full-size robot launch to GIFTED event 26 April 2026. No technical capability adopted from report.

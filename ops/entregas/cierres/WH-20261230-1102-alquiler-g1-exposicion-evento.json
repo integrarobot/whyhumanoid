@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261230-1102-alquiler-g1-exposicion-evento",
+  "tarea": "Comparar seguro de exposición y demostración del G1 en Japón y Alemania",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-30T11:02:34+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Dos nuevas fichas y seis referencias de investigación. El panel tiene 67 fichas, 11 con algún coste.",
+    "Actualizados los historiales G1 y Go2 y los supuestos de caída, visitantes y modo de control."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Exposición en Japón",
+      "url": "https://whyhumanoid.com/insurance/#emplifai"
+    },
+    {
+      "etiqueta": "Evento en Alemania",
+      "url": "https://whyhumanoid.com/insurance/#posevo"
+    },
+    {
+      "etiqueta": "Historial",
+      "url": "https://whyhumanoid.com/insurance/#history-g1"
+    }
+  ],
+  "despliegue": [
+    "PR 1230, commit 4fcc5256c2, CI 52722036194 y Pages 52726087267 correctos."
+  ],
+  "verificaciones": [
+    "19 pruebas y control de seguridad de 5.123 ficheros HTML.",
+    "Comprobados en producción enlaces, filtros, historiales, descargas locales y lectura sin JavaScript."
+  ],
+  "pendientes": [
+    "La prima del operador sigue sin determinarse."
+  ],
+  "siguiente_accion": "Contrastar las condiciones con futuras fuentes de los operadores y emisores."
+}

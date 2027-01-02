@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/wandercraft-calvin-40-97/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,7 +53,8 @@ Work without barriers depends on a safety system the maker calls certifiable, no
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-27
+- **Initial review**: 2026-11-27
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked on 2026-10-29; Inherited specifications not revalidated; Model identity and former catalogue name checked
 - **Model identity**: Calvin-40 is Wandercraft's industrial humanoid. Calvin is the former catalogue label and also the name Wandercraft uses for the broader family. Technical specifications pending verification.
 - 2026-10-29 | Funding checked (scope in notes); Inherited specifications not revalidated | Website captured

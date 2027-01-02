@@ -12,7 +12,7 @@
 // Only editions whose translation is marked reviewed, and whose original (if archived) has not changed since, are
 // rendered. Originals are never shown on the site; readers get the canonical source URL instead.
 // Contract and procedure: ops/editorial/README.md.
-import { readDailyWeb, dailyNewsGroup } from './daily-web-model.mjs';
+import { readDailyWeb, dailyNewsGroup, dailyStories, dailyStoryText, dailyGroupId } from './daily-web-model.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { SUPPORT_EMAIL } from '../server/src/support.js';
@@ -285,6 +285,30 @@ const readJson = (root, p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'))
 const listJson = (root, dir) => (existsSync(new URL(`${dir}/`, root)) ? readdirSync(new URL(`${dir}/`, root)).filter((f) => f.endsWith('.json')).sort() : []);
 
 // The committed store, read from disk.
+// A correction belongs to an immutable sent edition and one reviewed public story.
+export function dailyCorrections(records, notes) {
+  const result = new Map();
+  if (!Array.isArray(notes)) throw new Error('Invalid Daily corrections file');
+  for (const note of notes) {
+    const { story_id, source_digest, original_sha256, date, text, sources } = note;
+    const record = records.find(r => r.source_digest === source_digest);
+    const stories = record && dailyStories(record.edition);
+    const index = stories?.findIndex(s => s.id === story_id) ?? -1;
+    if (Object.keys(note).sort().join() !== 'date,original_sha256,source_digest,sources,story_id,text' ||
+        index < 0 || !isDate(date) || date < record.edition.date || !nonEmpty(text) ||
+        original_sha256 !== newsContentSha({body_markdown: dailyStoryText(stories[index])}) ||
+        !Array.isArray(sources) || !sources.length || sources.some(u => {
+          if (typeof u !== 'string' || !/^https:\/\//.test(u) || /\s/.test(u) || !URL.canParse(u)) return true;
+          const url = new URL(u);
+          return url.username || url.password;
+        })) throw new Error('Invalid Daily correction');
+    const id = itemId(dailyGroupId(record.edition.date), index + 1);
+    if (result.has(id)) throw new Error('Duplicate Daily correction');
+    result.set(id, {date, text, sources});
+  }
+  return result;
+}
+
 export function readStore(root, dir = EDITORIAL_DIR) {
   const config = readJson(root, `${dir}/config.json`);
   const inventory = readJson(root, `${dir}/inventory.json`);
@@ -295,7 +319,9 @@ export function readStore(root, dir = EDITORIAL_DIR) {
   for (const record of daily) { const g = dailyNewsGroup(record); if (roundups.has(g.id)) throw new Error(`Duplicate daily group ${g.id}`); roundups.set(g.id, g); }
   const state = existsSync(new URL(`${dir}/state.json`, root)) ? readJson(root, `${dir}/state.json`) : null;
   const headlines = existsSync(new URL(`${dir}/${HEADLINES_FILE}`, root)) ? readJson(root, `${dir}/${HEADLINES_FILE}`) : null;
-  return { config, inventory, editions, originals, roundups, state, headlines, daily };
+  const file = `${dir}/daily-corrections.json`;
+  const corrections = dailyCorrections(daily, existsSync(new URL(file, root)) ? readJson(root, file) : []);
+  return { config, inventory, editions, originals, roundups, state, headlines, daily, corrections };
 }
 
 function roundupProblems(id, roundup, years, today) {
@@ -439,7 +465,7 @@ export function correctionProblems(c, where) {
   return p;
 }
 // The reviewed correction of a published item, if any (newsletter items only).
-export const itemCorrection = (store, group, item) => (group?.publication ? null : store?.headlines?.headlines?.[item.id]?.correction ?? null);
+export const itemCorrection = (store, group, item) => (group?.publication ? store?.corrections?.get(item.id) ?? null : store?.headlines?.headlines?.[item.id]?.correction ?? null);
 export const itemTextSha = (item) => sha256(String(item?.body_markdown ?? ''));
 // The text a published item shows: its body, or its headline when it was recorded without one (allowed by validation).
 export const newsItemText = (item) => (String(item?.body_markdown ?? '').trim() ? item.body_markdown : String(item?.headline ?? ''));

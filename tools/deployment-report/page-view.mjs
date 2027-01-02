@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { seriesBlock } from './series.mjs';
 import { campaignBody } from '../report-campaign-view.mjs';
-import { paths, order as requestPath } from './offer.mjs';
+import { paths, order as requestPath, spanishOrder } from './offer.mjs';
 
 const cases = JSON.parse(readFileSync(new URL('./cases.json',import.meta.url),'utf8'));
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -14,7 +14,7 @@ export function deploymentReportBody(lang,t,version) {
   };
   const sample = asset('sample')('pdf');
   const pdf = `<a class="svc-button secondary" href="${sample}" type="application/pdf" download>${t.casebookCta}</a>`;
-  const order = `<a class="svc-button" href="${requestPath}">${t.orderCta}</a>`;
+  const order = `<a class="svc-button" href="${l(spanishOrder,requestPath)}">${t.orderCta}</a>`;
   const orderNote = `<p class="svc-small">${t.orderNote} <a href="/contact/">${l('Escríbenos y lo hablamos.','Contact us to discuss your case.')}</a></p>`;
   const gallery = [1,6,15,18].map((n,i)=>`<a href="${sample}#page=${n}"><img src="${asset('sample-'+n)('webp')}" width="224" height="317" alt="" loading="lazy"><b>${String(n).padStart(2,'0')} / ${l(['El trabajo','Los robots','Los costes','El plan de trabajo'],['The task','Robot choices','Costs','Action plan'])[i]}</b></a>`).join('');
   const feature = `<a class="dv-feature" href="${asset('gxo')('pdf')}"><img src="${asset('gxo')('webp')}" width="82" height="116" alt=""><span><small>GXO · DIGIT · PDF ↗</small>${l('Cómo pasa una cubeta de un robot móvil a una cinta','How a tote gets from a mobile robot to a conveyor')}</span></a>`;
@@ -29,9 +29,9 @@ export function deploymentReportBody(lang,t,version) {
     <p class="svc-small">${l('Límite de inversión = ahorro anual neto × años. Cálculo simple con importes constantes, sin impuestos, financiación ni descuento. Introduce números enteros sin separadores.', 'Investment limit = annual net savings × years. Simple calculation with constant amounts, before taxes, financing and discounting. Enter whole numbers without separators.')}</p>
     <button class="dv-link" type="button">${l('Restablecer el ejemplo','Reset example')}</button>
   </div>`;
-  const inquiry = `<section id="enquiry"><p class="kicker">${l('Solicitud por correo electrónico','Email request')}</p>
+  const inquiry = lang === 'es' ? `<section id="enquiry"><h2>Cuéntanos qué trabajo quieres mejorar</h2><p>En el formulario de Integrarobot Estudios puedes describir el trabajo y consultar la <a href="https://estudios.integrarobot.com/privacidad/">política de privacidad</a> antes de enviar tus datos.</p><p><a href="${spanishOrder}">Ir al formulario de despliegue</a></p></section>` : `<section id="enquiry"><p class="kicker">${l('Solicitud por correo electrónico','Email request')}</p>
     <h2>${l('Solicita el informe de despliegue','Request your deployment report')}</h2>
-    <p>${l('Usa este formulario si tu empresa tiene el domicilio fiscal en la Península o Baleares. Te enviaremos un cuestionario en español. Al recibirlo cumplimentado empezaremos a trabajar y te enviaremos la factura.', 'Use this form if your company has its tax address in mainland Spain or the Balearic Islands. We will email you a questionnaire in English. When we receive your completed questionnaire, we will start work and invoice you.')}</p>
+    <p>This English form accepts tax addresses in mainland Spain and the Balearic Islands. For other addresses, contact us by email so we can review your case. We will email you a questionnaire in English and invoice you when we receive your completed answers.</p>
     ${orderNote}
     <form class="dv-request-box" id="deployment-enquiry" method="post" hidden>
     <div class="dv-pair">${['name','email','company','tax','address','postcode'].map((key,i)=>`<div class="dv-field"><label for="lead-${key}">${l(['Persona de contacto','Correo electrónico','Razón social','NIF','Domicilio fiscal y localidad','Código postal'],['Contact name','Email','Legal company name','Tax ID (NIF)','Tax address and town','Postcode'])[i]}</label><input type="${i===1?'email':'text'}" name="${key}" id="lead-${key}" required maxlength="${[100,254,160,40,300,5][i]}"${i===5?' inputmode="numeric" pattern="[0-9]{5}"':''}></div>`).join('')}</div>

@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261229-1001-seguros-corea-japon-austria",
+  "tarea": "Ampliar el panel internacional de seguros de robots",
+  "origen": "Tarea diaria de seguros de whyhumanoid",
+  "fecha": "2026-12-29T10:01:36+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Cinco fichas nuevas en Corea del Sur, Japón y Austria. El panel reúne 40 fichas, 8 con datos de coste."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Panel público",
+      "url": "https://whyhumanoid.com/insurance/"
+    },
+    {
+      "etiqueta": "Cambios",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1188"
+    }
+  ],
+  "despliegue": [
+    "PR 1188, commit 91b79023b8, CI 52481662379 y Pages 52486445296 correctos."
+  ],
+  "verificaciones": [
+    "Cuatro fuentes nuevas y cinco fichas contrastadas. Página, CSS, JS y enlace desde portada comprobados en producción. Pruebas a 320, 390, 880 y 1440 píxeles y lectura sin JavaScript."
+  ],
+  "pendientes": [
+    "La tarifa coreana de 2024 es histórica. Falta confirmar precios vigentes."
+  ],
+  "siguiente_accion": "Revisar el 1 de enero la oferta HIOBOT y continuar la revisión diaria."
+}

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/highlanders-n-260/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -29,7 +29,8 @@ Manufacturer describes 8 kg per arm or 12 kg with both arms; conditions and duty
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-11
+- **Initial review**: 2026-12-11
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer model page: prototype identity, reported specifications and planned production
 - **Model identity**: N prototype. Highlanders reported a walking demonstration at SEMICON Japan in Tokyo in December 2026; this is not a customer deployment.
 - 2026-12-11 | Manufacturer SEMICON release: walking demonstration, not customer operation | https://prtimes.jp/main/html/rd/p/000000014.000156831.html

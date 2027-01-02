@@ -32,6 +32,7 @@ export const REVIEW_LABELS = Object.freeze({
   partner_reported: 'Reported by a partner',
   vendor_reported: 'Reported by the vendor',
   media_reported: 'Reported by the media',
+  regulator_reported: 'Regulator reported',
   unresolved: 'Unresolved',
 });
 export const ROLE_LABELS = Object.freeze({

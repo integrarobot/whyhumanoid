@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/integrators.css?v=db6d4746e2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://whyhumanoid.com/companies/"},{"@type":"ListItem","position":3,"name":"SchmidtFactories"}]}</script>
 </head>
@@ -38,6 +40,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/companies/">Companies</a> <span aria-hidden="true">/</span> <span aria-current="page">SchmidtFactories</span></nav>
 <article class="entity">
@@ -58,6 +71,13 @@
 <p class="ip-ev"><span class="ip-g ip-g-humanoid">Humanoid-specific provider</span> <span class="ip-g ip-g-humanoid">Commercial offering</span></p>
 <p class="note">Explicit humanoid work or offering in reviewed sources. Not a validation of production results. A described humanoid product or service offering, sometimes with a demonstrator or a proposed protocol. No named completed humanoid project. Evidence stage as recorded: “Commercial offering with staged tests; no named completed humanoid project”.</p>
 <p>SchmidtFactories offers task assessment, hardware trials and production pilots for AGIBOT platforms.</p>
+<section aria-labelledby="team-evidence"><h3 id="team-evidence">People and delivery experience</h3>
+<p class="dim">Sources checked 2026-12-29. Roles reflect the cited material. Confirm who would work at your site.</p>
+<h4>Founders</h4><dl class="kv"><dt>Cedric Schmidt</dt><dd>Founder<br><a href="https://www.schmidtfactories.de/en/about/" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h4>Company background and delivery scope</h4><dl class="kv"><dt>Testing the hardware choice</dt><dd>SchmidtFactories describes testing the robot against a specific task. Use the actual workpiece and workstation geometry to establish which reaches, grips and cycle times are feasible. <a href="https://www.schmidtfactories.de/en/humanoid-hardware-fit-test/" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h3 id="operator-accounts">Customer and user accounts</h3>
+<p>No customer or user accounts have been added here yet.</p>
+<p class="key">These public accounts are separate from verified client reviews. <a href="/contact/">Suggest a public source or correction</a>. Include the company, project, date and public link. Omit private records and personal contact details.</p></section>
 <h3>Who they are</h3><dl class="kv"><dt>Canonical name</dt><dd>SchmidtFactories</dd><dt>Roles</dt><dd>System integrator; engineering; training<ul class="ip-tags "><li>System integration</li><li>Engineering and R&amp;D</li><li>Training</li></ul></dd><dt>Evidenced location</dt><dd>Near Kaiserslautern, Germany</dd><dt>Service coverage</dt><dd>Germany; Austria; Switzerland (DACH offering)<p class="dim">Territory stated: Germany, Switzerland, Austria. A headquarters or project location is not a service territory.</p></dd></dl><h3>What they deliver</h3><dl class="kv"><dt>Services</dt><dd>Assessment; hardware-fit test; production pilot; commissioning; operator training<ul class="ip-tags "><li>Assessment and selection</li><li>Integration and commissioning</li><li>Pilots and proofs of concept</li><li>Training of people</li><li>Maintenance and support</li></ul></dd><dt>Humanoid platforms</dt><dd>AGIBOT G2 (wheeled); A2 Ultra; X2 Ultra<p class="dim">Maker pages: <a href="/companies/agibot/">AgiBot</a></p></dd><dt>Sectors</dt><dd>Manufacturing; intralogistics<ul class="ip-tags "><li>Manufacturing and industry</li><li>Warehousing and logistics</li></ul></dd><dt>Software stack</dt><dd>AGIBOT G2 listed with ROS 2 and NVIDIA Isaac Sim support; own software product not established</dd><dt>Teleoperation and data</dt><dd>Hardware-Fit-Test runs the task under remote control first and records results; data-collection service not established</dd><dt>Support</dt><dd>Training and agreed handover; spare parts, maintenance and response times agreed per project; published SLA not found</dd><dt>Delivery model</dt><dd>Staged: Hardware-Fit-Test of up to two on-site test days, then production pilot with machine integration, commissioning, team training and handover; hardware and third-party items paid by the customer</dd><dt>Pricing</dt><dd>Assessment: EUR 2,900 net plus VAT, DACH scope stated; integration/pilot separately quoted; Hardware-Fit-Test from EUR 13,800 net<p class="dim">Price kind: Assessment fee. Prices of different kinds (assessment, event, kit, subscription, integration fee) are not comparable.</p></dd></dl><h3>Humanoid evidence</h3><dl class="kv"><dt>Humanoid claim status</dt><dd>Explicit humanoid work or commercial offering</dd><dt>Evidence stage</dt><dd>Commercial offering with staged tests; no named completed humanoid project</dd><dt>Humanoid project</dt><dd><span class="na" title="Not established in the reviewed sources">Not established in reviewed sources</span></dd><dt>Verification</dt><dd>Primary provider or project-party sources reviewed; performance is not independently audited</dd><dt>Limitations</dt><dd>Assessment price is not project cost. Application illustrations are labelled AI-generated, not customer projects.</dd></dl><h3>Record</h3><dl class="kv"><dt>Catalogue status</dt><dd>Humanoid-specific provider</dd><dt>Selection basis</dt><dd>Explicit humanoid scope; assess task, site coverage, delivery role and evidence before recommendation</dd><dt>Source dates</dt><dd>Undated unless a dated project source is identified</dd><dt>Reviewed</dt><dd>2026-12-15</dd><dt>Provider id</dt><dd>int_schmidtfactories</dd></dl>
 <h3 id="capabilities">Capabilities from linked sources</h3>
 <p class="dim">1 statement, each from one source with its locator and check date. Offered is not delivered; a statement is not verified performance or a verified service territory. Delivery role stated: Lead or system integration (none in done project work). Tasks offered only: Part and material handling, Kitting, packing and sorting, Internal transport.</p>
@@ -83,7 +103,7 @@
 
 
 <section id="company-sources"><h2>Sources</h2><ul class="sources"><li><a href="https://www.schmidtfactories.de/en/" rel="noopener noreferrer">https://www.schmidtfactories.de/en/</a></li><li><a href="https://www.schmidtfactories.de/en/brownfield-robotics-assessment/" rel="noopener noreferrer">https://www.schmidtfactories.de/en/brownfield-robotics-assessment/</a></li><li><a href="https://www.schmidtfactories.de/en/pilot-deployment/" rel="noopener noreferrer">https://www.schmidtfactories.de/en/pilot-deployment/</a></li><li><a href="https://www.schmidtfactories.de/en/humanoid-hardware-fit-test/" rel="noopener noreferrer">https://www.schmidtfactories.de/en/humanoid-hardware-fit-test/</a></li><li><a href="https://www.schmidtfactories.de/en/integration-service/" rel="noopener noreferrer">https://www.schmidtfactories.de/en/integration-service/</a></li><li><a href="https://www.schmidtfactories.de/en/robot-models/agibot-g2/" rel="noopener noreferrer">https://www.schmidtfactories.de/en/robot-models/agibot-g2/</a></li></ul></section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-23T16:20:25.939Z), the public summary of every deployment case (snapshot 2026-12-23T18:17:46.708Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-15). No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-31T13:44:03.000Z), the public summary of every deployment case (snapshot 2026-12-30T12:05:18.779Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-31). No corporate data is added.</p>
 </article>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>

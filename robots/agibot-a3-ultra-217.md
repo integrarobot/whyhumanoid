@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-a3-ultra-217/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,7 +52,8 @@ Distributor RBTX lists 173 cm and 56 kg, which differs from the maker docs: conf
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-01
+- **Initial review**: 2026-12-01
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: OEM identity, diagram and operating manual reviewed; manufacturer claims, not whole-robot verification. Product: application sections and Product Specifications diagram. Manual: sections 1.1, 1.2 and 2.1. Shared corporate links/classification inherited from the existing Agibot record, not re-audited.
 - **Model identity**: AGIBOT A3 Ultra, checked 2026-12-01; distinct from A3; total DoF and dimensional/runtime claims from marketplaces not adopted
 - 2026-12-03 | Introduction-date review | 2026-07-18 | AGIBOT | A3 Ultra unveiling at WAIC 2026 | https://www.agibot.com/news/newsroom/post-85 | Scope: Exact Ultra variant explicitly named in issuer's four-product unveiling, distinct from A3's April presentation.

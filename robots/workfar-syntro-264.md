@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/workfar-syntro-264/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -23,6 +23,8 @@ Obtain a package-specific quotation, scope, integration requirements and deliver
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-14
+- **Latest dated source note (may cover one field)**: 2026-12-14
 - **Model identity**: Syntro; package-specific offering, checked 2026-12-14.
 - <https://www.workfar.com/product/syntro/>
 - <https://www.workfar.com/manufacturing>

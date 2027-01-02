@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/paxini-tech-tora-double-one-233/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -35,7 +35,8 @@ Clarify load: 3 kg per arm and 10 kg with both arms are inconsistent. Fix the ch
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: TORA DOUBLE ONE; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | Rockingrobots | TORA DOUBLE ONE public appearance at iREX 2025 | https://www.rockingrobots.com/chinese-robotics-company-paxini-demonstrates-humanoids-at-irex/ | Scope: Contemporaneous 4 December 2025 report explicitly distinguishes TORA DOUBLE ONE from earlier TORA-ONE; year only, not claiming iREX was first exact unveiling day.

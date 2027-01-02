@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261229-0808-seguros-robots",
+  "tarea": "Publicar el panel internacional de seguros de robots",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-29T08:08:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "35 fichas, 13 categorías y 11 mercados. Enlace en portada y comparación de hasta tres registros."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Panel público",
+      "url": "https://whyhumanoid.com/insurance/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1177"
+    }
+  ],
+  "despliegue": [
+    "PR 1177, commit 9cac32fe3d, CI 52465029001 y Pages 52469665807 correctos."
+  ],
+  "verificaciones": [
+    "41 fuentes, cuatro anchos, lectura sin JavaScript y contenido público cotejado con los archivos revisados.",
+    "HTTP 200 y enlace en portada. Cloudflare añade cuatro metadatos de búsqueda. El contenido coincide con la versión revisada."
+  ],
+  "pendientes": [
+    "La muestra es parcial. Siete fichas incluyen cifras de coste con bases distintas."
+  ],
+  "siguiente_accion": "Revisar el vencimiento de HIOBOT y las nuevas fuentes antes de actualizar la web."
+}

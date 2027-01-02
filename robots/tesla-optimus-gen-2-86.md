@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/tesla-optimus-gen-2-86/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,7 +53,8 @@ Separate the 2021 concept, 2022 prototypes, December 2023 Gen 2, later hand deve
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-07
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Optimus Gen 2, publicly introduced 2023-12-13. Programme history reviewed 2026-12-07 against the Integrarobot dossier, official Tesla videos, the April 2026 hand application and 2026 investor updates. Concept targets, later hands, Gen 3 plans and production-line generations remain distinct; no verified Gen 3 specification is assigned to Gen 2.
 - 2026-11-19 | https://www.integrarobot.com/p/tesla-optimus

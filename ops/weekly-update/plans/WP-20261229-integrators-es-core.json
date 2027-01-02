@@ -1,0 +1,2429 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261229-integrators-es-core",
+  "created_at": "2026-12-29T10:34:08Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-29T09:10:29.918Z",
+    "preconditions": [
+      "Exclusive writer. Check all three headers, prior values, unique keys, blank rows and native bounds again."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-05-25:integrators-es-row-1",
+      "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+      "title": "Inrobics",
+      "published": "2026-05-25",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-29:integrators-es-row-2",
+      "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "title": "Group Saltó",
+      "published": "2026-10-29",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-19:integrators-es-row-3",
+      "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+      "title": "INVELON",
+      "published": "2026-10-19",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-29:integrators-es-row-4",
+      "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "title": "Leitat",
+      "published": "2026-10-29",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-02-03:integrators-es-row-5",
+      "url": "https://www.comunidad.madrid/file/455806/download",
+      "title": "Support guided movement and interaction exercises",
+      "published": "2025-02-03",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-29:integrators-es-row-6",
+      "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "title": "Demonstrate a prototype for pruning at a trade fair",
+      "published": "2026-10-29",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-19:integrators-es-row-7",
+      "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+      "title": "Demonstrate G1 teleoperation and, separately, Cruzr S2 navigation",
+      "published": "2026-10-19",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-29:integrators-es-row-8",
+      "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "title": "Co-develop a pruning prototype shown at a trade fair",
+      "published": "2026-10-29",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-05-25:integrators-es-row-9",
+      "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+      "title": "Hospital Nacional de Parapléjicos · Paediatric rehabilitation research, Toledo",
+      "published": "2026-05-25",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-05-25:integrators-es-row-10",
+      "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+      "title": "Hospital Infantil Universitario Niño Jesús · Paediatric rehabilitation research, Madrid",
+      "published": "2026-05-25",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-08-17:integrators-es-row-11",
+      "url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+      "title": "Comunidad de Madrid · Colegio Gaudem, Madrid",
+      "published": "2026-08-17",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-29:integrators-es-row-12",
+      "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "title": "Group Saltó and partners · Agrobiotech Innovation Forum, Lleida",
+      "published": "2026-10-29",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-19:integrators-es-row-13",
+      "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+      "title": "INDPULS · Roca Gallery, Barcelona",
+      "published": "2026-10-19",
+      "section": "Spanish integrator evidence",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "row-1",
+      "edition_id": "source:2026-05-25:integrators-es-row-1",
+      "order": 1,
+      "title": "Inrobics",
+      "link": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+      "new_information": "Organisation and documented role in Spain.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "row-2",
+      "edition_id": "source:2026-10-29:integrators-es-row-2",
+      "order": 1,
+      "title": "Group Saltó",
+      "link": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "new_information": "Organisation and documented role in Spain.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "row-3",
+      "edition_id": "source:2026-10-19:integrators-es-row-3",
+      "order": 1,
+      "title": "INVELON",
+      "link": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+      "new_information": "Organisation and documented role in Spain.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "row-4",
+      "edition_id": "source:2026-10-29:integrators-es-row-4",
+      "order": 1,
+      "title": "Leitat",
+      "link": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "new_information": "Organisation and documented role in Spain.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "row-5",
+      "edition_id": "source:2025-02-03:integrators-es-row-5",
+      "order": 1,
+      "title": "Support guided movement and interaction exercises",
+      "link": "https://www.comunidad.madrid/file/455806/download",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "row-6",
+      "edition_id": "source:2026-10-29:integrators-es-row-6",
+      "order": 1,
+      "title": "Demonstrate a prototype for pruning at a trade fair",
+      "link": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "row-7",
+      "edition_id": "source:2026-10-19:integrators-es-row-7",
+      "order": 1,
+      "title": "Demonstrate G1 teleoperation and, separately, Cruzr S2 navigation",
+      "link": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "row-8",
+      "edition_id": "source:2026-10-29:integrators-es-row-8",
+      "order": 1,
+      "title": "Co-develop a pruning prototype shown at a trade fair",
+      "link": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "row-9",
+      "edition_id": "source:2026-05-25:integrators-es-row-9",
+      "order": 1,
+      "title": "Hospital Nacional de Parapléjicos · Paediatric rehabilitation research, Toledo",
+      "link": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "row-10",
+      "edition_id": "source:2026-05-25:integrators-es-row-10",
+      "order": 1,
+      "title": "Hospital Infantil Universitario Niño Jesús · Paediatric rehabilitation research, Madrid",
+      "link": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "row-11",
+      "edition_id": "source:2026-08-17:integrators-es-row-11",
+      "order": 1,
+      "title": "Comunidad de Madrid · Colegio Gaudem, Madrid",
+      "link": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+      "new_information": "Site and task evidence at stage pilot.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "row-12",
+      "edition_id": "source:2026-10-29:integrators-es-row-12",
+      "order": 1,
+      "title": "Group Saltó and partners · Agrobiotech Innovation Forum, Lleida",
+      "link": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+      "new_information": "Site and task evidence at stage demonstration.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "row-13",
+      "edition_id": "source:2026-10-19:integrators-es-row-13",
+      "order": 1,
+      "title": "INDPULS · Roca Gallery, Barcelona",
+      "link": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+      "new_information": "Site and task evidence at stage demonstration.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New to the integrator directory. No Deployment rows or links."
+      },
+      "ops": [
+        "op-013"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "row-1",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 72,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_inrobics"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Inrobics"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://inrobics.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Inrobics"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Inrobics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://inrobics.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Inrobics provides the platform used in supervised rehabilitation studies and an educational pilot. Physical robot sessions must be distinguished from home avatar use."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_inrobics"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Inrobics"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Social robotics platform developer for rehabilitation and education"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Madrid and Toledo, Spain (projects)"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Robic, social humanoid used with Inrobics Rehab"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Support guided movement and interaction exercises"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Rehabilitation and education"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit platform or application scope: Robic on the Inrobics platform"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Application described by an operator, project partner or public authority"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Hospital Nacional de Parapléjicos · Paediatric rehabilitation research, Toledo (trial)\nHospital Infantil Universitario Niño Jesús · Paediatric rehabilitation research, Madrid (trial)\nComunidad de Madrid · Colegio Gaudem, Madrid (pilot)"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Therapist-programmed activities with a physical robot in the clinic and an avatar at home"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Professional supervision"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Provider-developed platform for supervised sessions"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://inrobics.com/inrobics-rehab/\nhttps://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil\nhttps://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales\nhttps://www.comunidad.madrid/file/455806/download"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Agencia Estatal de Investigación, 25 May 2026. Comunidad de Madrid, 3 February 2025 and 17 August 2026. Inrobics product page undated."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-28"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "The Spanish State Research Agency describes the hospital research. The regional government identifies the school pilot."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for Inrobics: Which sites kept the physical robot in service and how much staff time did a session require?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+          "publisher": "Agencia Estatal de Investigación",
+          "published": "2026-05-25",
+          "reviewed": "2026-12-28"
+        },
+        {
+          "url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+          "publisher": "Comunidad de Madrid",
+          "published": "2026-08-17",
+          "reviewed": "2026-12-28"
+        },
+        {
+          "url": "https://www.comunidad.madrid/file/455806/download",
+          "publisher": "Comunidad de Madrid",
+          "published": "2025-02-03",
+          "reviewed": "2026-12-28"
+        },
+        {
+          "url": "https://inrobics.com/inrobics-rehab/",
+          "publisher": "Inrobics",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "row-2",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 73,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_group_salto"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Group Saltó"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://groupsalto.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Group Saltó"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Group Saltó"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://groupsalto.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Group Saltó owned the humanoid and collaborated on the pruning demonstration at Agrobiotech in Lleida, according to Leitat."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_group_salto"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Group Saltó"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Engineering partner in a joint prototype demonstration"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Lleida, Spain (demonstration)"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Humanoid, model not disclosed"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Demonstrate a prototype for pruning at a trade fair"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Agricultural demonstration"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit platform or application scope: Humanoid, model not disclosed"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Named work described by a third party, continuing use unconfirmed"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Group Saltó and partners · Agrobiotech Innovation Forum, Lleida (demonstration)"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Software stack not disclosed in the reviewed sources"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Joint demonstrator at a trade fair"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html\nhttps://groupsalto.com/salto-robotics-iot/\nhttps://anima-humanoides.es/asociados/group-salto\nhttps://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "ON ECONOMIA report published 2026-10-29. Leitat post and background pages undated."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-29"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Named work described by a third party, continuing use unconfirmed."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for Group Saltó: Which parts of the cut required operator commands and what remains before field testing?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+          "publisher": "ON ECONOMIA",
+          "published": "2026-10-29",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+          "publisher": "Leitat Technological Center",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://groupsalto.com/salto-robotics-iot/",
+          "publisher": "Group Saltó",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://anima-humanoides.es/asociados/group-salto",
+          "publisher": "ANIMA",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "row-3",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 74,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_invelon"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "INVELON"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://invelon.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "INVELON"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "INVELON"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://invelon.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "INVELON reports two demonstrations at an INDPULS event, one using VR control on G1 and another showing Cruzr S2 navigation."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_invelon"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "INVELON"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Humanoid teleoperation demonstrator and robotics supplier"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Barcelona, Spain (demonstration)"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Unitree G1 for teleoperation. Separate wheeled UBTECH Cruzr S2 for navigation"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Demonstrate G1 teleoperation and, separately, Cruzr S2 navigation"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Manufacturing demonstrations and events"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit platform or application scope: Unitree G1 and UBTECH Cruzr S2 on wheels"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Named work reported by the provider, scope limited to listed projects"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "INDPULS · Roca Gallery, Barcelona (demonstration)"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Software stack not disclosed in the reviewed sources"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Unitree G1 teleoperated with a PICO 4 Ultra Enterprise headset and tracked controllers"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Provider-led demonstration at an industry event"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls\nhttps://invelon.com/tecnologias/robotics"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "INVELON report published 2026-10-19 on the INDPULS event held 2026-10-06. Product page undated."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-28"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Named work reported by the provider, scope limited to listed projects."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for INVELON: Has a customer moved from the VR demonstration to a task in a production shift?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+          "publisher": "INVELON",
+          "published": "2026-10-19",
+          "reviewed": "2026-12-28"
+        },
+        {
+          "url": "https://invelon.com/tecnologias/robotics",
+          "publisher": "INVELON",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "row-4",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 75,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_leitat"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Leitat"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://leitat.org/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Leitat"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Leitat"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://leitat.org/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Leitat reports that its Experimental Robotics unit performed a cutting demonstration with electric pruning shears on a humanoid at Agrobiotech in Lleida."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_leitat"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Leitat"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Engineering partner in a joint prototype demonstration"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Lleida, Spain (demonstration)"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Humanoid, model not disclosed"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Co-develop a pruning prototype shown at a trade fair"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Agricultural research"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit platform or application scope: Humanoid, model not disclosed"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Named work described by a third party, continuing use unconfirmed"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Group Saltó and partners · Agrobiotech Innovation Forum, Lleida (demonstration)"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Software stack not disclosed in the reviewed sources"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Joint demonstrator at a trade fair"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html\nhttps://anima-humanoides.es/asociados/leitat\nhttps://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "ON ECONOMIA report published 2026-10-29. Leitat post and background pages undated."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-29"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Named work described by a third party, continuing use unconfirmed."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for Leitat: What was the test protocol and has the tool been tried on real trees outdoors?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+          "publisher": "ON ECONOMIA",
+          "published": "2026-10-29",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+          "publisher": "Leitat Technological Center",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://anima-humanoides.es/asociados/leitat",
+          "publisher": "ANIMA",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "row-5",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 101,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "3387619abb3928a54b93d61b03b8de2194cceb63d4d1b6c341e44880b2774bcd"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2f3fbf83f2aeb3fd61a036a681a18f4815e4458651d385adadda004dc925e8c1"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "580d8fbe31a9d32dddd032cc739e42d4ca06036b888a788bbd240a366b7bb323"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c4100801a1e3fc14f9a2df083bc43d551e97de77d498741e22f9e0def9f81f0"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e02196766b78d943a1087151310d0069b563a2e1638d44b87b9186ae8134243"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c2d0584c86e3953944d520a1a26c789d04f39517ffc919923c3c266df187bcd7"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "754cee566030c8bcc064855e8692fcca86dcd0448b82cd24321411a1097f1668"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a65f10732a7aa926861d620ea40c201508f9dc04fdd306c875f26ca6e2e7817"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "78b7f31ed8b368a6217b2d803116d8ae1d91e7b24388af12cd511fe6b6ed3e1f"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d71185ac14845ab17c142af5602b91605953771ad0c05f655e258b8a5af17b11"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3fc85fb2a4d0066b7e5c5ee8353702e00228531800ffdfe1573691b5ace1196c"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a9eab4ee9b0138a18c0b68293fcd1c7797e1b9180f5e9bc552dd548c06ec413"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fa880ca3480a9691a2ec4263638307603a42202c34e230907c6dad7c020b4d9f"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f5b1f6093284289745d9d5702a15c6cee0a03b94c2e62357ec0e84144fd88275"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4bac2e1155f55595b42dc0c587a61573b12e1dbde57ce275c38fc8638b8500c7"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e8b8b1be334f417d5f5fa6c1fb752cb5e7b7b5184c4a5678b82197b5ac510de1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.comunidad.madrid/file/455806/download",
+          "publisher": "Comunidad de Madrid",
+          "published": "2025-02-03",
+          "reviewed": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "row-6",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 102,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "409207289ee69df2cd74c92caeae7897c170310a1869b269bf5ca992b34dafd2"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9a24fe6e474a1be237a0fedbf6a44447dbc054ac68d643e2dfbb66c1f366f7a0"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3c851ae0dbbe11d594a64e53fc83fca95166e5f12c60692ed9244fabf77c0a19"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "28ce1a604a8e7eb37e9f13ac1e18438e7464d24b21061a1d0d3c4fed88ed8a92"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "600e5fd5bd46bba32b855ee0b3ed6a204a7e753bde6f77b8ce3b127bb49bed49"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "12672726062455bbdc19e10e86e351ab2dff06aaffeb263be94e893d20679488"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f7aeb112fcb988f12abd790840c244eb69d58b6b7f79db594f22a022ec46e526"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "653ebc66a77eabb7958676a379d98c4544aa1daccf6182fdc637d5a0dbb72d17"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a0adfed7d2188198d541af7100653eb1b35ce1ae2b46c8fb9fe8a52a2cc3b931"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6ea331763acab63923ef8542d67af791cde453240eea82bf8eacd9c0fcfa0c41"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9fe71c423af282958584dcedb828ba133d347f3b33ff29fdeaf3a2ab53ee624f"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e96c87d081b29b9f9eba0a4bd10652d014692d5d937f8646155a9350ca1feaa"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f299a88950fb7b0ba7529103c98a6200b094c6724e684829b241ae5c167275c0"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c283fe62a7ad7270d6105afb5276da94fc8985608be0af0b162f18f685146ec"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c0fcb418cfd2e02d0bc9e468fd5e2f31b279e07f3da8c62ccffcd23e811b24c4"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bd1616d022e324a3741fd52b73a0ccba85616420f6d6a26687779f05d1fdf185"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+          "publisher": "Leitat Technological Center",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+          "publisher": "ON ECONOMIA",
+          "published": "2026-10-29",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "row-7",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 103,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "c571fc894efa87e16fc94b8ad7d8bb4938053a11bc5a94cbd3d5a47458471fe0"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a279d8541f6f5ca4ccf83d688c87a6252f28b9c8a9d59557a83658ef37bf472"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f7e3cbf8f74efada25a44f3f2deb02d408530d27e79c523cca80d9819ac77f1a"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f49b8375d55e62125b840ef1016bea29430a103caf5a9cf84274acbaf91be32"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b41a8ce78db51c98c8c234bbf2da8bd7da019624ceddc1d59649236bd44c1ba4"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "49cbf310f53c91729991438a5d8571682970dc42c8e1ad5a344ea8285b6122f3"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "91159997ef8958d0d42a35a9b764c72540679c02ad70ed3bb036dc6196fa64bf"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e79e4f1ab8b68e1f3ee670a9f5696d3bd23e9eff83759e7360c99601427a9261"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "29e64d33d4535a326c2e143deadb3049c7a2edafdacc79c33efd3e9fe09081f2"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "14fb32989d737256af80c70b2ff08dd66a2ddb4962872ad96fbe2864e98b937c"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a9b00e201fb7ffc9f882d0b0714650278e84b6f9a60b09eac21776b9f1138ef8"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8b54844021ed1f0c7ec8a340f8a9456a47f7f0b70f8bd0692f39801834943d9f"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7168c5a8ef51e64b7b42ca8008a90797f959ee5a0005791fcd92bf3fd49cad96"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "937b72abf44ae164b2a4cec82df359fcc21ee7515bdb872721613bf7055e2db5"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "944b160c057ea695317b552717c7658baecbccf05f6d5b2c7943bdc469428532"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cf312c5a9f9d0e8e102f6f527428cbd04c3aad5274d97fdf4f978a1f47ccd77f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+          "publisher": "INVELON",
+          "published": "2026-10-19",
+          "reviewed": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "row-8",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 104,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "f9052cf06991fd8a046ca7d32f69aaf59a69957fcf9bf13c261e3429f151f05d"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "767e6d7be9b1eebe7d2c5492a66c318983a6e46574ccc7f1cc83159c45d17d27"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c4acfc5f2516dc9e1c05f092d7497ca1e3b51505a144939afe08efdeff7a281d"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a80a67314668aedde8b31a79da6447d816a205782867b86c6867ac1b624636ad"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d40c371f197c38c385d841634bdc579627a3480cad8a4bbb7d471471bdc8322d"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d7f43c4a2b42e14e5c94c489b10213a8087858eff242610887fe2bfc6c9bfae5"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7cc719c7ef5757ac3c534d4abbc0872ba7df1124414aa4501feb8dc035299d21"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3cf15b7522a500e2b6866d87175470ebad5543c2427485d62e077e5dd8cf4d47"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6d08c11d90a3c3564c1162ea6d6ff898ad7583eabe4913ab4b043eb157384132"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a299d7b384922eccac999ce37bd3d7004c43145cb58bd0ea1ce9deeca178a37b"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7dec9d90be2359e80533f0c60a468bc23a22bc46df1c9c32930e244bbc82d139"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f3ac426a68644af91e91e4dd2a62b16c36e29961ad33c9491051c7564e11872a"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25bbf8b278eeb457fe1f0a90f8ada6822afe99f13200eb50df2fc7cf9aa53e54"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f27ce98abf780359773f0360f6101d5e0c68ce6ac00b6144ba2d7671c7d72f5f"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f95786215f6302ae623deb466bc20174ef96de8007514400cfa6044b3a3d8fb"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c93e44f258853f2de168f6fcb0708ec40f4ad7639c6ddc6f602acb001810195"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+          "publisher": "Leitat Technological Center",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+          "publisher": "ON ECONOMIA",
+          "published": "2026-10-29",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "row-9",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 59,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "64a1af4aa99b291a2fa604cc0c4fc301667fde8b9dc75334b695104019f14205"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e8655bfbc8d1b64e529bb39032144b5bafb72b2a34870211f5050c44301891a7"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ec78acddcec6fd76406cd37ab0ed4bf878e0d7426e459f6b4938b7583c0767c3"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4cfc5632c4999241758de4b9de8cefb10507ece499fb19b6587c2c31f8512b95"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "46879553da1b0b880281f95d05830ea32e91a6100081a55329723bcea1231266"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "772567710f584098a3ff1a486a8f995aef4c36130286cdc3d7edbfedac7a63fd"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2ec997b4bf9e11503314a1a513cdba415b57fa4b6676bed48b467f703328c94b"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "754c201e5813ed611577346641ac9eeb83b75682195daab1d48c52d01bc0b61c"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "62e9817020066056c8c88127a0119e94a79613e188648a3958546ffb8c738bfd"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "535b7e5d51eba336ca9e67f3d1817b227d2ea2e6c6e8c80e4e05f1d01d16abc4"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a2c6a27314f34eb7188266634ecc3f28aa7be579e98b7c6b3d38f0be6a1c35b"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bbed0ebdb1b5bffa174e596fc8391efac1c9830415b865a23daea3d271930089"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9244a367fc7867895bb6c091b42a1b3b6dd0b2297ef4a226c72eaa02007d5959"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9c4fc87a650c647789ecf82dfdc9d346695ee1988335510bf2b34955a474c09e"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ab0b286a2ab336904b22e96774607fe2df763db1af9bdc9331592f5e0b5a77d9"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bd34830578eaa03810576b897510a4510cd4b74086116de2f30adc3d6c9f5dab"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "095e195620c43820b690e84aa3d1a86b625ed099ed60142ef3a3ee6e773f723b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+          "publisher": "Agencia Estatal de Investigación",
+          "published": "2026-05-25",
+          "reviewed": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "row-10",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 60,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "6f77fb86d2364554797c64435696ac84e405885f43ee45f3b0634dbcde0a70c2"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e044bbe5c743457de230a6eff454d2d509d1ec7d8a15c034f612e9bdf08156fc"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "095dbea993bcb2ba9507a22febaae6938743006820e51aeef68b34b22feb8363"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f524a91a795570fe6b17d5b1258ab4a52a5467d8764e209db973b1c1dfa5c0cc"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "39af02aadc9cd4ca81839fdd103c64cec071218f6b6e8cf91dc5027606c58b60"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e9d47c01ac310d8039a4d415f6d26a94328e21a760d97e176d6e3568065b2e61"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "21b1638ce8bf2226173b5cee95eb5543c0b5504be2d437e4fd7bfa432013779c"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ab54eac453f4b4db3012d0d27d5dca138fc91a2fa9b24be35cc201c79991de4"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "92f1db4c615ccb219710ef49f00524c0924ddf940706e8bf5258e4ec617686e7"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9356274ff4eda4ad1b5b50dc51fbdc38cef8027ce9cb909c65f701f009338c6e"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c691bf3ceb0d9d144a17e2a2644d32d28da5b8c9757f2d04e042841e712587be"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ff620ff20fa574e69082a34f0cdcefed818355f130acf225b24353442bd9b468"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2dc1072b0eb9ea976d838bd3d9b66c4fff089268935e3426018cee4f97b67d6b"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a4ac7683b1c725263bfa8e3fc662f2098e0615ac95b6fd4b9413fe9dc229afe6"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "10d4e7b5b69e3ccdc741e864e03de87771b1ab595e5a492e2582ab09190e7ef8"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ab328998c69d97c6d382d3f203ee993139ffe83c213360279fa670a02bfffaa"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6df7c04083e6a8e141d9b0ceb9fae255dfd04bbbdeac48699f13b38b7b294dfe"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+          "publisher": "Agencia Estatal de Investigación",
+          "published": "2026-05-25",
+          "reviewed": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "row-11",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 61,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "8317e9bc48fa5eca79972c03c9db32f2cb5903c31aa572167bbee86d2722a08b"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4288093e9028b1e574b7ca59d307b4c1bb47870a8ab2a5bb0fe5459e6905f191"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "08f953648ef8dfaae7e34fdd6a45297760a8a5ff935c553daaa5ac55846f2740"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b0103aea3681ac92c61a4c6a96587d0f87b941cc95700265f29b1d5d0346418d"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "444faee5c680c06cc738ccddf7585b15a815dc2218959e7b8b5dd2eb6d070372"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "15b44ead57cb67983c6e0fda2cdc304739631e344ae337762d421c44c1eaeb27"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "719d7fcb295278b2e3a86ca18501d00457b0d8c9d0caf55d17e295690d612393"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b3185bc63e243ef7f3afb8b55c014bff29223217dd38640d3c2ede433d7ebf0"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffa5138c7a0cc8138ddc25b73eb17ef563b2fd8a8cb8e35bc71a70ee8c52a0a9"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9306c778f558e3b3e7ae5fa39587f6aa12527054c950fccdb40d251edae9fa11"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b8d07cbc348cdaa6dd74d4da8da9b89c5b95b1c155755b72a64c5085a290813d"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c2e0845a13b5c4a965190776bcad1cac0e34f16c955834912dd7e46b6ba847f2"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c3a0887d177a5223df3df8488823f38b4f21d60f1fe0692116551c764e83ca09"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "62297d5cebcba11253755e49569b58610d406a11e482a37f510971dd0333bf68"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fb4fa0b182885d7024d492cc35596b72d2fccfe8cc97a64f88ef0d754f12f311"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e12897026c58842cd2576f704b5b956faa7f848e5e6667f05ddc3ab639052403"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "37ce1750f1d394f0a96728723d6536089b599c4c0b53a5e553878451ef0927b8"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+          "publisher": "Comunidad de Madrid",
+          "published": "2026-08-17",
+          "reviewed": "2026-12-28"
+        },
+        {
+          "url": "https://www.comunidad.madrid/file/455806/download",
+          "publisher": "Comunidad de Madrid",
+          "published": "2025-02-03",
+          "reviewed": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "row-12",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 62,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "b170dac66951600154d3349fcfa2030821e1620d1e283d07f6899e47ad36d7b8"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "468af72f25401a28391417241ac5815acdeaf1c337f3866cca9bbfd4ee945347"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "86cd937997bfd70d44c48af6e0f182de4a0462b92fa2789f3884b4dba79b1599"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bbc053883b5d2d4468a2e1e5880ad93f1d112fdf6031fa6445563bce85e1e519"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea36fe9bed14efbb55a5c88ebb6e0ae1619547a83a2cedfe2580af61a7f5caf5"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b64e73334c4b245e2a6b270bccc3e45830561d3fb8ccd01d90f283fdac03ec41"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3e33e17c0066f3a9a82e9bc861ab5c3e6670374797d5908a8dadca0dadb0ee60"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3ae76c004665ee38a94a8ff22f1a4483697ced8d7a8c505a5e050e5516ba2ea1"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "deb479d91fb8e54e70a77fdbb43fbb09089b5f183e6bc1b86a6f17acf6b1d116"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e90a15f489e515df3d77edc9a593f2894361c16f459eef496fec761563ab5adf"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e42d1fc322ea340b50f77f24fb974eef0ac669ef2a65008b713884f63941b9cc"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "64b5922fcf2ff36ff27df96c3df3332a659683cd161327d664a7ce612a7074db"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "be3d232f058d629aa1dc669640220888043f3e6e109582e6b6b703b571fd2520"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3c650baaa62a584d70b85f98e264671691639ad6ccf68cd773de71ebd150eeae"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "09e2944026b1a0dea96d3120f746ba3d8780713ac0170971d89e5f76a8e5eaa7"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9cb6262d5b9a08c36a20d1ba8c1164baeaf5aa07d4a2722dd756cf1841b38171"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eced4ec804f9ea52165bc0781510d0400aeff10b9bd8fe53b9e75d1cdaf20a39"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+          "publisher": "ON ECONOMIA",
+          "published": "2026-10-29",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+          "publisher": "Leitat Technological Center",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "row-13",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 63,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "15449fe582e7441d1e6862a0563e6ac58aef425b539bc21c30bb24163fd5247f"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "537cfa1566228a72e8b93f1fa38dd0a2d884e9a7892d453311680d2bf54140e2"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bfc659c00de36cb2cc88f1af5e650096d2a7516e6c844bf8f42b8a9c01973af1"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d4a7e4ffdb9b89f309c9e720c06886e92dee03165a5f4d2831e0674fdee59caa"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ec65c4b210619a34186e7d83bf98bc4178fbc4ad6480f330df4c2219271c6f7b"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25e45d77eef8d7083e8fad735be6693f98240b49f1e3eb412851e7c2f5ad2834"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a106542ab695e84d3118d6f938917d4cd42302fd1f7283ccd424684323dc30b5"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c7a5975093a2b970c16969d057c2f5c0853a34988a871f81ce678f1f66b9544d"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2279090047da68bc57c2fd52d46c2c30ec2f653fe2bb0517b47e19548c6c8eed"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ad734c55b52013fa0fe46edd204572040196c54620ef24565f0ba6d5cb0535fd"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "34c888692245a48e18ffd490c463a7118107878c7689ddda11835dc1788ea39d"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f0181499bd7408f134ed4430e3d8b7f46ba84ef5a99b480d5e275c33f981a526"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4e985a216ef8ff850c8362d2fdc04f2cc1a61756de76de06cfce3fb2b15204bc"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ec702b50018d17984e7965f1dd4aba38cbf3e8a60e7ef0c666155c70cdd89d75"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a508dd7705507c4de7a7935290b7f82a2155068203e5c48506aa438406a753cf"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3dd92aed581664c8ea1e9ebfe9123d3bfb022a2bf95d86623479fe91e9707768"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "918ac196408fc0fc5c00d714d2051e171da1e7d2ddc417c3f8c6d94050a4882b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+          "publisher": "INVELON",
+          "published": "2026-10-19",
+          "reviewed": "2026-12-28"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private native writer handoff outside Git.",
+    "cells": 140,
+    "sha256": "76b1dcc6862d2ef1f4e9c51e1716a83bc03c777ca4cc49605c935373718bedbf"
+  }
+}

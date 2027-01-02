@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/keenon-robotics-xman-r1-187/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-31. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,7 +49,8 @@ Maker figures, not independently tested. Payload, travel speed and price are not
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official product page
 - **Model identity**: XMAN-R1 listed under "Humanoid Robot" on keenon.com accessed 2026-11-19 (also XMAN-F1, XMAN-L1)
 - 2026-12-03 | Introduction-date review | 2025-03-30 | KEENON Robotics | XMAN-R1 official introduction | https://www.youtube.com/watch?v=t6K-tCAg1Z0 | Scope: Issuer launch video; later CES 2026 first attendance is not the model introduction.

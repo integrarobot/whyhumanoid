@@ -16,7 +16,7 @@ test('web: twelve question forms call the shared engine; results and references 
  };
  w.eval(read('assets/evidence.js'));
  const tick=()=>new Promise(r=>setImmediate(r));await tick();
- const select=w.document.querySelector('select'),form=w.document.querySelector('form'),out=w.document.querySelector('#evidence-answer');
+ const select=w.document.querySelector('select'),form=w.document.querySelector('#evidence-form'),out=w.document.querySelector('#evidence-answer');
  assert.equal(select.options.length,12);assert.equal(out.getAttribute('aria-live'),'polite');
  for(const [i,c] of cases.entries()){
   select.selectedIndex=i;select.dispatchEvent(new w.Event('change'));form.dispatchEvent(new w.Event('submit',{cancelable:true}));await tick();

@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/integrators.css?v=db6d4746e2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://whyhumanoid.com/companies/"},{"@type":"ListItem","position":3,"name":"Extend Robotics"}]}</script>
 </head>
@@ -38,6 +40,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/companies/">Companies</a> <span aria-hidden="true">/</span> <span aria-current="page">Extend Robotics</span></nav>
 <article class="entity">
@@ -58,6 +71,13 @@
 <p class="ip-ev"><span class="ip-g ip-g-humanoid">Humanoid-specific provider</span> <span class="ip-g ip-g-humanoid">Named project, provider-reported</span></p>
 <p class="note">Explicit humanoid work or offering in reviewed sources. Not a validation of production results. A named project or operated robot described by the provider itself, without customer or partner corroboration in the reviewed sources. Evidence stage as recorded: “Provider-reported humanoid work at a named customer, not confirmed by the customer in reviewed sources; integration partnership announced by provider”.</p>
 <p>Extend offers Unitree solution design, control software, commissioning and continuing support.</p>
+<section aria-labelledby="team-evidence"><h3 id="team-evidence">People and delivery experience</h3>
+<p class="dim">Sources checked 2026-12-29. Roles reflect the cited material. Confirm who would work at your site.</p>
+<h4>Founders</h4><dl class="kv"><dt>Chang Liu</dt><dd>Founder and CEO<br><a href="https://www.extendrobotics.com/post/a-year-in-the-life-of-extend-robotics-2025" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h4>Company background and delivery scope</h4><dl class="kv"><dt>Customer survey</dt><dd>The company reports positive comments on engineering support and troubleshooting in its own customer survey. The summary does not establish a site-specific service commitment. <a href="https://www.extendrobotics.com/post/partnership-behind-robotics-innovation-extend-robotics-achieves-8-8-10-customer-satisfaction-score" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h3 id="operator-accounts">Customer and user accounts</h3>
+<p>No customer or user accounts have been added here yet.</p>
+<p class="key">These public accounts are separate from verified client reviews. <a href="/contact/">Suggest a public source or correction</a>. Include the company, project, date and public link. Omit private records and personal contact details.</p></section>
 <h3>Who they are</h3><dl class="kv"><dt>Canonical name</dt><dd>Extend Robotics</dd><dt>Roles</dt><dd>System integrator; software and AI; teleoperation<ul class="ip-tags "><li>System integration</li><li>Software and AI</li></ul></dd><dt>Evidenced location</dt><dd>Reading, United Kingdom (company base)</dd><dt>Service coverage</dt><dd><span class="na" title="Not established in the reviewed sources">Not established for humanoid site delivery beyond the reviewed UK context</span></dd></dl><h3>What they deliver</h3><dl class="kv"><dt>Services</dt><dd>Solution design; custom autonomy/control; teleoperation; commissioning<ul class="ip-tags "><li>Solution and workflow design</li><li>Integration and commissioning</li><li>Teleoperation</li><li>Maintenance and support</li></ul></dd><dt>Humanoid platforms</dt><dd>Unitree humanoids, exact model/configuration to confirm<p class="dim">Maker pages: <a href="/companies/unitree/">Unitree</a></p></dd><dt>Sectors</dt><dd>Manufacturing; research<ul class="ip-tags "><li>Manufacturing and industry</li><li>Research and education</li></ul></dd><dt>Software stack</dt><dd>AMAS (Advanced Manipulation and Automation System): VR teleoperation, remote control, simulation and AI automation</dd><dt>Teleoperation and data</dt><dd>VR teleoperation through AMAS; synchronised robot recordings exported as ROS Bag, HDF5 or LeRobot from physical or simulated robots</dd><dt>Support</dt><dd>Ongoing optimisation and support offered</dd><dt>Delivery model</dt><dd>Result-as-a-Service: customer pays for completed work instead of buying equipment; scope and terms require a supplier proposal</dd><dt>Pricing</dt><dd><span class="na" title="Not established in the reviewed sources">Humanoid integration project price not published</span></dd></dl><h3>Humanoid evidence</h3><dl class="kv"><dt>Humanoid claim status</dt><dd>Explicit humanoid work or commercial offering</dd><dt>Evidence stage</dt><dd>Provider-reported humanoid work at a named customer, not confirmed by the customer in reviewed sources; integration partnership announced by provider</dd><dt>Humanoid project</dt><dd>Adrian Scripps, United Kingdom: provider reports a humanoid doing apple quality control on a working packing line (September 2026); robot model, unit count and customer confirmation not established</dd><dt>Verification</dt><dd>Primary provider or project-party sources reviewed; performance is not independently audited</dd><dt>Limitations</dt><dd>Its earlier vineyard and truck projects do not establish humanoid deployment on the same sites.</dd></dl><h3>Record</h3><dl class="kv"><dt>Catalogue status</dt><dd>Humanoid-specific provider</dd><dt>Selection basis</dt><dd>Explicit humanoid scope; assess task, site coverage, delivery role and evidence before recommendation</dd><dt>Source dates</dt><dd>Adrian Scripps and funding post: 2026-09-28; service pages undated</dd><dt>Reviewed</dt><dd>2026-12-15</dd><dt>Provider id</dt><dd>int_extend_robotics</dd></dl>
 <h3 id="capabilities">Capabilities from linked sources</h3>
 <p class="dim">1 statement, each from one source with its locator and check date. Offered is not delivered; a statement is not verified performance or a verified service territory. Delivery role stated: Lead or system integration (in done project work: Lead or system integration). Tasks documented: Kitting, packing and sorting, Inspection.</p>
@@ -99,7 +119,7 @@
 
 
 <section id="company-sources"><h2>Sources</h2><ul class="sources"><li><a href="https://www.extendrobotics.com/" rel="noopener noreferrer">https://www.extendrobotics.com/</a></li><li><a href="https://www.extendrobotics.com/post/extend-robotics-named-official-integrators-for-unitree-robotics-helping-accelerate-the-deployment-o" rel="noopener noreferrer">https://www.extendrobotics.com/post/extend-robotics-named-official-integrators-for-unitree-robotics-helping-accelerate-the-deployment-o</a></li><li><a href="https://www.extendrobotics.com/post/extend-robotics-raises-2-6-million-to-let-manufacturers-hire-robots-by-the-outcome-not-buy-them-by" rel="noopener noreferrer">https://www.extendrobotics.com/post/extend-robotics-raises-2-6-million-to-let-manufacturers-hire-robots-by-the-outcome-not-buy-them-by</a></li><li><a href="https://www.extendrobotics.com/amas" rel="noopener noreferrer">https://www.extendrobotics.com/amas</a></li><li><a href="https://www.extendrobotics.com/data-management" rel="noopener noreferrer">https://www.extendrobotics.com/data-management</a></li></ul></section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-23T16:20:25.939Z), the public summary of every deployment case (snapshot 2026-12-23T18:17:46.708Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-15). No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-31T13:44:03.000Z), the public summary of every deployment case (snapshot 2026-12-30T12:05:18.779Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-31). No corporate data is added.</p>
 </article>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>

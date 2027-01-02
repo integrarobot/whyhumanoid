@@ -39,13 +39,18 @@ for(const [lang,path] of Object.entries(paths)){
     const page = read(path.slice(1)+'index.html');
     assert.ok(page.includes('<html lang="'+lang+'">'));
     assert.ok(page.includes('href="'+paths[lang==='es'?'en':'es']+'"'));
-    assert.ok(page.includes('href="'+order+'"'));
+    const target = lang === 'es' ? 'https://estudios.integrarobot.com/despliegue-de-robots/#solicitar' : order;
+    assert.ok(page.includes('href="'+target+'"'));
+    assert.equal((page.match(/id="deployment-enquiry"/g)||[]).length,lang==='en'?1:0);
+    assert.ok(page.includes('id="enquiry"'));
+    assert.match(page,lang==='es'?/mismo correo/:/same confirmed email/);
     if(REPORTS_LIVE_OPEN) assert.equal(order,'#enquiry');
     assert.doesNotMatch(page,/component-manufacturing-study|diversificacion-industrial|industrial-cases/);
     assert.ok(page.includes(lang==='es'?'1.000 € + IVA':'EUR 1,000 plus VAT'));
     assert.ok(page.includes('7 '+(lang==='es'?'días':'days')));
     assert.ok(page.includes(lang==='es'?'transferencia bancaria':'bank transfer'));
-    assert.ok(page.includes(lang==='es'?'También puedes contratar':'You can also order'));
+    assert.match(page,lang==='es'?/consulta inicial no tiene coste/:/initial enquiry carries no charge/);
+    if(lang==='es') assert.doesNotMatch(page,/Península|Baleares/);
     assert.ok(page.includes('href="/contact/"'));
     assert.doesNotMatch(page,/1.000 USD|US\$1,000|24 (?:horas|hours)|#reports\?service=humanoid-adoption-assessment/);
     assert.equal((page.match(/class="dv-sheet"/g)||[]).length,10);
@@ -229,6 +234,114 @@ test('Audi FAW keeps the vision time bound separate from inspection results and 
     const dated=series.filter(s=>s.date<=entry.date);
     const featured=seriesBlock(lang,()=>1,dated);
     assert.equal(featured.jump[0],'#audi');
+    for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
+  }
+});
+
+test('GXO keeps site volume separate from group hours and active-task accuracy',()=>{
+  const entry=series.find(s=>s.key==='digit');
+  const csv=read(entry.file);
+  assert.equal(csv,entry.csv());
+  assert.equal(csv.split('"totes_moved","gt","100000","totes","Flowery Branch"').length-1,2);
+  assert.ok(csv.includes('"operational_accuracy","approx","98","%","GXO while on task"'));
+  assert.ok(csv.includes('"operating_hours","gt","65000","hours","commercial operations and customer programs"'));
+  assert.ok(csv.includes('"expansion_sites","planned","2"'));
+  for(const key of ['distinct_acceptances','scheduled_station_time','output','recovery','assistance','cost'])
+    assert.ok(csv.includes('"'+key+'","unknown",""'));
+  for(const lang of ['en','es']){
+    const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
+    assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
+    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(page.includes('href="/'+entry.file+'"'));
+    assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    const dated=series.filter(s=>s.date<=entry.date);
+    const featured=seriesBlock(lang,()=>1,dated);
+    assert.equal(featured.jump[0],'#digit');
+    for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
+  }
+});
+
+test('Helix home evaluation preserves both sets of counts and the baseline discrepancy',()=>{
+  const entry=series.find(s=>s.key==='helix');
+  const csv=read(entry.file);
+  assert.equal(csv,entry.csv());
+  for(const [arm,passes] of [['Index',94+87+56],['control',16+12+7]]){
+    assert.ok(csv.includes('"pooled","'+arm+'","complete","'+passes+'","trials","420"'));
+    assert.ok(csv.includes('"pooled","'+arm+'","not_passed","'+(420-passes)+'","trials","420"'));
+  }
+  assert.ok(csv.includes('"control","reported_prose","9"'));
+  assert.ok(csv.includes('"control","reported_chart","8"'));
+  assert.ok(csv.includes('"difference","48.0952"'));
+  for(const key of ['human_assistance','net_time_saved','safety_stops','cost'])
+    assert.ok(csv.includes('"'+key+'",""'));
+  for(const lang of ['en','es']){
+    const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
+    assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
+    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(page.includes('href="/'+entry.file+'"'));
+    assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    const dated=series.filter(s=>s.date<=entry.date);
+    const featured=seriesBlock(lang,()=>1,dated);
+    assert.equal(featured.jump[0],'#helix');
+    for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
+  }
+});
+
+test('Pepper trial keeps proposed functions and office outcomes separate from hospital evidence',()=>{
+  const entry=series.find(s=>s.key==='pepper');
+  const csv=read(entry.file);
+  assert.equal(csv,entry.csv());
+  assert.ok(csv.includes('"office_only","calculated","completion_rate","93.48"'));
+  for(const key of ['temperature_measurement','mask_check','wayfinding'])
+    assert.ok(csv.includes('"hospital","proposed","'+key+'",""'));
+  for(const key of ['arrivals','staff_work','help_wait_p90','comprehension','incidents','cost'])
+    assert.ok(csv.includes('"hospital","unknown","'+key+'",""'));
+  for(const lang of ['en','es']){
+    const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
+    const plot=page.split('<figure class="nv-tries">')[1].split('</figure>')[0];
+    assert.equal(plot.split('<circle cx=').length-1,46);
+    assert.equal(plot.split('fill="#f0a23b"').length-1,43);
+    assert.equal(plot.split('fill="none"').length-1,3);
+    assert.ok(page.includes('href="/'+entry.file+'"'));
+    assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
+    assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
+    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    const dated=series.filter(s=>s.date<=entry.date);
+    const featured=seriesBlock(lang,()=>1,dated);
+    assert.equal(featured.jump[0],'#pepper');
+    for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
+  }
+});
+
+test('BMW separates the Figure 02 loading budget, shift targets and measured pilot totals',()=>{
+  const entry=series.find(s=>s.key==='bmw');
+  const csv=read(entry.file);
+  assert.equal(csv,entry.csv());
+  assert.ok(csv.includes('"operator","parts_moved",">","90000"'));
+  assert.ok(csv.includes('"target","correct_cycles",">","99"'));
+  assert.ok(csv.includes('"target","human_pauses_or_resets","=","0"'));
+  assert.ok(csv.includes('"requirement","cycle_time","=","84"'));
+  assert.ok(csv.includes('"requirement","loading_time","=","37"'));
+  assert.ok(csv.includes('"derived","other_time_budget","=","'+(84-37)+'"'));
+  for(const key of ['actual_interventions','actual_cycle_p90','shifts_meeting_all_targets','cost'])
+    assert.ok(csv.includes('"unknown","'+key+'","",""'));
+  for(const lang of ['en','es']){
+    const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
+    assert.ok(page.includes('href="/'+entry.file+'"'));
+    assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
+    assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
+    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    const dated=series.filter(s=>s.date<=entry.date);
+    const featured=seriesBlock(lang,()=>1,dated);
+    assert.equal(featured.jump[0],'#bmw');
     for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
   }
 });

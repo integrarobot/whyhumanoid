@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/integrators.css?v=db6d4746e2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://whyhumanoid.com/companies/"},{"@type":"ListItem","position":3,"name":"X Square Robot"}]}</script>
 </head>
@@ -38,6 +40,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/companies/">Companies</a> <span aria-hidden="true">/</span> <span aria-current="page">X Square Robot</span></nav>
 <article class="entity">
@@ -58,6 +71,13 @@
 <p class="ip-ev"><span class="ip-g ip-g-humanoid">Humanoid-specific provider</span> <span class="ip-g ip-g-humanoid">Named project, provider-reported</span></p>
 <p class="note">Explicit humanoid work or offering in reviewed sources. Not a validation of production results. A named project or operated robot described by the provider itself, without customer or partner corroboration in the reviewed sources. Evidence stage as recorded: “Provider-described commercial applications and technical demonstrations”.</p>
 <p>X Square offers integrated wheeled-humanoid manipulation solutions and reports parcel-line applications.</p>
+<section aria-labelledby="team-evidence"><h3 id="team-evidence">People and delivery experience</h3>
+<p class="dim">Sources checked 2026-12-29. Roles reflect the cited material. Confirm who would work at your site.</p>
+<h4>Founders</h4><dl class="kv"><dt>Wang Qian</dt><dd>Founder and CEO<br><a href="https://x2robot.com/en/news/69c2697b66ef5ad474441588" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h4>Company background and delivery scope</h4><dl class="kv"><dt>Model and robot compatibility</dt><dd>X Square documents models for embodied manipulation. Confirm that the proposed model runs on the target hardware and identify who updates it after a change in packaging. <a href="https://x2robot.com/en/models" target="_blank" rel="noopener noreferrer">Source ↗</a></dd></dl>
+<h3 id="operator-accounts">Customer and user accounts</h3>
+<p>No customer or user accounts have been added here yet.</p>
+<p class="key">These public accounts are separate from verified client reviews. <a href="/contact/">Suggest a public source or correction</a>. Include the company, project, date and public link. Omit private records and personal contact details.</p></section>
 <h3>Who they are</h3><dl class="kv"><dt>Canonical name</dt><dd>X Square Robot</dd><dt>Roles</dt><dd>OEM-led solutions; software and AI<ul class="ip-tags "><li>Software and AI</li></ul></dd><dt>Evidenced location</dt><dd>Shenzhen, Beijing and Shanghai, China</dd><dt>Service coverage</dt><dd>China: provider-described logistics work; Malaysia cooperation is exploratory<p class="dim">Territory stated: China. A headquarters or project location is not a service territory.</p></dd></dl><h3>What they deliver</h3><dl class="kv"><dt>Services</dt><dd>Parcel sorting; mobile manipulation; model and hardware integration<ul class="ip-tags "><li>Integration and commissioning</li><li>Teleoperation</li></ul></dd><dt>Humanoid platforms</dt><dd>Quanta X1 Pro (wheeled bimanual); Quanta X2 (wheeled humanoid)</dd><dt>Sectors</dt><dd>Logistics; research; commercial services<ul class="ip-tags "><li>Warehousing and logistics</li><li>Research and education</li></ul></dd><dt>Software stack</dt><dd>WALL-A; WALL-B; WALL-OSS; native ROS 2 support, API access and Python SDK on Quanta X1 Pro</dd><dt>Teleoperation and data</dt><dd>Quanta X1 Pro supports isomorphic-arm and VR teleoperation at 250 Hz, with one-click data acquisition (provider specification)</dd><dt>Support</dt><dd><span class="na" title="Not established in the reviewed sources">Not established in reviewed sources</span></dd><dt>Delivery model</dt><dd>Project scope and terms require a supplier proposal</dd><dt>Pricing</dt><dd><span class="na" title="Not established in the reviewed sources">Humanoid integration project price not published</span></dd></dl><h3>Humanoid evidence</h3><dl class="kv"><dt>Humanoid claim status</dt><dd>Explicit humanoid work or commercial offering</dd><dt>Evidence stage</dt><dd>Provider-described commercial applications and technical demonstrations</dd><dt>Humanoid project</dt><dd>Provider reports Quanta X1 Pro at lululemon Wuhan distribution centre; November Pos Malaysia MoC is exploratory</dd><dt>Verification</dt><dd>Primary provider or project-party sources reviewed; performance is not independently audited</dd><dt>Limitations</dt><dd>Customer/model linkage is provider-reported. Quanta X1 Pro and X2 are different embodiments. A cooperation MoC does not establish a deployed Malaysian project.</dd></dl><h3>Record</h3><dl class="kv"><dt>Catalogue status</dt><dd>Humanoid-specific provider</dd><dt>Selection basis</dt><dd>Explicit humanoid scope; assess task, site coverage, delivery role and evidence before recommendation</dd><dt>Source dates</dt><dd>Pos Malaysia memorandum: 2026-11-24; WALL-OSS-1.0: 2026-11-23; product pages undated</dd><dt>Reviewed</dt><dd>2026-12-15</dd><dt>Provider id</dt><dd>int_x_square</dd></dl>
 <h3 id="capabilities">Capabilities from linked sources</h3>
 <p class="dim">2 statements, each from one source with its locator and check date. Offered is not delivered; a statement is not verified performance or a verified service territory. Delivery role stated: OEM-led delivery (in done project work: OEM-led delivery). Tasks documented: Tote, bin and parcel handling. Tasks offered only: Kitting, packing and sorting.</p>
@@ -127,7 +147,7 @@
 </li></ol><p class="key">Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case&#39;s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown. <a href="/deployments/">All cases</a>.</p></section>
 <p class="cta"><a href="https://whyhumanoid.com/app/#company/mfr_x_square_robot">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) is free →</a></p>
 <section id="company-sources"><h2>Sources</h2><ul class="sources"><li><a href="https://x2robot.com/en" rel="noopener noreferrer">https://x2robot.com/en</a></li><li><a href="https://x2robot.com/blogs/wall-oss-1-en/" rel="noopener noreferrer">https://x2robot.com/blogs/wall-oss-1-en/</a></li><li><a href="https://x2robot.com/en/news" rel="noopener noreferrer">https://x2robot.com/en/news</a></li><li><a href="https://www.eweek.com/news/pos-malaysia-parcel-sorting-robots-apac/" rel="noopener noreferrer">https://www.eweek.com/news/pos-malaysia-parcel-sorting-robots-apac/</a></li><li><a href="https://x2robot.com/en/models" rel="noopener noreferrer">https://x2robot.com/en/models</a></li><li><a href="https://www.linkedin.com/company/x-square-robot/" rel="noopener noreferrer">https://www.linkedin.com/company/x-square-robot/</a></li><li><a href="https://x2robot.com/en/product/quantum1" rel="noopener noreferrer">https://x2robot.com/en/product/quantum1</a></li></ul></section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-23T16:20:25.939Z), the public summary of every deployment case (snapshot 2026-12-23T18:17:46.708Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-15). No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot 2026-12-31T13:44:03.000Z), the public summary of every deployment case (snapshot 2026-12-30T12:05:18.779Z), the public identity register and the free Investment and Integrators categories (Integrators snapshot 2026-12-31). No corporate data is added.</p>
 </article>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>

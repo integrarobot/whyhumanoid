@@ -45,15 +45,17 @@ export const emptyReviewState = () => ({ version: 1, note: REVIEW_STATE_NOTE, st
 export const readReviewState = () => (existsSync(new URL(REVIEW_STATE_FILE, root)) ? read(REVIEW_STATE_FILE) : emptyReviewState());
 export const latestReviewState = (ledger) => ledger?.states?.at(-1) ?? null;
 
-export function reviewStateProblems(ledger) {
+export function reviewStateProblems(ledger, publicCaseIds = null) {
   if (!ledger || ledger.version !== 1 || ledger.note !== REVIEW_STATE_NOTE || !Array.isArray(ledger.states)) return ['review state ledger shape is not version 1 with its note'];
   const problems = [];
+  if (Object.keys(ledger).sort().join(',') !== 'note,states,version') problems.push('unexpected review state ledger fields');
   ledger.states.forEach((x, i) => {
     if (Object.keys(x ?? {}).join(',') !== 'import_run,at,withheld_update_ids,under_review_deployment_ids') problems.push(`state ${i}: fields must be import_run, at, withheld_update_ids, under_review_deployment_ids`);
     if (!RUN_ID.test(x?.import_run ?? '')) problems.push(`state ${i}: import_run is not an import run id`);
     if (!isIsoUtc(String(x?.at ?? '').replace(/\.\d+Z$/, 'Z'))) problems.push(`state ${i}: at is not an ISO UTC time`);
     if (!Array.isArray(x?.withheld_update_ids) || x.withheld_update_ids.some((id) => !UPDATE_ID.test(id))) problems.push(`state ${i}: withheld_update_ids must list du_ ids`);
     if (!Array.isArray(x?.under_review_deployment_ids) || x.under_review_deployment_ids.some((id) => typeof id !== 'string' || !DEP_ID.test(id))) problems.push(`state ${i}: under_review_deployment_ids must list case ids`);
+    else if (publicCaseIds && x.under_review_deployment_ids.some((id) => !publicCaseIds.has(id))) problems.push(`state ${i}: case absent from the public Deployments projection`);
     if (i && String(x?.at) < String(ledger.states[i - 1]?.at)) problems.push(`state ${i}: earlier than the state before it`);
   });
   return problems;
