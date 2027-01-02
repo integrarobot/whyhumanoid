@@ -6,7 +6,7 @@ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const book=JSON.parse(read('./insurance-records.json'));
 const {sources}=JSON.parse(read('./insurance-research.json'));
 const html=read('../insurance/index.html');
-const panel=html.slice(html.indexOf('id="motor-robots"'),html.indexOf('<h4>US premium growth'));
+const panel=html.slice(html.indexOf('id="motor-robots"'),html.indexOf('id="motor-autonomy"'));
 const close=(a,b)=>assert(Math.abs(a-b)<1e-8);
 
 test('Serve activity preserves the different reporting periods and daily denominators',()=>{

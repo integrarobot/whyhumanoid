@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "records": [
     {
       "id": "wuhan",
@@ -3183,6 +3183,173 @@
       "gap": "The supplier’s FAQ says the renter owes the purchase price for a lost unit. Confirm the individual contract and any waiver. There is no stated carrier, premium or claim payment.",
       "source": "https://rentals.spacexone.com/kiyaku/",
       "checked": "2027-01-01"
+    },
+    {
+      "id": "eve-auto",
+      "category": "Mobile robot",
+      "market": "Japan",
+      "robot": "eve auto · factory transport on private sites",
+      "company": "eve autonomy · subscription",
+      "type": "Subscription bundle",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Injury"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The supplier includes insurance alongside the vehicle, fleet management and maintenance. It describes injury to employees and other people, and damage to property including the company’s own plant, in accidents during autonomous operation. Exclusions can apply.",
+      "gap": "Ask who is insured when a worker takes control, and who pays for damage to the vehicle, cargo or lost production. The subscription price would include several services. The insurance component is undisclosed.",
+      "source": "https://eveautonomy.com/en/faq",
+      "checked": "2027-01-02",
+      "alsoCategories": [
+        "Industrial"
+      ]
+    },
+    {
+      "id": "zmp-robot",
+      "category": "Mobile robot",
+      "market": "Japan",
+      "robot": "Autonomous service robots · ROBO-HI",
+      "company": "Aioi Nissay Dowa · ZMP",
+      "type": "Insurance package",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Theft",
+        "Injury",
+        "Recovery",
+        "Cyber"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Post-accident recovery and transport up to 10% of the sum insured",
+      "excess": null,
+      "scope": "The May 2023 plan pairs remote fleet management with third-party liability, physical damage, theft and injury while riding a ride-on model. An automatic extension covers recovery and transport to repair and back after an accident. Cargo damage and cyber losses are optional.",
+      "gap": "Under a separate extension, a defect or unauthorised access can trigger reimbursement of certain victim expenses the insured paid even when it is cleared of legal liability. Check the trigger, proof, limits and current availability.",
+      "source": "https://www.aioinissaydowa.co.jp/corporate/about/news/pdf/2023/news_2023051501158.pdf#page=1",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "pony-renewal",
+      "category": "Autonomous vehicle",
+      "market": "Multiple markets",
+      "robot": "Gen-7 Robotaxi · renewal",
+      "company": "Pony.ai · Q3 2026",
+      "type": "Company filing",
+      "risks": [
+        "Fleet"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Pony.ai reported a 19% annual fall in premium per Gen-7 robotaxi at renewal. It put the new premium at about 40% of the human-driven taxi benchmark, against about 50% in 2025. The filing does not identify a country-specific price.",
+      "gap": "No currency amount, carrier, limits, mileage adjustment or mix of covers is given. Treat this as a relative change reported by the operator. The two rounded ratios cannot recover the price or the exact annual change.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926129308/tm2629888d1_ex99-1.htm",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "uber-avip",
+      "category": "Autonomous vehicle",
+      "market": "Multiple markets",
+      "robot": "Autonomous ride-hailing and delivery · Uber partners",
+      "company": "Marsh Risk · Apollo ibott",
+      "type": "Underwriting programme",
+      "risks": [
+        "Liability",
+        "Fleet"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In March 2026 Marsh announced a master programme for the Uber network. Apollo’s ibott division underwrites primary and excess liability. Eligible participants can include developers, operators, owners and manufacturers.",
+      "gap": "The capacity is exclusive to Uber. Check the named insureds, permitted routes, local carrier, deductibles, aggregate limits and whether physical damage is separate. The announcement gives no price or country list.",
+      "source": "https://www.marsh.com/en/about/media/marsh-and-apollo.html",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "us-av-tests",
+      "category": "Autonomous vehicle",
+      "market": "United States",
+      "robot": "Road testing up to Level 5 · historical facility",
+      "company": "Marsh · 2018 testing facility",
+      "type": "Broker offering",
+      "risks": [
+        "Liability",
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Up to USD 1m primary and USD 4m excess capacity as described in 2018",
+      "excess": null,
+      "scope": "A 2018 US testing brochure describes first-dollar primary protection for liability and physical damage, plus an excess layer. It describes an online application and placements for tests at different levels of automation.",
+      "gap": "Check whether this facility is still available and what sits under the excess layer. The brochure does not establish a combined physical damage limit or a commercial robotaxi policy. Uber AVIP is a separate programme.",
+      "source": "https://www.marsh.com/content/dam/marsh/Documents/PDF/US-en/autonomous-mobility-facility-fact-sheet.pdf#page=2",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "zego-av",
+      "category": "Autonomous vehicle",
+      "market": "United Kingdom",
+      "robot": "Autonomous road trials and passenger fleets",
+      "company": "Zego · fleet partnerships",
+      "type": "Underwriting programme",
+      "risks": [
+        "Fleet"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Zego describes insuring initial trials, using telematics and claims to assess the roads and conditions a system can handle, and preparing for passenger fleet roll-outs in the UK.",
+      "gap": "Confirm the issuing entity, liability wording, safety driver, remote assistance and the point when testing becomes a paid service. The page sets out an offer to partners without policy limits or a quoted premium.",
+      "source": "https://www.zego.com/car-insurance/autonomous-vehicles/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "waymo-europe",
+      "category": "Autonomous vehicle",
+      "market": "Europe",
+      "robot": "Waymo fleet · plans for London and Munich",
+      "company": "Waymo · Allianz Partners",
+      "type": "Reported programme",
+      "risks": [
+        "Fleet",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In September 2026 the partners outlined European fleet insurance, liability protection, digital claims handling and joint safety research. Vehicle recovery was an area to explore.",
+      "gap": "This is a plan. The announcement does not verify a bound policy, a start date for each country or cover on any US vehicle. Ask which entity issues the insurance locally.",
+      "source": "https://waymo.com/blog/2026/09/allianzpartnership/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "beijing-av",
+      "category": "Autonomous vehicle",
+      "market": "China",
+      "robot": "Connected electric vehicles · Beijing pilot",
+      "company": "Beijing pilot · PICC, Ping An, CPIC and others",
+      "type": "Reported programme",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Software"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Beijing reported 15 participating insurers. The initial list includes 371 Level 2 models from eight manufacturers. Eligible Level 3 and 4 test and demonstration vehicles have separate conditions. Options include paid software upgrades and extra protection while automation is active.",
+      "gap": "The Level 2 list counts models with driver assistance. It gives no count of driverless cars or policies sold. Check eligibility, the selected options and who can authorise access to the operating mode for a claim.",
+      "source": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4983343.html",
+      "checked": "2027-01-02"
     }
   ],
   "rates": [

@@ -1164,6 +1164,156 @@
       "name": "Space One · CHASING M2 S for rent",
       "url": "https://rentals.spacexone.com/product/m2s001/",
       "checked": "2027-01-01"
+    },
+    "av-swiss": {
+      "name": "Swiss Re · claims per mile, 10 Dec 2026",
+      "url": "https://www.swissre.com/reinsurance/insights/waymo-safety.html",
+      "checked": "2027-01-02"
+    },
+    "av-waymo": {
+      "name": "Waymo · five human benchmarks, 10 Dec 2026",
+      "url": "https://waymo.com/blog/2026/12/swissre220milestudy/",
+      "checked": "2027-01-02"
+    },
+    "av-waymo25": {
+      "name": "Swiss Re and Waymo · 25.3m miles, pp. 6–10",
+      "url": "https://storage.googleapis.com/waymo-uploads/files/documents/safety/Comparison%20of%20Waymo%20and%20Human-Driven%20Vehicles%20at%2025M%20miles.pdf",
+      "checked": "2027-01-02"
+    },
+    "av-waymo24": {
+      "name": "Waymo · earlier study, Dec 2024",
+      "url": "https://waymo.com/blog/2024/12/new-swiss-re-study-waymo/",
+      "checked": "2027-01-02"
+    },
+    "av-r25": {
+      "name": "NHTSA · 25E084, Part 573 report",
+      "url": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25E084-7732.pdf",
+      "checked": "2027-01-02"
+    },
+    "av-rq26": {
+      "name": "NHTSA · RQ26006 opening, 6 Nov 2026",
+      "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf",
+      "checked": "2027-01-02"
+    },
+    "av-close25": {
+      "name": "NHTSA · PE25013 closure, 6 Nov 2026",
+      "url": "https://static.nhtsa.gov/odi/inv/2025/INCLA-PE25013-57429.pdf#page=1",
+      "checked": "2027-01-02"
+    },
+    "av-ponypress": {
+      "name": "Pony.ai · Q3 2026 results, 18 Nov 2026",
+      "url": "https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total",
+      "checked": "2027-01-02"
+    },
+    "av-ponysec": {
+      "name": "Pony AI · results filed with the SEC, Exhibit 99.1",
+      "url": "https://www.sec.gov/Archives/edgar/data/1969302/000110465926129308/tm2629888d1_ex99-1.htm",
+      "checked": "2027-01-02"
+    },
+    "av-lemonade2": {
+      "name": "Lemonade · Tennessee, 3 Aug 2026",
+      "url": "https://www.lemonade.com/investor/news/lemonade-brings-autonomous-car-insurance-to-tennessee",
+      "checked": "2027-01-02"
+    },
+    "av-roamly": {
+      "name": "Roamly · commercial FSD cover, 28 Apr 2026",
+      "url": "https://www.roamly.ai/newsroom/roamly-launches-world-s-first-real-time-insurance-for-autonomous-fleets-with-a-50-discount",
+      "checked": "2027-01-02"
+    },
+    "av-teslafsd": {
+      "name": "Tesla · driver supervision",
+      "url": "https://www.tesla.com/support/fsd",
+      "checked": "2027-01-02"
+    },
+    "av-marsh": {
+      "name": "Marsh Risk and Apollo · Uber AVIP, 12 Mar 2026",
+      "url": "https://www.marsh.com/en/about/media/marsh-and-apollo.html",
+      "checked": "2027-01-02"
+    },
+    "av-apollo": {
+      "name": "Apollo ibott · liability rating units",
+      "url": "https://apollounderwriting.com/ibott/auto-liability/",
+      "checked": "2027-01-02"
+    },
+    "av-facility": {
+      "name": "Marsh · US testing facility, p. 2, 2018",
+      "url": "https://www.marsh.com/content/dam/marsh/Documents/PDF/US-en/autonomous-mobility-facility-fact-sheet.pdf#page=2",
+      "checked": "2027-01-02"
+    },
+    "av-munich": {
+      "name": "Munich Re Specialty Insurance · application requirements, Dec 2021",
+      "url": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/specialty-insurance/Autonomous_Vehicle_FS_WEB.pdf/_jcr_content/renditions/original./Autonomous_Vehicle_FS_WEB.pdf#page=1",
+      "checked": "2027-01-02"
+    },
+    "av-waymoall": {
+      "name": "Waymo · European plans with Allianz Partners, 15 Sep 2026",
+      "url": "https://waymo.com/blog/2026/09/allianzpartnership/",
+      "checked": "2027-01-02"
+    },
+    "av-zego": {
+      "name": "Zego · autonomous vehicles in the UK",
+      "url": "https://www.zego.com/car-insurance/autonomous-vehicles/",
+      "checked": "2027-01-02"
+    },
+    "av-beijing": {
+      "name": "Beijing municipal government · pilot, 11 Dec 2026",
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4983343.html",
+      "checked": "2027-01-02"
+    },
+    "av-cpic": {
+      "name": "CPIC · proposed pilot wording reference",
+      "url": "https://www.cpic.com.cn/upload/resources/file/2026/12/04/108980.pdf#page=1",
+      "checked": "2027-01-02"
+    },
+    "av-eveen": {
+      "name": "eve autonomy · subscription and exclusions",
+      "url": "https://eveautonomy.com/en/faq",
+      "checked": "2027-01-02"
+    },
+    "av-evefaq": {
+      "name": "eve autonomy · original Japanese FAQ",
+      "url": "https://eveautonomy.com/faq",
+      "checked": "2027-01-02"
+    },
+    "av-sompocare": {
+      "name": "Sompo Japan · eve auto programme, pp. 1 and 3, 30 Nov 2022",
+      "url": "https://www.sompo-japan.co.jp/-/media/SJNK/files/news/2022/20221130_1.pdf?la=ja-JP#page=1",
+      "checked": "2027-01-02"
+    },
+    "av-aioirobot": {
+      "name": "Aioi Nissay Dowa and ZMP · plan, pp. 1–2, 16 May 2023",
+      "url": "https://www.aioinissaydowa.co.jp/corporate/about/news/pdf/2023/news_2023051501158.pdf#page=1",
+      "checked": "2027-01-02"
+    },
+    "spot-control": {
+      "name": "Sellafield and NDA · remote operations, 18 Mar 2025",
+      "url": "https://www.gov.uk/government/news/sellafield-ltd-and-atkinsrealis-reach-new-robotics-milestone",
+      "checked": "2027-01-02"
+    },
+    "spot-swab": {
+      "name": "Sellafield and NDA · simulated spill, 3 Feb 2026",
+      "url": "https://www.gov.uk/government/news/new-robot-swabbing-technology-trialled-for-the-first-time-at-sellafield",
+      "checked": "2027-01-02"
+    },
+    "spot-jet": {
+      "name": "RAICo · JET trial, 14 Dec 2026",
+      "url": "https://raico.org/spot-quadruped-performs-contamination-swabbing-at-ukaeas-jet-fusion-energy-facility/",
+      "checked": "2027-01-02"
+    },
+    "na131": {
+      "name": "Marine Geoscience Data System · Argus, NA131",
+      "url": "https://www.marine-geo.org/tools/search/Events.php?event_set_uid=4436",
+      "checked": "2027-01-02"
+    },
+    "na134": {
+      "name": "Marine Geoscience Data System · Hercules, NA134",
+      "url": "https://www.marine-geo.org/tools/search/Events.php?event_set_uid=4437",
+      "checked": "2027-01-02"
+    },
+    "rov-survey": {
+      "name": "Ocean Exploration Trust · Voyager survey, p. 36",
+      "url": "https://nautiluslive.org/sites/default/files/documents/2022-06/ocean-exploration-2021.pdf#page=40",
+      "checked": "2027-01-02"
     }
   },
   "events": [
@@ -1363,17 +1513,20 @@
       "settlement": null,
       "repair": null,
       "retained": null,
-      "downtime": "Hercules was back aboard after 167 hours. The first date back in service is unknown.",
+      "downtime": "Hercules was back aboard after 167 hours. Later logs show Argus diving on 24 September and Hercules on 19 November. The time out of service for each is unknown.",
       "question": "Would a policy pay for another vessel, the assisting robot and inspections even if the missing unit is recovered intact?",
       "refs": [
         "oet",
         "jason",
         "inspection",
-        "voyager"
+        "voyager",
+        "na131",
+        "na134",
+        "rov-survey"
       ],
       "risk": "recovery",
       "record": null,
-      "checked": "2026-12-30"
+      "checked": "2027-01-02"
     },
     {
       "id": "drenthe",
@@ -1396,7 +1549,7 @@
       ],
       "risk": "commissioning",
       "record": "asr-dairy",
-      "checked": "2026-12-30",
+      "checked": "2027-01-02",
       "ruling": {
         "date": "2024-10-30",
         "currency": "EUR",
@@ -2266,6 +2419,31 @@
       "risk": "mission-window",
       "record": "autosub-operations",
       "checked": "2027-01-01"
+    },
+    {
+      "id": "school-bus",
+      "kind": "Recall",
+      "market": "United States",
+      "robot": "Waymo · fifth-generation driving software",
+      "title": "Passing a stopped school bus",
+      "use": "Road transport · software release",
+      "occurred": null,
+      "reported": "2025-12-10",
+      "impact": "Waymo listed 3,067 potentially affected systems. A vehicle could move past a stopped bus showing flashing red lights or an extended stop arm. The filing covered releases from 20 August to before 5 November 2025.",
+      "evidence": "Waymo reported completing the software remedy on 17 November 2025. NHTSA said most incidents identified in its investigation came after that date. On 6 November 2026 it opened a review of the remedy covering a population of 2,895. The populations overlap in scope and cannot be added.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "How often did vehicles encounter a stopped school bus on each software version? The filings give neither comparable encounter counts nor evidence of an insurance payment.",
+      "refs": [
+        "av-r25",
+        "av-close25",
+        "av-rq26"
+      ],
+      "risk": "remedy",
+      "record": null,
+      "checked": "2027-01-02"
     }
   ],
   "histories": [
@@ -2451,15 +2629,20 @@
           "ref": "spot"
         },
         {
-          "when": "2025",
-          "entry": "The operator reports a remote operation trial from outside the licensed site. Check changes in control handover and supervision.",
-          "ref": "spot"
+          "when": "18 Mar 2025 report",
+          "entry": "Sellafield and the Nuclear Decommissioning Authority described a trial with the operator at Westlakes Science Park in Whitehaven, outside the licensed site.",
+          "ref": "spot-control"
+        },
+        {
+          "when": "3 Feb 2026 report",
+          "entry": "In a controlled trial, Spot collected blue chalk to simulate a surface swab. The trial tested a new tool. It does not show actual contamination, damage or an insurance claim.",
+          "ref": "spot-swab"
         }
       ],
       "events": [],
       "records": [],
       "risk": "autonomy",
-      "checked": "2026-12-30"
+      "checked": "2027-01-02"
     },
     {
       "id": "lely",
@@ -2677,8 +2860,23 @@
           "ref": "inspection"
         },
         {
+          "when": "24 Sep 2021",
+          "entry": "The Argus log records dive R1063 off California. The archive lists three dives on expedition NA131.",
+          "ref": "na131"
+        },
+        {
+          "when": "19 Nov 2021",
+          "entry": "Hercules dive H1884 appears in the NA134 log. This is the first dive listed for that expedition. An earlier return to service elsewhere remains possible.",
+          "ref": "na134"
+        },
+        {
+          "when": "By 1 Dec 2021",
+          "entry": "The archive lists 13 Hercules dives on NA134, ending with H1896. The operator’s expedition report describes the paired survey with Argus.",
+          "ref": "rov-survey"
+        },
+        {
           "when": "13 Dec 2021",
-          "entry": "Nautilus published a report of both robots diving at the Voyager Seamounts. It does not identify their first working dive after the rescue.",
+          "entry": "Nautilus published images of both robots at the Voyager Seamounts. The publication date falls after the recorded dives.",
           "ref": "voyager"
         }
       ],
@@ -2687,7 +2885,7 @@
       ],
       "records": [],
       "risk": "recovery",
-      "checked": "2026-12-30"
+      "checked": "2027-01-02"
     },
     {
       "id": "nereus",
@@ -3403,6 +3601,124 @@
         }
       ],
       "checked": "2027-01-01"
+    },
+    {
+      "id": "waymo-software",
+      "robot": "Waymo · fifth-generation driving software",
+      "scope": "Model family",
+      "use": "United States · school bus encounters",
+      "note": "A safety investigation can continue after every affected vehicle receives an update. These counts describe the scope of two regulatory actions. Neither is a count of crashes, claims or payouts.",
+      "events": [
+        "school-bus"
+      ],
+      "records": [],
+      "risk": "remedy",
+      "steps": [
+        {
+          "when": "20 Aug 2025",
+          "entry": "The manufacturer later traced the affected software window to this release. The version released on 5 November falls outside that window.",
+          "ref": "av-r25"
+        },
+        {
+          "when": "17 Nov 2025",
+          "entry": "Waymo later reported completing the update across the affected population.",
+          "ref": "av-close25"
+        },
+        {
+          "when": "10 Dec 2025",
+          "entry": "The recall filing identified 3,067 potentially affected systems.",
+          "ref": "av-r25"
+        },
+        {
+          "when": "6 Nov 2026",
+          "entry": "NHTSA closed preliminary evaluation PE25013. It reported that most of the incidents it identified came after the remedy.",
+          "ref": "av-close25"
+        },
+        {
+          "when": "Same day",
+          "entry": "NHTSA opened recall query RQ26006 with a population of 2,895. Its opening record describes an investigation into effectiveness. A final determination needs a separate record.",
+          "ref": "av-rq26"
+        }
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "gen-seven",
+      "robot": "Pony.ai · Gen-7 Robotaxi",
+      "scope": "Fleet",
+      "use": "Fleet renewal · company disclosure",
+      "note": "The company reports a renewal for this generation. The disclosure does not establish a common policy for all countries, an insurer, a premium amount or a claim history for any individual vehicle.",
+      "events": [],
+      "records": [
+        "pony-renewal"
+      ],
+      "risk": "rating-base",
+      "steps": [
+        {
+          "when": "2025 reference",
+          "entry": "According to its later results, Pony.ai put insurance per Gen-7 vehicle at about half the premium for a taxi with a human driver.",
+          "ref": "av-ponypress"
+        },
+        {
+          "when": "Renewal reported 18 Nov 2026",
+          "entry": "The operator reported a 19% annual fall per vehicle. The price was about 40% of its taxi comparator. The company did not give the date of each renewal.",
+          "ref": "av-ponysec"
+        }
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "eve-transport",
+      "robot": "eve auto · factory transport",
+      "scope": "Model family",
+      "use": "Japan · autonomous material handling",
+      "note": "The insurer describes the launch structure and the operator describes the subscription. Confirm the current issuer, exclusions and certificates for an individual site.",
+      "events": [],
+      "records": [
+        "eve-auto"
+      ],
+      "risk": "mode-switch",
+      "steps": [
+        {
+          "when": "30 Nov 2022",
+          "entry": "Sompo Japan described insurance initially provided to TIER IV and applied to the eve auto service, alongside an assessment of risks at the site.",
+          "ref": "av-sompocare"
+        },
+        {
+          "when": "Subscription",
+          "entry": "The operator lists maintenance, vehicle, fleet management, integration and insurance in one package. The premium is undisclosed.",
+          "ref": "av-evefaq"
+        },
+        {
+          "when": "During a movement",
+          "entry": "The operator describes injury and damage during autonomous driving, including employees and plant facilities. Check what happens during manual recovery.",
+          "ref": "av-eveen"
+        }
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "spot-jet",
+      "robot": "Spot at JET, Culham",
+      "scope": "Deployment",
+      "use": "Remote sampling · separate UK site",
+      "note": "A different site from Sellafield. RAICo identifies the model and task. It does not trace the same physical unit or disclose insurance.",
+      "events": [],
+      "records": [],
+      "risk": "autonomy",
+      "steps": [
+        {
+          "when": "Late Sep 2026",
+          "entry": "The team began the JET trials. An operator outside the test area controlled the arm using a hand controller with force feedback. A portable network connected the robot.",
+          "ref": "spot-jet"
+        },
+        {
+          "when": "14 Dec 2026 report",
+          "entry": "Manual and robotic samples from matched points went to the laboratory. RAICo says the robotic samples met testing needs. Check responsibility for the tool, software integration and a repeated test.",
+          "ref": "spot-jet"
+        }
+      ],
+      "checked": "2027-01-02"
     }
   ],
   "scenarios": [
@@ -3693,7 +4009,7 @@
       "impact": "Recovery, wreck removal, continuing hire and the value of the lost robot can be separate costs.",
       "question": "Who authorises salvage and sets a spending limit? Ask when the equipment is treated as lost and whether hire charges keep running.",
       "control": "Retain the last position, depth, command and tether logs, weather record, deployment plan and recovery estimates.",
-      "contrast": "In one rescue Hercules was back aboard after 167 hours. Nereus was lost. Ask how an unsuccessful search changes the settlement and when a repaired unit can resume work.",
+      "contrast": "Hercules was recovered after 167 hours. Argus and Hercules have separate later dive records. The logs show when each was working again without establishing the first day back or paid downtime. Nereus was lost.",
       "events": [
         "hercules",
         "nereus"
@@ -3708,9 +4024,11 @@
       "refs": [
         "oet",
         "nereus-loss",
-        "china-united-rescue"
+        "china-united-rescue",
+        "na131",
+        "na134"
       ],
-      "checked": "2026-12-30",
+      "checked": "2027-01-02",
       "consequence": "Loss of equipment or salvage expense"
     },
     {
@@ -4219,6 +4537,84 @@
       ],
       "consequence": "The replacement unit may have no verified cover",
       "checked": "2027-01-01"
+    },
+    {
+      "id": "remedy",
+      "title": "A safety issue returns after an update",
+      "exposure": "Shared software across a fleet",
+      "example": "A transport robot receives a patch for missed stops. Operators report further near misses at congested crossings. The fleet has also doubled its work.",
+      "impact": "Repeated reports can reflect a defect, greater exposure or different reporting. An installation receipt says little about performance on the route.",
+      "question": "What changed per 1,000 comparable encounters, including near misses, before and after the patch? Which versions and sites remain exposed?",
+      "control": "Match build IDs to operating times and routes. Record the relevant encounters, interventions, reports and any claims separately. Ask for the evidence and criteria used to authorise a return to service.",
+      "contrast": "NHTSA investigated a remedy after further reports. The Waymo liability studies concern a broader population and a different question. An aggregate claims rate cannot validate a particular patch.",
+      "events": [
+        "school-bus"
+      ],
+      "records": [
+        "us-av-tests",
+        "zego-av"
+      ],
+      "refs": [
+        "av-r25",
+        "av-close25",
+        "av-rq26",
+        "av-swiss",
+        "av-munich"
+      ],
+      "consequence": "Several sites may face the same interruption",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "mode-switch",
+      "title": "An employee takes over during a trip",
+      "exposure": "Change of control and location",
+      "example": "A factory tug gets stuck. A worker switches it to manual mode. While reversing, it hits a rack belonging to the factory and damages the load.",
+      "impact": "Liability to others, an employer’s own equipment and the customer’s cargo may sit under different contracts. The insured activity can change mid-trip.",
+      "question": "Does the cover extend to manual recovery, remote assistance and loading? Who pays for the rack, robot and cargo? Are injury and property limits separate?",
+      "control": "Agree the handover rule before use. Retain the time, mode, site, route, asset owner and incident reference. Establish who can release the necessary records.",
+      "contrast": "The eve auto FAQ specifies autonomous driving and includes the company’s own facilities. The ZMP plan lists optional cargo cover. Beijing’s motor pilot describes the need to identify the active mode for a claim.",
+      "events": [],
+      "records": [
+        "eve-auto",
+        "zmp-robot",
+        "beijing-av"
+      ],
+      "refs": [
+        "av-eveen",
+        "av-evefaq",
+        "av-sompocare",
+        "av-aioirobot",
+        "av-beijing",
+        "av-cpic"
+      ],
+      "consequence": "The claim may straddle two contracts",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "rating-base",
+      "title": "The premium per unit falls as the fleet grows",
+      "exposure": "Fleet renewal and use",
+      "example": "A carrier offers a lower annual amount per robot. The operator adds units but runs them on longer shifts. The renewal has a higher excess.",
+      "impact": "Premium volume depends on covered time and unit price. Higher retained losses and more work per unit can offset a cheaper renewal.",
+      "question": "Are limits, excesses, hours, insured parties, paid months and territories comparable? How much does the operator retain per 1,000 hours?",
+      "control": "Reconcile the fleet register to the billed periods. Separate fixed and variable charges. Keep paid amounts, reserves and uninsured repairs by cause, including zero-claim periods.",
+      "contrast": "Pony.ai reports a relative renewal price. Apollo describes several possible units of exposure. Uber’s programme uses a master policy. None gives a transferable hourly rate for a factory robot.",
+      "events": [],
+      "records": [
+        "pony-renewal",
+        "uber-avip",
+        "zego-av"
+      ],
+      "refs": [
+        "av-ponysec",
+        "av-ponypress",
+        "av-apollo",
+        "av-marsh",
+        "av-zego",
+        "av-munich"
+      ],
+      "consequence": "A lower unit premium may conceal higher retained costs",
+      "checked": "2027-01-02"
     }
   ],
   "profiles": [
@@ -4290,7 +4686,8 @@
         "missing-log",
         "site-property",
         "demo-custody",
-        "teach-mode"
+        "teach-mode",
+        "mode-switch"
       ]
     },
     {
@@ -4320,7 +4717,10 @@
         "site-property",
         "teach-mode",
         "mission-window",
-        "serial-swap"
+        "serial-swap",
+        "rating-base",
+        "mode-switch",
+        "remedy"
       ]
     },
     {
@@ -4361,7 +4761,8 @@
         "handover",
         "site-property",
         "demo-custody",
-        "teach-mode"
+        "teach-mode",
+        "remedy"
       ]
     },
     {
@@ -4419,6 +4820,23 @@
         "function",
         "substitution",
         "handover"
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "Autonomous transport operator",
+      "focus": "Compare the testing permit, actual route and operating mode with the insured activity. Separate on-site movements from road journeys. Check what happens when control changes or software is updated.",
+      "risks": [
+        "mode-switch",
+        "remedy",
+        "rating-base",
+        "people",
+        "site-property",
+        "interruption",
+        "update",
+        "autonomy",
+        "shared-limit",
+        "missing-log"
       ]
     }
   ],
