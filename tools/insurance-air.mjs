@@ -6,6 +6,25 @@ const liability=[
   ['C',8700,14100,17000],['Rental B',11250,18150,21750],['Rental C',13050,21150,25500]
 ];
 const hull=[['A',8],['B',11],['C',14],['Rental B',17],['Rental C',21]];
+// Multi-brand JULC is a separate programme. Compare each rate within its own schedule.
+const julcLiability=[
+  ['A',8900,14400,15500],['B',10800,17400,20900],['C',11900,19300,23300],
+  ['Rental B',13000,20900,25100],['Rental C',14300,23200,28000]
+];
+const julcHull=[['A',9],['B',12],['C',16],['Rental B',18],['Rental C',24]];
+const julcValue=[400000,100000]; // aircraft and controller in the published Plan A example
+const julcAmount=rate=>julcValue.reduce((sum,value)=>sum+10*Math.round(value*rate/1000),0);
+
+export function hireComparisons(){
+  const price=(list,plan)=>list.find(x=>x[0]===plan)[1];
+  return [
+    ['JULC','Liability',julcLiability],['DJI','Liability',liability],
+    ['JULC','Equipment',julcHull],['DJI','Equipment',hull]
+  ].map(([programme,cover,list])=>{
+    const standard=price(list,'B'),rental=price(list,'Rental B');
+    return {programme,cover,standard,rental,increase:100*(rental-standard)/standard};
+  });
+}
 // Use the separate rounded component amounts in the published Agras table.
 const t25=[
   ['Aircraft and controller',1539000+176000,123480,169780],
@@ -32,6 +51,15 @@ export function tariffRows(){
   }
   for(const [plan,rate] of hull)add('dji-hull','aero-hull','DJI equipment',plan,who(plan)+'. Non-agricultural example with controller.',
     200000,null,rate,amount(rate),plan==='A'?'Published example':'Calculated from rate','Zero');
+  for(const [plan,...prices] of julcLiability){
+    prices.forEach((v,i)=>add('julc-liability','julc-liability','JULC liability',plan,
+      who(plan)+'. Combined per accident. No discounts or optional cyber cover. Check local distribution and plan eligibility.',
+      null,[1e8,5e8,1e9][i],null,v,'Published premium','Zero on the main schedule'));
+  }
+  for(const [plan,rate] of julcHull)add('julc-hull','julc-hull','JULC equipment',plan,
+    who(plan)+'. Aircraft 400000 and controller 100000. No discounts. Check model eligibility.',
+    julcValue[0]+julcValue[1],null,rate,julcAmount(rate),plan==='A'?'Published example':'Calculated from rate',
+    '1% of insured value. Example lists 4000 for aircraft and 1000 for controller');
   for(const [i,plan] of ['A','B'].entries())add('dji-hull','aero-t25','DJI Agras T25 equipment',plan,
     'Aircraft, controller, spreader and nozzles. Agricultural schedule. Paid hire needs a separate price.',
     total(1),null,null,total(i+2),i?'Sum of published components':'Published example','Zero');
@@ -111,6 +139,17 @@ export function airExample({sources,drones,records,table,details,lineBar,link,n,
     liability.map(([plan,...v])=>[plan,...v.map(x=>n(x))]));
   const equipment=table('DJI equipment · non-agricultural example',['Plan','Annual rate','Annual JPY'],
     hull.map(([plan,rate])=>[plan,pct(rate,0),n(amount(rate))]));
+  const hire=hireComparisons();
+  const hireBars=hire.map(r=>`<div class="mr-index-row"><span>${r.programme} · ${r.cover}</span><b>+${pct(r.increase)}</b>${lineBar(100*r.increase/60)}</div>`).join('');
+  const julcLimits=table('JULC liability · annual JPY per eligible aircraft',['Plan','¥100m limit','¥500m limit','¥1bn limit'],
+    julcLiability.map(([plan,...v])=>[plan,...v.map(x=>n(x))]));
+  const julcEquipment=table('JULC equipment · JPY 400,000 aircraft and JPY 100,000 controller',['Plan','Annual rate','Annual JPY'],
+    julcHull.map(([plan,rate])=>[plan,pct(rate,0),n(julcAmount(rate))]));
+  const hireValues=table('Japan · Plan B and paid hire',['Programme','Cover','B','Rental B','Change'],
+    hire.map(r=>{
+      const unit=v=>r.cover==='Liability'?'¥'+n(v):pct(v,0);
+      return [r.programme,r.cover,unit(r.standard),unit(r.rental),'+'+pct(r.increase)];
+    }));
   const parts=table('Agras T25 · annual JPY by component',['Item','Value','Plan A','Plan B'],
     [...t25,['Combined',total(1),total(2),total(3)]].map(([label,...v])=>[label,...v.map(x=>n(x))]));
   const grades=table('Kyoei · core payment on a hypothetical JPY 400,000 loss',['Accident in term','Deductible','Grade 0','Grade 3'],
@@ -133,6 +172,35 @@ export function airExample({sources,drones,records,table,details,lineBar,link,n,
       ${links('aero-liability','aero-borrower')}
       <a href="./drone-prices.csv" download>Drone premiums and hire charge · CSV ↓</a>
     </figure></div>
+    <div class="mr-halves mr-notes mr-focus" id="paid-hire">
+      <div>
+        <span class="eyebrow">From cars to robots · the job at the time of loss</span>
+        <h4>When does a loan become a rental?</h4>
+        <p>Two UK motor complaints show why the job matters. One driver had business cover and was delivering food for payment. The insurer declined the claim and the ombudsman agreed. In another case the car had been parked at work. The ombudsman found insufficient evidence of a delivery and told the insurer to reconsider. The £200 award was for distress and inconvenience.</p>
+        ${links('fos-food-use','fos-commute')}
+        <p>For a humanoid, record who had control, the task, the fee and the exact handover time. A free demonstration and tomorrow’s paid booking can involve the same robot and very different cover.</p>
+        ${details('Who does a pilot licence protect?',table('Japan · DPA licence cover · choose one use',['Use','Insured party','Territory','Liability limit'],[
+          ['Business','Affiliated company or sole trader','Japan','¥10m'],
+          ['Hobby','Licence holder','Japan and abroad','¥20m']
+        ])+'<p>Each limit combines injury and property damage per person and per accident. Both deductibles are zero. Eligible pilots must finish registration and the online course. They can change the use only at the two-year renewal. Neither choice covers the drone itself. These are limits on bundled cover. The separate premium is unknown.</p>'+
+        links('dpa-use','dpa-licence')+'<div class="mr-refs">'+open('dpa-licence-cover','Licence terms')+'</div>')}
+        <div class="mr-refs"><a href="#risk-paid-use">Check a paid handover →</a> <a href="#history-orca-update">Two controllers, one loss →</a></div>
+      </div>
+      <figure class="mr-panel mr-index">
+        <figcaption>How much more does paid hire cost?<small>Japan · increase from Plan B to Rental B within each programme</small></figcaption>
+        ${hireBars}
+        <small>Scale from 0% to 60%. We divide the change by the standard B price. Liability compares annual premiums at a ¥100m limit. Equipment compares annual rates on insured value.</small>
+        <p>JULC liability rises from ¥${n(hire[0].standard)} to ¥${n(hire[0].rental)}. Equipment rises from ${pct(hire[2].standard,0)} to ${pct(hire[2].rental,0)} of value. Applying one multiplier to both would miss that difference.</p>
+        ${details('Check the premiums, percentages and deductibles',hireValues+julcLimits+julcEquipment+
+          '<p>Aeroentry lists both programmes. The aircraft and terms can differ. These are two schedules, not independent samples of losses. We exclude optional cover and discounts. JULC excludes rental plans from its training discount.</p>'+
+          '<p>JULC illustrates Plan A. We applied the other annual rates to the same values. Its equipment deductible is 1% of insured value. The DJI non-agricultural example above has no deductible. The liability schedules show zero for the principal cover.</p>'+
+          '<p>JULC limits borrower cover to eligible businesses in Japan. A paid loan needs a rental plan. If the owner sells the aircraft, the new user must apply for cover. A repair that changes the serial number requires notification.</p>'+
+          links('julc-loan','julc-eligibility','julc-waiver','julc-exclusions','aero-borrower','aero-hull'))}
+        <p>Use the comparison to ask for separate prices by activity. These drone rates stay outside the humanoid scenarios.</p>
+        ${links('julc-liability','julc-hull','aero-liability')}
+        <div class="mr-refs">${open('julc-liability','Liability')} ${open('julc-hull','Equipment')} <a href="./drone-prices.csv" download>All annual figures and the rental fee · CSV ↓</a></div>
+      </figure>
+    </div>
     <div class="mr-halves mr-notes">
      <div><h4>Buying protection and hiring the same model</h4>
      <p>In Japan the published Plan A example for a DJI Agras T25 costs ¥${n(total(2))} a year for a ¥${n(total(1))} package. Adding Plan B’s published component premiums gives ¥${n(total(3))}. Paid hire requires separate terms.</p>
@@ -160,6 +228,11 @@ export function airExample({sources,drones,records,table,details,lineBar,link,n,
      <div><h4>Which business earns the premium?</h4>
       <p>MAPFRE Brazil lists professional drone insurance. In Australia, AGX describes a referral to an independent provider with possible commission. In China, an insurer paid an authorised repair shop directly after an XAG drone was damaged. These are three different roles in distribution and service.</p>
       <p>For a humanoid fleet, identify the carrier, the party earning any distribution fee and the workshop that settles the repair bill. Record any time without a replacement. A single loss can involve all three firms and still produce only one repair payment.</p>
+      ${details('Who can put a name on the policy?',
+        '<p>UP Digital says licensed intermediaries can show their logo on a quote, policy and certificate. It identifies Tokio Marine Kiln as capacity provider for drones. ATA separately describes underwriting commercial robotics through licensed producers. Neither description confirms that a third-party brand can sell a particular policy in another country.</p>'+
+        '<p>For a like-for-like comparison, ask for a specimen certificate, the local issuer, the intermediary’s role, the claims contact and the fee. Check the right to issue locally separately from the territory where a robot can work.</p>'+
+        links('up-aviation','ata-robotics','ata-role','ata-capacity')+
+        '<div class="mr-refs"><a href="#risk-brand-and-carrier">Check a branded certificate →</a> <a href="#risk-hired-sensor">Check the payload →</a></div>')}
       ${links('mapfre-line','agx-referral','tongling-operator')}
       <div class="mr-refs">${open('mapfre-drone','Brazilian cover')} ${open('xag-pingan','Repair channel')}</div></div></div>
     <div class="mr-halves mr-notes mr-focus" id="uk-claims">
