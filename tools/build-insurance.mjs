@@ -46,13 +46,13 @@ const html=`<!doctype html>
 <link rel="stylesheet" href="market.css"><script defer src="market.js"></script>
 <link rel="icon" href="../assets/whyhumanoid-logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="insurance.css"><link rel="stylesheet" href="research.css"><script defer src="insurance.js"></script><script defer src="research.js"></script><script defer src="usage.js"></script>
+<link rel="stylesheet" href="insurance.css"><link rel="stylesheet" href="research.css"><script defer src="insurance.js"></script><script defer src="research.js"></script><script defer src="usage.js"></script><script defer src="autonomy.js"></script>
 ${contentSearchHead}
 </head>
 <body><a class="skip" href="#directory">Skip to evidence</a><header>${logo}<nav><a href="https://whyhumanoid.com/research/">Research</a><a href="https://whyhumanoid.com/companies/">Companies</a><a href="#method">Method</a></nav></header>
 ${catalogueSearch()}
 <main><div class="hero"><div><div class="eyebrow">Market research &nbsp; / &nbsp; ${label(date)}</div>
-<h1>Robot <em>insurance</em></h1><p>Who pays when a robot falls, breaks down or injures someone? Compare published terms with real incidents and trace the history of the machines involved.</p><div class="hero-actions"><a class="mr-hero" href="#market-size">${market.summary}</a><a class="callout" href="#risk-fall">Review a G1 rental →</a><a href="#benchmark">Compare costs →</a><a href="#age-pricing">See age and renewal →</a><a href="#subsea-pricing">What paid hire changes →</a></div></div>
+<h1>Robot <em>insurance</em></h1><p>Who pays when a robot falls, breaks down or injures someone? Compare published terms with real incidents and trace the history of the machines involved.</p><div class="hero-actions"><a class="mr-hero" href="#market-size">${market.summary}</a><a href="#motor-autonomy">Robotaxi renewals and claims →</a><a class="callout" href="#risk-fall">Review a G1 rental →</a><a href="#benchmark">Compare costs →</a><a href="#age-pricing">See age and renewal →</a><a href="#subsea-pricing">What paid hire changes →</a></div></div>
 <aside><span class="eyebrow">Claim on record &nbsp; / &nbsp; China</span>
 <h2>${research.amount}</h2><p>PICC paid for a damaged camera and parts after a rental robot collided and fell. Would a fall without a collision qualify?</p><div class="refs"><a href="#case-shanghai">Read the claim →</a><a href="#qingtianzu" data-open="qingtianzu">Coverage record →</a></div></aside></div>
 <div class="stats">${[[records.length,'Coverage records'],[research.nClaims+research.nIncidents,'Claims &amp; incidents'],[research.nRecalls,'Recall notices'],[research.nHistories,'Robot histories']].map(([n,l])=>`<div><strong>${n}</strong> ${l}</div>`).join('')}</div>
