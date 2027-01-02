@@ -5637,7 +5637,44 @@
           "manipulation-runs",
           "ramp",
           "rerun-viewer",
-          "lerobot-viewer"
+          "lerobot-viewer",
+          "robot-agent-lab"
+        ]
+      },
+      {
+        "id": "robot-agent-lab",
+        "adapterId": "agent",
+        "title": "Robot Agent Lab",
+        "semanticKind": "physical-dynamics",
+        "projectIds": [
+          "sim_rapier"
+        ],
+        "robot": {
+          "name": "Parallel gripper",
+          "classes": [
+            "arm"
+          ]
+        },
+        "goals": [
+          "manipulation",
+          "education-contact"
+        ],
+        "question": "Does a decision, such as a grip force, a delivery report or an AMR cycle, change a measured result, and what test would show it?",
+        "change": "Closing force per jaw with hidden friction, evidence requests and a report on recorded G1 runs, and the AMR cycle of an illustrative pallet flow.",
+        "output": "Graded attempts with the first failing instant, decision logs per actor, false acceptances and rejections kept apart, exports and a supplier test brief.",
+        "limits": "Simulated contact, recorded G1 runs and a process model with invented timings. Not a gripper rating, supplier result or safety, throughput or reliability claim.",
+        "routes": [
+          {
+            "mode": "browser-local",
+            "path": "/simulators/labs/robot-agent-lab/",
+            "label": "Open Robot Agent Lab"
+          }
+        ],
+        "mobile": "works",
+        "next": [
+          "rapier",
+          "humanoid-skills",
+          "palletizing"
         ]
       },
       {

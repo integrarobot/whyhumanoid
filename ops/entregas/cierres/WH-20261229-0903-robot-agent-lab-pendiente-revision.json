@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261229-0903-robot-agent-lab-pendiente-revision",
+  "tarea": "WH-RAL-20261229: Robot Agent Lab en /simulators/labs/robot-agent-lab/ con tres tareas y contrato de episodios común (PR borrador, pendiente de revisión de Codex)",
+  "origen": "Javier: encargo WH-RAL-20261229 del 29/12/2026",
+  "fecha": "2026-12-29T09:03:48+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Laboratorio gratuito en inglés en /simulators/labs/robot-agent-lab/: primera pantalla con el cubo de 0,5 kg, la línea objetivo, las mordazas y el fallo de 11 N frente a 12 N en un reloj común, rotulado «Recorded simulation» o «Fresh simulation», con reproducir, pausa, desplazamiento, paso a la ventana decisiva, métricas junto a la escena y registro breve de acciones.",
+    "Rutas con enlace directo y sin asistente obligatorio: Watch an agent (sin razonamiento privado), Try it yourself (exploración libre separada de la sesión puntuada), Compare agents (tipo de estrategia, versión, observaciones, presupuesto y tamaño de muestra; una regla programada nunca se presenta como modelo de lenguaje), Create a task (editor acotado de las tres plantillas, JSON local versionado, sin ejecutar código del usuario; una regla cambiada crea una revisión nueva e invalida resultados) y Evaluate a deployment (ficha de prueba para proveedores en inglés, resultados estructurados y «Copy for Planner» con alternativa en texto y enlace a /planner/, sin escrituras).",
+    "Contrato DOM-independiente para navegador y Node con esquema versionado: un episodio es una revisión fija de tarea, un actor y un presupuesto acotado; entradas ocultas fuera de las peticiones hasta el final; rechazo de versiones distintas, acciones duplicadas o desordenadas y datos no válidos; cancelar y reiniciar detienen los workers y evitan escrituras tardías.",
+    "Tarea A, agarre (Rapier): fuerza por mordaza de 1 a 16 N con fricción oculta, suite de 30 casos con semilla 20261229 y puente JSON-lines fuera de línea, con un episodio propio de Claude en un caso oculto nuevo.",
+    "Tarea B, entrega del G1 (MuJoCo, evaluador de Humanoid Skills sin cambios): el agente acepta, rechaza o pide una medida; puntuación separada de falsa aceptación, falso rechazo, correctas y sin resolver; par 0/−5, 0,6 kg, fricción 0,6 con margen ≈ −0,0674 m a 9,4 s; lote de 100 ejecuciones (semilla 20261218, código 44921a4a) validado antes de citarlo: 93 recogidas y 34 entregas; las 59 aceptaciones erróneas son de una regla, nunca de un modelo de lenguaje.",
+    "Tarea C, despacho de palés (proceso ilustrativo, 120 s, 1 posición, 1 AMR, 4 cajas por palé): compara (6,42), (3,42) y (6,18); sesión puntuada con 6 s por caja, ciclo entero del AMR de 10 a 80 s, 3 intentos, al menos 4 palés despachados y 0 s bloqueados; regla fija frente a estrategia que observa la cola; recuento de eventos independiente que incluye el último segundo. palletizing-flow.js queda idéntico byte a byte; el modelo es un espejo literal con prueba de igualdad de texto y huella.",
+    "Integración: una entrada en el área de tareas de Simulators (Manipulate objects), enlaces contextuales desde las guías de Rapier, Humanoid Skills y Palletizing flow, generadores existentes y salida regenerada; sin cambios de portada, facturación, API/MCP, maestro, Worker, permisos de CI ni CSP, y sin motor pesado nuevo.",
+    "Nota de arquitectura de la fase siguiente (decisiones dentro del episodio, cámara y profundidad, controladores aislados con evaluadores separados, casos reservados, contabilidad de costes fiable, importación autenticada opcional a Planner y criterios de Benchmarks), sin activar nada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1178"
+    },
+    {
+      "etiqueta": "Laboratorio (tras publicar)",
+      "url": "https://whyhumanoid.com/simulators/labs/robot-agent-lab/"
+    }
+  ],
+  "despliegue": [
+    "Sin despliegue: PR 1178 en borrador sobre la rama claude/wh-ral-20261229 desde main 65cfb922; hitos M1 d96dd01f, M2 a3a13140, M3 7b2b1989 y M4 en el mismo borrador.",
+    "Sin fusión, publicación, inferencia de pago, cambios de permisos, datos de producción ni contacto con terceros."
+  ],
+  "verificaciones": [
+    "build-pages --check al día; simulators-ecosystem --check correcto; test-csp 7/7 y check-csp sin problemas; 85 pruebas unitarias (Robot Agent Lab, workbench, ecosistema, editorial y Humanoid Skills).",
+    "Comprobaciones de fixtures: grip --check y --suite, tasks --check, g1 validate y paired --check coinciden; batch-sample de las filas 0, 57 y 99 idéntico.",
+    "verify-robot-agent-lab 96/96 en Chromium: 320, 390, 1280 y 1440 px sin desbordamiento, teclado, foco visible, movimiento reducido, sin JavaScript, grabación ausente, motor no disponible, ejecución nueva de MuJoCo y cancelación, enlaces directos con atrás y adelante; verify-palletizing 50/50.",
+    "Árbol combinado temporal con el head e53e4c24 del PR 1169 (nunca publicado): conflictos solo en ci.yml (pasos contiguos), la versión del import de perfiles del workbench, el bloque de simulatorLabPage y HTML generado; resueltos y regenerados con las pruebas de ambos en verde."
+  ],
+  "pendientes": [
+    "Revisión independiente de Codex del PR 1178 (pendiente de revisión).",
+    "Fusión, publicación en Pages y comprobación en producción solo tras la revisión y la decisión de Javier.",
+    "Tras fusionar el PR 1169, unificar en una sola fuente el modelo de paletizado que hoy se mantiene como espejo comprobado."
+  ],
+  "siguiente_accion": "Codex revisa el PR 1178 en el head indicado en el comentario final; Claude corrige en el mismo borrador lo que señale."
+}

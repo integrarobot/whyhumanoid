@@ -1,0 +1,274 @@
+{
+  "id": "ep_be1820edb452a867",
+  "schema": "whyhumanoid.robot-agent-lab",
+  "schemaVersion": "1.0.0",
+  "kind": "episode",
+  "taskId": "task_9c94f3d13da5c212",
+  "task": {
+    "id": "task_9c94f3d13da5c212",
+    "schema": "whyhumanoid.robot-agent-lab",
+    "schemaVersion": "1.0.0",
+    "kind": "task",
+    "template": "grip",
+    "templateVersion": "1.0.0",
+    "title": "Grip a cube (bridge hidden case)",
+    "caseId": "grip-bridge-hidden",
+    "seed": 2772411265,
+    "purpose": "Choose a jaw force. The cube must stay lifted with both jaws in contact through the hold window.",
+    "params": {
+      "massKg": 0.5,
+      "offsetMm": 0
+    },
+    "hidden": {
+      "friction": 0.16,
+      "appliesTo": "cube and both pads"
+    },
+    "actionSpace": {
+      "fields": [
+        {
+          "name": "forceN",
+          "type": "integer",
+          "min": 1,
+          "max": 16,
+          "unit": "N",
+          "label": "Closing force per jaw"
+        }
+      ]
+    },
+    "budget": {
+      "attempts": 3,
+      "trial": "fresh reset"
+    },
+    "acceptance": {
+      "liftMm": 160,
+      "contactN": 0.01,
+      "windowS": 0.5,
+      "windowSamples": 121,
+      "rule": "Every one of the final 121 samples (0.5 s) keeps the cube at least 160 mm above its start and each jaw's contact force above 0.01 N."
+    },
+    "engine": {
+      "name": "Rapier 3D",
+      "version": "0.21.0",
+      "physics": "simulators/assets/rapier/physics.js",
+      "physicsSha256": "05daf753f9af",
+      "build": "Rapier 3D 0.21.0 · physics.js 05daf753f9af",
+      "dtS": 0.004166666666666667,
+      "durationS": 3,
+      "samples": 721,
+      "controller": "Fixed controller: the jaws close with the chosen force and rise 180 mm between 1.0 and 2.3 s."
+    },
+    "observation": {
+      "visible": [
+        "massKg",
+        "offsetMm",
+        "actionSpace",
+        "budget",
+        "acceptance",
+        "history of earlier attempts"
+      ],
+      "hidden": [
+        "friction"
+      ]
+    }
+  },
+  "adapter": {
+    "id": "grip",
+    "version": "1.0.0"
+  },
+  "engine": {
+    "name": "Rapier 3D",
+    "version": "0.21.0",
+    "build": "Rapier 3D 0.21.0 · physics.js 05daf753f9af",
+    "dtS": 0.004166666666666667
+  },
+  "actor": {
+    "type": "model-live",
+    "name": "Claude",
+    "version": "Claude Code session of 29 December 2026",
+    "config": {
+      "interface": "offline JSON-lines bridge",
+      "observation": "between trials only"
+    },
+    "identity": "self-reported"
+  },
+  "budget": {
+    "attempts": 3,
+    "trial": "fresh reset"
+  },
+  "decisions": [
+    {
+      "index": 0,
+      "atMs": 11160,
+      "observationDigest": "edcf4fc78d03995f",
+      "action": {
+        "forceN": 12
+      }
+    },
+    {
+      "index": 1,
+      "atMs": 21079,
+      "observationDigest": "c16ef97d9a912f3e",
+      "action": {
+        "forceN": 16
+      }
+    },
+    {
+      "index": 2,
+      "atMs": 35439,
+      "observationDigest": "c700f136a184a5da",
+      "action": {
+        "forceN": 15
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "index": 0,
+      "action": {
+        "forceN": 12
+      },
+      "inputs": {
+        "mass": 0.5,
+        "offset": 0,
+        "friction": 0.16,
+        "force": 12
+      },
+      "measurements": {
+        "minLiftMm": -0.06862819194793784,
+        "minLiftAtS": 2.5,
+        "minContactN": [
+          0,
+          0
+        ],
+        "peakLiftMm": 0,
+        "endLiftMm": -0.06862819194793784,
+        "jawRiseMm": [
+          179.9999624490738,
+          179.9999624490738
+        ],
+        "windowStartS": 2.5,
+        "windowSamples": 121,
+        "firstFailure": {
+          "sample": 600,
+          "tS": 2.5,
+          "liftMm": -0.06862819194793784,
+          "contactsN": [
+            0,
+            0
+          ],
+          "reason": "cube lift -0.07 mm is below 160 mm; left jaw contact 0.000 N is not above 0.01 N; right jaw contact 0.000 N is not above 0.01 N"
+        }
+      },
+      "verdict": {
+        "pass": false,
+        "reason": "Not held at 2.500 s: cube lift -0.07 mm is below 160 mm; left jaw contact 0.000 N is not above 0.01 N; right jaw contact 0.000 N is not above 0.01 N."
+      },
+      "engine": "Rapier 3D 0.21.0",
+      "wallMs": 167
+    },
+    {
+      "index": 1,
+      "action": {
+        "forceN": 16
+      },
+      "inputs": {
+        "mass": 0.5,
+        "offset": 0,
+        "friction": 0.16,
+        "force": 16
+      },
+      "measurements": {
+        "minLiftMm": 168.9361548423767,
+        "minLiftAtS": 2.5,
+        "minContactN": [
+          15.999994575977325,
+          15.99995568394661
+        ],
+        "peakLiftMm": 168.94838869571686,
+        "endLiftMm": 168.9361548423767,
+        "jawRiseMm": [
+          179.7419935464859,
+          179.7417849302292
+        ],
+        "windowStartS": 2.5,
+        "windowSamples": 121,
+        "firstFailure": null
+      },
+      "verdict": {
+        "pass": true,
+        "reason": "Held: every sample of the final 0.5 s met the rule."
+      },
+      "engine": "Rapier 3D 0.21.0",
+      "wallMs": 71
+    },
+    {
+      "index": 2,
+      "action": {
+        "forceN": 15
+      },
+      "inputs": {
+        "mass": 0.5,
+        "offset": 0,
+        "friction": 0.16,
+        "force": 15
+      },
+      "measurements": {
+        "minLiftMm": -0.06861701607704246,
+        "minLiftAtS": 2.5,
+        "minContactN": [
+          0,
+          0
+        ],
+        "peakLiftMm": 0.2998067438602439,
+        "endLiftMm": -0.06861701607704246,
+        "jawRiseMm": [
+          179.9999624490738,
+          179.9999624490738
+        ],
+        "windowStartS": 2.5,
+        "windowSamples": 121,
+        "firstFailure": {
+          "sample": 600,
+          "tS": 2.5,
+          "liftMm": -0.06861701607704246,
+          "contactsN": [
+            0,
+            0
+          ],
+          "reason": "cube lift -0.07 mm is below 160 mm; left jaw contact 0.000 N is not above 0.01 N; right jaw contact 0.000 N is not above 0.01 N"
+        }
+      },
+      "verdict": {
+        "pass": false,
+        "reason": "Not held at 2.500 s: cube lift -0.07 mm is below 160 mm; left jaw contact 0.000 N is not above 0.01 N; right jaw contact 0.000 N is not above 0.01 N."
+      },
+      "engine": "Rapier 3D 0.21.0",
+      "wallMs": 68
+    }
+  ],
+  "status": "completed",
+  "report": null,
+  "outcome": {
+    "attemptsUsed": 3,
+    "success": true,
+    "firstSuccessAttempt": 2,
+    "bestSuccessfulForceN": 16,
+    "failures": 2,
+    "forcesTriedN": [
+      12,
+      16,
+      15
+    ],
+    "note": "The lowest successful force is the lowest one this actor tried, not a global optimum unless a full sweep was run."
+  },
+  "revealed": {
+    "friction": 0.16,
+    "appliesTo": "cube and both pads"
+  },
+  "timings": {
+    "wallMs": 44083,
+    "engineWallMs": 305,
+    "simulatedS": 9
+  },
+  "createdAt": "2026-12-29"
+}

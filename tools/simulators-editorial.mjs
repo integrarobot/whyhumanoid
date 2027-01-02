@@ -27,6 +27,7 @@ const labSources = {
   forecast: ['tools/simulators/rwm-lite.html', 'simulators/labs/rwm-lite/app.mjs'],
   palletizing: ['tools/simulators/palletizing-flow.html', 'simulators/assets/palletizing-flow.js'],
   manipulation: ['tools/simulators/manipulation-runs.html', 'simulators/labs/manipulation-runs/manipulation.js'],
+  agent: ['tools/simulators/robot-agent-lab.html', 'simulators/assets/robot-agent-lab/lab.js', 'simulators/assets/robot-agent-lab/paths.js'],
 };
 // Labels the workbench adds or renames (simulator-workbench.js).
 const workbenchLabels = ['Run', 'Replay', 'Pause', 'Step', 'Reset', 'Export', 'Speed', '3D', 'Side', 'Top', 'Fit', 'Full screen', 'Info', 'Sideways', 'Turn'];
@@ -183,7 +184,7 @@ export const setupGuidesLabel = (ed, short = false) => (short ? ed.nav.setupGuid
 
 /** Lab ids that the given dedicated lab page hosts. */
 export function labIdForPage(profiles, name) {
-  const map = { 'humanoid-workcell': 'g1', 'asimov-1': 'asimov', 'humanoid-skills': 'skills', 'rwm-lite': 'forecast', 'palletizing-flow': 'palletizing', 'manipulation-runs': 'manipulation' };
+  const map = { 'humanoid-workcell': 'g1', 'asimov-1': 'asimov', 'humanoid-skills': 'skills', 'rwm-lite': 'forecast', 'palletizing-flow': 'palletizing', 'manipulation-runs': 'manipulation', 'robot-agent-lab': 'agent' };
   const id = map[name] ?? name;
   if (!profiles.some((p) => p.id === id)) throw new Error(`No workbench adapter for lab page ${name}`);
   return id;
