@@ -1384,6 +1384,36 @@
       "name": "Rent-A-Bot Argentina · robots and rental FAQ",
       "url": "https://rentabot.com.ar/",
       "checked": "2027-01-02"
+    },
+    "qt-launch": {
+      "name": "Shanghai government · platform launch",
+      "url": "https://www.shanghai.gov.cn/nw15343/20251231/5876a6dd2a8b4d59bbf089c8ff4f6d59.html",
+      "checked": "2027-01-02"
+    },
+    "qt-network": {
+      "name": "Shanghai government · dispatch network",
+      "url": "https://www.shanghai.gov.cn/nw15343/20260224/9c9bdddcf4324e2899d75cc1cad92745.html",
+      "checked": "2027-01-02"
+    },
+    "qt-clock": {
+      "name": "Wenhui Daily · claims process · 24 April 2026",
+      "url": "https://www.jfdaily.com/wx/detail.do?id=1102383",
+      "checked": "2027-01-02"
+    },
+    "qt-place": {
+      "name": "Jiefang Daily · covered locations · 24 April 2026",
+      "url": "https://www.jfdaily.com/wx/detail.do?id=1102252",
+      "checked": "2027-01-02"
+    },
+    "cd-venue": {
+      "name": "Yangtse Evening Post · venue interview · 4 Feb 2026",
+      "url": "https://www.yzwb.net/news/sh/202602/t20260204_318796.html",
+      "checked": "2027-01-02"
+    },
+    "cd-show": {
+      "name": "Shangguan · merchant’s account · 4 Feb 2026",
+      "url": "https://www.jfdaily.com/wx/detail.do?id=1062974",
+      "checked": "2027-01-02"
     }
   },
   "events": [
@@ -1397,7 +1427,7 @@
       "occurred": null,
       "reported": "2026-05-19",
       "impact": "A collision tipped the robot over. PICC described the camera and other parts as damaged. The public accounts do not identify a model.",
-      "evidence": "The operator logged the serial number, timing, location and photographs. PICC used a manufacturer estimate. The reported first batch exceeded CNY 10,000 including this payment. The claim count and covered months are unknown.",
+      "evidence": "The operator documented the unit, time and location. PICC used photographs and a manufacturer estimate. The first batch exceeded CNY 10,000 including this payment. The smallest payment was above CNY 400. Neither the number of cases nor the time on cover is known.",
       "settlement": {
         "currency": "CNY",
         "amount": 5976.87,
@@ -1410,11 +1440,12 @@
       "question": "Would the same wording respond if the robot fell without hitting anything first?",
       "refs": [
         "picc",
-        "sh"
+        "sh",
+        "qt-clock"
       ],
       "risk": "fall",
       "record": "qingtianzu",
-      "checked": "2026-12-31"
+      "checked": "2027-01-02"
     },
     {
       "id": "nantes",
@@ -2559,6 +2590,30 @@
       ],
       "risk": "mower-limits",
       "record": "ee-seesam",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "chengdu-show",
+      "kind": "Incident",
+      "market": "China",
+      "robot": "Humanoid · indoor performance",
+      "title": "A spectator and a robot fall during a show",
+      "use": "Public event · shopping centre",
+      "occurred": "2026-02-03",
+      "reported": "2026-02-04",
+      "impact": "A shopping centre in Chengdu confirmed an incident during a performance. A merchant described contact between a spectator and a humanoid. Both fell. The reports describe medical attention for the spectator.",
+      "evidence": "Accounts differ on the movement that led to contact. The sources do not establish the model, control mode, a rental arrangement, fault, insurance or payment. This is separate from the Shanghai equipment claim.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Which party controlled the performance area and who could stop the movement? Check third-party injury cover separately from cover for the robot.",
+      "refs": [
+        "cd-venue",
+        "cd-show"
+      ],
+      "risk": "people",
+      "record": null,
       "checked": "2027-01-02"
     }
   ],
@@ -3918,6 +3973,53 @@
         }
       ],
       "checked": "2027-01-02"
+    },
+    {
+      "id": "qt-hire",
+      "robot": "Qingtianzu · rental network",
+      "scope": "Fleet",
+      "use": "Mobile hire · China",
+      "events": [
+        "shanghai"
+      ],
+      "records": [
+        "qingtianzu"
+      ],
+      "risk": "changing-venue",
+      "checked": "2027-01-02",
+      "note": "The available fleet, insured fleet and exposure for the reported payments use different definitions. The reports give no claim frequency or observed time to resume work.",
+      "steps": [
+        {
+          "when": "22 Dec 2025",
+          "entry": "The platform launched in Pudong. Check who owns each machine and which entity buys its cover before counting a network as one insured fleet.",
+          "ref": "qt-launch"
+        },
+        {
+          "when": "24 Feb 2026 report",
+          "entry": "Shanghai described more than 3,000 robots available to dispatch and a network serving over 100 cities. The pool included several categories of robot.",
+          "ref": "qt-network"
+        },
+        {
+          "when": "24 Apr 2026 report",
+          "entry": "The platform reported more than 1,000 robots insured cumulatively and over CNY 200 million of aggregate cover. Reports describe eligible use across mainland China without a single fixed operating address.",
+          "ref": "qt-place"
+        },
+        {
+          "when": "On notification",
+          "entry": "The reported procedure starts with a hotline and contact from a claims handler within 30 minutes. Inspection and a manufacturer estimate follow. No actual response time for the camera case is given.",
+          "ref": "qt-clock"
+        },
+        {
+          "when": "When the claim is complete",
+          "entry": "The reported payment window is seven working days once the documents are complete and the amount is confirmed. Time spent collecting evidence or disputing a quote is outside that window.",
+          "ref": "picc"
+        },
+        {
+          "when": "19 May 2026 report",
+          "entry": "A published account describes the CNY 5,976.87 payment for camera and component damage following a collision. The publication date is not a payment or repair date.",
+          "ref": "sh"
+        }
+      ]
     }
   ],
   "scenarios": [
@@ -3969,12 +4071,13 @@
       "impact": "Injury, equipment in the operator’s care and the robot itself may involve three different limits.",
       "question": "Who is insured for the demonstration? Ask when the venue can get a certificate and any required endorsement. Check guest injury, property in custody, defence costs and each excess.",
       "control": "Check access boundaries, supervision and stop procedures. Keep the approved floor plan, training record and incident chronology.",
-      "contrast": "Posevo offers proof with limits on request before signing. It also says customers can remain liable for damage attributable to them. A certificate alone cannot settle who would pay in this example. In a UK household example, a GBP 5,000 limit concerns sudden damage to the home or belongings.",
+      "contrast": "Posevo offers proof with limits on request before signing. It also says customers can remain liable for damage attributable to them. A certificate alone cannot settle who would pay in this example. In a UK household example, a GBP 5,000 limit concerns sudden damage to the home or belongings. A Chengdu shopping centre confirmed an incident during a show. The reports establish neither the cause nor the insurance outcome.",
       "events": [
         "elite",
         "nebraska",
         "intuitive",
-        "morlais"
+        "morlais",
+        "chengdu-show"
       ],
       "records": [
         "hiyu",
@@ -4010,9 +4113,11 @@
         "posevo",
         "posevo-price",
         "aaib-morlais",
-        "one-forms"
+        "one-forms",
+        "cd-venue",
+        "cd-show"
       ],
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "consequence": "Injury or property damage"
     },
     {
@@ -4891,6 +4996,28 @@
       ],
       "consequence": "A damage or injury claim could fall between policies",
       "checked": "2027-01-02"
+    },
+    {
+      "id": "changing-venue",
+      "title": "A rented robot moves to a second venue",
+      "exposure": "Unscheduled locations and changes of use",
+      "example": "A customer moves a robot from an exhibition booth to a public performance at a second address on the same day.",
+      "impact": "Protection may depend on the activity, territory, authorised operator and timing of any change. An insured machine can still face restrictions at a new site.",
+      "question": "Does the move require notification, a revised schedule or prior consent? Does transit have separate terms? Confirm who is insured at the second performance.",
+      "control": "Match the unit and operator to the covered activity and location before dispatch. Record the time of approval, any gap in transit and the return to service after a repair.",
+      "contrast": "Reports describe eligible multi-site use for Qingtianzu in mainland China. The precise conditions would need the wording. A separately reported annual price per unit for two Wuhan research robots does not establish a rental rate.",
+      "consequence": "A claim at the new location may be disputed",
+      "events": [],
+      "records": [
+        "qingtianzu",
+        "wuhan"
+      ],
+      "refs": [
+        "qt-place",
+        "qt-clock",
+        "tongzhou-print"
+      ],
+      "checked": "2027-01-02"
     }
   ],
   "profiles": [
@@ -4918,7 +5045,8 @@
         "teach-mode",
         "mission-window",
         "serial-swap",
-        "policy-start"
+        "policy-start",
+        "changing-venue"
       ]
     },
     {
@@ -5002,7 +5130,8 @@
         "mode-switch",
         "remedy",
         "contract-performance",
-        "policy-start"
+        "policy-start",
+        "changing-venue"
       ]
     },
     {
@@ -5021,7 +5150,8 @@
         "handover",
         "missing-log",
         "demo-custody",
-        "policy-start"
+        "policy-start",
+        "changing-venue"
       ]
     },
     {

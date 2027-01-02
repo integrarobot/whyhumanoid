@@ -328,3 +328,12 @@ body:not(.interactive) .check-pair label,body:not(.interactive) :is(.case-tools,
 @media(max-width:680px){.rov-result{grid-template-columns:minmax(0,1fr)}.rov-result>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rov-result b{margin:0}.rov-study label{padding:11px 8px;font-size:12px;margin-right:5px}.rov-study .eyebrow{letter-spacing:.04em}.rov-row{font-size:13px;gap:6px}}
 @media(max-width:360px){.rov-result>div{display:block}.rov-study label{padding:11px 6px;font-size:11px}}
 @media print{.rov-option{display:block}.rov-study label,.rov-study legend{display:none}.rov-study figure,.rov-result{break-inside:avoid}}
+
+#rental-claim-stages{scroll-margin-top:96px}
+.rental-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:24px 0}
+.rental-stages li{border-top:2px solid #f0a23b;padding-top:12px}
+.rental-stages li:nth-child(2){border-top:2px dashed var(--edge)}
+.rental-stages strong{display:block;font:normal clamp(23px,2.1vw,30px)/1.13 "Instrument Serif",Georgia,serif;margin:7px 0 12px}
+#rental-claim-stages h4{font-size:18px;margin:12px 0 6px}
+#rental-claim-stages .refs a{overflow-wrap:anywhere}
+@media(max-width:850px){.rental-stages{grid-template-columns:1fr;gap:14px}.rental-stages strong{font-size:26px}#rental-claim-stages.unit-log{padding:16px}}
