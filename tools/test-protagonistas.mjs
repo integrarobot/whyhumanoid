@@ -10,16 +10,41 @@ const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf
 const fragment = (file) => JSDOM.fragment(read(file));
 const rows = interviews();
 
-test('Protagonistas is findable outside the collapsed catalogue and every approved record is in the index', () => {
+test('Industry Voices keeps its existing URLs in navigation and metadata', () => {
+  const name = 'Industry Voices';
+  assert.equal(sectionPath, '/protagonistas/');
+  for (const path of interviewUrls()) {
+    const doc = fragment(path.slice(1) + 'index.html');
+    const title = doc.querySelector('title').textContent;
+    assert.ok(title.includes(name), path);
+    assert.equal(doc.querySelector('meta[property="og:title"]').content, title);
+    assert.equal(doc.querySelector('link[rel=canonical]').href, 'https://whyhumanoid.com' + path);
+    const crumbs = [...doc.querySelectorAll('script[type="application/ld+json"]')]
+      .map(s => JSON.parse(s.textContent)).find(v => v['@type'] === 'BreadcrumbList');
+    assert.equal(crumbs.itemListElement[1].name, name);
+    if (path === sectionPath) {
+      assert.equal(doc.querySelector('h1').textContent, name);
+      assert.equal(doc.querySelector('.crumbs [aria-current="page"]').textContent, name);
+      assert.ok(doc.querySelector('.pi-pitch').textContent.includes('“Industry Voices”'));
+    } else {
+      assert.equal(doc.querySelector('.crumbs a[href="/protagonistas/"]').textContent, name);
+      assert.equal(crumbs.itemListElement[1].item, 'https://whyhumanoid.com' + sectionPath);
+    }
+  }
+});
+
+test('Industry Voices is findable outside the collapsed catalogue and every approved record is in the index', () => {
   const links = fragment('protagonistas/index.html');
   assert.deepEqual([...links.querySelectorAll('.pi-feature h2 a')].map((e) => e.getAttribute('href')), rows.map(interviewPath));
   const home = fragment('index.html').querySelector('.pi-home');
   assert.ok(home && !home.closest('details'));
   assert.equal(home.querySelector('h2 a').getAttribute('href'), interviewPath(rows[0]));
   for (const f of ['index.html', 'blog/index.html', 'news/index.html']) {
-    assert.ok(fragment(f).querySelector('a[href="/protagonistas/"]'), f);
+    const entries = fragment(f).querySelectorAll('a[href="/protagonistas/"]');
+    assert.ok(entries.length > 0, f);
+    for (const a of entries) assert.ok(a.textContent.startsWith('Industry Voices'), f);
   }
-  assert.ok(read('llms.txt').includes('https://whyhumanoid.com' + sectionPath));
+  assert.ok(read('llms.txt').includes('[Industry Voices](https://whyhumanoid.com' + sectionPath + ')'));
   for (const path of interviewUrls()) {
     const loc = '<loc>https://whyhumanoid.com' + path + '</loc>';
     assert.equal(read('sitemap.xml').split(loc).length, 2, path);

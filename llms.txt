@@ -84,7 +84,7 @@ Read `evidence_stage` before using a claim: a demonstration or proof of concept 
 - [Companies](https://whyhumanoid.com/companies/): Public company profiles with links to robots and deployment evidence.
 - [Blog](https://whyhumanoid.com/blog/): Integrarobot articles about humanoids and physical AI.
 - [News](https://whyhumanoid.com/news/): Dated news briefs with links to the original reporting.
-- [Protagonistas](https://whyhumanoid.com/protagonistas/): Written interviews in English. Attribute statements to each speaker and check the linked sources.
+- [Industry Voices](https://whyhumanoid.com/protagonistas/): Written interviews in English. Attribute statements to each speaker and check the linked sources.
 - [Wiki](https://whyhumanoid.com/wiki/): Robotics concepts with numbered references: actuation, robot mechanics, perception and sensing, locomotion and control, robot learning, and deployment and operations.
 
 ## Answers
